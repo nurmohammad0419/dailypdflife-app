@@ -122,11 +122,13 @@
   var bar = el("div", "appbar");
   bar.innerHTML =
     '<button class="menu" id="dplMenu">☰ <span>Tools</span></button>' +
-    '<a class="brand" href="index.html"><img src="logo.svg" alt="DailyPdfLife"></a>' +
+    '<a class="brand" href="index.html"><img id="dplLogo" src="' + (window.DPL_THEME === "dark" ? "logo-dark.svg" : "logo.svg") + '" alt="DailyPdfLife"></a>' +
     (current ? '<span class="sep"></span><span class="where">' +
       current.g + " · " + current.t[0] + "</span>" : "") +
     '<span class="sp"></span>' +
     '<a class="sos' + (file === "emergency-numbers.html" ? " on" : "") + '" href="emergency-numbers.html" title="Emergency numbers">🆘 <span>Emergency</span></a>' +
+    '<button class="thm" id="dplTheme" title="' + (window.DPL_THEME === "dark" ? "Day mode" : "Night mode") + '">' +
+      (window.DPL_THEME === "dark" ? "☀️" : "🌙") + "</button>" +
     '<span class="ptlang">' +
       '<button data-l="en"' + (curLang === "en" ? ' class="on"' : "") + ">EN</button>" +
       '<button data-l="bn"' + (curLang === "bn" ? ' class="on"' : "") + ">বাংলা</button>" +
@@ -181,10 +183,50 @@
     ".appbar .sos:hover,.appbar .sos.on{background:#c92a2a}",
     "@media(max-width:420px){.appbar .sos{padding:7px 10px;margin-right:6px}.appbar .sos span{display:none}}",
     "@media(max-width:380px){.ptlang button{padding:6px 8px}.appbar .sos{margin-right:4px}.appbar .brand img{max-width:120px}}",
-    "@media(max-width:520px){.appbar .menu span{display:none}}"
+    "@media(max-width:520px){.appbar .menu span{display:none}}",
+    ".appbar .thm{border:0 !important;background:#f1f3f7;width:36px;height:36px;padding:0 !important;border-radius:999px !important;font-size:17px;line-height:36px;margin-right:8px;flex:none}",
+    "@media(max-width:480px){.ptlang button.on{display:none}.ptlang button{padding:6px 10px}}",
+    "@media(max-width:420px){.appbar .thm{width:32px;height:32px;font-size:15px;margin-right:4px}}"
   ].join("");
   document.head.appendChild(style);
 
+
+  /* Night mode helper: page-specific light panels and dark text are toned down
+     at run time. The user's own documents, previews and colour swatches are left as they are. */
+  var KEEP = "#cv,#doc,#letter,.paper,canvas,svg,img,video,iframe,[data-keep-light],[data-notr] .page,.dplr-prev,.textLayer,.swatches,.sw";
+  function lum(c) {
+    var m = c && c.match(/[\d.]+/g); if (!m || m.length < 3) return null;
+    var k = c.indexOf("color(") === 0 ? 1 : 255;   /* color(srgb 0.9 0.4 0.3) from color-mix */
+    return { l: (0.2126 * m[0] + 0.7152 * m[1] + 0.0722 * m[2]) / k, a: m.length > 3 ? +m[3] : 1 };
+  }
+  function autoDark(root) {
+    if (window.DPL_THEME !== "dark" || !root || !root.querySelectorAll) return;
+    var list = [root].concat([].slice.call(root.querySelectorAll("*")));
+    list.forEach(function (e) {
+      if (e.nodeType !== 1 || e.closest(KEEP) || e.closest(".appbar,.rail,.dpl-tabs")) return;
+      if (e.hasAttribute("data-dk") || e.hasAttribute("data-dkt")) return;
+      var cs = getComputedStyle(e), bg = lum(cs.backgroundColor);
+      var own = (e.getAttribute("style") || "").indexOf("background") >= 0;
+      if (bg && bg.a > 0.5 && bg.l > 0.78 && !own && cs.backgroundImage === "none") e.setAttribute("data-dk", "");
+    });
+    list.forEach(function (e) {
+      if (e.nodeType !== 1 || e.closest(KEEP)) return;
+      var txt = false;
+      for (var n = e.firstChild; n; n = n.nextSibling) if (n.nodeType === 3 && n.nodeValue.trim()) { txt = true; break; }
+      if (!txt && !/^(INPUT|SELECT|BUTTON)$/.test(e.tagName)) return;
+      var fg = lum(getComputedStyle(e).color); if (!fg || fg.a < 0.2 || fg.l > 0.45) return;
+      var x = e, eb = null;
+      while (x && x.nodeType === 1) { var b = lum(getComputedStyle(x).backgroundColor); if (b && b.a > 0.5) { eb = b.l; break; } x = x.parentElement; }
+      if (eb === null) eb = 0.06;
+      if (eb < 0.35) e.setAttribute("data-dkt", "");
+    });
+  }
+  function clearDark() {
+    [].forEach.call(document.querySelectorAll("[data-dk],[data-dkt]"), function (e) {
+      e.removeAttribute("data-dk"); e.removeAttribute("data-dkt");
+    });
+  }
+  window.DPL_autoDark = autoDark;
   function mount() {
     var kids = [].slice.call(document.body.childNodes).filter(function (n) {
       if (n.nodeType === 1 && (n.tagName === "SCRIPT" || n.tagName === "LINK")) return false;
@@ -268,6 +310,25 @@
     new MutationObserver(function () { clearTimeout(window.__fp); window.__fp = setTimeout(fitPaper, 120); })
       .observe(shell, { childList: true, subtree: true, characterData: true });
 
+    var tb = document.getElementById("dplTheme");
+    tb.onclick = function () {
+      var x = window.DPL_THEME === "dark" ? "light" : "dark";
+      if (window.DPL_setTheme) window.DPL_setTheme(x);
+      tb.textContent = x === "dark" ? "☀️" : "🌙";
+      document.getElementById("dplLogo").src = x === "dark" ? "logo-dark.svg" : "logo.svg";
+      tb.title = window.T ? window.T(x === "dark" ? "Day mode" : "Night mode") : (x === "dark" ? "Day mode" : "Night mode");
+    };
+    var dkT = null, dkQ = [];
+    function runDark() { setTimeout(function () { autoDark(document.body); }, 30); }
+    runDark(); window.addEventListener("load", runDark);
+    new MutationObserver(function (list) {
+      if (window.DPL_THEME !== "dark") return;
+      list.forEach(function (m) { [].forEach.call(m.addedNodes, function (n) { if (n.nodeType === 1) dkQ.push(n); });
+        if (m.type === "attributes" && m.target.nodeType === 1) { m.target.removeAttribute("data-dk"); m.target.removeAttribute("data-dkt"); dkQ.push(m.target); } });
+      clearTimeout(dkT);
+      dkT = setTimeout(function () { var q = dkQ; dkQ = []; q.forEach(function (n) { if (n.isConnected) autoDark(n); }); }, 80);
+    }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] });
+    document.addEventListener("dpl-theme", function (e) { clearDark(); if (e.detail === "dark") autoDark(document.body); });
     [].forEach.call(bar.querySelectorAll(".ptlang button"), function (b) {
       b.onclick = function () { if (window.DPL_setLang) window.DPL_setLang(b.dataset.l); };
     });

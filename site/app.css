@@ -360,3 +360,60 @@ select,input,textarea{max-width:100%}
   .rail{bottom:calc(64px + env(safe-area-inset-bottom))}
 }
 @media print{.dpl-tabs{display:none !important}}
+
+/* =====================================================================
+   Night mode: html[data-theme=dark], set by lang.js, switched in the top bar.
+   Documents the user is making (CV, invoice, letter, ID card, previews)
+   stay white so they look the way they will print.
+   ===================================================================== */
+html[data-theme=dark]{
+  color-scheme:dark;
+  --bg:#0f1115;--surface:#181b22;--ink:#eceef3;--ink-2:#b7bdc9;--ink-3:#808897;
+  --line:#2a2f3a;--line-2:#222631;--brand-ink:#ff6b63;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 20px rgba(0,0,0,.25);
+  --shadow-hi:0 2px 4px rgba(0,0,0,.3),0 16px 40px rgba(0,0,0,.45);
+}
+html[data-theme=dark] body{background:var(--bg) !important;color:var(--ink)}
+html[data-theme=dark] .appbar{background:rgba(18,20,26,.82);border-bottom-color:rgba(255,255,255,.06)}
+html[data-theme=dark] .appbar .menu,html[data-theme=dark] .appbar .thm,html[data-theme=dark] .ptlang{background:#232733 !important;color:var(--ink)}
+html[data-theme=dark] .ptlang button{color:#9aa1ae}
+html[data-theme=dark] .ptlang button.on{background:#373c4a;color:#fff}
+html[data-theme=dark] .rail{background:#14161c;border-right-color:rgba(255,255,255,.06)}
+html[data-theme=dark] .rail a{color:#c3c8d2}
+html[data-theme=dark] .rail a:hover{background:#1f232c}
+html[data-theme=dark] .rail a.on{background:#232733;color:#fff}
+html[data-theme=dark] .rail a .ic{background:color-mix(in srgb,var(--c,#888) 22%,#181b22)}
+html[data-theme=dark] .rail h6{color:#6c7382}
+html[data-theme=dark] .dpl-tabs{background:rgba(18,20,26,.94);border-top-color:rgba(255,255,255,.07)}
+html[data-theme=dark] .dpl-tabs a{color:#8d94a2}
+html[data-theme=dark] .dpl-tabs a.on i{background:#3a1d1c}
+html[data-theme=dark] .phead h1,html[data-theme=dark] h1,html[data-theme=dark] h2,html[data-theme=dark] h3,html[data-theme=dark] h4{color:var(--ink)}
+html[data-theme=dark] input,html[data-theme=dark] select,html[data-theme=dark] textarea{background:#11141a !important;color:var(--ink) !important;border-color:#323846 !important}
+html[data-theme=dark] input[type=range],html[data-theme=dark] input[type=checkbox],html[data-theme=dark] input[type=radio]{background:transparent !important}
+html[data-theme=dark] input[type=file],html[data-theme=dark] .box>input[type=file]{background:#141821 !important;border-color:#343a48 !important;color:var(--ink-3) !important}
+html[data-theme=dark] .drop{background:#141821 !important;border-color:#343a48 !important;color:var(--ink-2) !important}
+html[data-theme=dark] :where(button){background:#232733;color:var(--ink);border-color:#323846}
+html[data-theme=dark] :where(button:hover){background:#2b303c}
+html[data-theme=dark] label{color:var(--ink-2)}
+html[data-theme=dark] a{color:#7cb3ff}
+html[data-theme=dark] .seo .links a{background:#2a1a1a;color:#ff8a83}
+html[data-theme=dark] .seo code{background:#232733}
+html[data-theme=dark] .gcard{background:var(--surface);color:var(--ink)}
+html[data-theme=dark] .grid3 div,html[data-theme=dark] .cside{background:#141821}
+html[data-theme=dark] .sitefoot a{color:var(--ink-2)}
+html[data-theme=dark] table th,html[data-theme=dark] table td{border-color:var(--line)}
+html[data-theme=dark] hr{border-color:var(--line)}
+html[data-theme=dark] .dplr{background:var(--surface) !important;color:var(--ink)}
+html[data-theme=dark] .dplr-top{border-color:var(--line) !important}
+html[data-theme=dark] .dplr-top h3{color:var(--ink) !important}
+html[data-theme=dark] .dpli-ban,html[data-theme=dark] .dpli-sheet{background:var(--surface) !important;border-color:var(--line) !important}
+html[data-theme=dark] .dpli-ban .t,html[data-theme=dark] .dpli-ban .t b{color:var(--ink) !important}
+html[data-theme=dark] .dpli-btn{background:#232733 !important;color:var(--ink) !important;border-color:#323846 !important}
+/* things that must stay paper-white */
+html[data-theme=dark] :is(#cv,#doc,#letter,.paper>*,.sheet,.page,.pg,.card-face,canvas,img){color-scheme:light}
+html[data-theme=dark] :is(#cv,#doc,#letter) input,html[data-theme=dark] :is(#cv,#doc,#letter) textarea{background:transparent !important;color:inherit !important}
+html[data-theme=dark] [data-dk]{background-color:#1d2129 !important;border-color:#30364a !important}
+html[data-theme=dark] [data-dkt]{color:#dfe3ea !important}
+html[data-theme=dark] .crumb{color:#ff6b63}
+html[data-theme=dark] .seo{color:var(--ink-2)}
+html[data-theme=dark] .seo summary,html[data-theme=dark] .seo b,html[data-theme=dark] .seo strong{color:var(--ink)}

@@ -1,3 +1,23 @@
+/* Day / night theme: follows the phone or computer until the person picks one. */
+(function () {
+  var t = null;
+  try { t = localStorage.getItem("dpl_theme"); } catch (e) {}
+  if (t !== "dark" && t !== "light") {
+    try { t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"; } catch (e) { t = "light"; }
+  }
+  function paint(x) {
+    document.documentElement.setAttribute("data-theme", x);
+    var m = document.querySelector('meta[name="theme-color"]');
+    if (m) m.setAttribute("content", x === "dark" ? "#12141a" : "#ffffff");
+  }
+  paint(t);
+  window.DPL_THEME = t;
+  window.DPL_setTheme = function (x) {
+    try { localStorage.setItem("dpl_theme", x); } catch (e) {}
+    window.DPL_THEME = x; paint(x);
+    document.dispatchEvent(new CustomEvent("dpl-theme", { detail: x }));
+  };
+})();
 /* DailyPdfLife - language switch.
    The pages are written in English; Bangla is applied on the fly when chosen. */
 (function () {
@@ -1399,7 +1419,7 @@
 };
 
   /* short words translated only when they are the whole text of an element, so they never change longer sentences */
-  var BNX = {"Home": "হোম", "Photo": "ফটো", "Docs": "ডকুমেন্ট", "Tools": "টুল", "Documents": "ডকুমেন্ট", "PDF": "PDF", "Zoom": "জুম", "Background": "ব্যাকগ্রাউন্ড", "Emergency": "জরুরি", "Bold": "বোল্ড", "Minimal": "সাধারণ", "Front": "সামনে", "Back": "পেছন", "Design": "ডিজাইন", "Shape": "আকার", "Year": "সাল", "Month": "মাস", "Paper": "কাগজ", "Language": "ভাষা", "Country": "দেশ", "Police": "পুলিশ", "Ambulance": "অ্যাম্বুলেন্স", "Hospital": "হাসপাতাল", "Event": "ইভেন্ট", "Student": "ছাত্র/ছাত্রী", "Employee": "কর্মী", "Visitor": "ভিজিটর", "Weekend": "সাপ্তাহিক ছুটি", "Pharmacy": "ফার্মেসি", "Embassy": "দূতাবাস", "Coastguard": "কোস্টগার্ড", "Draw": "আঁকুন", "Type": "টাইপ", "Upload": "আপলোড", "Clear": "মুছুন", "City": "শহর", "Date": "তারিখ", "Method": "পদ্ধতি", "From": "থেকে", "To": "তে", "Amount": "পরিমাণ", "Currency": "মুদ্রা", "Size": "সাইজ", "Style": "ধরন", "Caption": "ক্যাপশন", "Before": "আগে", "After": "পরে", "Colour": "রং", "Pen": "কলম", "Thin": "চিকন", "Medium": "মাঝারি", "Bold": "মোটা", "Age": "বয়স", "Scale": "মাপকাঠি", "Look": "ধরন", "Quality": "মান", "Format": "ফরম্যাট", "Pages": "পাতা", "Margins": "মার্জিন", "Resolution": "রেজোলিউশন", "Adjust": "ঠিক করুন", "Contrast": "কনট্রাস্ট", "Years": "বছর", "Months": "মাস", "Weeks": "সপ্তাহ", "Days": "দিন", "Hours": "ঘণ্টা", "Free": "ফ্রি", "tools": "টুল", "files uploaded": "ফাইল আপলোড", "no account": "অ্যাকাউন্ট লাগে না", "removed": "বাদ", "added": "যোগ", "changed": "বদলানো", "same": "একই", "words": "শব্দ", "pages": "পাতা", "days": "দিন", "weeks": "সপ্তাহ", "years": "বছর", "months": "মাস"};
+  var BNX = {"Night mode": "রাতের মোড", "Day mode": "দিনের মোড", "Home": "হোম", "Photo": "ফটো", "Docs": "ডকুমেন্ট", "Tools": "টুল", "Documents": "ডকুমেন্ট", "PDF": "PDF", "Zoom": "জুম", "Background": "ব্যাকগ্রাউন্ড", "Emergency": "জরুরি", "Bold": "বোল্ড", "Minimal": "সাধারণ", "Front": "সামনে", "Back": "পেছন", "Design": "ডিজাইন", "Shape": "আকার", "Year": "সাল", "Month": "মাস", "Paper": "কাগজ", "Language": "ভাষা", "Country": "দেশ", "Police": "পুলিশ", "Ambulance": "অ্যাম্বুলেন্স", "Hospital": "হাসপাতাল", "Event": "ইভেন্ট", "Student": "ছাত্র/ছাত্রী", "Employee": "কর্মী", "Visitor": "ভিজিটর", "Weekend": "সাপ্তাহিক ছুটি", "Pharmacy": "ফার্মেসি", "Embassy": "দূতাবাস", "Coastguard": "কোস্টগার্ড", "Draw": "আঁকুন", "Type": "টাইপ", "Upload": "আপলোড", "Clear": "মুছুন", "City": "শহর", "Date": "তারিখ", "Method": "পদ্ধতি", "From": "থেকে", "To": "তে", "Amount": "পরিমাণ", "Currency": "মুদ্রা", "Size": "সাইজ", "Style": "ধরন", "Caption": "ক্যাপশন", "Before": "আগে", "After": "পরে", "Colour": "রং", "Pen": "কলম", "Thin": "চিকন", "Medium": "মাঝারি", "Bold": "মোটা", "Age": "বয়স", "Scale": "মাপকাঠি", "Look": "ধরন", "Quality": "মান", "Format": "ফরম্যাট", "Pages": "পাতা", "Margins": "মার্জিন", "Resolution": "রেজোলিউশন", "Adjust": "ঠিক করুন", "Contrast": "কনট্রাস্ট", "Years": "বছর", "Months": "মাস", "Weeks": "সপ্তাহ", "Days": "দিন", "Hours": "ঘণ্টা", "Free": "ফ্রি", "tools": "টুল", "files uploaded": "ফাইল আপলোড", "no account": "অ্যাকাউন্ট লাগে না", "removed": "বাদ", "added": "যোগ", "changed": "বদলানো", "same": "একই", "words": "শব্দ", "pages": "পাতা", "days": "দিন", "weeks": "সপ্তাহ", "years": "বছর", "months": "মাস"};
 
   var saved = null;
   try { saved = localStorage.getItem("dpl_lang"); } catch (e) {}
