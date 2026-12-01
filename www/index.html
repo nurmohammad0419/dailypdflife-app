@@ -79,6 +79,55 @@
   .foot{margin-top:34px;padding-top:18px;border-top:1px solid var(--line);color:var(--ink-3);font-size:13px;
         display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   @media(max-width:620px){.hero{padding:40px 16px 34px;border-radius:22px}.hero h1{font-size:33px;letter-spacing:-1px}.hero p{font-size:15.5px}.sbox input{height:54px}.stats div+div{margin-left:4px}.chips{width:auto;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-left:-2px;margin-right:-2px}.chips::-webkit-scrollbar{display:none}.chips button{flex:none}.hero .kick{font-size:11.5px;padding:5px 12px 5px 6px;white-space:nowrap}.tcard{padding:15px}}
+
+  /* category hubs */
+  .hubs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:0 0 26px}
+  .hub{position:relative;display:flex;flex-direction:column;gap:10px;padding:20px;border-radius:22px;text-decoration:none;color:#111827;
+       background:#fff;border:1px solid var(--line);box-shadow:var(--shadow);transition:transform .18s,box-shadow .18s;overflow:hidden}
+  .hub:before{content:"";position:absolute;inset:0;background:linear-gradient(140deg,color-mix(in srgb,var(--c) 12%,#fff),#fff 60%);pointer-events:none}
+  .hub>*{position:relative}
+  .hub:hover{transform:translateY(-3px);box-shadow:var(--shadow-hi)}
+  .hub .ic{width:52px;height:52px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:26px;background:var(--c);
+       box-shadow:0 8px 18px color-mix(in srgb,var(--c) 35%,transparent)}
+  .hub b{display:block;font-size:17px;font-weight:750;letter-spacing:-.2px}
+  .hub i{display:block;font-style:normal;font-size:13.5px;color:#6b7280;line-height:1.45;margin-top:2px}
+  .hub em{font-style:normal;font-size:12.5px;font-weight:700;color:var(--c);margin-top:auto}
+  /* one category open */
+  .cathead{display:none;margin:0 0 14px}
+  .cathead .back{display:inline-block;font-size:13.5px;font-weight:650;color:var(--ink-2);text-decoration:none;background:#eef0f4;border-radius:999px;padding:6px 13px;margin-bottom:12px}
+  .cathead h2{margin:0;font-size:28px;letter-spacing:-.7px;font-weight:800}
+  .cathead p{margin:4px 0 0;color:var(--ink-2)}
+  body.incat .hero,body.incat .hubs,body.incat .sosbar{display:none}
+  body.incat .cathead{display:block}
+  body.incat .tsec h2{margin-top:22px}
+  .chips{position:sticky;top:calc(var(--top) + 8px);z-index:60;box-shadow:0 4px 14px rgba(16,24,40,.06)}
+  .tsec{scroll-margin-top:130px}
+  .tsec h2 em{font-style:normal;font-size:15px;letter-spacing:0}
+  @media(min-width:621px){.hero{padding:40px 24px 34px}.hero .kick{margin-bottom:16px}.hero h1{font-size:46px}.hero p{margin-bottom:22px}.stats{margin-top:20px}}
+  @media(max-width:980px){.hubs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:620px){
+    .hubs{gap:10px;margin-bottom:18px}
+    .hub{padding:14px;border-radius:18px;gap:8px}
+    .hub .ic{width:42px;height:42px;font-size:21px;border-radius:13px}
+    .hub b{font-size:15px}.hub i{font-size:12.5px}
+    .hero .kick,.hero .stats,.hero .pop{display:none}
+    .hero{padding:26px 14px 22px;margin-bottom:16px}
+    .hero h1{font-size:27px;margin-bottom:8px}.hero p{font-size:14.5px;margin-bottom:16px}
+    .sosbar{padding:11px 13px;margin-bottom:16px}.sosbar .i{width:38px;height:38px;font-size:19px}.sosbar b{font-size:15px}.sosbar i{font-size:12.5px}
+    /* app-style tool grid: icon and name, three across */
+    .tgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+    .tcard{flex-direction:column;align-items:center;text-align:center;gap:8px;padding:14px 6px 12px;border-radius:16px}
+    .tcard .ic{width:46px;height:46px;font-size:21px}
+    .tcard .tx{padding:0}
+    .tcard b{font-size:12.5px;line-height:1.25;font-weight:650;margin:0}
+    .tcard i{display:none}
+    .tcard:after{display:none}
+    .tcard:hover{transform:none}
+    .tsec h2{margin:24px 0 10px}
+    .chips{top:calc(var(--top) + 6px);border-radius:16px}
+    .cathead h2{font-size:23px}
+  }
+  @media(max-width:350px){.tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -97,14 +146,21 @@
 
 <a class="sosbar" href="emergency-numbers.html"><span class="i">🆘</span><span class="t"><b>Emergency numbers</b><i>Police, ambulance and fire for your country and city. Tap to call.</i></span><span class="go">→</span></a>
 
-<div class="chips" id="chips"><button class="on" data-f="all">All</button><button data-f="PDF tools">PDF tools</button><button data-f="Convert">Convert</button><button data-f="Image tools">Image tools</button><button data-f="Document makers">Document makers</button><button data-f="Smart tools">Smart tools</button><button data-f="Calculators">Calculators</button></div>
+<div class="hubs" id="hubs"><a class="hub" href="#pdf" data-tab="pdf" style="--c:#e5322d"><span class="ic">📄</span><span class="hx"><b>PDF tools</b><i>Edit, merge, sign, compress and convert PDFs</i></span><em><span>32</span> <span>tools</span></em></a><a class="hub" href="#photo" data-tab="photo" style="--c:#7b3fe4"><span class="ic">🖼</span><span class="hx"><b>Photo tools</b><i>Passport photo, background remover, resize to KB</i></span><em><span>15</span> <span>tools</span></em></a><a class="hub" href="#docs" data-tab="docs" style="--c:#1c7ed6"><span class="ic">📝</span><span class="hx"><b>Documents</b><i>CV, invoice, cover letter, ID card and calendar</i></span><em><span>5</span> <span>tools</span></em></a><a class="hub" href="#tools" data-tab="tools" style="--c:#0ca678"><span class="ic">🧮</span><span class="hx"><b>Daily & calculators</b><i>VAT, currency, gratuity, prayer times, QR</i></span><em><span>17</span> <span>tools</span></em></a></div>
 
-      <section class="tsec" data-c="PDF tools">
-        <h2>PDF tools <span>21</span></h2>
+<div class="cathead" id="cathead"><a href="index.html" class="back">← All tools</a><h2 id="catname"></h2><p id="catblurb"></p></div>
+<div class="chips" id="chips"><button class="on" data-tab="all">All</button><button data-tab="pdf">📄 <span>PDF tools</span></button><button data-tab="photo">🖼 <span>Photo tools</span></button><button data-tab="docs">📝 <span>Documents</span></button><button data-tab="tools">🧮 <span>Daily & calculators</span></button></div>
+
+      <section class="tsec" data-c="PDF tools" data-tab="pdf" id="sec-pdf-pdf">
+        <h2><em>📄</em>PDF tools <span>21</span></h2>
         <div class="tgrid">
         <a class="tcard" href="pdf-viewer.html" style="--c:#e5322d" data-k="pdf viewer open and read a pdf: zoom, search and night mode. viewer reader read open">
           <span class="ic">📖</span>
           <span class="tx"><b>PDF viewer</b><i>Open and read a PDF: zoom, search and night mode.</i></span>
+        </a>
+        <a class="tcard" href="pdf-editor.html" style="--c:#c2255c" data-k="edit pdf add text, shapes, images and signatures. edit sign annotate">
+          <span class="ic">✏</span>
+          <span class="tx"><b>Edit PDF</b><i>Add text, shapes, images and signatures.</i></span>
         </a>
         <a class="tcard" href="merge-and-jpg.html#merge" style="--c:#e5322d" data-k="merge pdf join several pdfs into one file. merge join">
           <span class="ic">⧉</span>
@@ -118,45 +174,13 @@
           <span class="ic">⇲</span>
           <span class="tx"><b>Compress PDF</b><i>Make a PDF file smaller.</i></span>
         </a>
-        <a class="tcard" href="pdf-editor.html" style="--c:#c2255c" data-k="edit pdf add text, shapes, images and signatures. edit sign annotate">
-          <span class="ic">✏</span>
-          <span class="tx"><b>Edit PDF</b><i>Add text, shapes, images and signatures.</i></span>
+        <a class="tcard" href="sign-pdf.html" style="--c:#1a3fb0" data-k="sign pdf draw, type or upload your signature and place it on a pdf. sign signature e-sign">
+          <span class="ic">✍</span>
+          <span class="tx"><b>Sign PDF</b><i>Draw, type or upload your signature and place it on a PDF.</i></span>
         </a>
-        <a class="tcard" href="more-tools.html#rotate" style="--c:#f08c00" data-k="rotate pdf turn pages right, left or upside down. rotate">
-          <span class="ic">↻</span>
-          <span class="tx"><b>Rotate PDF</b><i>Turn pages right, left or upside down.</i></span>
-        </a>
-        <a class="tcard" href="more-tools.html#numbers" style="--c:#1c7ed6" data-k="page numbers put a number on every page. page number">
-          <span class="ic">#</span>
-          <span class="tx"><b>Page numbers</b><i>Put a number on every page.</i></span>
-        </a>
-        <a class="tcard" href="more-tools.html#watermark" style="--c:#0ca678" data-k="watermark stamp a watermark across every page. watermark">
-          <span class="ic">💧</span>
-          <span class="tx"><b>Watermark</b><i>Stamp a watermark across every page.</i></span>
-        </a>
-        <a class="tcard" href="pdf-password.html" style="--c:#c92a2a" data-k="protect pdf lock a pdf with a password. password protect">
-          <span class="ic">🔒</span>
-          <span class="tx"><b>Protect PDF</b><i>Lock a PDF with strong AES-256 encryption.</i></span>
-        </a>
-                <a class="tcard" href="organize-pdf.html" style="--c:#1971c2" data-k="organize pdf reorder, rotate, remove and combine pages. organize reorder sort delete pages">
+        <a class="tcard" href="organize-pdf.html" style="--c:#1971c2" data-k="organize pdf reorder, rotate, remove and combine pages. organize reorder sort delete pages">
           <span class="ic">▦</span>
           <span class="tx"><b>Organize PDF</b><i>Reorder, rotate, remove and combine pages.</i></span>
-        </a>
-        <a class="tcard" href="unlock-pdf.html" style="--c:#0b7285" data-k="unlock pdf remove the password and restrictions from a pdf. unlock password remove decrypt">
-          <span class="ic">🔓</span>
-          <span class="tx"><b>Unlock PDF</b><i>Remove the password and restrictions from a PDF.</i></span>
-        </a>
-        <a class="tcard" href="fill-pdf-forms.html" style="--c:#5f3dc4" data-k="fill pdf forms type into the boxes of a fillable pdf form. fill form acroform">
-          <span class="ic">☑</span>
-          <span class="tx"><b>Fill PDF forms</b><i>Type into the boxes of a fillable PDF form.</i></span>
-        </a>
-        <a class="tcard" href="redact-pdf.html" style="--c:#212529" data-k="redact pdf black out private text and remove it for good. redact black out hide private">
-          <span class="ic">⬛</span>
-          <span class="tx"><b>Redact PDF</b><i>Black out private text and remove it for good.</i></span>
-        </a>
-        <a class="tcard" href="crop-pdf.html" style="--c:#e8590c" data-k="crop pdf trim the margins or cut pages to a smaller area. crop trim margins">
-          <span class="ic">⌗</span>
-          <span class="tx"><b>Crop PDF</b><i>Trim the margins or cut pages to a smaller area.</i></span>
         </a>
         <a class="tcard" href="remove-pages.html" style="--c:#e03131" data-k="remove pages delete the pages you don't need from a pdf. remove delete pages">
           <span class="ic">🗑</span>
@@ -166,13 +190,41 @@
           <span class="ic">📤</span>
           <span class="tx"><b>Extract pages</b><i>Save only the pages you choose as a new PDF.</i></span>
         </a>
+        <a class="tcard" href="more-tools.html#rotate" style="--c:#f08c00" data-k="rotate pdf turn pages right, left or upside down. rotate">
+          <span class="ic">↻</span>
+          <span class="tx"><b>Rotate PDF</b><i>Turn pages right, left or upside down.</i></span>
+        </a>
+        <a class="tcard" href="crop-pdf.html" style="--c:#e8590c" data-k="crop pdf trim the margins or cut pages to a smaller area. crop trim margins">
+          <span class="ic">⌗</span>
+          <span class="tx"><b>Crop PDF</b><i>Trim the margins or cut pages to a smaller area.</i></span>
+        </a>
+        <a class="tcard" href="more-tools.html#numbers" style="--c:#1c7ed6" data-k="page numbers put a number on every page. page number">
+          <span class="ic">#</span>
+          <span class="tx"><b>Page numbers</b><i>Put a number on every page.</i></span>
+        </a>
+        <a class="tcard" href="more-tools.html#watermark" style="--c:#0ca678" data-k="watermark stamp a watermark across every page. watermark">
+          <span class="ic">💧</span>
+          <span class="tx"><b>Watermark</b><i>Stamp a watermark across every page.</i></span>
+        </a>
         <a class="tcard" href="stamp-pdf.html" style="--c:#c92a2a" data-k="stamp pdf add a paid or approved stamp, or your company seal. stamp seal paid approved signature image">
           <span class="ic">🔖</span>
           <span class="tx"><b>Stamp PDF</b><i>Add a PAID or APPROVED stamp, or your company seal.</i></span>
         </a>
-        <a class="tcard" href="sign-pdf.html" style="--c:#1a3fb0" data-k="sign pdf draw, type or upload your signature and place it on a pdf. sign signature e-sign">
-          <span class="ic">✍</span>
-          <span class="tx"><b>Sign PDF</b><i>Draw, type or upload your signature and place it on a PDF.</i></span>
+        <a class="tcard" href="fill-pdf-forms.html" style="--c:#5f3dc4" data-k="fill pdf forms type into the boxes of a fillable pdf form. fill form acroform">
+          <span class="ic">☑</span>
+          <span class="tx"><b>Fill PDF forms</b><i>Type into the boxes of a fillable PDF form.</i></span>
+        </a>
+        <a class="tcard" href="pdf-password.html" style="--c:#c92a2a" data-k="protect pdf lock a pdf with a password. password protect">
+          <span class="ic">🔒</span>
+          <span class="tx"><b>Protect PDF</b><i>Lock a PDF with strong AES-256 encryption.</i></span>
+        </a>
+        <a class="tcard" href="unlock-pdf.html" style="--c:#0b7285" data-k="unlock pdf remove the password and restrictions from a pdf. unlock password remove decrypt">
+          <span class="ic">🔓</span>
+          <span class="tx"><b>Unlock PDF</b><i>Remove the password and restrictions from a PDF.</i></span>
+        </a>
+        <a class="tcard" href="redact-pdf.html" style="--c:#212529" data-k="redact pdf black out private text and remove it for good. redact black out hide private">
+          <span class="ic">⬛</span>
+          <span class="tx"><b>Redact PDF</b><i>Black out private text and remove it for good.</i></span>
         </a>
         <a class="tcard" href="compare-pdf.html" style="--c:#1c7ed6" data-k="compare pdf see what changed between two versions of a pdf. compare difference diff changes versions">
           <span class="ic">⇆</span>
@@ -188,12 +240,16 @@
         </a>
         </div>
       </section>
-      <section class="tsec" data-c="Convert">
-        <h2>Convert <span>13</span></h2>
+      <section class="tsec" data-c="Convert" data-tab="pdf" id="sec-pdf-convert">
+        <h2><em>🔄</em>Convert <span>11</span></h2>
         <div class="tgrid">
         <a class="tcard" href="pdf-to-word.html" style="--c:#2b579a" data-k="pdf to word pull the text out of a pdf into word. word doc">
           <span class="ic">W</span>
           <span class="tx"><b>PDF to Word</b><i>Pull the text out of a PDF into Word.</i></span>
+        </a>
+        <a class="tcard" href="word-to-pdf.html" style="--c:#1864ab" data-k="word to pdf turn a word (.docx) document into a pdf. word docx doc pdf">
+          <span class="ic">W</span>
+          <span class="tx"><b>Word to PDF</b><i>Turn a Word (.docx) document into a PDF.</i></span>
         </a>
         <a class="tcard" href="pdf-to-jpg.html" style="--c:#f59f00" data-k="pdf to jpg turn every page into a jpg image. jpg image">
           <span class="ic">🖼</span>
@@ -203,25 +259,17 @@
           <span class="ic">📷</span>
           <span class="tx"><b>JPG to PDF</b><i>Turn images into a PDF.</i></span>
         </a>
-                <a class="tcard" href="word-to-pdf.html" style="--c:#1864ab" data-k="word to pdf turn a word (.docx) document into a pdf. word docx doc pdf">
-          <span class="ic">W</span>
-          <span class="tx"><b>Word to PDF</b><i>Turn a Word (.docx) document into a PDF.</i></span>
-        </a>
-        <a class="tcard" href="heic-to-jpg.html" style="--c:#f59f00" data-k="heic to jpg convert iphone photos to jpg or png. heic heif iphone jpg">
-          <span class="ic">📱</span>
-          <span class="tx"><b>HEIC to JPG</b><i>Convert iPhone photos to JPG or PNG.</i></span>
-        </a>
         <a class="tcard" href="scan-to-pdf.html" style="--c:#2b8a3e" data-k="scan to pdf photograph paper pages and make a clean pdf. scan camera photo document">
           <span class="ic">📄</span>
           <span class="tx"><b>Scan to PDF</b><i>Photograph paper pages and make a clean PDF.</i></span>
         </a>
-        <a class="tcard" href="excel-to-pdf.html" style="--c:#1d6f42" data-k="excel to pdf turn an excel or csv sheet into a neat pdf. excel xlsx xls csv sheet spreadsheet">
-          <span class="ic">X</span>
-          <span class="tx"><b>Excel to PDF</b><i>Turn an Excel or CSV sheet into a neat PDF.</i></span>
-        </a>
         <a class="tcard" href="pdf-to-excel.html" style="--c:#2f9e44" data-k="pdf to excel pull tables out of a pdf into an excel sheet. excel xlsx table csv">
           <span class="ic">📊</span>
           <span class="tx"><b>PDF to Excel</b><i>Pull tables out of a PDF into an Excel sheet.</i></span>
+        </a>
+        <a class="tcard" href="excel-to-pdf.html" style="--c:#1d6f42" data-k="excel to pdf turn an excel or csv sheet into a neat pdf. excel xlsx xls csv sheet spreadsheet">
+          <span class="ic">X</span>
+          <span class="tx"><b>Excel to PDF</b><i>Turn an Excel or CSV sheet into a neat PDF.</i></span>
         </a>
         <a class="tcard" href="pdf-to-png.html" style="--c:#f08c00" data-k="pdf to png turn pdf pages into sharp png or webp images. png webp image picture">
           <span class="ic">🖼</span>
@@ -239,18 +287,22 @@
           <span class="ic">‹›</span>
           <span class="tx"><b>HTML to PDF</b><i>Turn an HTML file or pasted content into a PDF.</i></span>
         </a>
-        <a class="tcard" href="zip-files.html" style="--c:#5f3dc4" data-k="zip files make a zip from many files, or open a zip. zip unzip extract archive compress">
-          <span class="ic">🗜</span>
-          <span class="tx"><b>ZIP files</b><i>Make a ZIP from many files, or open a ZIP.</i></span>
-        </a>
         </div>
       </section>
-      <section class="tsec" data-c="Image tools">
-        <h2>Image tools <span>14</span></h2>
+      <section class="tsec" data-c="Photo tools" data-tab="photo" id="sec-photo-photo">
+        <h2><em>🖼</em>Photo tools <span>15</span></h2>
         <div class="tgrid">
+        <a class="tcard" href="passport-photo.html" style="--c:#1971c2" data-k="passport photo make passport and visa photos ready to print. passport visa">
+          <span class="ic">🪪</span>
+          <span class="tx"><b>Passport photo</b><i>Make passport and visa photos ready to print.</i></span>
+        </a>
         <a class="tcard" href="remove-bg.html" style="--c:#7b3fe4" data-k="remove background cut the background out of a photo with ai. background remove">
           <span class="ic">🪄</span>
           <span class="tx"><b>Remove background</b><i>Cut the background out of a photo with AI.</i></span>
+        </a>
+        <a class="tcard" href="image-to-kb.html" style="--c:#1c7ed6" data-k="resize image to kb make a photo exactly 20 kb, 50 kb, 100 kb or any size. kb size reduce photo form 20kb 50kb 100kb">
+          <span class="ic">KB</span>
+          <span class="tx"><b>Resize image to KB</b><i>Make a photo exactly 20 KB, 50 KB, 100 KB or any size.</i></span>
         </a>
         <a class="tcard" href="image-tools.html#compress" style="--c:#1c7ed6" data-k="compress image shrink an image while keeping it sharp. image compress">
           <span class="ic">🗜</span>
@@ -260,21 +312,29 @@
           <span class="ic">↔</span>
           <span class="tx"><b>Resize image</b><i>Change an image's size in pixels or percent.</i></span>
         </a>
+        <a class="tcard" href="crop-image.html" style="--c:#c2255c" data-k="crop image cut a photo to any shape, rotate or flip it. crop image cut photo">
+          <span class="ic">✂</span>
+          <span class="tx"><b>Crop image</b><i>Cut a photo to any shape, rotate or flip it.</i></span>
+        </a>
         <a class="tcard" href="image-tools.html#convert" style="--c:#0ca678" data-k="convert image convert between jpg, png and webp. image convert webp">
           <span class="ic">⇄</span>
           <span class="tx"><b>Convert image</b><i>Convert between JPG, PNG and WEBP.</i></span>
         </a>
-        <a class="tcard" href="passport-photo.html" style="--c:#1971c2" data-k="passport photo make passport and visa photos ready to print. passport visa">
-          <span class="ic">🪪</span>
-          <span class="tx"><b>Passport photo</b><i>Make passport and visa photos ready to print.</i></span>
+        <a class="tcard" href="heic-to-jpg.html" style="--c:#f59f00" data-k="heic to jpg convert iphone photos to jpg or png. heic heif iphone jpg">
+          <span class="ic">📱</span>
+          <span class="tx"><b>HEIC to JPG</b><i>Convert iPhone photos to JPG or PNG.</i></span>
         </a>
-                <a class="tcard" href="crop-image.html" style="--c:#c2255c" data-k="crop image cut a photo to any shape, rotate or flip it. crop image cut photo">
-          <span class="ic">✂</span>
-          <span class="tx"><b>Crop image</b><i>Cut a photo to any shape, rotate or flip it.</i></span>
+        <a class="tcard" href="photo-enhancer.html" style="--c:#7b3fe4" data-k="photo enhancer brighten, sharpen and fix the colours of a photo. enhance brighten sharpen fix colour quality">
+          <span class="ic">✨</span>
+          <span class="tx"><b>Photo enhancer</b><i>Brighten, sharpen and fix the colours of a photo.</i></span>
         </a>
         <a class="tcard" href="photo-collage.html" style="--c:#d6336c" data-k="photo collage put several photos together in one picture. collage grid combine photos">
           <span class="ic">🧩</span>
           <span class="tx"><b>Photo collage</b><i>Put several photos together in one picture.</i></span>
+        </a>
+        <a class="tcard" href="text-on-photo.html" style="--c:#e8590c" data-k="text on photo write captions, quotes or meme text on a picture. text caption meme quote">
+          <span class="ic">🅰</span>
+          <span class="tx"><b>Text on photo</b><i>Write captions, quotes or meme text on a picture.</i></span>
         </a>
         <a class="tcard" href="image-watermark.html" style="--c:#0ca678" data-k="image watermark add your name or logo to photos. watermark logo copyright photo">
           <span class="ic">💧</span>
@@ -284,30 +344,18 @@
           <span class="ic">🫥</span>
           <span class="tx"><b>Blur & hide</b><i>Blur faces, numbers or private details in a photo.</i></span>
         </a>
-        <a class="tcard" href="text-on-photo.html" style="--c:#e8590c" data-k="text on photo write captions, quotes or meme text on a picture. text caption meme quote">
-          <span class="ic">🅰</span>
-          <span class="tx"><b>Text on photo</b><i>Write captions, quotes or meme text on a picture.</i></span>
-        </a>
-        <a class="tcard" href="image-to-kb.html" style="--c:#1c7ed6" data-k="resize image to kb make a photo exactly 20 kb, 50 kb, 100 kb or any size. kb size reduce photo form 20kb 50kb 100kb">
-          <span class="ic">KB</span>
-          <span class="tx"><b>Resize image to KB</b><i>Make a photo exactly 20 KB, 50 KB, 100 KB or any size.</i></span>
+        <a class="tcard" href="meme-maker.html" style="--c:#f59f00" data-k="meme maker make a meme with top and bottom text or a caption. meme funny caption">
+          <span class="ic">😂</span>
+          <span class="tx"><b>Meme maker</b><i>Make a meme with top and bottom text or a caption.</i></span>
         </a>
         <a class="tcard" href="signature-maker.html" style="--c:#1a3fb0" data-k="signature maker draw or type a signature and save it as a transparent png. signature sign png transparent">
           <span class="ic">✒</span>
           <span class="tx"><b>Signature maker</b><i>Draw or type a signature and save it as a transparent PNG.</i></span>
         </a>
-        <a class="tcard" href="photo-enhancer.html" style="--c:#7b3fe4" data-k="photo enhancer brighten, sharpen and fix the colours of a photo. enhance brighten sharpen fix colour quality">
-          <span class="ic">✨</span>
-          <span class="tx"><b>Photo enhancer</b><i>Brighten, sharpen and fix the colours of a photo.</i></span>
-        </a>
-        <a class="tcard" href="meme-maker.html" style="--c:#f59f00" data-k="meme maker make a meme with top and bottom text or a caption. meme funny caption">
-          <span class="ic">😂</span>
-          <span class="tx"><b>Meme maker</b><i>Make a meme with top and bottom text or a caption.</i></span>
-        </a>
         </div>
       </section>
-      <section class="tsec" data-c="Document makers">
-        <h2>Document makers <span>5</span></h2>
+      <section class="tsec" data-c="Document makers" data-tab="docs" id="sec-docs-document">
+        <h2><em>📝</em>Document makers <span>5</span></h2>
         <div class="tgrid">
         <a class="tcard" href="cv-maker.html" style="--c:#7b3fe4" data-k="cv maker build a clean cv and download it as a pdf. cv resume">
           <span class="ic">📄</span>
@@ -331,37 +379,49 @@
         </a>
         </div>
       </section>
-      <section class="tsec" data-c="Smart tools">
-        <h2>Smart tools <span>5</span></h2>
+      <section class="tsec" data-c="Daily tools" data-tab="tools" id="sec-tools-daily">
+        <h2><em>🧰</em>Daily tools <span>6</span></h2>
         <div class="tgrid">
-        <a class="tcard" href="ocr.html" style="--c:#e8590c" data-k="ocr pull text out of a photo or a scanned pdf. ocr scan text">
-          <span class="ic">🔍</span>
-          <span class="tx"><b>OCR</b><i>Pull text out of a photo or a scanned PDF.</i></span>
-        </a>
-        <a class="tcard" href="qr-code.html" style="--c:#212529" data-k="qr code make qr codes for links, whatsapp and wifi. qr whatsapp wifi">
-          <span class="ic">🔳</span>
-          <span class="tx"><b>QR code</b><i>Make QR codes for links, WhatsApp and WiFi.</i></span>
-        </a>
-                <a class="tcard" href="hijri-converter.html" style="--c:#0ca678" data-k="hijri date converter convert between hijri and gregorian dates. hijri islamic umm al-qura date arabic">
-          <span class="ic">☪</span>
-          <span class="tx"><b>Hijri date converter</b><i>Convert between Hijri and Gregorian dates.</i></span>
+        <a class="tcard" href="emergency-numbers.html" style="--c:#e03131" data-k="emergency numbers police, ambulance and fire numbers for your country and city. emergency police ambulance fire hospital helpline 999 911">
+          <span class="ic">🆘</span>
+          <span class="tx"><b>Emergency numbers</b><i>Police, ambulance and fire numbers for your country and city.</i></span>
         </a>
         <a class="tcard" href="prayer-times.html" style="--c:#0b7285" data-k="prayer times today's salah times for your city, with a countdown. prayer salah namaz times azan fajr maghrib">
           <span class="ic">🕌</span>
           <span class="tx"><b>Prayer times</b><i>Today's salah times for your city, with a countdown.</i></span>
         </a>
-        <a class="tcard" href="emergency-numbers.html" style="--c:#e03131" data-k="emergency numbers police, ambulance and fire numbers for your country and city. emergency police ambulance fire hospital helpline 999 911">
-          <span class="ic">🆘</span>
-          <span class="tx"><b>Emergency numbers</b><i>Police, ambulance and fire numbers for your country and city.</i></span>
+        <a class="tcard" href="hijri-converter.html" style="--c:#0ca678" data-k="hijri date converter convert between hijri and gregorian dates. hijri islamic umm al-qura date arabic">
+          <span class="ic">☪</span>
+          <span class="tx"><b>Hijri date converter</b><i>Convert between Hijri and Gregorian dates.</i></span>
+        </a>
+        <a class="tcard" href="qr-code.html" style="--c:#212529" data-k="qr code make qr codes for links, whatsapp and wifi. qr whatsapp wifi">
+          <span class="ic">🔳</span>
+          <span class="tx"><b>QR code</b><i>Make QR codes for links, WhatsApp and WiFi.</i></span>
+        </a>
+        <a class="tcard" href="ocr.html" style="--c:#e8590c" data-k="ocr pull text out of a photo or a scanned pdf. ocr scan text">
+          <span class="ic">🔍</span>
+          <span class="tx"><b>OCR</b><i>Pull text out of a photo or a scanned PDF.</i></span>
+        </a>
+        <a class="tcard" href="zip-files.html" style="--c:#5f3dc4" data-k="zip files make a zip from many files, or open a zip. zip unzip extract archive compress">
+          <span class="ic">🗜</span>
+          <span class="tx"><b>ZIP files</b><i>Make a ZIP from many files, or open a ZIP.</i></span>
         </a>
         </div>
       </section>
-      <section class="tsec" data-c="Calculators">
-        <h2>Calculators <span>11</span></h2>
+      <section class="tsec" data-c="Calculators" data-tab="tools" id="sec-tools-calculators">
+        <h2><em>🧮</em>Calculators <span>11</span></h2>
         <div class="tgrid">
         <a class="tcard" href="vat-calculator.html" style="--c:#0b7285" data-k="vat calculator add or remove vat for saudi arabia, uae and more. vat tax calculator saudi">
           <span class="ic">%</span>
           <span class="tx"><b>VAT calculator</b><i>Add or remove VAT for Saudi Arabia, UAE and more.</i></span>
+        </a>
+        <a class="tcard" href="currency-converter.html" style="--c:#1c7ed6" data-k="currency converter sar, bdt, aed, usd and more at today's rates. currency exchange rate riyal taka dirham dollar">
+          <span class="ic">💱</span>
+          <span class="tx"><b>Currency converter</b><i>SAR, BDT, AED, USD and more at today's rates.</i></span>
+        </a>
+        <a class="tcard" href="gratuity-calculator.html" style="--c:#087f5b" data-k="end of service (gratuity) saudi and uae end-of-service benefit for your years of work. gratuity end of service eosb benefit saudi uae">
+          <span class="ic">💼</span>
+          <span class="tx"><b>End of service (gratuity)</b><i>Saudi and UAE end-of-service benefit for your years of work.</i></span>
         </a>
         <a class="tcard" href="zakat-calculator.html" style="--c:#087f5b" data-k="zakat calculator work out the zakat due on your savings, gold and silver. zakat nisab gold silver islamic">
           <span class="ic">☾</span>
@@ -379,6 +439,10 @@
           <span class="ic">🎂</span>
           <span class="tx"><b>Age calculator</b><i>Exact age in years, months and days, also in Hijri.</i></span>
         </a>
+        <a class="tcard" href="date-calculator.html" style="--c:#e8590c" data-k="date calculator days between two dates, or add days to a date. date days between difference add working days">
+          <span class="ic">📅</span>
+          <span class="tx"><b>Date calculator</b><i>Days between two dates, or add days to a date.</i></span>
+        </a>
         <a class="tcard" href="unit-converter.html" style="--c:#1971c2" data-k="unit converter length, area, weight, pressure, flow, pipe sizes. unit convert feet metre kg psi bar pipe">
           <span class="ic">⇆</span>
           <span class="tx"><b>Unit converter</b><i>Length, area, weight, pressure, flow, pipe sizes and more.</i></span>
@@ -387,21 +451,9 @@
           <span class="ic">🏗</span>
           <span class="tx"><b>Construction</b><i>Tiles, paint, concrete, blocks, pipes and water tanks.</i></span>
         </a>
-        <a class="tcard" href="gratuity-calculator.html" style="--c:#087f5b" data-k="end of service (gratuity) saudi and uae end-of-service benefit for your years of work. gratuity end of service eosb benefit saudi uae">
-          <span class="ic">💼</span>
-          <span class="tx"><b>End of service (gratuity)</b><i>Saudi and UAE end-of-service benefit for your years of work.</i></span>
-        </a>
-        <a class="tcard" href="currency-converter.html" style="--c:#1c7ed6" data-k="currency converter sar, bdt, aed, usd and more at today's rates. currency exchange rate riyal taka dirham dollar">
-          <span class="ic">💱</span>
-          <span class="tx"><b>Currency converter</b><i>SAR, BDT, AED, USD and more at today's rates.</i></span>
-        </a>
         <a class="tcard" href="bmi-calculator.html" style="--c:#2b8a3e" data-k="bmi calculator body mass index and the healthy weight for your height. bmi weight height health">
           <span class="ic">⚖</span>
           <span class="tx"><b>BMI calculator</b><i>Body mass index and the healthy weight for your height.</i></span>
-        </a>
-        <a class="tcard" href="date-calculator.html" style="--c:#e8590c" data-k="date calculator days between two dates, or add days to a date. date days between difference add working days">
-          <span class="ic">📅</span>
-          <span class="tx"><b>Date calculator</b><i>Days between two dates, or add days to a date.</i></span>
         </a>
         </div>
       </section>
@@ -411,7 +463,9 @@
 <script src="nav.js"></script>
 <script src="install.js"></script>
 <script>
-let cat = "all";
+const TABS = {};
+document.querySelectorAll(".hub").forEach(h => TABS[h.dataset.tab] = {name: h.querySelector("b").textContent, blurb: h.querySelector("i").textContent});
+let tab = "all";
 const q = document.getElementById("q");
 function apply(){
   const s = q.value.trim().toLowerCase();
@@ -419,19 +473,34 @@ function apply(){
   document.querySelectorAll(".tsec").forEach(sec => {
     let n = 0;
     sec.querySelectorAll(".tcard").forEach(c => {
-      const ok = (cat === "all" || sec.dataset.c === cat) && (!s || c.dataset.k.includes(s));
+      const ok = (s || tab === "all" || sec.dataset.tab === tab) && (!s || c.dataset.k.includes(s));
       c.style.display = ok ? "" : "none"; if(ok) n++;
     });
     sec.style.display = n ? "" : "none"; shown += n;
   });
   document.getElementById("none").style.display = shown ? "none" : "block";
 }
+function setTab(t, scroll){
+  tab = TABS[t] ? t : "all";
+  document.body.classList.toggle("incat", tab !== "all");
+  document.querySelectorAll("#chips button").forEach(x => x.classList.toggle("on", x.dataset.tab === tab));
+  if (tab !== "all") {
+    document.getElementById("catname").textContent = TABS[tab].name;
+    document.getElementById("catblurb").textContent = TABS[tab].blurb;
+  }
+  document.querySelectorAll(".dpl-tabs a").forEach(a => a.classList.toggle("on", (a.dataset.tab || "home") === (tab === "all" ? "home" : tab)));
+  apply();
+  if (scroll) window.scrollTo(0, 0);
+}
 q.addEventListener("input", apply);
 document.querySelectorAll("#chips button").forEach(b => b.onclick = () => {
-  cat = b.dataset.f;
-  document.querySelectorAll("#chips button").forEach(x => x.classList.toggle("on", x === b));
-  apply();
+  const t = b.dataset.tab;
+  history.replaceState(null, "", t === "all" ? location.pathname : "#" + t);
+  setTab(t, true);
 });
+window.addEventListener("hashchange", () => setTab(location.hash.slice(1), true));
+setTab(location.hash.slice(1), false);
+window.addEventListener("load", () => setTab(location.hash.slice(1), false));
 </script>
 </body>
 </html>

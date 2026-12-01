@@ -4,57 +4,56 @@
   var GROUPS = [
     ["PDF tools", [
       ["PDF viewer", "pdf-viewer.html", "📖", "#e5322d", "Open and read a PDF: zoom, search and night mode."],
+      ["Edit PDF", "pdf-editor.html", "✏", "#c2255c", "Add text, shapes, images and signatures to a PDF."],
       ["Merge PDF", "merge-and-jpg.html#merge", "⧉", "#e5322d", "Join several PDFs into one file."],
       ["Split PDF", "split-and-compress.html#split", "✂", "#f76707", "Split pages apart or pull out the ones you need."],
       ["Compress PDF", "split-and-compress.html#compress", "⇲", "#7b3fe4", "Make a PDF file smaller."],
-      ["Edit PDF", "pdf-editor.html", "✏", "#c2255c", "Add text, shapes, images and signatures to a PDF."],
-      ["Rotate PDF", "more-tools.html#rotate", "↻", "#f08c00", "Turn pages right, left or upside down."],
-      ["Page numbers", "more-tools.html#numbers", "#", "#1c7ed6", "Put a number on every page."],
-      ["Watermark", "more-tools.html#watermark", "💧", "#0ca678", "Stamp a watermark across every page."],
-      ["Protect PDF", "pdf-password.html", "🔒", "#c92a2a", "Lock a PDF with strong AES-256 encryption."],
+      ["Sign PDF", "sign-pdf.html", "✍", "#1a3fb0", "Draw, type or upload your signature and place it on a PDF."],
       ["Organize PDF", "organize-pdf.html", "▦", "#1971c2", "Reorder, rotate, remove and combine pages."],
-      ["Unlock PDF", "unlock-pdf.html", "🔓", "#0b7285", "Remove the password and restrictions from a PDF you can open."],
-      ["Fill PDF forms", "fill-pdf-forms.html", "☑", "#5f3dc4", "Type into the boxes of a fillable PDF form."],
-      ["Redact PDF", "redact-pdf.html", "⬛", "#212529", "Black out private text and remove it from the file for good."],
-      ["Crop PDF", "crop-pdf.html", "⌗", "#e8590c", "Trim the margins or cut pages to a smaller area."],
       ["Remove pages", "remove-pages.html", "🗑", "#e03131", "Delete the pages you don't need from a PDF."],
       ["Extract pages", "remove-pages.html#extract", "📤", "#1971c2", "Save only the pages you choose as a new PDF."],
+      ["Rotate PDF", "more-tools.html#rotate", "↻", "#f08c00", "Turn pages right, left or upside down."],
+      ["Crop PDF", "crop-pdf.html", "⌗", "#e8590c", "Trim the margins or cut pages to a smaller area."],
+      ["Page numbers", "more-tools.html#numbers", "#", "#1c7ed6", "Put a number on every page."],
+      ["Watermark", "more-tools.html#watermark", "💧", "#0ca678", "Stamp a watermark across every page."],
       ["Stamp PDF", "stamp-pdf.html", "🔖", "#c92a2a", "Add a PAID or APPROVED stamp, or your company seal."],
-      ["Sign PDF", "sign-pdf.html", "✍", "#1a3fb0", "Draw, type or upload your signature and place it on a PDF."],
+      ["Fill PDF forms", "fill-pdf-forms.html", "☑", "#5f3dc4", "Type into the boxes of a fillable PDF form."],
+      ["Protect PDF", "pdf-password.html", "🔒", "#c92a2a", "Lock a PDF with strong AES-256 encryption."],
+      ["Unlock PDF", "unlock-pdf.html", "🔓", "#0b7285", "Remove the password and restrictions from a PDF you can open."],
+      ["Redact PDF", "redact-pdf.html", "⬛", "#212529", "Black out private text and remove it from the file for good."],
       ["Compare PDF", "compare-pdf.html", "⇆", "#1c7ed6", "See what changed between two versions of a PDF."],
       ["Flatten PDF", "flatten-pdf.html", "▤", "#5f3dc4", "Lock form fields and comments so they can't be changed."],
       ["Grayscale PDF", "grayscale-pdf.html", "◐", "#495057", "Turn a colour PDF into grayscale or black and white."]
     ]],
     ["Convert", [
       ["PDF to Word", "pdf-to-word.html", "W", "#2b579a", "Pull the text out of a PDF into a Word file."],
+      ["Word to PDF", "word-to-pdf.html", "W", "#1864ab", "Turn a Word (.docx) document into a PDF."],
       ["PDF to JPG", "pdf-to-jpg.html", "🖼", "#f59f00", "Turn every page into a JPG image."],
       ["JPG to PDF", "merge-and-jpg.html#jpg", "📷", "#2e9d4a", "Turn images into a PDF."],
-      ["Word to PDF", "word-to-pdf.html", "W", "#1864ab", "Turn a Word (.docx) document into a PDF."],
-      ["HEIC to JPG", "heic-to-jpg.html", "📱", "#f59f00", "Convert iPhone photos to JPG or PNG."],
       ["Scan to PDF", "scan-to-pdf.html", "📄", "#2b8a3e", "Photograph paper pages and turn them into a clean PDF."],
-      ["Excel to PDF", "excel-to-pdf.html", "X", "#1d6f42", "Turn an Excel or CSV sheet into a neat PDF."],
       ["PDF to Excel", "pdf-to-excel.html", "📊", "#2f9e44", "Pull tables out of a PDF into an Excel sheet."],
+      ["Excel to PDF", "excel-to-pdf.html", "X", "#1d6f42", "Turn an Excel or CSV sheet into a neat PDF."],
       ["PDF to PNG", "pdf-to-png.html", "🖼", "#f08c00", "Turn PDF pages into sharp PNG or WEBP images."],
       ["PowerPoint to PDF", "ppt-to-pdf.html", "P", "#c43e1c", "Turn a .pptx presentation into a PDF."],
       ["PDF to text", "pdf-to-text.html", "📝", "#495057", "Pull all the text out of a PDF into a .txt file."],
-      ["HTML to PDF", "html-to-pdf.html", "‹›", "#e8590c", "Turn an HTML file or pasted content into a PDF."],
-      ["ZIP files", "zip-files.html", "🗜", "#5f3dc4", "Make a ZIP from many files, or open a ZIP."]
+      ["HTML to PDF", "html-to-pdf.html", "‹›", "#e8590c", "Turn an HTML file or pasted content into a PDF."]
     ]],
-    ["Image tools", [
+    ["Photo tools", [
+      ["Passport photo", "passport-photo.html", "🪪", "#1971c2", "Make passport and visa photos ready to print."],
       ["Remove background", "remove-bg.html", "🪄", "#7b3fe4", "Cut the background out of a photo with AI."],
+      ["Resize image to KB", "image-to-kb.html", "KB", "#1c7ed6", "Make a photo exactly 20 KB, 50 KB, 100 KB or any size."],
       ["Compress image", "image-tools.html#compress", "🗜", "#1c7ed6", "Shrink an image while keeping it sharp."],
       ["Resize image", "image-tools.html#resize", "↔", "#f08c00", "Change an image's size in pixels or percent."],
-      ["Convert image", "image-tools.html#convert", "⇄", "#0ca678", "Convert between JPG, PNG and WEBP."],
-      ["Passport photo", "passport-photo.html", "🪪", "#1971c2", "Make passport and visa photos ready to print."],
       ["Crop image", "crop-image.html", "✂", "#c2255c", "Cut a photo to any shape, rotate or flip it."],
+      ["Convert image", "image-tools.html#convert", "⇄", "#0ca678", "Convert between JPG, PNG and WEBP."],
+      ["HEIC to JPG", "heic-to-jpg.html", "📱", "#f59f00", "Convert iPhone photos to JPG or PNG."],
+      ["Photo enhancer", "photo-enhancer.html", "✨", "#7b3fe4", "Brighten, sharpen and fix the colours of a photo."],
       ["Photo collage", "photo-collage.html", "🧩", "#d6336c", "Put several photos together in one picture."],
+      ["Text on photo", "text-on-photo.html", "🅰", "#e8590c", "Write captions, quotes or meme text on a picture."],
       ["Image watermark", "image-watermark.html", "💧", "#0ca678", "Add your name or logo to photos."],
       ["Blur & hide", "blur-image.html", "🫥", "#5f3dc4", "Blur faces, numbers or private details in a photo."],
-      ["Text on photo", "text-on-photo.html", "🅰", "#e8590c", "Write captions, quotes or meme text on a picture."],
-      ["Resize image to KB", "image-to-kb.html", "KB", "#1c7ed6", "Make a photo exactly 20 KB, 50 KB, 100 KB or any size."],
-      ["Signature maker", "signature-maker.html", "✒", "#1a3fb0", "Draw or type a signature and save it as a transparent PNG."],
-      ["Photo enhancer", "photo-enhancer.html", "✨", "#7b3fe4", "Brighten, sharpen and fix the colours of a photo."],
-      ["Meme maker", "meme-maker.html", "😂", "#f59f00", "Make a meme with top and bottom text or a caption."]
+      ["Meme maker", "meme-maker.html", "😂", "#f59f00", "Make a meme with top and bottom text or a caption."],
+      ["Signature maker", "signature-maker.html", "✒", "#1a3fb0", "Draw or type a signature and save it as a transparent PNG."]
     ]],
     ["Document makers", [
       ["CV maker", "cv-maker.html", "📄", "#7b3fe4", "Build a clean CV and download it as a PDF."],
@@ -63,25 +62,26 @@
       ["ID card maker", "id-card-maker.html", "🪪", "#1c4fa1", "Design employee, student and event ID cards, front and back."],
       ["Calendar maker", "calendar-maker.html", "📆", "#e5322d", "Make a printable calendar with your photos, holidays and Hijri or Bangla dates."]
     ]],
-    ["Smart tools", [
-      ["OCR", "ocr.html", "🔍", "#e8590c", "Pull text out of a photo or a scanned PDF."],
-      ["QR code", "qr-code.html", "🔳", "#212529", "Make QR codes for links, WhatsApp and WiFi."],
-      ["Hijri date converter", "hijri-converter.html", "☪", "#0ca678", "Convert between Hijri (Umm al-Qura) and Gregorian dates."],
+    ["Daily tools", [
+      ["Emergency numbers", "emergency-numbers.html", "🆘", "#e03131", "Police, ambulance and fire numbers for your country and city."],
       ["Prayer times", "prayer-times.html", "🕌", "#0b7285", "Today's salah times for your city, with a countdown."],
-      ["Emergency numbers", "emergency-numbers.html", "🆘", "#e03131", "Police, ambulance and fire numbers for your country and city."]
+      ["Hijri date converter", "hijri-converter.html", "☪", "#0ca678", "Convert between Hijri (Umm al-Qura) and Gregorian dates."],
+      ["QR code", "qr-code.html", "🔳", "#212529", "Make QR codes for links, WhatsApp and WiFi."],
+      ["OCR", "ocr.html", "🔍", "#e8590c", "Pull text out of a photo or a scanned PDF."],
+      ["ZIP files", "zip-files.html", "🗜", "#5f3dc4", "Make a ZIP from many files, or open a ZIP."]
     ]],
     ["Calculators", [
       ["VAT calculator", "vat-calculator.html", "%", "#0b7285", "Add or remove VAT for Saudi Arabia, UAE and more."],
+      ["Currency converter", "currency-converter.html", "💱", "#1c7ed6", "SAR, BDT, AED, USD and more at today's rates."],
+      ["End of service (gratuity)", "gratuity-calculator.html", "💼", "#087f5b", "Saudi and UAE end-of-service benefit for your years of work."],
       ["Zakat calculator", "zakat-calculator.html", "☾", "#087f5b", "Work out the zakat due on your savings, gold and silver."],
       ["Loan & EMI", "loan-calculator.html", "🏦", "#1c7ed6", "Monthly payment and total profit for any loan or finance."],
       ["Percentage", "percentage-calculator.html", "٪", "#7048e8", "Percent of, increase, decrease and discount in one place."],
       ["Age calculator", "age-calculator.html", "🎂", "#d6336c", "Exact age in years, months and days, also in Hijri."],
+      ["Date calculator", "date-calculator.html", "📅", "#e8590c", "Days between two dates, or add days to a date."],
       ["Unit converter", "unit-converter.html", "⇆", "#1971c2", "Length, area, weight, pressure, flow, pipe sizes and more."],
       ["Construction", "construction-calculator.html", "🏗", "#e67700", "Tiles, paint, concrete, blocks, pipes and water tanks."],
-      ["End of service (gratuity)", "gratuity-calculator.html", "💼", "#087f5b", "Saudi and UAE end-of-service benefit for your years of work."],
-      ["Currency converter", "currency-converter.html", "💱", "#1c7ed6", "SAR, BDT, AED, USD and more at today's rates."],
-      ["BMI calculator", "bmi-calculator.html", "⚖", "#2b8a3e", "Body mass index and the healthy weight for your height."],
-      ["Date calculator", "date-calculator.html", "📅", "#e8590c", "Days between two dates, or add days to a date."]
+      ["BMI calculator", "bmi-calculator.html", "⚖", "#2b8a3e", "Body mass index and the healthy weight for your height."]
     ]]
   ];
 
@@ -149,6 +149,18 @@
   });
   rail.innerHTML = html;
 
+  /* phone bottom bar: the same four groups as the home page */
+  var TABOF = { "PDF tools": "pdf", "Convert": "pdf", "Photo tools": "photo", "Document makers": "docs",
+                "Daily tools": "tools", "Calculators": "tools" };
+  var curTab = isHome ? (location.hash.slice(1) || "home") : (current ? TABOF[current.g] : "");
+  var tabs = el("nav", "dpl-tabs");
+  tabs.innerHTML = [["home", "Home", "⌂", "index.html"], ["pdf", "PDF", "📄", "index.html#pdf"],
+    ["photo", "Photo", "🖼", "index.html#photo"], ["docs", "Docs", "📝", "index.html#docs"],
+    ["tools", "Tools", "🧮", "index.html#tools"]].map(function (x) {
+      return '<a data-tab="' + x[0] + '" href="' + x[3] + '"' + (curTab === x[0] ? ' class="on"' : "") +
+             '><i>' + x[2] + "</i><span>" + x[1] + "</span></a>";
+    }).join("");
+
   var mask = el("div", "railmask");
   mask.style.cssText =
     "position:fixed;inset:60px 0 0;background:rgba(18,21,28,.3);z-index:8400;display:none";
@@ -184,6 +196,8 @@
     document.body.insertBefore(bar, document.body.firstChild);
     document.body.appendChild(rail);
     document.body.appendChild(mask);
+    document.body.appendChild(tabs);
+    document.body.classList.add("has-tabs");
 
     var shell = el("div", "shell");
     document.body.appendChild(shell);

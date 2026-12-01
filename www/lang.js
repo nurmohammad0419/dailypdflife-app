@@ -113,6 +113,14 @@
 "Photo:": "ছবি:",
 "Drag the photo so the face sits inside the red oval.": "ছবিটা টেনে সরান। লাল দাগের ডিমের মতো অংশে মুখটা বসান।",
 "Image tools": "ছবির টুল",
+"Photo tools": "ফটো টুল",
+"Daily tools": "দৈনন্দিন টুল",
+"Daily & calculators": "দৈনন্দিন ও ক্যালকুলেটর",
+"Edit, merge, sign, compress and convert PDFs": "PDF এডিট, জোড়া, সই, ছোট করা আর কনভার্ট",
+"Passport photo, background remover, resize to KB": "পাসপোর্ট ছবি, ব্যাকগ্রাউন্ড রিমুভ, KB-তে রিসাইজ",
+"CV, invoice, cover letter, ID card and calendar": "সিভি, ইনভয়েস, কভার লেটার, আইডি কার্ড আর ক্যালেন্ডার",
+"VAT, currency, gratuity, prayer times, QR": "ভ্যাট, মুদ্রা, গ্র্যাচুইটি, নামাজের সময়, QR",
+"← All tools": "← সব টুল",
 "Shrink the file while keeping the picture sharp.": "ছবির মান প্রায় একই রেখে সাইজ ছোট করুন।",
 "Change the size of an image.": "ছবির মাপ বদলান।",
 "Make image files smaller.": "ছবির সাইজ ছোট করুন।",
@@ -1391,7 +1399,7 @@
 };
 
   /* short words translated only when they are the whole text of an element, so they never change longer sentences */
-  var BNX = {"Zoom": "জুম", "Background": "ব্যাকগ্রাউন্ড", "Emergency": "জরুরি", "Bold": "বোল্ড", "Minimal": "সাধারণ", "Front": "সামনে", "Back": "পেছন", "Design": "ডিজাইন", "Shape": "আকার", "Year": "সাল", "Month": "মাস", "Paper": "কাগজ", "Language": "ভাষা", "Country": "দেশ", "Police": "পুলিশ", "Ambulance": "অ্যাম্বুলেন্স", "Hospital": "হাসপাতাল", "Event": "ইভেন্ট", "Student": "ছাত্র/ছাত্রী", "Employee": "কর্মী", "Visitor": "ভিজিটর", "Weekend": "সাপ্তাহিক ছুটি", "Pharmacy": "ফার্মেসি", "Embassy": "দূতাবাস", "Coastguard": "কোস্টগার্ড", "Draw": "আঁকুন", "Type": "টাইপ", "Upload": "আপলোড", "Clear": "মুছুন", "City": "শহর", "Date": "তারিখ", "Method": "পদ্ধতি", "From": "থেকে", "To": "তে", "Amount": "পরিমাণ", "Currency": "মুদ্রা", "Size": "সাইজ", "Style": "ধরন", "Caption": "ক্যাপশন", "Before": "আগে", "After": "পরে", "Colour": "রং", "Pen": "কলম", "Thin": "চিকন", "Medium": "মাঝারি", "Bold": "মোটা", "Age": "বয়স", "Scale": "মাপকাঠি", "Look": "ধরন", "Quality": "মান", "Format": "ফরম্যাট", "Pages": "পাতা", "Margins": "মার্জিন", "Resolution": "রেজোলিউশন", "Adjust": "ঠিক করুন", "Contrast": "কনট্রাস্ট", "Years": "বছর", "Months": "মাস", "Weeks": "সপ্তাহ", "Days": "দিন", "Hours": "ঘণ্টা", "Free": "ফ্রি", "tools": "টুল", "files uploaded": "ফাইল আপলোড", "no account": "অ্যাকাউন্ট লাগে না", "removed": "বাদ", "added": "যোগ", "changed": "বদলানো", "same": "একই", "words": "শব্দ", "pages": "পাতা", "days": "দিন", "weeks": "সপ্তাহ", "years": "বছর", "months": "মাস"};
+  var BNX = {"Home": "হোম", "Photo": "ফটো", "Docs": "ডকুমেন্ট", "Tools": "টুল", "Documents": "ডকুমেন্ট", "PDF": "PDF", "Zoom": "জুম", "Background": "ব্যাকগ্রাউন্ড", "Emergency": "জরুরি", "Bold": "বোল্ড", "Minimal": "সাধারণ", "Front": "সামনে", "Back": "পেছন", "Design": "ডিজাইন", "Shape": "আকার", "Year": "সাল", "Month": "মাস", "Paper": "কাগজ", "Language": "ভাষা", "Country": "দেশ", "Police": "পুলিশ", "Ambulance": "অ্যাম্বুলেন্স", "Hospital": "হাসপাতাল", "Event": "ইভেন্ট", "Student": "ছাত্র/ছাত্রী", "Employee": "কর্মী", "Visitor": "ভিজিটর", "Weekend": "সাপ্তাহিক ছুটি", "Pharmacy": "ফার্মেসি", "Embassy": "দূতাবাস", "Coastguard": "কোস্টগার্ড", "Draw": "আঁকুন", "Type": "টাইপ", "Upload": "আপলোড", "Clear": "মুছুন", "City": "শহর", "Date": "তারিখ", "Method": "পদ্ধতি", "From": "থেকে", "To": "তে", "Amount": "পরিমাণ", "Currency": "মুদ্রা", "Size": "সাইজ", "Style": "ধরন", "Caption": "ক্যাপশন", "Before": "আগে", "After": "পরে", "Colour": "রং", "Pen": "কলম", "Thin": "চিকন", "Medium": "মাঝারি", "Bold": "মোটা", "Age": "বয়স", "Scale": "মাপকাঠি", "Look": "ধরন", "Quality": "মান", "Format": "ফরম্যাট", "Pages": "পাতা", "Margins": "মার্জিন", "Resolution": "রেজোলিউশন", "Adjust": "ঠিক করুন", "Contrast": "কনট্রাস্ট", "Years": "বছর", "Months": "মাস", "Weeks": "সপ্তাহ", "Days": "দিন", "Hours": "ঘণ্টা", "Free": "ফ্রি", "tools": "টুল", "files uploaded": "ফাইল আপলোড", "no account": "অ্যাকাউন্ট লাগে না", "removed": "বাদ", "added": "যোগ", "changed": "বদলানো", "same": "একই", "words": "শব্দ", "pages": "পাতা", "days": "দিন", "weeks": "সপ্তাহ", "years": "বছর", "months": "মাস"};
 
   var saved = null;
   try { saved = localStorage.getItem("dpl_lang"); } catch (e) {}

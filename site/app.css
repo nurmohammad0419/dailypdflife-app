@@ -201,7 +201,7 @@ small,.tip,.note{color:var(--ink-3);font-size:12.8px}
   .appbar .menu{display:inline-flex;align-items:center;gap:7px}
 }
 @media (max-width:760px){
-  .appbar .where{display:none}
+  .appbar .where,.appbar .sep{display:none}
   .appbar{gap:10px;padding:0 12px}
   .appbar .brand img{height:30px}
 }
@@ -338,3 +338,25 @@ input[type=file]::-webkit-file-upload-button{font-family:inherit;font-weight:650
   .box,.panel,.form{padding:18px !important;border-radius:18px !important}
   .box>input[type=file]{padding:18px 14px !important}
 }
+
+/* phones: nothing may push the page wider than the screen */
+select,input,textarea{max-width:100%}
+.lay>*,.conv>*,.wrap>*,.grid>*,.cards>*{min-width:0}
+
+/* phone bottom bar (built by nav.js) */
+.dpl-tabs{display:none}
+@media (max-width:900px){
+  .dpl-tabs{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:8800;background:rgba(255,255,255,.94);
+    backdrop-filter:saturate(180%) blur(16px);-webkit-backdrop-filter:saturate(180%) blur(16px);
+    border-top:1px solid rgba(17,24,39,.08);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+  .dpl-tabs a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:5px 0 3px;border-radius:12px;
+    text-decoration:none;color:#6b7280;font-size:11.5px;font-weight:600;-webkit-tap-highlight-color:transparent}
+  .dpl-tabs a i{font-style:normal;font-size:20px;line-height:26px;width:52px;text-align:center;border-radius:999px;
+    filter:grayscale(1);opacity:.75;transition:background .15s}
+  .dpl-tabs a.on{color:var(--brand-ink)}
+  .dpl-tabs a.on i{filter:none;opacity:1;background:#fdecea}
+  body.has-tabs .shell{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+  body.has-tabs .dpli-ban{bottom:calc(78px + env(safe-area-inset-bottom)) !important}
+  .rail{bottom:calc(64px + env(safe-area-inset-bottom))}
+}
+@media print{.dpl-tabs{display:none !important}}
