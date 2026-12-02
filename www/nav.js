@@ -126,6 +126,7 @@
     (current ? '<span class="sep"></span><span class="where">' +
       current.g + " · " + current.t[0] + "</span>" : "") +
     '<span class="sp"></span>' +
+    '<a class="scanpill' + (file === "scan-to-pdf.html" ? " on" : "") + '" href="scan-to-pdf.html">📷 <span>Scan to PDF</span></a>' +
     '<a class="sos' + (file === "emergency-numbers.html" ? " on" : "") + '" href="emergency-numbers.html" title="Emergency numbers">🆘 <span>Emergency</span></a>' +
     '<button class="thm" id="dplTheme" title="' + (window.DPL_THEME === "dark" ? "Day mode" : "Night mode") + '">' +
       (window.DPL_THEME === "dark" ? "☀️" : "🌙") + "</button>" +
@@ -154,12 +155,13 @@
   /* phone bottom bar: the same four groups as the home page */
   var TABOF = { "PDF tools": "pdf", "Convert": "pdf", "Photo tools": "photo", "Document makers": "docs",
                 "Daily tools": "tools", "Calculators": "tools" };
-  var curTab = isHome ? (location.hash.slice(1) || "home") : (current ? TABOF[current.g] : "");
+  var curTab = isHome ? (location.hash.slice(1) || "home") : (file === "scan-to-pdf.html" ? "scan" : current ? TABOF[current.g] : "");
   var tabs = el("nav", "dpl-tabs");
   tabs.innerHTML = [["home", "Home", "⌂", "index.html"], ["pdf", "PDF", "📄", "index.html#pdf"],
-    ["photo", "Photo", "🖼", "index.html#photo"], ["docs", "Docs", "📝", "index.html#docs"],
+    ["scan", "Scan", "📷", "scan-to-pdf.html"], ["photo", "Photo", "🖼", "index.html#photo"], ["docs", "Docs", "📝", "index.html#docs"],
     ["tools", "Tools", "🧮", "index.html#tools"]].map(function (x) {
-      return '<a data-tab="' + x[0] + '" href="' + x[3] + '"' + (curTab === x[0] ? ' class="on"' : "") +
+      var on = x[0] === "scan" ? file === "scan-to-pdf.html" : curTab === x[0];
+      return '<a data-tab="' + x[0] + '" href="' + x[3] + '" class="' + (x[0] === "scan" ? "scan" : "") + (on ? " on" : "") + '"' +
              '><i>' + x[2] + "</i><span>" + x[1] + "</span></a>";
     }).join("");
 
@@ -181,6 +183,8 @@
     ".appbar .sos{display:inline-flex;align-items:center;gap:6px;margin-right:10px;padding:7px 14px;border-radius:999px;background:#e03131;color:#fff !important;",
     "text-decoration:none;font-weight:700;font-size:13.5px;box-shadow:0 4px 12px rgba(224,49,49,.3);white-space:nowrap}",
     ".appbar .sos:hover,.appbar .sos.on{background:#c92a2a}",
+    ".appbar .scanpill{display:inline-flex;align-items:center;gap:6px;margin-right:10px;padding:7px 14px;border-radius:999px;font-size:14px;font-weight:700;text-decoration:none;color:#fff !important;background:linear-gradient(135deg,#e5322d,#c2185b)}",
+    "@media(max-width:900px){.appbar .scanpill{display:none}}",
     "@media(max-width:420px){.appbar .sos{padding:7px 10px;margin-right:6px}.appbar .sos span{display:none}}",
     "@media(max-width:380px){.ptlang button{padding:6px 8px}.appbar .sos{margin-right:4px}.appbar .brand img{max-width:120px}}",
     "@media(max-width:520px){.appbar .menu span{display:none}}",

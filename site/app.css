@@ -417,3 +417,14 @@ html[data-theme=dark] [data-dkt]{color:#dfe3ea !important}
 html[data-theme=dark] .crumb{color:#ff6b63}
 html[data-theme=dark] .seo{color:var(--ink-2)}
 html[data-theme=dark] .seo summary,html[data-theme=dark] .seo b,html[data-theme=dark] .seo strong{color:var(--ink)}
+
+/* raised camera button in the middle of the phone bottom bar */
+@media (max-width:900px){
+  .dpl-tabs a.scan{position:relative;color:#e5322d}
+  .dpl-tabs a.scan i{filter:none;opacity:1;width:54px;height:54px;line-height:54px;margin-top:-26px;font-size:24px;color:#fff;border-radius:50%;
+    background:linear-gradient(135deg,#e5322d,#c2185b) !important;box-shadow:0 8px 20px rgba(229,50,45,.42),0 0 0 4px #fff}
+  html[data-theme=dark] .dpl-tabs a.scan i{box-shadow:0 8px 20px rgba(229,50,45,.42),0 0 0 4px #14161c}
+  .dpl-tabs a.scan span{font-weight:750}
+  .dpl-tabs a{font-size:11px}
+  .dpl-tabs a i{width:46px}
+}
