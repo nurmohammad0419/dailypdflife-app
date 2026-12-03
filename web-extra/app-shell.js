@@ -139,7 +139,9 @@
   }
   function scan() {
     var P = plugin();
-    if (!P) { alert(t("The scanner is not available on this phone.", "এই ফোনে স্ক্যানার পাওয়া যাচ্ছে না।")); return; }
+    /* Phones without Google Play services (Huawei and others) use the camera scanner page instead. */
+    function fallback() { location.href = "scan-to-pdf.html"; }
+    if (!P) { fallback(); return; }
     P.scanDocument({galleryImportAllowed: true, pageLimit: 50, resultFormats: "JPEG_PDF", scannerMode: "FULL"})
       .then(function (r) {
         if (!r || !r.pdf || !r.pdf.uri) return;
@@ -154,8 +156,7 @@
         busy(false);
         var m = String(err && (err.message || err) || "");
         if (/cancel/i.test(m)) return;
-        alert(t("The scanner could not start. Make sure Google Play services is up to date, or use the other options below.",
-                "স্ক্যানার চালু হলো না। Google Play services আপডেট আছে কিনা দেখুন, অথবা নিচের অন্য উপায়গুলো ব্যবহার করুন।"));
+        fallback();
       });
   }
   window.DPLApp.scan = scan;
