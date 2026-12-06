@@ -8,6 +8,14 @@ m = re.search(r"var GROUPS = (\[.*?\n  \]);", nav, re.S)
 old = json.loads(m.group(1))
 tool = {t[1]: t for g in old for t in g[1]}
 byname = {t[0]: t for t in tool.values()}
+# tools added after the first sort: [name, file, icon, colour, description] + home search words
+NEWTOOLS = {
+ "Iqama & document copy": (["Iqama & document copy", "document-copy.html", "🪪", "#0b7285",
+   "Iqama, ID, passport or certificate copy cropped, cleaned and sized for Absher, Qiwa and Muqeem."],
+   "iqama id card copy passport copy document certificate portal absher qiwa muqeem upload size kb front back"),
+}
+for n, (tup, _) in NEWTOOLS.items():
+    byname.setdefault(n, tup)
 
 ORDER = [
  ("PDF tools", ["PDF viewer","Edit PDF","Merge PDF","Split PDF","Compress PDF","Sign PDF","Organize PDF","Remove pages","Extract pages",
@@ -18,7 +26,7 @@ ORDER = [
  ("Photo tools", ["Passport photo","Remove background","Resize image to KB","Compress image","Resize image","Crop image","Convert image",
    "HEIC to JPG","Photo enhancer","Photo collage","Text on photo","Image watermark","Blur & hide","Meme maker","Signature maker"]),
  ("Document makers", ["CV maker","Invoice & quotation","Cover letter","ID card maker","Calendar maker"]),
- ("Daily tools", ["Emergency numbers","Prayer times","Hijri date converter","QR code","OCR","ZIP files"]),
+ ("Daily tools", ["Emergency numbers","Iqama & document copy","Prayer times","Hijri date converter","QR code","OCR","ZIP files"]),
  ("Calculators", ["VAT calculator","Currency converter","End of service (gratuity)","Zakat calculator","Loan & EMI","Percentage",
    "Age calculator","Date calculator","Unit converter","Construction","BMI calculator"]),
 ]
@@ -44,6 +52,8 @@ cards = {}
 for c in re.finditer(r'<a class="tcard" href="([^"]+)" style="--c:[^"]+" data-k="([^"]*)">\s*<span class="ic">.*?</span>\s*<span class="tx"><b>.*?</b><i>(.*?)</i></span>\s*</a>', idx, re.S):
     cards[c.group(1)] = (c.group(2), c.group(3))
 tabof = {g: t[0] for t in TABS for g in t[4]}
+for n, (tup, words) in NEWTOOLS.items():
+    cards.setdefault(tup[1].replace(".html", ""), ((n + " " + tup[4] + " " + words).lower().replace('"', ""), tup[4]))
 out = []
 for g, ts in G:
     out.append(f'      <section class="tsec" data-c="{g}" data-tab="{tabof[g]}" id="sec-{tabof[g]}-{g.split()[0].lower()}">')

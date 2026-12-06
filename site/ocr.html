@@ -67,6 +67,7 @@
   <textarea id="out" placeholder="The extracted text will appear here..."></textarea>
   <div id="actions">
     <button class="s" onclick="copyText()">📋 Copy</button>
+    <button class="s" onclick="westernDigits()" title="Change Arabic digits to 0-9">١٢٣ → 123</button>
     <button class="s" onclick="saveTxt()">⬇ Download TXT</button>
     <button class="s" onclick="saveDoc()">⬇ Download Word</button>
   </div>
@@ -100,6 +101,27 @@ async function pdfToCanvases(f){
   }
   return list;
 }
+/* Make text easier to read: enlarge small pictures and stretch the contrast.
+   This helps Arabic most, where dots and small marks carry meaning. */
+async function prep(src){
+  let img = src;
+  if(!(src instanceof HTMLCanvasElement)){
+    img = await new Promise((ok, bad) => { const im = new Image(); im.onload = () => ok(im); im.onerror = bad; im.src = URL.createObjectURL(src); });
+  }
+  const w0 = img.naturalWidth || img.width, h0 = img.naturalHeight || img.height;
+  const k = Math.min(3, Math.max(1, 2400 / w0), 4200 / Math.max(w0, h0));
+  const c = document.createElement("canvas"); c.width = Math.round(w0 * k); c.height = Math.round(h0 * k);
+  const g = c.getContext("2d", {willReadFrequently: true}); g.imageSmoothingQuality = "high";
+  g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
+  const im = g.getImageData(0, 0, c.width, c.height), d = im.data, hist = new Uint32Array(256), n = d.length / 4;
+  for(let i = 0; i < d.length; i += 4){ const v = (d[i] * 0.299 + d[i + 1] * 0.587 + d[i + 2] * 0.114) | 0; d[i] = v; hist[v]++; }
+  const at = p => { let s = 0; for(let i = 0; i < 256; i++){ s += hist[i]; if(s >= n * p) return i; } return 255; };
+  const lo = at(0.01), hi = Math.max(lo + 1, at(0.9));
+  for(let i = 0; i < d.length; i += 4){ const v = Math.max(0, Math.min(255, (d[i] - lo) * 255 / (hi - lo))); d[i] = d[i + 1] = d[i + 2] = v; }
+  g.putImageData(im, 0, 0);
+  return c;
+}
+const toWestern = s => s.replace(/[\u0660-\u0669]/g, ch => ch.charCodeAt(0) - 0x660).replace(/[\u06F0-\u06F9]/g, ch => ch.charCodeAt(0) - 0x6F0);
 async function run(){
   if(!file){ alert(T("Choose an image or PDF first")); return; }
   const langs = [...document.querySelectorAll(".langs input:checked")].map(x => x.value);
@@ -107,6 +129,7 @@ async function run(){
   $("out").value = ""; $("actions").style.display = "none";
   $("bar").style.display = "block"; $("barIn").style.width = "0";
   let pageNo = 1, pages = 1;
+  $("out").dir = langs.includes("ara") ? "auto" : "ltr";
   const worker = await Tesseract.createWorker(langs.join("+"), 1, {
     logger: m => {
       const p = Math.round((m.progress || 0) * 100);
@@ -117,11 +140,12 @@ async function run(){
     }
   });
   try{
+    await worker.setParameters({preserve_interword_spaces: "1"});
     const images = file.type === "application/pdf" ? await pdfToCanvases(file) : [file];
     pages = images.length;
     let all = "";
     for(const im of images){
-      const { data } = await worker.recognize(im);
+      const { data } = await worker.recognize(await prep(im));
       all += (pages > 1 ? "----- Page " + pageNo + " -----\n" : "") + data.text.trim() + "\n\n";
       $("out").value = all; pageNo++;
     }
@@ -133,6 +157,7 @@ async function run(){
   await worker.terminate();
   $("bar").style.display = "none";
 }
+function westernDigits(){ $("out").value = toWestern($("out").value); }
 function copyText(){ navigator.clipboard.writeText($("out").value); $("status").textContent = "📋 Copied!"; }
 function download(blob, fn){ DPLResult.file(blob, fn); }
 function saveTxt(){ download(new Blob(["\ufeff" + $("out").value], {type: "text/plain;charset=utf-8"}), name + ".txt"); }
@@ -150,6 +175,8 @@ function saveDoc(){
   <ol><li>Choose a JPG or PNG image, or a scanned PDF.</li><li>Pick the language of the text.</li><li>Tap <b>Extract text</b> and wait a few seconds per page.</li><li>Copy the text, or download it as TXT or as a Word file.</li></ol>
   <h2>For the best accuracy</h2>
   <p>Use a sharp, well-lit image where the text is straight and fills most of the picture. Our <a href="scan-to-pdf">Scan to PDF</a> tool can straighten and clean a photo first. Printed text is read much better than handwriting. Always check names and numbers in the result, because similar-looking characters such as 0 and O or 1 and l can be mixed up. If your PDF already has selectable text, <a href="pdf-to-word">PDF to Word</a> is faster and exact.</p>
+  <h2>Reading Arabic documents</h2>
+  <p>For Arabic, tick <b>العربية</b>, and also English if the page mixes both, as Iqamas, contracts and bank letters often do. Small pictures are enlarged and the contrast is cleaned up before reading, because Arabic dots and marks are easily lost in a blurry photo. The result box shows Arabic right to left, and the <b>١٢٣ → 123</b> button changes Arabic-Indic digits into 0–9, which is handy when you need to type an Iqama or phone number into a form. Printed Arabic is read well; handwriting and decorative fonts are much harder, so always compare names and numbers with the original.</p>
   <h2>Frequently asked questions</h2>
   <details><summary>Which languages are supported?</summary><p>English, Bangla, Arabic, Hindi and Urdu.</p></details><details><summary>Can it read handwriting?</summary><p>Neat handwriting sometimes works, but OCR is designed for printed text.</p></details><details><summary>Can it read a multi-page scanned PDF?</summary><p>Yes, each page is read in turn.</p></details><details><summary>Is my document uploaded?</summary><p>No, text recognition happens on your device.</p></details>
   <p class="links">Related tools: <a href="scan-to-pdf">Scan to PDF</a> <a href="pdf-to-word">PDF to Word</a> <a href="pdf-to-excel">PDF to Excel</a></p>

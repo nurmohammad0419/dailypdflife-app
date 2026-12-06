@@ -64,6 +64,7 @@
     ]],
     ["Daily tools", [
       ["Emergency numbers", "emergency-numbers.html", "🆘", "#e03131", "Police, ambulance and fire numbers for your country and city."],
+      ["Iqama & document copy", "document-copy.html", "🪪", "#0b7285", "Iqama, ID, passport or certificate copy cropped, cleaned and sized for Absher, Qiwa and Muqeem."],
       ["Prayer times", "prayer-times.html", "🕌", "#0b7285", "Today's salah times for your city, with a countdown."],
       ["Hijri date converter", "hijri-converter.html", "☪", "#0ca678", "Convert between Hijri (Umm al-Qura) and Gregorian dates."],
       ["QR code", "qr-code.html", "🔳", "#212529", "Make QR codes for links, WhatsApp and WiFi."],

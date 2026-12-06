@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#ffffff">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="DailyPdfLife">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<title>Iqama Copy &amp; Document PDF for Absher, Qiwa, Muqeem – Under Any KB Limit | DailyPdfLife</title>
+<meta name="description" content="Make a clean copy of your Iqama or ID (front and back on one page), passport or certificate, sized to the portal&#x27;s limit: 100 KB, 200 KB, 500 KB, 1 MB or any size. Works on your phone, nothing is uploaded.">
+<link rel="canonical" href="https://dailypdflife.com/document-copy">
+<meta property="og:title" content="Iqama Copy &amp; Document PDF for Absher, Qiwa, Muqeem – Under Any KB Limit | DailyPdfLife">
+<meta property="og:description" content="Make a clean copy of your Iqama or ID (front and back on one page), passport or certificate, sized to the portal&#x27;s limit: 100 KB, 200 KB, 500 KB, 1 MB or any size. Works on your phone, nothing is uploaded.">
+<meta property="og:url" content="https://dailypdflife.com/document-copy">
+<meta property="og:image" content="https://dailypdflife.com/banner.png">
+<link rel="stylesheet" href="app.css">
+<script src="lang.js"></script>
+<script src="app-shell.js"></script>
+<script src="result.js"></script>
+<script src="vendor/pdf-lib.min.js"></script>
+<script src="cropbox.js"></script>
+<style>
+  .kinds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+  .kinds>*{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;padding:14px !important;border-radius:16px !important;
+    border:1.5px solid var(--line) !important;background:#fff;text-decoration:none;color:var(--ink);cursor:pointer;min-height:118px}
+  .kinds>* span{font-size:26px;line-height:1}
+  .kinds>* b{font-size:15px;font-weight:750}
+  .kinds>* i{font-style:normal;font-size:12.5px;color:var(--ink-2);line-height:1.35}
+  .kinds>.on{border-color:#e5322d !important;box-shadow:0 0 0 3px rgba(229,50,45,.14);background:#fff7f6}
+  .slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:10px}
+  .slot{border:1.5px dashed #cfd5df;border-radius:16px;padding:12px;background:#fafbfd;display:flex;flex-direction:column;gap:10px}
+  .slot.full{border-style:solid;border-color:var(--line);background:#fff}
+  .slot h4{margin:0;font-size:14px;font-weight:750}
+  .slot .th{height:170px;display:flex;align-items:center;justify-content:center;background:#eef1f6;border-radius:10px;overflow:hidden}
+  .slot .th canvas{max-width:100%;max-height:170px;box-shadow:0 1px 6px rgba(20,25,40,.2)}
+  .slot .pick{display:flex;gap:8px}
+  .slot .pick label{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding:16px 6px;border-radius:12px;background:#fff;border:1px solid var(--line);
+    cursor:pointer;font-size:13px;font-weight:650;text-align:center}
+  .slot .pick label span{font-size:22px}
+  .slot .ops{display:flex;gap:6px;flex-wrap:wrap}
+  .slot .ops button{padding:6px 10px !important;font-size:13px !important;border-radius:9px !important}
+  .presets{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+  .presets button{padding:8px 14px !important;border-radius:999px !important;font-size:13.5px}
+  .presets button.on{background:#111827;color:#fff;border-color:#111827}
+  .opts{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end;margin-top:14px}
+  .opts label{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:650;color:var(--ink)}
+  .opts input[type=number]{width:110px}
+  .opts input[type=text]{width:200px}
+  .pri{background:#e5322d;color:#fff;border:0;padding:14px 28px !important;font-size:15.5px;margin-top:18px;border-radius:12px !important}
+  .res{margin-top:16px;display:none;gap:16px;align-items:flex-start;flex-wrap:wrap}
+  .res.on{display:flex}
+  .res canvas{max-width:220px;max-height:300px;border:1px solid var(--line);border-radius:6px;box-shadow:0 2px 10px rgba(20,25,40,.12)}
+  .res .info{flex:1;min-width:220px;font-size:14.5px;line-height:1.6}
+  .res .ok{color:#1f7a3a;font-weight:700}
+  .res .warn{color:#b35c00;font-weight:700}
+  .tip{background:#f3f7ff;border:1px solid #d6e4ff;border-radius:12px;padding:10px 14px;font-size:13.5px;color:#2b3a55;margin:6px 0 0}
+  .cropm{position:fixed;inset:0;background:rgba(10,12,18,.86);z-index:12000;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px}
+  .cropm.on{display:flex}
+  .cropm .host{position:relative;overflow:hidden;touch-action:none}
+  .cropm .host canvas{display:block}
+  .cropm .row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+  @media(max-width:760px){.kinds{grid-template-columns:repeat(2,minmax(0,1fr))}.kinds>*{min-height:104px}}
+</style>
+</head>
+<body>
+<div class="box">
+  <h3>1. What are you preparing?</h3>
+  <div class="kinds" id="kinds">
+    <button data-k="id" class="on"><span>🪪</span><b>Iqama or ID card</b><i>Front and back together on one page</i></button>
+    <button data-k="passport"><span>🛂</span><b>Passport copy</b><i>The photo page on A4</i></button>
+    <button data-k="doc"><span>📄</span><b>Document</b><i>Certificate, contract, letter, one or more pages</i></button>
+    <a href="passport-photo.html"><span>🧑</span><b>Photo for visa or Absher</b><i>Opens the passport photo tool</i></a>
+  </div>
+</div>
+
+<div class="box">
+  <h3>2. Add the photos</h3>
+  <p class="tip" id="tip"></p>
+  <div class="slots" id="slots"></div>
+  <button id="addPage" style="margin-top:12px" hidden>+ Add another page</button>
+</div>
+
+<div class="box">
+  <h3>3. Size limit and format</h3>
+  <p class="note">Look next to the portal's upload button for its limit, for example "Max 2 MB" or "PDF up to 500 KB", and pick the same or a smaller size.</p>
+  <div class="presets" id="kbs">
+    <button data-kb="100">100 KB</button><button data-kb="200">200 KB</button><button data-kb="300">300 KB</button>
+    <button data-kb="500" class="on">500 KB</button><button data-kb="1024">1 MB</button><button data-kb="2048">2 MB</button>
+  </div>
+  <div class="opts">
+    <label>Or type the limit (KB) <input type="number" id="kb" min="30" value="500"></label>
+    <label>Format <select id="fmt"><option value="pdf">PDF</option><option value="jpg">JPG</option></select></label>
+    <label>Look <select id="look">
+      <option value="enh">Clean colour</option><option value="doc">Black &amp; white</option>
+      <option value="gray">Grayscale</option><option value="orig">Original</option></select></label>
+    <label id="cardSizeL">Card size on the page <select id="cardSize">
+      <option value="large">Large, easy to read</option><option value="actual">Actual size</option></select></label>
+    <label>File name <input type="text" id="name" value="iqama-copy"></label>
+  </div>
+  <button class="pri" id="make">✅ Make my file</button>
+  <div class="res" id="res">
+    <canvas id="prev"></canvas>
+    <div class="info" id="info"></div>
+  </div>
+</div>
+
+<div class="cropm" id="cropm">
+  <div class="host" id="chost"><canvas id="ccv"></canvas></div>
+  <div class="row">
+    <button id="cAuto">✨ Find edges</button>
+    <button id="cFull">Full photo</button>
+    <button id="cCancel">Cancel</button>
+    <button class="pri" id="cApply" style="margin:0">Apply</button>
+  </div>
+</div>
+
+<script>
+const { PDFDocument } = PDFLib;
+const $ = id => document.getElementById(id);
+const TT = s => (window.T ? T(s) : s);
+const MAX = 2400;
+const KINDS = {
+  id: {slots: ["Front", "Back"], name: "iqama-copy", look: "enh",
+       tip: "Put the card on a dark table, hold the phone straight above it and fill the screen. Take the front, then the back. Both go on one A4 page, like a photocopy."},
+  passport: {slots: ["Photo page"], name: "passport-copy", look: "enh",
+       tip: "Open the passport at the page with your photo, lay it flat in good light and take the photo from straight above. Avoid shine on the plastic."},
+  doc: {slots: ["Page 1"], name: "document", look: "doc", more: true,
+       tip: "Take one photo for each page. Each page is straightened, cleaned and placed on A4. Add more pages with the button below."}
+};
+let kind = "id", slots = [], targetKB = 500;
+
+/* ---------- images ---------- */
+function toCanvas(img){
+  const w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+  const k = Math.min(1, MAX / Math.max(w, h));
+  const c = document.createElement("canvas"); c.width = Math.round(w * k); c.height = Math.round(h * k);
+  c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); return c;
+}
+function loadFile(f){
+  return new Promise((ok, bad) => { const im = new Image(); im.onload = () => { ok(toCanvas(im)); URL.revokeObjectURL(im.src); }; im.onerror = bad; im.src = URL.createObjectURL(f); });
+}
+function findEdges(src){
+  const k = Math.min(1, 320 / Math.max(src.width, src.height));
+  const w = Math.max(1, Math.round(src.width * k)), h = Math.max(1, Math.round(src.height * k));
+  const c = document.createElement("canvas"); c.width = w; c.height = h;
+  const g = c.getContext("2d"); g.drawImage(src, 0, 0, w, h);
+  const d = g.getImageData(0, 0, w, h).data, y = new Uint8Array(w * h), hist = new Uint32Array(256);
+  for(let i = 0, j = 0; i < d.length; i += 4, j++){ const v = (d[i] * 0.299 + d[i + 1] * 0.587 + d[i + 2] * 0.114) | 0; y[j] = v; hist[v]++; }
+  let sum = 0; for(let i = 0; i < 256; i++) sum += i * hist[i];
+  let sB = 0, wB = 0, best = 0, th = 128;
+  for(let t = 0; t < 256; t++){
+    wB += hist[t]; if(!wB) continue; const wF = w * h - wB; if(!wF) break;
+    sB += t * hist[t]; const mB = sB / wB, mF = (sum - sB) / wF, b = wB * wF * (mB - mF) * (mB - mF);
+    if(b > best){ best = b; th = t; }
+  }
+  const colOk = x => { let n = 0; for(let yy = 0; yy < h; yy++) if(y[yy * w + x] > th) n++; return n / h > 0.4; };
+  const rowOk = yy => { let n = 0; for(let x = 0; x < w; x++) if(y[yy * w + x] > th) n++; return n / w > 0.4; };
+  let x0 = 0, x1 = w - 1, y0 = 0, y1 = h - 1;
+  while(x0 < x1 && !colOk(x0)) x0++; while(x1 > x0 && !colOk(x1)) x1--;
+  while(y0 < y1 && !rowOk(y0)) y0++; while(y1 > y0 && !rowOk(y1)) y1--;
+  /* step in a little so rounded card corners don't show the table */
+  const ix = (x1 - x0) * 0.012, iy = (y1 - y0) * 0.02;
+  const r = {x: (x0 + ix) / w, y: (y0 + iy) / h, w: (x1 - x0 + 1 - 2 * ix) / w, h: (y1 - y0 + 1 - 2 * iy) / h};
+  const area = r.w * r.h;
+  return (area < 0.12 || area > 0.97) ? null : r;
+}
+function pct(hist, total, p){ let s = 0; for(let i = 0; i < 256; i++){ s += hist[i]; if(s >= total * p) return i; } return 255; }
+function processed(p, look){
+  let src = p.src;
+  if(p.crop){
+    const cr = p.crop, sx = Math.round(cr.x * src.width), sy = Math.round(cr.y * src.height);
+    const sw = Math.max(1, Math.round(cr.w * src.width)), sh = Math.max(1, Math.round(cr.h * src.height));
+    const c0 = document.createElement("canvas"); c0.width = sw; c0.height = sh;
+    c0.getContext("2d").drawImage(src, sx, sy, sw, sh, 0, 0, sw, sh); src = c0;
+  }
+  const r = p.rot % 180 !== 0;
+  const c = document.createElement("canvas");
+  c.width = r ? src.height : src.width; c.height = r ? src.width : src.height;
+  const g = c.getContext("2d");
+  g.translate(c.width / 2, c.height / 2); g.rotate(p.rot * Math.PI / 180);
+  g.drawImage(src, -src.width / 2, -src.height / 2); g.setTransform(1, 0, 0, 1, 0, 0);
+  if(look === "orig") return c;
+  const im = g.getImageData(0, 0, c.width, c.height), d = im.data, n = d.length / 4;
+  if(look === "enh"){
+    for(let ch = 0; ch < 3; ch++){
+      const h = new Uint32Array(256); for(let i = ch; i < d.length; i += 4) h[d[i]]++;
+      const lo = pct(h, n, 0.02), hi = Math.max(lo + 1, pct(h, n, 0.96));
+      for(let i = ch; i < d.length; i += 4) d[i] = Math.max(0, Math.min(255, (d[i] - lo) * 255 / (hi - lo)));
+    }
+  }else{
+    const h = new Uint32Array(256);
+    for(let i = 0; i < d.length; i += 4){ const v = (d[i] * 0.299 + d[i + 1] * 0.587 + d[i + 2] * 0.114) | 0; d[i] = v; h[v]++; }
+    let lo, hi;
+    if(look === "doc"){ lo = pct(h, n, 0.03); hi = Math.max(lo + 1, pct(h, n, 0.55)); }
+    else { lo = pct(h, n, 0.01); hi = Math.max(lo + 1, pct(h, n, 0.99)); }
+    for(let i = 0; i < d.length; i += 4){
+      let v = (d[i] - lo) * 255 / (hi - lo);
+      if(look === "doc") v = v > 200 ? 255 : Math.pow(Math.max(0, v) / 255, 1.35) * 255;
+      v = Math.max(0, Math.min(255, v)); d[i] = d[i + 1] = d[i + 2] = v;
+    }
+  }
+  g.putImageData(im, 0, 0); return c;
+}
+
+/* ---------- steps 1 and 2 ---------- */
+function setKind(k){
+  kind = k; const K = KINDS[k];
+  document.querySelectorAll("#kinds button").forEach(b => b.classList.toggle("on", b.dataset.k === k));
+  slots = K.slots.map(l => ({label: l, page: null}));
+  $("tip").textContent = TT(K.tip);
+  $("addPage").hidden = !K.more;
+  $("cardSizeL").style.display = k === "doc" ? "none" : "";
+  $("look").value = K.look;
+  $("name").value = K.name;
+  $("res").classList.remove("on");
+  renderSlots();
+}
+document.querySelectorAll("#kinds button").forEach(b => b.onclick = () => setKind(b.dataset.k));
+$("addPage").onclick = () => { slots.push({label: "Page " + (slots.length + 1), page: null}); renderSlots(); };
+
+function thumb(p){
+  const cv = processed(p, $("look").value);
+  const k = Math.min(1, 360 / Math.max(cv.width, cv.height));
+  const t = document.createElement("canvas"); t.width = cv.width * k; t.height = cv.height * k;
+  t.getContext("2d").drawImage(cv, 0, 0, t.width, t.height); return t;
+}
+function renderSlots(){
+  const host = $("slots"); host.innerHTML = "";
+  slots.forEach((s, i) => {
+    const el = document.createElement("div");
+    el.className = "slot" + (s.page ? " full" : "");
+    const lab = s.label.replace(/^Page (\d+)$/, (m, n) => TT("Page") + " " + n);
+    if(!s.page){
+      el.innerHTML = "<h4>" + (s.label.startsWith("Page") ? lab : TT(s.label)) + "</h4>" +
+        '<div class="pick"><label><span>📷</span>' + TT("Camera") + '<input type="file" accept="image/*" capture="environment" hidden></label>' +
+        '<label><span>🖼</span>' + TT("Choose photo") + '<input type="file" accept="image/*" hidden></label></div>' +
+        (kind === "doc" && slots.length > 1 ? '<div class="ops"><button data-a="x">✕ ' + TT("Remove") + "</button></div>" : "");
+    }else{
+      el.innerHTML = "<h4>" + (s.label.startsWith("Page") ? lab : TT(s.label)) + " ✓</h4>" + '<div class="th"></div>' +
+        '<div class="ops"><button data-a="c">✂ ' + TT("Crop") + '</button><button data-a="r">↻ ' + TT("Rotate") + "</button>" +
+        '<button data-a="n">📷 ' + TT("Retake") + "</button>" +
+        '<button data-a="x">✕</button></div>';
+      el.querySelector(".th").appendChild(thumb(s.page));
+    }
+    el.querySelectorAll("input[type=file]").forEach(inp => inp.onchange = async e => {
+      const f = e.target.files[0]; if(!f) return;
+      try{ const src = await loadFile(f); s.page = {src: src, rot: 0, crop: findEdges(src)}; }
+      catch(err){ alert(TT("This image could not be opened.")); }
+      renderSlots();
+    });
+    el.querySelectorAll(".ops button").forEach(b => b.onclick = () => {
+      const a = b.dataset.a;
+      if(a === "c") return openCrop(s.page);
+      if(a === "r"){ s.page.rot = (s.page.rot + 90) % 360; }
+      if(a === "n"){ s.page = null; }
+      if(a === "x"){
+        if(kind === "doc" && slots.length > 1 && !s.page){ slots.splice(i, 1); slots.forEach((z, j) => z.label = "Page " + (j + 1)); }
+        else s.page = null;
+      }
+      renderSlots();
+    });
+    host.appendChild(el);
+  });
+}
+$("look").onchange = () => renderSlots();
+
+/* ---------- crop ---------- */
+let cropPage = null, cropper = null;
+function openCrop(p){
+  cropPage = p;
+  const cv = $("ccv");
+  const k = Math.min((window.innerWidth - 40) / p.src.width, (window.innerHeight - 150) / p.src.height, 1);
+  cv.width = p.src.width; cv.height = p.src.height;
+  cv.style.width = Math.round(p.src.width * k) + "px"; cv.style.height = Math.round(p.src.height * k) + "px";
+  cv.getContext("2d").drawImage(p.src, 0, 0);
+  $("chost").style.width = cv.style.width; $("chost").style.height = cv.style.height;
+  $("cropm").classList.add("on");
+  if(!cropper) cropper = new DPLCrop($("chost"));
+  cropper.set(p.crop || {x: 0, y: 0, w: 1, h: 1});
+}
+$("cAuto").onclick = () => { const r = findEdges(cropPage.src); if(r) cropper.set(r); else alert(TT("Could not find the edges. Drag the corners instead.")); };
+$("cFull").onclick = () => cropper.set({x: 0, y: 0, w: 1, h: 1});
+$("cCancel").onclick = () => $("cropm").classList.remove("on");
+$("cApply").onclick = () => {
+  const r = cropper.get(); cropPage.crop = (r.w > 0.995 && r.h > 0.995) ? null : r;
+  $("cropm").classList.remove("on"); renderSlots();
+};
+
+/* ---------- step 3: size ---------- */
+document.querySelectorAll("#kbs button").forEach(b => b.onclick = () => {
+  document.querySelectorAll("#kbs button").forEach(x => x.classList.remove("on")); b.classList.add("on");
+  targetKB = +b.dataset.kb; $("kb").value = targetKB;
+});
+$("kb").oninput = () => { targetKB = Math.max(30, +$("kb").value || 500); document.querySelectorAll("#kbs button").forEach(x => x.classList.toggle("on", +x.dataset.kb === targetKB)); };
+
+/* A4 pages at 200 dpi */
+const DPI = 200, MM = DPI / 25.4, A4W = Math.round(210 * MM), A4H = Math.round(297 * MM);
+function a4(){ const c = document.createElement("canvas"); c.width = A4W; c.height = A4H; const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, A4W, A4H); return c; }
+function place(g, img, cx, top, maxW, maxH, frame){
+  const k = Math.min(maxW / img.width, maxH / img.height);
+  const w = Math.round(img.width * k), h = Math.round(img.height * k), x = Math.round(cx - w / 2);
+  g.drawImage(img, x, top, w, h);
+  if(frame){ g.strokeStyle = "#c9ced8"; g.lineWidth = 2; g.strokeRect(x - 1, top - 1, w + 2, h + 2); }
+  return h;
+}
+function compose(){
+  const look = $("look").value, filled = slots.filter(s => s.page);
+  if(kind === "id"){
+    const c = a4(), g = c.getContext("2d"), large = $("cardSize").value === "large";
+    const W = (large ? 150 : 85.6) * MM, H = (large ? 95 : 54) * MM;
+    let y = 28 * MM;
+    filled.forEach(s => { y += place(g, processed(s.page, look), A4W / 2, Math.round(y), W, H, true) + 16 * MM; });
+    return [c];
+  }
+  if(kind === "passport"){
+    const c = a4(), g = c.getContext("2d"), large = $("cardSize").value === "large";
+    place(g, processed(filled[0].page, look), A4W / 2, Math.round(28 * MM), (large ? 175 : 125) * MM, (large ? 125 : 90) * MM, true);
+    return [c];
+  }
+  return filled.map(s => {
+    const img = processed(s.page, look), c = a4(), g = c.getContext("2d");
+    const k = Math.min((A4W - 20 * MM) / img.width, (A4H - 20 * MM) / img.height);
+    const w = img.width * k, h = img.height * k;
+    g.drawImage(img, (A4W - w) / 2, (A4H - h) / 2, w, h); return c;
+  });
+}
+const blobOf = (c, q) => new Promise(r => c.toBlob(r, "image/jpeg", q));
+function scaled(c, s){
+  if(s >= 1) return c;
+  const o = document.createElement("canvas"); o.width = Math.round(c.width * s); o.height = Math.round(c.height * s);
+  const g = o.getContext("2d"); g.imageSmoothingQuality = "high"; g.drawImage(c, 0, 0, o.width, o.height); return o;
+}
+const STEPS = [[1, .85], [1, .72], [.9, .65], [.8, .6], [.7, .55], [.6, .5], [.52, .46], [.45, .42], [.38, .38], [.32, .34], [.27, .3], [.22, .28]];
+async function pdfOf(pages, s, q){
+  const pdf = await PDFDocument.create();
+  for(const c of pages){
+    const jpg = await pdf.embedJpg(await (await blobOf(scaled(c, s), q)).arrayBuffer());
+    const page = pdf.addPage([595.28, 841.89]);
+    page.drawImage(jpg, {x: 0, y: 0, width: 595.28, height: 841.89});
+  }
+  return new Blob([await pdf.save()], {type: "application/pdf"});
+}
+async function fit(make){
+  const limit = targetKB * 1024; let last = null;
+  for(const [s, q] of STEPS){ last = await make(s, q); if(last.size <= limit) return {blob: last, ok: true}; }
+  return {blob: last, ok: false};
+}
+const kbText = n => n < 1024 * 1024 ? Math.round(n / 1024) + " KB" : (n / 1048576).toFixed(2) + " MB";
+
+$("make").onclick = async () => {
+  const need = kind === "doc" ? 1 : slots.length;
+  const filled = slots.filter(s => s.page).length;
+  if(filled < need || !filled){ alert(TT(kind === "id" ? "Add the front and the back first." : "Add a photo first.")); return; }
+  const btn = $("make"), old = btn.textContent; btn.disabled = true; btn.textContent = TT("Working...");
+  try{
+    const pages = compose();
+    let name = ($("name").value || "document").trim().replace(/[^\w؀-ۿঀ-৿.-]+/g, "-").replace(/\.(pdf|jpe?g)$/i, "") || "document";
+    const results = [];
+    if($("fmt").value === "pdf"){
+      results.push(Object.assign(await fit((s, q) => pdfOf(pages, s, q)), {name: name + ".pdf"}));
+    }else{
+      for(let i = 0; i < pages.length; i++){
+        const r = await fit((s, q) => blobOf(scaled(pages[i], s), q));
+        results.push(Object.assign(r, {name: name + (pages.length > 1 ? "-" + (i + 1) : "") + ".jpg"}));
+      }
+    }
+    /* preview */
+    const pv = $("prev"), k = 440 / pages[0].height;
+    pv.width = pages[0].width * k; pv.height = 440; pv.getContext("2d").drawImage(pages[0], 0, 0, pv.width, pv.height);
+    const allOk = results.every(r => r.ok);
+    $("info").innerHTML = results.map(r => "<div><b>" + r.name + "</b> · " + kbText(r.blob.size) + "</div>").join("") +
+      (allOk ? '<p class="ok">✓ ' + TT("Under your limit of") + " " + kbText(targetKB * 1024) + "</p>"
+             : '<p class="warn">⚠ ' + TT("Could not get it under the limit without losing readability. Try fewer pages or the Black & white look.") + "</p>") +
+      '<p class="note">' + TT("Check that names and numbers are easy to read before you upload.") + "</p>";
+    $("res").classList.add("on");
+    if(results.length === 1) DPLResult.file(results[0].blob, results[0].name);
+    else DPLResult.files(results.map(r => ({blob: r.blob, name: r.name})));
+  }catch(err){ console.error(err); alert(TT("Something went wrong, please try again.")); }
+  btn.disabled = false; btn.textContent = old;
+};
+setKind("id");
+</script>
+<section class="box seo guide" data-notr>
+  <h2>About Iqama & document copy</h2>
+  <p>Government and company portals in Saudi Arabia, such as Absher, Qiwa, Muqeem, GOSI and visa platforms, often ask for a scanned copy of your Iqama, passport or certificates, and many reject files that are too big or hard to read. This tool turns phone photos into a neat, photocopy-style file: the card is cut out from the table, straightened, cleaned, and placed on an A4 page, with the front and back of an ID together. Then the file is made just small enough to fit the limit the portal shows.</p>
+  <h2>How to make a portal-ready copy</h2>
+  <ol><li>Choose what you are preparing: <b>Iqama or ID card</b>, <b>Passport copy</b> or <b>Document</b>.</li><li>Take a photo with the camera or choose one from your gallery. For an ID, add the front and then the back.</li><li>Check each picture. Use <b>Crop</b> if the edges are not right and <b>Rotate</b> if it is sideways.</li><li>Pick the size limit the portal shows, such as 500 KB or 2 MB, and PDF or JPG.</li><li>Tap <b>Make my file</b>, check that the text is easy to read, then save or share it.</li></ol>
+  <h2>Tips for an accepted upload</h2>
+  <p>Photograph the card on a dark, plain surface in daylight, with the phone held straight above it, so the edges are clear and there is no glare on the hologram. <b>Clean colour</b> is best for ID cards and passports because it keeps photos and stamps; <b>Black &amp; white</b> makes the smallest files for printed letters and certificates. If a portal asks for a personal photo instead of a document, use the <a href="passport-photo.html">Passport photo</a> tool, which has ready sizes such as the 200 × 200 pixel Saudi e-visa photo. Upload limits can change, so always follow the limit written on the portal page.</p>
+  <h2>Frequently asked questions</h2>
+  <details><summary>Is my Iqama uploaded to your site?</summary><p>No. Everything happens on your phone or computer, and nothing is sent to us.</p></details><details><summary>Can I put the front and back of my Iqama on one page?</summary><p>Yes. Choose Iqama or ID card, add both sides and they are placed one under the other on A4, like a photocopy.</p></details><details><summary>What size limit should I choose?</summary><p>The one written next to the portal's upload button. If you can't see one, 500 KB as a PDF is accepted by most forms.</p></details><details><summary>Can I make a JPG instead of a PDF?</summary><p>Yes, choose JPG under Format. A multi-page document is saved as one JPG per page.</p></details>
+  <p class="links">Related tools: <a href="passport-photo.html">Passport photo</a> <a href="scan-to-pdf.html">Scan to PDF</a> <a href="image-to-kb.html">Resize image to KB</a></p>
+</section>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is my Iqama uploaded to your site?", "acceptedAnswer": {"@type": "Answer", "text": "No. Everything happens on your phone or computer, and nothing is sent to us."}}, {"@type": "Question", "name": "Can I put the front and back of my Iqama on one page?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Choose Iqama or ID card, add both sides and they are placed one under the other on A4, like a photocopy."}}, {"@type": "Question", "name": "What size limit should I choose?", "acceptedAnswer": {"@type": "Answer", "text": "The one written next to the portal's upload button. If you can't see one, 500 KB as a PDF is accepted by most forms."}}, {"@type": "Question", "name": "Can I make a JPG instead of a PDF?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, choose JPG under Format. A multi-page document is saved as one JPG per page."}}]}</script>
+<script src="nav.js"></script>
+<script src="install.js"></script>
+</body>
+</html>
