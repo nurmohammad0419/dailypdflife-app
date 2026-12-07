@@ -1,0 +1,63 @@
+<!-- libs: bijoy -->
+<style>
+  .seg{display:inline-grid;grid-template-columns:1fr 1fr;gap:4px;background:#f1f3f7;border-radius:999px;padding:4px;margin-bottom:12px}
+  .seg button{border:0 !important;background:transparent;padding:9px 16px !important;border-radius:999px !important;font-weight:650}
+  .seg button.on{background:#fff;box-shadow:0 1px 3px rgba(16,24,40,.12)}
+  html[data-theme=dark] .seg{background:#232733} html[data-theme=dark] .seg button.on{background:#373c4a;color:#fff}
+  .panes{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .panes label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:650}
+  .panes textarea{min-height:260px;font-size:17px;line-height:1.7;resize:vertical}
+  #out.bj{font-family:"SutonnyMJ","SutonnyOMJ",system-ui}
+  .btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .stat{font-size:13px;color:var(--ink-3);font-weight:500}
+  @media(max-width:760px){.panes{grid-template-columns:1fr}.panes textarea{min-height:180px}}
+</style>
+<div class="box">
+  <div class="seg" id="dir"><button data-d="u2b" class="on">Unicode → Bijoy</button><button data-d="b2u">Bijoy → Unicode</button></div>
+  <div class="panes">
+    <label><span id="inL">Paste Unicode Bangla (Avro, Google, Facebook)</span>
+      <textarea id="in" placeholder="আমার সোনার বাংলা"></textarea><span class="stat" id="det"></span></label>
+    <label><span id="outL">Bijoy (SutonnyMJ) text</span>
+      <textarea id="out" readonly></textarea></label>
+  </div>
+  <div class="btns">
+    <button id="copy">📋 Copy result</button>
+    <button id="swap">⇄ Swap</button>
+    <button id="txt">⬇ Download .txt</button>
+    <button id="clear">✕ Clear</button>
+  </div>
+  <p class="note">Bijoy text only looks right in a Bijoy font such as SutonnyMJ. After pasting it into Word or Photoshop, select it and choose SutonnyMJ. Here it may look like English letters, and that is normal.</p>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const TT = s => (window.T ? T(s) : s);
+let dir = "u2b";
+function run(){
+  const t = $("in").value;
+  let r = "";
+  try{ r = dir === "u2b" ? Bijoy.unicodeToBijoy(t) : Bijoy.bijoyToUnicode(t); }catch(e){ r = ""; }
+  $("out").value = r;
+  $("out").classList.toggle("bj", dir === "u2b");
+  if(t.trim()){
+    let enc = ""; try{ enc = Bijoy.detectEncoding(t); }catch(e){}
+    const isU = /[ঀ-৿]/.test(t);
+    $("det").textContent = (dir === "u2b" && !isU) ? TT("This doesn't look like Unicode Bangla. Did you mean Bijoy → Unicode?")
+      : (dir === "b2u" && isU) ? TT("This is already Unicode Bangla. Did you mean Unicode → Bijoy?") : "";
+  }else $("det").textContent = "";
+}
+function setDir(d){
+  dir = d;
+  $("dir").querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.d === d));
+  $("inL").textContent = TT(d === "u2b" ? "Paste Unicode Bangla (Avro, Google, Facebook)" : "Paste Bijoy text (SutonnyMJ, from old Word files)");
+  $("outL").textContent = TT(d === "u2b" ? "Bijoy (SutonnyMJ) text" : "Unicode Bangla");
+  $("in").placeholder = d === "u2b" ? "আমার সোনার বাংলা" : "Avgvi †mvbvi evsjv";
+  run();
+}
+$("dir").querySelectorAll("button").forEach(b => b.onclick = () => setDir(b.dataset.d));
+$("in").addEventListener("input", run);
+$("swap").onclick = () => { $("in").value = $("out").value; setDir(dir === "u2b" ? "b2u" : "u2b"); };
+$("copy").onclick = () => { if(!$("out").value) return; navigator.clipboard.writeText($("out").value); $("copy").textContent = "✓ " + TT("Copied"); setTimeout(() => $("copy").textContent = "📋 " + TT("Copy result"), 1500); };
+$("txt").onclick = () => { if(!$("out").value) return; DPLResult.file(new Blob(["﻿" + $("out").value], {type: "text/plain;charset=utf-8"}), dir === "u2b" ? "bijoy.txt" : "unicode.txt"); };
+$("clear").onclick = () => { $("in").value = ""; run(); $("in").focus(); };
+setDir("u2b");
+</script>

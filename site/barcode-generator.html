@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#ffffff">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="DailyPdfLife">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<title>Barcode Generator – Code 128, EAN-13, UPC Labels Free (PNG, SVG, A4 PDF) | DailyPdfLife</title>
+<meta name="description" content="Make barcodes in Code 128, EAN-13, EAN-8, UPC-A, Code 39, ITF-14 and Codabar. Download as PNG or SVG, or turn a list of codes into a printable A4 sheet of labels.">
+<link rel="canonical" href="https://dailypdflife.com/barcode-generator">
+<meta property="og:title" content="Barcode Generator – Code 128, EAN-13, UPC Labels Free (PNG, SVG, A4 PDF) | DailyPdfLife">
+<meta property="og:description" content="Make barcodes in Code 128, EAN-13, EAN-8, UPC-A, Code 39, ITF-14 and Codabar. Download as PNG or SVG, or turn a list of codes into a printable A4 sheet of labels.">
+<meta property="og:url" content="https://dailypdflife.com/barcode-generator">
+<meta property="og:image" content="https://dailypdflife.com/banner.png">
+<link rel="stylesheet" href="app.css">
+<script src="lang.js"></script>
+<script src="result.js"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3528972294042151"
+     crossorigin="anonymous"></script>
+<script src="lib/jsbarcode.min.js"></script>
+<script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+<style>
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+  .grid label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:650}
+  .grid label small{font-weight:500;color:var(--ink-3)}
+  .prev{display:flex;justify-content:center;align-items:center;min-height:180px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:14px;overflow:auto}
+  .prev svg{max-width:100%;height:auto}
+  .err{color:#c92a2a;font-size:14px;margin-top:8px;min-height:18px}
+  .btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .list{width:100%;min-height:130px;font-family:ui-monospace,Menlo,Consolas,monospace}
+  .pri{background:#e5322d;color:#fff;border:0}
+</style>
+</head>
+<body>
+<div class="box">
+  <div class="grid">
+    <label>Barcode type <select id="fmt">
+      <option value="CODE128">Code 128 (any text)</option><option value="EAN13">EAN-13 (shop products)</option><option value="EAN8">EAN-8</option>
+      <option value="UPC">UPC-A</option><option value="CODE39">Code 39</option><option value="ITF14">ITF-14 (cartons)</option><option value="codabar">Codabar</option></select></label>
+    <label>Text or number <input id="val" value="DPL-2026-001"></label>
+    <label>Bar width <input type="range" id="bw" min="1" max="4" step="1" value="2"></label>
+    <label>Height <input type="range" id="bh" min="30" max="200" value="90"></label>
+    <label>Show text <select id="txt"><option value="1">Yes</option><option value="0">No</option></select></label>
+    <label>Colour <input type="color" id="col" value="#000000"></label>
+  </div>
+  <div class="prev"><svg id="svg"></svg></div>
+  <div class="err" id="err"></div>
+  <div class="btns">
+    <button class="pri" id="png">⬇ PNG</button>
+    <button id="svgdl">⬇ SVG</button>
+  </div>
+</div>
+<div class="box">
+  <h3>Many labels on A4</h3>
+  <p class="note">One code per line. Each one becomes a label on an A4 sheet (3 across), ready to print and stick on products or shelves.</p>
+  <textarea class="list" id="list" placeholder="6291234567894&#10;6291234567887&#10;6291234567870"></textarea>
+  <div class="btns"><button class="pri" id="sheet">⬇ Labels PDF</button></div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const TT = s => (window.T ? T(s) : s);
+const EX = {CODE128: "DPL-2026-001", EAN13: "6291234567894", EAN8: "96385074", UPC: "036000291452", CODE39: "ABC-123", ITF14: "16291234567891", codabar: "A12345B"};
+function opts(){ return {format: $("fmt").value, width: +$("bw").value, height: +$("bh").value, displayValue: $("txt").value === "1", lineColor: $("col").value, background: "#ffffff", margin: 12, fontSize: 18, valid: ok => { if(!ok) throw new Error("bad"); }}; }
+function render(){
+  try{ JsBarcode("#svg", $("val").value || " ", opts()); $("err").textContent = ""; return true; }
+  catch(e){ $("err").textContent = TT("This text can't be used for that barcode type. EAN-13 needs 12 or 13 digits; EAN-8 needs 7 or 8; UPC-A needs 11 or 12."); return false; }
+}
+$("fmt").onchange = () => { $("val").value = EX[$("fmt").value]; render(); };
+["val", "bw", "bh", "txt", "col"].forEach(id => $(id).addEventListener("input", render));
+function toCanvas(value, scale){
+  const c = document.createElement("canvas");
+  JsBarcode(c, value, Object.assign(opts(), {width: +$("bw").value * scale, height: +$("bh").value * scale, fontSize: 18 * scale, margin: 12 * scale}));
+  return c;
+}
+$("png").onclick = () => { if(!render()) return; toCanvas($("val").value, 3).toBlob(b => DPLResult.file(b, "barcode.png"), "image/png"); };
+$("svgdl").onclick = () => { if(!render()) return; const s = new XMLSerializer().serializeToString($("svg")); DPLResult.file(new Blob([s], {type: "image/svg+xml"}), "barcode.svg"); };
+$("sheet").onclick = async () => {
+  const codes = $("list").value.split(/\n/).map(x => x.trim()).filter(Boolean);
+  if(!codes.length) return alert(TT("Type at least one code."));
+  const pdf = await PDFLib.PDFDocument.create(), bad = [];
+  const cols = 3, rows = 8, mx = 24, my = 30, cw = (595.28 - mx * 2) / cols, ch = (841.89 - my * 2) / rows;
+  let page = null, n = 0;
+  for(const code of codes){
+    let c; try{ c = toCanvas(code, 2); }catch(e){ bad.push(code); continue; }
+    if(n % (cols * rows) === 0) page = pdf.addPage([595.28, 841.89]);
+    const i = n % (cols * rows), col = i % cols, row = Math.floor(i / cols);
+    const png = await pdf.embedPng(await (await new Promise(r => c.toBlob(r, "image/png"))).arrayBuffer());
+    const k = Math.min((cw - 12) / c.width, (ch - 12) / c.height);
+    const w = c.width * k, h = c.height * k;
+    page.drawImage(png, {x: mx + col * cw + (cw - w) / 2, y: 841.89 - my - (row + 1) * ch + (ch - h) / 2, width: w, height: h});
+    n++;
+  }
+  if(!n) return alert(TT("None of these codes fit the chosen barcode type."));
+  if(bad.length) alert(TT("Skipped codes that don't fit this barcode type:") + "\n" + bad.slice(0, 10).join("\n"));
+  DPLResult.file(new Blob([await pdf.save()], {type: "application/pdf"}), "barcode-labels.pdf");
+};
+render();
+</script>
+<section class="box seo guide" data-notr>
+  <h2>About the barcode generator</h2>
+  <p>Shops, warehouses and small businesses use barcodes for products, shelves and stock. EAN-13 is the usual code printed on retail products, Code 128 holds any letters and numbers and suits internal stock codes, and ITF-14 is used on outer cartons. This tool draws a sharp barcode you can print at any size and checks that the number fits the chosen type, including the check digit.</p>
+  <h2>How to make barcodes</h2>
+  <ol><li>Choose the barcode type.</li><li>Type the text or number.</li><li>Adjust bar width, height and colour, and choose whether to show the text below.</li><li>Download PNG for documents or SVG for printing and design.</li><li>For many labels, type one code per line and tap <b>Labels PDF</b>.</li></ol>
+  <h2>Tips</h2>
+  <p>Print in black on white for the most reliable scanning, and don't make the bars too short. Real EAN-13 numbers for products sold in shops come from GS1, so don't invent one for retail; Code 128 is fine for your own stock codes. For links and contact details, use a <a href="qr-code">QR code</a> instead.</p>
+  <h2>Frequently asked questions</h2>
+  <details><summary>Which barcode should I use?</summary><p>EAN-13 for retail products with a GS1 number, Code 128 for your own stock codes and labels.</p></details><details><summary>Why is my EAN-13 number rejected?</summary><p>It needs 12 digits (the 13th check digit is added) or 13 digits with the correct check digit.</p></details><details><summary>Can I print many labels at once?</summary><p>Yes, put one code per line and download the A4 labels PDF.</p></details>
+  <p class="links">Related tools: <a href="qr-code">QR code</a> <a href="invoice-maker">Invoice & quotation</a> <a href="zatca-qr">ZATCA QR code</a></p>
+</section>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which barcode should I use?", "acceptedAnswer": {"@type": "Answer", "text": "EAN-13 for retail products with a GS1 number, Code 128 for your own stock codes and labels."}}, {"@type": "Question", "name": "Why is my EAN-13 number rejected?", "acceptedAnswer": {"@type": "Answer", "text": "It needs 12 digits (the 13th check digit is added) or 13 digits with the correct check digit."}}, {"@type": "Question", "name": "Can I print many labels at once?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, put one code per line and download the A4 labels PDF."}}]}</script>
+<script src="nav.js"></script>
+<script src="install.js"></script>
+</body>
+</html>

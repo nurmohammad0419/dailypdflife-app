@@ -1,0 +1,77 @@
+<!-- libs: pdfjs pptx -->
+<style>
+  .opts{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end;margin-top:14px}
+  .opts label{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:650}
+  .pri{background:#e5322d;color:#fff;border:0;padding:13px 26px !important;font-size:15.5px;border-radius:12px !important;margin-top:16px}
+  .prog{height:10px;border-radius:6px;background:#eef0f4;overflow:hidden;margin-top:14px;display:none}
+  .prog i{display:block;height:100%;width:0;background:#e5322d;transition:width .2s}
+  .thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .thumbs canvas{height:110px;width:auto;border:1px solid var(--line);border-radius:4px;background:#fff}
+  .info{font-size:14px;color:var(--ink-2);margin-top:8px}
+</style>
+<div class="box">
+  <div class="drop" id="drop">
+    <p><b>Choose a PDF</b> or drop it here</p>
+    <input type="file" id="file" accept="application/pdf">
+  </div>
+  <p class="info" id="meta"></p>
+  <div class="opts">
+    <label>Picture quality <select id="q"><option value="1.5">Normal (smaller file)</option><option value="2.2" selected>High</option><option value="3">Very high</option></select></label>
+    <label>Page text <select id="notes"><option value="1" selected>Copy into speaker notes</option><option value="0">Leave out</option></select></label>
+  </div>
+  <button class="pri" id="go">📊 Make PowerPoint</button>
+  <div class="prog" id="prog"><i id="bar"></i></div>
+  <p class="info" id="status"></p>
+  <div class="thumbs" id="thumbs"></div>
+  <p class="note">Each PDF page becomes one slide with the page as a sharp picture, so it looks exactly like the PDF. The text of each page is copied into the slide's speaker notes, so you can copy it from there.</p>
+</div>
+<script>
+pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+const $ = id => document.getElementById(id);
+const TT = s => (window.T ? T(s) : s);
+let file = null;
+function pick(f){ if(!f) return; file = f; $("meta").textContent = f.name + " · " + (f.size / 1048576).toFixed(1) + " MB"; $("thumbs").innerHTML = ""; $("status").textContent = ""; }
+$("file").onchange = e => pick(e.target.files[0]);
+const d = $("drop");
+d.ondragover = e => { e.preventDefault(); d.classList.add("over"); };
+d.ondragleave = () => d.classList.remove("over");
+d.ondrop = e => { e.preventDefault(); d.classList.remove("over"); pick(e.dataTransfer.files[0]); };
+$("go").onclick = async () => {
+  if(!file) return alert(TT("Choose a PDF first."));
+  const btn = $("go"); btn.disabled = true; $("prog").style.display = "block"; $("bar").style.width = "0"; $("thumbs").innerHTML = "";
+  try{
+    const pdf = await pdfjsLib.getDocument({data: await file.arrayBuffer()}).promise;
+    const first = (await pdf.getPage(1)).getViewport({scale: 1});
+    const SW = 10, SH = +(10 * first.height / first.width).toFixed(3);
+    const ppt = new PptxGenJS();
+    ppt.defineLayout({name: "PDF", width: SW, height: SH}); ppt.layout = "PDF";
+    const scale = +$("q").value;
+    for(let i = 1; i <= pdf.numPages; i++){
+      $("status").textContent = TT("Page") + " " + i + " / " + pdf.numPages;
+      const page = await pdf.getPage(i), vp = page.getViewport({scale: scale});
+      const c = document.createElement("canvas"); c.width = vp.width; c.height = vp.height;
+      const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height);
+      await page.render({canvasContext: g, viewport: vp}).promise;
+      const slide = ppt.addSlide();
+      const ar = vp.width / vp.height, sr = SW / SH;
+      let w = SW, h = SH; if(ar > sr) h = SW / ar; else w = SH * ar;
+      slide.addImage({data: c.toDataURL("image/jpeg", 0.88), x: (SW - w) / 2, y: (SH - h) / 2, w: w, h: h});
+      if($("notes").value === "1"){
+        const tc = await page.getTextContent();
+        const text = tc.items.map(t => t.str + (t.hasEOL ? "\n" : " ")).join("").replace(/[ \t]+\n/g, "\n").trim();
+        if(text) slide.addNotes(text);
+      }
+      if(i <= 12){ const t = document.createElement("canvas"); const k = 110 / c.height; t.width = c.width * k; t.height = 110; t.getContext("2d").drawImage(c, 0, 0, t.width, t.height); $("thumbs").appendChild(t); }
+      $("bar").style.width = Math.round(i / pdf.numPages * 100) + "%";
+    }
+    $("status").textContent = TT("Building the PowerPoint file…");
+    const blob = await ppt.write({outputType: "blob"});
+    $("status").textContent = "✅ " + pdf.numPages + " " + TT("slides") + " · " + (blob.size / 1048576).toFixed(1) + " MB";
+    DPLResult.file(blob, file.name.replace(/\.pdf$/i, "") + ".pptx");
+  }catch(e){
+    console.error(e);
+    $("status").textContent = "❌ " + (/password/i.test(e && e.message) ? TT("This PDF is locked with a password. Unlock it first.") : TT("This PDF could not be opened."));
+  }
+  btn.disabled = false; setTimeout(() => $("prog").style.display = "none", 800);
+};
+</script>

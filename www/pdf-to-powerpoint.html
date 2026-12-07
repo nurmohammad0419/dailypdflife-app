@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#ffffff">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="DailyPdfLife">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<title>PDF to PowerPoint Converter – PDF to PPTX Slides Free, No Upload | DailyPdfLife</title>
+<meta name="description" content="Turn a PDF into a PowerPoint file: each page becomes a slide that looks exactly like the PDF, and the page text is copied into the speaker notes. Works on phone and computer.">
+<link rel="canonical" href="https://dailypdflife.com/pdf-to-powerpoint">
+<meta property="og:title" content="PDF to PowerPoint Converter – PDF to PPTX Slides Free, No Upload | DailyPdfLife">
+<meta property="og:description" content="Turn a PDF into a PowerPoint file: each page becomes a slide that looks exactly like the PDF, and the page text is copied into the speaker notes. Works on phone and computer.">
+<meta property="og:url" content="https://dailypdflife.com/pdf-to-powerpoint">
+<meta property="og:image" content="https://dailypdflife.com/banner.png">
+<link rel="stylesheet" href="app.css">
+<script src="lang.js"></script>
+<script src="app-shell.js"></script>
+<script src="result.js"></script>
+<script src="vendor/pdf.min.js"></script>
+<script>pdfjsLib.GlobalWorkerOptions.workerSrc="vendor/pdf.worker.min.js";</script>
+<script src="lib/pptxgen.bundle.js"></script>
+<style>
+  .opts{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end;margin-top:14px}
+  .opts label{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:650}
+  .pri{background:#e5322d;color:#fff;border:0;padding:13px 26px !important;font-size:15.5px;border-radius:12px !important;margin-top:16px}
+  .prog{height:10px;border-radius:6px;background:#eef0f4;overflow:hidden;margin-top:14px;display:none}
+  .prog i{display:block;height:100%;width:0;background:#e5322d;transition:width .2s}
+  .thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .thumbs canvas{height:110px;width:auto;border:1px solid var(--line);border-radius:4px;background:#fff}
+  .info{font-size:14px;color:var(--ink-2);margin-top:8px}
+</style>
+</head>
+<body>
+<div class="box">
+  <div class="drop" id="drop">
+    <p><b>Choose a PDF</b> or drop it here</p>
+    <input type="file" id="file" accept="application/pdf">
+  </div>
+  <p class="info" id="meta"></p>
+  <div class="opts">
+    <label>Picture quality <select id="q"><option value="1.5">Normal (smaller file)</option><option value="2.2" selected>High</option><option value="3">Very high</option></select></label>
+    <label>Page text <select id="notes"><option value="1" selected>Copy into speaker notes</option><option value="0">Leave out</option></select></label>
+  </div>
+  <button class="pri" id="go">📊 Make PowerPoint</button>
+  <div class="prog" id="prog"><i id="bar"></i></div>
+  <p class="info" id="status"></p>
+  <div class="thumbs" id="thumbs"></div>
+  <p class="note">Each PDF page becomes one slide with the page as a sharp picture, so it looks exactly like the PDF. The text of each page is copied into the slide's speaker notes, so you can copy it from there.</p>
+</div>
+
+<script>
+pdfjsLib.GlobalWorkerOptions.workerSrc = "vendor/pdf.worker.min.js";
+const $ = id => document.getElementById(id);
+const TT = s => (window.T ? T(s) : s);
+let file = null;
+function pick(f){ if(!f) return; file = f; $("meta").textContent = f.name + " · " + (f.size / 1048576).toFixed(1) + " MB"; $("thumbs").innerHTML = ""; $("status").textContent = ""; }
+$("file").onchange = e => pick(e.target.files[0]);
+const d = $("drop");
+d.ondragover = e => { e.preventDefault(); d.classList.add("over"); };
+d.ondragleave = () => d.classList.remove("over");
+d.ondrop = e => { e.preventDefault(); d.classList.remove("over"); pick(e.dataTransfer.files[0]); };
+$("go").onclick = async () => {
+  if(!file) return alert(TT("Choose a PDF first."));
+  const btn = $("go"); btn.disabled = true; $("prog").style.display = "block"; $("bar").style.width = "0"; $("thumbs").innerHTML = "";
+  try{
+    const pdf = await pdfjsLib.getDocument({data: await file.arrayBuffer()}).promise;
+    const first = (await pdf.getPage(1)).getViewport({scale: 1});
+    const SW = 10, SH = +(10 * first.height / first.width).toFixed(3);
+    const ppt = new PptxGenJS();
+    ppt.defineLayout({name: "PDF", width: SW, height: SH}); ppt.layout = "PDF";
+    const scale = +$("q").value;
+    for(let i = 1; i <= pdf.numPages; i++){
+      $("status").textContent = TT("Page") + " " + i + " / " + pdf.numPages;
+      const page = await pdf.getPage(i), vp = page.getViewport({scale: scale});
+      const c = document.createElement("canvas"); c.width = vp.width; c.height = vp.height;
+      const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height);
+      await page.render({canvasContext: g, viewport: vp}).promise;
+      const slide = ppt.addSlide();
+      const ar = vp.width / vp.height, sr = SW / SH;
+      let w = SW, h = SH; if(ar > sr) h = SW / ar; else w = SH * ar;
+      slide.addImage({data: c.toDataURL("image/jpeg", 0.88), x: (SW - w) / 2, y: (SH - h) / 2, w: w, h: h});
+      if($("notes").value === "1"){
+        const tc = await page.getTextContent();
+        const text = tc.items.map(t => t.str + (t.hasEOL ? "\n" : " ")).join("").replace(/[ \t]+\n/g, "\n").trim();
+        if(text) slide.addNotes(text);
+      }
+      if(i <= 12){ const t = document.createElement("canvas"); const k = 110 / c.height; t.width = c.width * k; t.height = 110; t.getContext("2d").drawImage(c, 0, 0, t.width, t.height); $("thumbs").appendChild(t); }
+      $("bar").style.width = Math.round(i / pdf.numPages * 100) + "%";
+    }
+    $("status").textContent = TT("Building the PowerPoint file…");
+    const blob = await ppt.write({outputType: "blob"});
+    $("status").textContent = "✅ " + pdf.numPages + " " + TT("slides") + " · " + (blob.size / 1048576).toFixed(1) + " MB";
+    DPLResult.file(blob, file.name.replace(/\.pdf$/i, "") + ".pptx");
+  }catch(e){
+    console.error(e);
+    $("status").textContent = "❌ " + (/password/i.test(e && e.message) ? TT("This PDF is locked with a password. Unlock it first.") : TT("This PDF could not be opened."));
+  }
+  btn.disabled = false; setTimeout(() => $("prog").style.display = "none", 800);
+};
+</script>
+<section class="box seo guide" data-notr>
+  <h2>About PDF to PowerPoint</h2>
+  <p>When you need to present a PDF, such as a report, a brochure or slides that were saved as PDF, PowerPoint is easier: you can add slides, reorder them and present with notes. This tool makes a .pptx file with one slide for each PDF page, sized to match the page, so nothing shifts. The text of each page is copied into the speaker notes, so you can reuse it.</p>
+  <h2>How to convert</h2>
+  <ol><li>Choose your PDF.</li><li>Pick the picture quality.</li><li>Choose whether to copy page text into the notes.</li><li>Tap <b>Make PowerPoint</b> and open the file in PowerPoint, Google Slides or Keynote.</li></ol>
+  <h2>Good to know</h2>
+  <p>Each page is placed as a picture, which keeps the design exactly but means the words on the slide can't be edited directly. To change wording, copy it from the notes into a new text box, or use <a href="pdf-to-word.html">PDF to Word</a> for editable text. Locked PDFs need to be unlocked first with <a href="unlock-pdf.html">Unlock PDF</a>.</p>
+  <h2>Frequently asked questions</h2>
+  <details><summary>Can I edit the text on the slides?</summary><p>The page is a picture; the text is in the speaker notes for copying.</p></details><details><summary>Does it work with Google Slides?</summary><p>Yes, upload the .pptx to Google Slides and it opens normally.</p></details><details><summary>Is my PDF uploaded?</summary><p>No, it is converted on your device.</p></details>
+  <p class="links">Related tools: <a href="ppt-to-pdf.html">PowerPoint to PDF</a> <a href="pdf-to-jpg.html">PDF to JPG</a> <a href="pdf-to-word.html">PDF to Word</a></p>
+</section>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I edit the text on the slides?", "acceptedAnswer": {"@type": "Answer", "text": "The page is a picture; the text is in the speaker notes for copying."}}, {"@type": "Question", "name": "Does it work with Google Slides?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, upload the .pptx to Google Slides and it opens normally."}}, {"@type": "Question", "name": "Is my PDF uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No, it is converted on your device."}}]}</script>
+<script src="nav.js"></script>
+<script src="install.js"></script>
+</body>
+</html>

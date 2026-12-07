@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#ffffff">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="DailyPdfLife">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<title>Bangla Typing Online – English to Bangla Phonetic Keyboard (Avro Style) | DailyPdfLife</title>
+<meta name="description" content="Type Bangla with English letters: ami becomes আমি when you press space. Works on phones and computers with no keyboard to install, and copies as Unicode or Bijoy.">
+<link rel="canonical" href="https://dailypdflife.com/bangla-typing">
+<meta property="og:title" content="Bangla Typing Online – English to Bangla Phonetic Keyboard (Avro Style) | DailyPdfLife">
+<meta property="og:description" content="Type Bangla with English letters: ami becomes আমি when you press space. Works on phones and computers with no keyboard to install, and copies as Unicode or Bijoy.">
+<meta property="og:url" content="https://dailypdflife.com/bangla-typing">
+<meta property="og:image" content="https://dailypdflife.com/banner.png">
+<link rel="stylesheet" href="app.css">
+<script src="lang.js"></script>
+<script src="result.js"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3528972294042151"
+     crossorigin="anonymous"></script>
+<script src="lib/avro.min.js"></script>
+<script src="lib/bijoy.min.js"></script>
+<style>
+  .ed{width:100%;min-height:260px;font-size:19px;line-height:1.8;resize:vertical}
+  .bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+  .mode{display:inline-grid;grid-template-columns:1fr 1fr;gap:4px;background:#f1f3f7;border-radius:999px;padding:4px}
+  .mode button{border:0 !important;background:transparent;padding:8px 16px !important;border-radius:999px !important;font-weight:650}
+  .mode button.on{background:#e5322d;color:#fff}
+  html[data-theme=dark] .mode{background:#232733}
+  .btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .cheat{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px;margin-top:8px}
+  .cheat div{border:1px solid var(--line);border-radius:10px;padding:6px 8px;font-size:14px;display:flex;justify-content:space-between;gap:6px}
+  .cheat b{font-family:ui-monospace,Menlo,Consolas,monospace;color:#e5322d}
+  .stat{font-size:13px;color:var(--ink-3)}
+</style>
+</head>
+<body>
+<div class="box">
+  <div class="bar">
+    <div class="mode" id="mode"><button data-m="bn" class="on">বাংলা</button><button data-m="en">English</button></div>
+    <span class="stat" id="stat">Type in English letters; each word turns into Bangla when you press space.</span>
+  </div>
+  <textarea class="ed" id="ed" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="ami tomake chithi likhchi"></textarea>
+  <div class="btns">
+    <button id="copy">📋 Copy</button>
+    <button id="all">🔁 Convert all English text</button>
+    <button id="bijoy">Copy as Bijoy (SutonnyMJ)</button>
+    <button id="txt">⬇ Download .txt</button>
+    <button id="clear">✕ Clear</button>
+  </div>
+</div>
+<div class="box">
+  <h3>Quick guide</h3>
+  <p class="note">Write a word the way it sounds. Capital letters give the "heavier" letter: <b>t</b> = ত, <b>T</b> = ট; <b>n</b> = ন, <b>N</b> = ণ; <b>sh</b> = শ, <b>Sh</b> = ষ. A full stop gives দাঁড়ি (।) and <b>$</b> gives ৳.</p>
+  <div class="cheat" id="cheat"></div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const TT = s => (window.T ? T(s) : s);
+const P = OmicronLab.Avro.Phonetic;
+let bn = true;
+try{ const s = localStorage.getItem("dpl_bntype"); if(s) $("ed").value = s; }catch(e){}
+const save = () => { try{ localStorage.setItem("dpl_bntype", $("ed").value); }catch(e){} };
+/* Convert the English word just before the cursor once a space, Enter or punctuation is typed */
+$("ed").addEventListener("input", e => {
+  save();
+  if(!bn) return;
+  const ed = $("ed"), pos = ed.selectionStart, before = ed.value.slice(0, pos);
+  const m = before.match(/([A-Za-z`^:~,.$]+)([\s!?;()"'-])$/);
+  if(!m) return;
+  const word = m[1], tail = m[2];
+  const conv = P.parse(word);
+  if(conv === word) return;
+  const start = pos - word.length - tail.length;
+  ed.value = ed.value.slice(0, start) + conv + tail + ed.value.slice(pos);
+  const np = start + conv.length + tail.length; ed.setSelectionRange(np, np); save();
+});
+$("mode").querySelectorAll("button").forEach(b => b.onclick = () => {
+  bn = b.dataset.m === "bn";
+  $("mode").querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); $("ed").focus();
+});
+$("all").onclick = () => { $("ed").value = $("ed").value.replace(/[A-Za-z`^:~,.$]+/g, w => P.parse(w)); save(); };
+function flash(btn, txt){ const o = btn.textContent; btn.textContent = "✓ " + TT("Copied"); setTimeout(() => btn.textContent = o, 1400); }
+$("copy").onclick = e => { navigator.clipboard.writeText($("ed").value); flash(e.target); };
+$("bijoy").onclick = e => { navigator.clipboard.writeText(Bijoy.unicodeToBijoy($("ed").value)); flash(e.target); };
+$("txt").onclick = () => DPLResult.file(new Blob(["﻿" + $("ed").value], {type: "text/plain;charset=utf-8"}), "bangla.txt");
+$("clear").onclick = () => { $("ed").value = ""; save(); $("ed").focus(); };
+const EX = ["k", "kh", "g", "gh", "c", "ch", "j", "jh", "T", "Th", "D", "Dh", "N", "t", "th", "d", "dh", "n", "p", "f", "b", "v", "m", "z", "r", "l", "sh", "Sh", "s", "h", "R", "y", "ng", "Ng", "a", "i", "I", "u", "U", "e", "OI", "o", "OU", "rri"];
+$("cheat").innerHTML = EX.map(x => "<div><b>" + x + "</b><span>" + P.parse(x) + "</span></div>").join("");
+</script>
+<section class="box seo guide" data-notr>
+  <h2>About Bangla typing</h2>
+  <p>Phonetic typing lets you write Bangla the way you would write it in English letters in a text message, and turns each word into proper Bangla script. It uses the well-known Avro phonetic rules, so <b>ami tomake bhalobashi</b> becomes আমি তোমাকে ভালোবাসি. It is handy on a borrowed computer, on a phone without a Bangla keyboard, or when you need Bijoy text for an office document.</p>
+  <h2>How to type</h2>
+  <ol><li>Make sure <b>বাংলা</b> is selected and start typing in English letters.</li><li>Press space after each word; it changes into Bangla.</li><li>Switch to <b>English</b> to type an English word without it changing.</li><li>Tap <b>Copy</b> for Unicode, or <b>Copy as Bijoy</b> for SutonnyMJ.</li></ol>
+  <h2>Spelling tips</h2>
+  <p>Capital letters choose the heavier sound: <b>t</b> is ত and <b>T</b> is ট, <b>n</b> is ন and <b>N</b> is ণ, <b>sh</b> is শ and <b>Sh</b> is ষ. A capital <b>O</b> makes the ো sign, as in <b>bhalObashi</b>. A full stop becomes দাঁড়ি (।). Your text is kept on this device, so it is still there if you leave the page by mistake.</p>
+  <h2>Frequently asked questions</h2>
+  <details><summary>Do I need to install anything?</summary><p>No. It works in the browser on Android, iPhone and computers.</p></details><details><summary>Why does a word come out wrong?</summary><p>Phonetic typing follows how a word is spelled in English letters. Try a capital letter for the heavier sound, or add o for the ো sign.</p></details><details><summary>Can I get Bijoy text?</summary><p>Yes, tap Copy as Bijoy and paste into a document that uses SutonnyMJ.</p></details>
+  <p class="links">Related tools: <a href="unicode-bijoy">Unicode to Bijoy</a> <a href="word-counter">Word counter</a> <a href="cv-maker">CV maker</a></p>
+</section>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do I need to install anything?", "acceptedAnswer": {"@type": "Answer", "text": "No. It works in the browser on Android, iPhone and computers."}}, {"@type": "Question", "name": "Why does a word come out wrong?", "acceptedAnswer": {"@type": "Answer", "text": "Phonetic typing follows how a word is spelled in English letters. Try a capital letter for the heavier sound, or add o for the ো sign."}}, {"@type": "Question", "name": "Can I get Bijoy text?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, tap Copy as Bijoy and paste into a document that uses SutonnyMJ."}}]}</script>
+<script src="nav.js"></script>
+<script src="install.js"></script>
+</body>
+</html>

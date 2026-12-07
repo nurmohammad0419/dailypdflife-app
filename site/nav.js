@@ -35,6 +35,7 @@
       ["Excel to PDF", "excel-to-pdf.html", "X", "#1d6f42", "Turn an Excel or CSV sheet into a neat PDF."],
       ["PDF to PNG", "pdf-to-png.html", "🖼", "#f08c00", "Turn PDF pages into sharp PNG or WEBP images."],
       ["PowerPoint to PDF", "ppt-to-pdf.html", "P", "#c43e1c", "Turn a .pptx presentation into a PDF."],
+      ["PDF to PowerPoint", "pdf-to-powerpoint.html", "📊", "#d9480f", "Turn each PDF page into a slide in a .pptx file, with the page text in the notes."],
       ["PDF to text", "pdf-to-text.html", "📝", "#495057", "Pull all the text out of a PDF into a .txt file."],
       ["HTML to PDF", "html-to-pdf.html", "‹›", "#e8590c", "Turn an HTML file or pasted content into a PDF."]
     ]],
@@ -46,6 +47,7 @@
       ["Resize image", "image-tools.html#resize", "↔", "#f08c00", "Change an image's size in pixels or percent."],
       ["Crop image", "crop-image.html", "✂", "#c2255c", "Cut a photo to any shape, rotate or flip it."],
       ["Convert image", "image-tools.html#convert", "⇄", "#0ca678", "Convert between JPG, PNG and WEBP."],
+      ["Photo & signature for BD forms", "photo-signature-resizer.html", "✍️", "#1971c2", "Photo 300×300 under 100 KB and signature 300×80 under 60 KB for Teletalk job and admission forms."],
       ["HEIC to JPG", "heic-to-jpg.html", "📱", "#f59f00", "Convert iPhone photos to JPG or PNG."],
       ["Photo enhancer", "photo-enhancer.html", "✨", "#7b3fe4", "Brighten, sharpen and fix the colours of a photo."],
       ["Photo collage", "photo-collage.html", "🧩", "#d6336c", "Put several photos together in one picture."],
@@ -53,14 +55,17 @@
       ["Image watermark", "image-watermark.html", "💧", "#0ca678", "Add your name or logo to photos."],
       ["Blur & hide", "blur-image.html", "🫥", "#5f3dc4", "Blur faces, numbers or private details in a photo."],
       ["Meme maker", "meme-maker.html", "😂", "#f59f00", "Make a meme with top and bottom text or a caption."],
-      ["Signature maker", "signature-maker.html", "✒", "#1a3fb0", "Draw or type a signature and save it as a transparent PNG."]
+      ["Signature maker", "signature-maker.html", "✒", "#1a3fb0", "Draw or type a signature and save it as a transparent PNG."],
+      ["Video to MP3", "video-to-mp3.html", "🎵", "#c2255c", "Take the sound out of any video and save it as an MP3, with quality and trim."],
+      ["Compress video", "compress-video.html", "🎬", "#5f3dc4", "Make a video smaller for WhatsApp or email: 1080p, 720p, 480p or 360p."]
     ]],
     ["Document makers", [
       ["CV maker", "cv-maker.html", "📄", "#7b3fe4", "Build a clean CV and download it as a PDF."],
       ["Invoice & quotation", "invoice-maker.html", "🧾", "#0b7285", "Create professional invoices and quotations."],
       ["Cover letter", "cover-letter.html", "✉", "#c2255c", "Write a cover letter for a job application."],
       ["ID card maker", "id-card-maker.html", "🪪", "#1c4fa1", "Design employee, student and event ID cards, front and back."],
-      ["Calendar maker", "calendar-maker.html", "📆", "#e5322d", "Make a printable calendar with your photos, holidays and Hijri or Bangla dates."]
+      ["Calendar maker", "calendar-maker.html", "📆", "#e5322d", "Make a printable calendar with your photos, holidays and Hijri or Bangla dates."],
+      ["ZATCA QR code", "zatca-qr.html", "🧾", "#2b8a3e", "Make the e-invoice QR code for Saudi simplified tax invoices: seller, VAT number, date, total and VAT."]
     ]],
     ["Daily tools", [
       ["Emergency numbers", "emergency-numbers.html", "🆘", "#e03131", "Police, ambulance and fire numbers for your country and city."],
@@ -68,7 +73,11 @@
       ["Prayer times", "prayer-times.html", "🕌", "#0b7285", "Today's salah times for your city, with a countdown."],
       ["Hijri date converter", "hijri-converter.html", "☪", "#0ca678", "Convert between Hijri (Umm al-Qura) and Gregorian dates."],
       ["QR code", "qr-code.html", "🔳", "#212529", "Make QR codes for links, WhatsApp and WiFi."],
+      ["Barcode generator", "barcode-generator.html", "▥", "#343a40", "Code 128, EAN-13, UPC and more as PNG or SVG, or a sheet of labels on A4."],
       ["OCR", "ocr.html", "🔍", "#e8590c", "Pull text out of a photo or a scanned PDF."],
+      ["Bangla typing", "bangla-typing.html", "অ", "#e8590c", "Type Bangla with English letters: ami turns into আমি. Copy as Unicode or Bijoy."],
+      ["Unicode to Bijoy", "unicode-bijoy.html", "🔤", "#7048e8", "Convert Bangla text between Unicode (Avro, Facebook) and Bijoy SutonnyMJ for Word and Photoshop."],
+      ["Word counter", "word-counter.html", "🔢", "#495057", "Count words, characters, sentences and reading time. Change case and tidy spaces."],
       ["ZIP files", "zip-files.html", "🗜", "#5f3dc4", "Make a ZIP from many files, or open a ZIP."]
     ]],
     ["Calculators", [

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#ffffff">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="DailyPdfLife">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<title>Compress Video Online – Reduce MP4 Size for WhatsApp and Email, No Upload | DailyPdfLife</title>
+<meta name="description" content="Make a video smaller by lowering it to 1080p, 720p, 480p or 360p with a lighter bitrate, so it fits WhatsApp, email or a form. Runs on your device; the original stays untouched.">
+<link rel="canonical" href="https://dailypdflife.com/compress-video">
+<meta property="og:title" content="Compress Video Online – Reduce MP4 Size for WhatsApp and Email, No Upload | DailyPdfLife">
+<meta property="og:description" content="Make a video smaller by lowering it to 1080p, 720p, 480p or 360p with a lighter bitrate, so it fits WhatsApp, email or a form. Runs on your device; the original stays untouched.">
+<meta property="og:url" content="https://dailypdflife.com/compress-video">
+<meta property="og:image" content="https://dailypdflife.com/banner.png">
+<link rel="stylesheet" href="app.css">
+<script src="lang.js"></script>
+<script src="app-shell.js"></script>
+<script src="result.js"></script>
+
+<style>
+  .opts{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end;margin-top:14px}
+  .opts label{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:650}
+  .pri{background:#e5322d;color:#fff;border:0;padding:13px 26px !important;font-size:15.5px;border-radius:12px !important;margin-top:16px}
+  .prog{height:10px;border-radius:6px;background:#eef0f4;overflow:hidden;margin-top:14px;display:none}
+  .prog i{display:block;height:100%;width:0;background:#e5322d}
+  video{width:100%;max-width:560px;margin-top:12px;border-radius:10px;background:#000}
+  .info{font-size:14px;color:var(--ink-2);margin-top:8px}
+  #work{position:absolute;left:-9999px;width:2px;height:2px}
+</style>
+</head>
+<body>
+<div class="box">
+  <div class="drop" id="drop">
+    <p><b>Choose a video</b> (MP4, MOV, WebM)</p>
+    <input type="file" id="file" accept="video/*">
+  </div>
+  <p class="info" id="meta"></p>
+  <div class="opts">
+    <label>Size <select id="res"><option value="1080">1080p (Full HD)</option><option value="720" selected>720p (HD, good for WhatsApp)</option><option value="480">480p (small)</option><option value="360">360p (smallest)</option></select></label>
+    <label>Quality <select id="q"><option value="0.6">Smaller file</option><option value="1" selected>Balanced</option><option value="1.6">Better picture</option></select></label>
+    <label><span><input type="checkbox" id="mute"> Remove sound</span></label>
+  </div>
+  <button class="pri" id="go">🎬 Compress video</button>
+  <div class="prog" id="prog"><i id="bar"></i></div>
+  <p class="info" id="status"></p>
+  <p class="note">The video is played through once while it is compressed, so a 2-minute video takes about 2 minutes. Keep this page open and the screen on until it finishes.</p>
+  <video id="outv" controls hidden playsinline></video>
+</div>
+<video id="work" playsinline></video>
+
+<script>
+const $ = id => document.getElementById(id);
+const TT = s => (window.T ? T(s) : s);
+let file = null;
+const fmt = s => { const m = Math.floor(s / 60), r = Math.round(s % 60); return m + ":" + String(r).padStart(2, "0"); };
+function pick(f){
+  if(!f) return; file = f;
+  const v = document.createElement("video"); v.preload = "metadata"; v.src = URL.createObjectURL(f);
+  v.onloadedmetadata = () => $("meta").textContent = f.name + " · " + v.videoWidth + "×" + v.videoHeight + " · " + fmt(v.duration) + " · " + (f.size / 1048576).toFixed(1) + " MB";
+  $("meta").textContent = f.name + " · " + (f.size / 1048576).toFixed(1) + " MB"; $("outv").hidden = true; $("status").textContent = "";
+}
+$("file").onchange = e => pick(e.target.files[0]);
+const d = $("drop");
+d.ondragover = e => { e.preventDefault(); d.classList.add("over"); };
+d.ondragleave = () => d.classList.remove("over");
+d.ondrop = e => { e.preventDefault(); d.classList.remove("over"); pick(e.dataTransfer.files[0]); };
+function mime(){
+  const list = ["video/mp4;codecs=avc1.42E01F,mp4a.40.2", "video/mp4;codecs=avc1,mp4a", "video/mp4", "video/webm;codecs=vp9,opus", "video/webm;codecs=vp8,opus", "video/webm"];
+  return list.find(t => window.MediaRecorder && MediaRecorder.isTypeSupported(t)) || "";
+}
+$("go").onclick = async () => {
+  if(!file) return alert(TT("Choose a video first."));
+  const type = mime();
+  if(!type || !HTMLCanvasElement.prototype.captureStream) return alert(TT("This browser can't compress video. Try Chrome on Android or a computer."));
+  const btn = $("go"); btn.disabled = true; $("prog").style.display = "block"; $("bar").style.width = "0";
+  const v = $("work"); v.src = URL.createObjectURL(file); v.muted = false;
+  await new Promise((ok, bad) => { v.onloadedmetadata = ok; v.onerror = bad; }).catch(() => null);
+  if(!v.videoWidth){ $("status").textContent = "❌ " + TT("This video could not be opened."); btn.disabled = false; return; }
+  const target = +$("res").value, k = Math.min(1, target / Math.min(v.videoWidth, v.videoHeight));
+  const W = Math.round(v.videoWidth * k / 2) * 2, H = Math.round(v.videoHeight * k / 2) * 2;
+  const c = document.createElement("canvas"); c.width = W; c.height = H; const g = c.getContext("2d");
+  const stream = c.captureStream(30);
+  let actx = null;
+  if(!$("mute").checked){
+    try{
+      actx = new (window.AudioContext || window.webkitAudioContext)();
+      const src = actx.createMediaElementSource(v), dest = actx.createMediaStreamDestination();
+      src.connect(dest); dest.stream.getAudioTracks().forEach(t => stream.addTrack(t));
+    }catch(e){ actx = null; }
+  }else v.muted = true;
+  const vbps = Math.round(W * H * 30 * 0.07 * +$("q").value);
+  const rec = new MediaRecorder(stream, {mimeType: type, videoBitsPerSecond: vbps, audioBitsPerSecond: 96000});
+  const chunks = []; rec.ondataavailable = e => e.data.size && chunks.push(e.data);
+  const done = new Promise(r => rec.onstop = r);
+  let raf = 0;
+  const paint = () => { g.drawImage(v, 0, 0, W, H); $("bar").style.width = Math.round(v.currentTime / v.duration * 100) + "%";
+    $("status").textContent = TT("Compressing…") + " " + fmt(v.currentTime) + " / " + fmt(v.duration);
+    raf = v.requestVideoFrameCallback ? v.requestVideoFrameCallback(paint) : requestAnimationFrame(paint); };
+  v.currentTime = 0;
+  if(actx && actx.state === "suspended") await actx.resume();
+  rec.start(1000);
+  try{ await v.play(); }catch(e){ v.muted = true; await v.play(); }
+  paint();
+  await new Promise(r => v.onended = r);
+  g.drawImage(v, 0, 0, W, H);
+  rec.stop(); await done;
+  if(actx) actx.close();
+  const ext = type.startsWith("video/mp4") ? "mp4" : "webm";
+  const blob = new Blob(chunks, {type: type.split(";")[0]});
+  $("bar").style.width = "100%";
+  const saved = Math.round((1 - blob.size / file.size) * 100);
+  $("status").textContent = "✅ " + (file.size / 1048576).toFixed(1) + " MB → " + (blob.size / 1048576).toFixed(1) + " MB" + (saved > 0 ? " (" + saved + "% " + TT("smaller") + ")" : "") + " · " + W + "×" + H + (ext === "webm" ? " · WebM" : "");
+  $("outv").src = URL.createObjectURL(blob); $("outv").hidden = false;
+  DPLResult.file(blob, file.name.replace(/\.[^.]+$/, "") + "-small." + ext);
+  btn.disabled = false; setTimeout(() => $("prog").style.display = "none", 800);
+};
+</script>
+<section class="box seo guide" data-notr>
+  <h2>About Compress video</h2>
+  <p>Phone videos are often hundreds of megabytes, too big to send or upload. This tool plays your video through once and records a lighter copy at the size you choose, keeping the sound. 720p is sharp on a phone screen and usually several times smaller than the original.</p>
+  <h2>How to compress</h2>
+  <ol><li>Choose a video.</li><li>Pick a size: 720p for WhatsApp and most uses, 480p or 360p for the smallest file.</li><li>Choose the quality, and tick <b>Remove sound</b> if you don't need it.</li><li>Tap <b>Compress video</b> and keep the page open until it finishes.</li></ol>
+  <h2>Good to know</h2>
+  <p>Because the video is played through while it is compressed, it takes about as long as the video lasts. On Chrome and Safari the result is MP4; some browsers save WebM, which plays in browsers, WhatsApp on Android and VLC. If the result is not much smaller, choose a lower size or Smaller file.</p>
+  <h2>Frequently asked questions</h2>
+  <details><summary>Why does it take as long as the video?</summary><p>The browser records the video as it plays, which keeps everything on your device without uploading it.</p></details><details><summary>Will the sound stay?</summary><p>Yes, unless you tick Remove sound.</p></details><details><summary>Is my video uploaded?</summary><p>No, it never leaves your device.</p></details>
+  <p class="links">Related tools: <a href="video-to-mp3.html">Video to MP3</a> <a href="image-tools.html#compress">Compress image</a> <a href="split-and-compress.html#compress">Compress PDF</a></p>
+</section>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why does it take as long as the video?", "acceptedAnswer": {"@type": "Answer", "text": "The browser records the video as it plays, which keeps everything on your device without uploading it."}}, {"@type": "Question", "name": "Will the sound stay?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, unless you tick Remove sound."}}, {"@type": "Question", "name": "Is my video uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No, it never leaves your device."}}]}</script>
+<script src="nav.js"></script>
+<script src="install.js"></script>
+</body>
+</html>

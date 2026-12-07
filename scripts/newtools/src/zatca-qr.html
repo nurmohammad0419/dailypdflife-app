@@ -1,0 +1,111 @@
+<!-- libs: qr -->
+<style>
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+  .grid label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:650;color:var(--ink)}
+  .grid label small{font-weight:500;color:var(--ink-3)}
+  .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .row input{flex:1;min-width:120px}
+  .bad{color:#c92a2a !important}
+  .out{display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start}
+  .out canvas{width:220px;height:220px;border:1px solid var(--line);border-radius:12px;background:#fff;image-rendering:pixelated}
+  .out .side{flex:1;min-width:240px}
+  .b64{width:100%;min-height:90px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;word-break:break-all}
+  .tbl{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+  .tbl td{padding:7px 6px;border-bottom:1px solid #f0f2f5;vertical-align:top}
+  .tbl td:first-child{color:var(--ink-3);white-space:nowrap;width:40px}
+  .btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .warnbox{background:#fff8e6;border:1px solid #f5d48a;border-radius:12px;padding:10px 14px;font-size:13.5px;color:#6b4a00;margin-top:12px}
+  html[data-theme=dark] .warnbox{background:#2b2210;border-color:#5a4511;color:#f0d59a}
+</style>
+<div class="box">
+  <div class="grid">
+    <label>Seller name <small>As registered with ZATCA, Arabic or English</small><input id="seller" placeholder="مؤسسة المثال التجارية" value=""></label>
+    <label>VAT registration number <small>15 digits, starts and ends with 3</small><input id="vat" inputmode="numeric" maxlength="15" placeholder="300000000000003"></label>
+    <label>Invoice date and time<input id="dt" type="datetime-local" step="1"></label>
+    <label>Invoice total including VAT (SAR)<input id="total" type="number" min="0" step="0.01" placeholder="115.00"></label>
+    <label>VAT amount (SAR)<span class="row"><input id="tax" type="number" min="0" step="0.01" placeholder="15.00"><button id="auto" type="button">15% of total</button></span></label>
+  </div>
+  <p class="note" id="msg"></p>
+</div>
+<div class="box">
+  <div class="out">
+    <canvas id="qr" width="660" height="660"></canvas>
+    <div class="side">
+      <label class="note">Text inside the QR code (Base64)</label>
+      <textarea class="b64" id="b64" readonly></textarea>
+      <div class="btns">
+        <button id="png">⬇ Download QR (PNG)</button>
+        <button id="copy">📋 Copy Base64</button>
+      </div>
+      <table class="tbl" id="check"></table>
+    </div>
+  </div>
+  <p class="warnbox">This makes the basic e-invoice QR code with the five fields every simplified tax invoice needs (Phase 1). If ZATCA has told your business to join Phase 2 (integration), your invoices must come from a ZATCA-connected e-invoicing system, which adds a signed QR code.</p>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const TT = s => (window.T ? T(s) : s);
+const enc = new TextEncoder();
+function pad(n){ return String(n).padStart(2, "0"); }
+(function(){ const d = new Date(); $("dt").value = d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()) + "T" + pad(d.getHours()) + ":" + pad(d.getMinutes()) + ":" + pad(d.getSeconds()); })();
+try{ const s = JSON.parse(localStorage.getItem("dpl_zatca") || "{}"); if(s.seller) $("seller").value = s.seller; if(s.vat) $("vat").value = s.vat; }catch(e){}
+
+/* TLV: one byte tag, one byte length, then the UTF-8 bytes of the value */
+function tlv(fields){
+  const parts = [];
+  fields.forEach((v, i) => {
+    const b = enc.encode(v);
+    if(b.length > 255) throw new Error("too long");
+    parts.push(i + 1, b.length, ...b);
+  });
+  return new Uint8Array(parts);
+}
+function b64(bytes){ let s = ""; bytes.forEach(x => s += String.fromCharCode(x)); return btoa(s); }
+function decode(str){
+  const bin = atob(str), out = []; let i = 0;
+  const bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
+  while(i < bytes.length){ const t = bytes[i], l = bytes[i + 1]; out.push([t, new TextDecoder().decode(bytes.slice(i + 2, i + 2 + l))]); i += 2 + l; }
+  return out;
+}
+function stamp(){
+  const v = $("dt").value; if(!v) return "";
+  const d = new Date(v); if(isNaN(d)) return "";
+  return d.toISOString().replace(/\.\d{3}Z$/, "Z");
+}
+function draw(text){
+  const qr = qrcode(0, "M");
+  qrcode.stringToBytes = qrcode.stringToBytesFuncs["UTF-8"];
+  qr.addData(text, "Byte"); qr.make();
+  const n = qr.getModuleCount(), c = $("qr"), g = c.getContext("2d"), q = 4, cell = Math.floor(c.width / (n + q * 2));
+  const off = Math.floor((c.width - cell * n) / 2);
+  g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.fillStyle = "#000";
+  for(let r = 0; r < n; r++) for(let k = 0; k < n; k++) if(qr.isDark(r, k)) g.fillRect(off + k * cell, off + r * cell, cell, cell);
+}
+const NAMES = ["Seller name", "VAT number", "Date and time", "Total with VAT", "VAT amount"];
+function update(){
+  const seller = $("seller").value.trim(), vat = $("vat").value.replace(/\D/g, ""), ts = stamp();
+  const total = $("total").value, tax = $("tax").value;
+  const msg = [];
+  if(vat && !/^3\d{13}3$/.test(vat)) msg.push(TT("The VAT number should have 15 digits and start and end with 3."));
+  if(total !== "" && tax !== "" && +tax > +total) msg.push(TT("The VAT amount can't be more than the total."));
+  $("vat").classList.toggle("bad", !!vat && !/^3\d{13}3$/.test(vat));
+  $("msg").textContent = msg.join(" ");
+  if(!seller || !vat || !ts || total === "" || tax === ""){
+    $("b64").value = ""; $("check").innerHTML = "";
+    const g = $("qr").getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, 660, 660);
+    g.fillStyle = "#9aa1ae"; g.font = "28px system-ui"; g.textAlign = "center"; g.fillText(TT("Fill in all five fields"), 330, 340);
+    return;
+  }
+  try{
+    const s = b64(tlv([seller, vat, ts, (+total).toFixed(2), (+tax).toFixed(2)]));
+    $("b64").value = s; draw(s);
+    $("check").innerHTML = decode(s).map(([t, v]) => "<tr><td>" + t + "</td><td>" + TT(NAMES[t - 1]) + "</td><td dir=\"auto\"><b>" + v.replace(/</g, "&lt;") + "</b></td></tr>").join("");
+    try{ localStorage.setItem("dpl_zatca", JSON.stringify({seller: seller, vat: vat})); }catch(e){}
+  }catch(e){ $("msg").textContent = TT("The seller name is too long."); }
+}
+["seller", "vat", "dt", "total", "tax"].forEach(id => $(id).addEventListener("input", update));
+$("auto").onclick = () => { const t = +$("total").value; if(t > 0){ $("tax").value = (t * 15 / 115).toFixed(2); update(); } };
+$("png").onclick = () => { if(!$("b64").value) return alert(TT("Fill in all five fields")); $("qr").toBlob(b => DPLResult.file(b, "zatca-qr.png"), "image/png"); };
+$("copy").onclick = () => { if($("b64").value){ navigator.clipboard.writeText($("b64").value); $("copy").textContent = "✓ " + TT("Copied"); setTimeout(() => $("copy").textContent = "📋 " + TT("Copy Base64"), 1500); } };
+update();
+</script>

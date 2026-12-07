@@ -10,6 +10,11 @@ LIBS = {
   "pdflib": '<script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>',
   "jszip": '<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>',
   "qr": '<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>',
+  "bijoy": '<script src="lib/bijoy.min.js"></script>',
+  "avro": '<script src="lib/avro.min.js"></script>',
+  "barcode": '<script src="lib/jsbarcode.min.js"></script>',
+  "lame": '<script src="lib/lame.min.js"></script>',
+  "pptx": '<script src="lib/pptxgen.bundle.js"></script>',
   "crop": '<script src="cropbox.js"></script>',
   "adhan": '<script src="https://cdn.jsdelivr.net/npm/adhan@4.4.3/lib/bundles/adhan.umd.min.js"></script>',
 }

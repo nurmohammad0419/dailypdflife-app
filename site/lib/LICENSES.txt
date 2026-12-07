@@ -1,0 +1,7 @@
+Third-party libraries served from this folder, each used unmodified under its own licence:
+
+bijoy.min.js     @kovapdf/bijoy-unicode 1.0.1, MIT licence, https://github.com/KovaPDF/bijoy-unicode
+avro.min.js      jsAvroPhonetic 1.1.4 (OmicronLab Avro Phonetic), Mozilla Public License 1.1, https://github.com/dipu-bd/jsAvroPhonetic
+jsbarcode.min.js JsBarcode 3.12.3, MIT licence, https://github.com/lindell/JsBarcode
+lame.min.js      lamejs 1.2.1, GNU LGPL 3.0, https://github.com/zhuker/lamejs (source available at that address)
+pptxgen.bundle.js PptxGenJS 4.0.1, MIT licence, https://github.com/gitbrent/PptxGenJS

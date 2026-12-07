@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#ffffff">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="DailyPdfLife">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<title>Photo 300×300 &amp; Signature 300×80 Resizer for Teletalk Job Forms (100 KB / 60 KB) | DailyPdfLife</title>
+<meta name="description" content="Resize your photo to 300×300 pixels under 100 KB and your signature to 300×80 pixels under 60 KB for Bangladesh government job and admission forms. Crop, clean and download as JPG.">
+<link rel="canonical" href="https://dailypdflife.com/photo-signature-resizer">
+<meta property="og:title" content="Photo 300×300 &amp; Signature 300×80 Resizer for Teletalk Job Forms (100 KB / 60 KB) | DailyPdfLife">
+<meta property="og:description" content="Resize your photo to 300×300 pixels under 100 KB and your signature to 300×80 pixels under 60 KB for Bangladesh government job and admission forms. Crop, clean and download as JPG.">
+<meta property="og:url" content="https://dailypdflife.com/photo-signature-resizer">
+<meta property="og:image" content="https://dailypdflife.com/banner.png">
+<link rel="stylesheet" href="app.css">
+<script src="lang.js"></script>
+<script src="app-shell.js"></script>
+<script src="result.js"></script>
+
+<style>
+  .presets{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+  .presets button{padding:8px 14px !important;border-radius:999px !important;font-size:13.5px}
+  .presets button.on{background:#111827;color:#fff;border-color:#111827}
+  .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+  .two>*{min-width:0}
+  .part{border:1px solid var(--line);border-radius:16px;padding:14px}
+  .part h3{margin:0 0 6px}
+  .spec{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+  .spec label{display:flex;flex-direction:column;gap:4px;font-size:12.5px;font-weight:650}
+  .spec input{width:84px}
+  .frame{position:relative;margin:10px auto;background:#e9edf3;border-radius:8px;overflow:hidden;touch-action:none;cursor:grab;max-width:100%}
+  .frame canvas{display:block;width:100%;height:100%}
+  .frame .empty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#7d8594;font-size:14px;text-align:center;padding:10px}
+  .ctrl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px}
+  .ctrl input[type=range]{flex:1;min-width:0;width:auto}
+  .pick{display:inline-flex;align-items:center;gap:6px;padding:10px 14px;border-radius:12px;background:#e5322d;color:#fff;font-weight:700;cursor:pointer}
+  .res{font-size:13.5px;margin-top:8px;min-height:20px}
+  .res .ok{color:#1f7a3a;font-weight:700}
+  @media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div class="box">
+  <p class="note">Most Bangladesh government job and admission forms (many on teletalk.com.bd) ask for a colour photo of 300 × 300 pixels up to 100 KB and a signature of 300 × 80 pixels up to 60 KB. If your circular says something else, type its numbers below.</p>
+  <div class="presets" id="presets">
+    <button data-p="job" class="on">Govt job (Teletalk)</button>
+    <button data-p="adm">University admission</button>
+    <button data-p="custom">Custom</button>
+  </div>
+</div>
+<div class="two">
+  <div class="part" id="photoPart">
+    <h3>📷 Photo</h3>
+    <div class="spec"><label>Width (px)<input type="number" id="pw" value="300"></label><label>Height (px)<input type="number" id="ph" value="300"></label><label>Max KB<input type="number" id="pk" value="100"></label></div>
+    <label class="pick">Choose photo<input type="file" accept="image/*" id="pf" hidden></label>
+    <div class="frame" id="pframe"><canvas id="pc"></canvas><div class="empty">Choose a clear photo of your face</div></div>
+    <div class="ctrl">Zoom <input type="range" id="pz" min="1" max="4" step="0.01" value="1"></div>
+    <div class="ctrl"><label><input type="checkbox" id="pwhite"> Brighten background</label></div>
+    <button id="pdl" style="margin-top:10px">⬇ Download photo (JPG)</button>
+    <div class="res" id="pres"></div>
+  </div>
+  <div class="part" id="signPart">
+    <h3>✍️ Signature</h3>
+    <div class="spec"><label>Width (px)<input type="number" id="sw" value="300"></label><label>Height (px)<input type="number" id="sh" value="80"></label><label>Max KB<input type="number" id="sk" value="60"></label></div>
+    <label class="pick">Choose signature photo<input type="file" accept="image/*" id="sf" hidden></label>
+    <div class="frame" id="sframe"><canvas id="sc"></canvas><div class="empty">Sign on white paper with a black or blue pen and take a photo</div></div>
+    <div class="ctrl">Zoom <input type="range" id="sz" min="1" max="6" step="0.01" value="1"></div>
+    <div class="ctrl"><label><input type="checkbox" id="sclean" checked> Clean paper (white background, dark ink)</label></div>
+    <button id="sdl" style="margin-top:10px">⬇ Download signature (JPG)</button>
+    <div class="res" id="sres"></div>
+  </div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const TT = s => (window.T ? T(s) : s);
+const PRESETS = {job: [300, 300, 100, 300, 80, 60], adm: [300, 300, 300, 300, 80, 100]};
+document.querySelectorAll("#presets button").forEach(b => b.onclick = () => {
+  document.querySelectorAll("#presets button").forEach(x => x.classList.toggle("on", x === b));
+  const p = PRESETS[b.dataset.p]; if(!p) return;
+  ["pw", "ph", "pk", "sw", "sh", "sk"].forEach((id, i) => $(id).value = p[i]);
+  P.fit(); S.fit();
+});
+["pw", "ph", "pk", "sw", "sh", "sk"].forEach(id => $(id).addEventListener("input", () => { document.querySelectorAll("#presets button").forEach(x => x.classList.toggle("on", x.dataset.p === "custom")); P.fit(); S.fit(); }));
+
+function Editor(o){
+  const st = {img: null, z: 1, x: 0, y: 0};
+  const W = () => Math.max(20, +$(o.w).value || 300), H = () => Math.max(20, +$(o.h).value || 300);
+  const cv = $(o.c), fr = $(o.f);
+  function fit(){
+    const w = W(), h = H(), box = Math.min(fr.parentElement.clientWidth - 4, 420);
+    const k = Math.min(box / w, 300 / h, 3);
+    fr.style.width = Math.round(w * k) + "px"; fr.style.height = Math.round(h * k) + "px";
+    cv.width = w * 2; cv.height = h * 2; draw();
+  }
+  function base(){ return Math.max(cv.width / st.img.width, cv.height / st.img.height); }
+  function clamp(){
+    const s = base() * st.z, iw = st.img.width * s, ih = st.img.height * s;
+    st.x = Math.min(0, Math.max(cv.width - iw, st.x)); st.y = Math.min(0, Math.max(cv.height - ih, st.y));
+  }
+  function render(c){
+    const g = c.getContext("2d"), k = c.width / cv.width;
+    g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height);
+    if(!st.img) return;
+    const s = base() * st.z * k;
+    g.imageSmoothingQuality = "high";
+    g.drawImage(st.img, st.x * k, st.y * k, st.img.width * s, st.img.height * s);
+    if(o.post) o.post(g, c.width, c.height);
+  }
+  function draw(){ fr.querySelector(".empty").style.display = st.img ? "none" : "flex"; if(st.img){ clamp(); } render(cv); }
+  $(o.file).onchange = e => {
+    const f = e.target.files[0]; if(!f) return;
+    const im = new Image(); im.onload = () => { st.img = im; st.z = 1; $(o.z).value = 1; const s = base(); st.x = (cv.width - im.width * s) / 2; st.y = (cv.height - im.height * s) / 2; draw(); };
+    im.src = URL.createObjectURL(f);
+  };
+  $(o.z).oninput = () => {
+    if(!st.img) return;
+    const cx = cv.width / 2, cy = cv.height / 2, s0 = base() * st.z;
+    st.z = +$(o.z).value; const s1 = base() * st.z;
+    st.x = cx - (cx - st.x) * s1 / s0; st.y = cy - (cy - st.y) * s1 / s0; draw();
+  };
+  let drag = null;
+  fr.addEventListener("pointerdown", e => { if(!st.img) return; drag = {x: e.clientX, y: e.clientY, sx: st.x, sy: st.y}; fr.setPointerCapture(e.pointerId); });
+  fr.addEventListener("pointermove", e => { if(!drag) return; const k = cv.width / fr.clientWidth; st.x = drag.sx + (e.clientX - drag.x) * k; st.y = drag.sy + (e.clientY - drag.y) * k; draw(); });
+  fr.addEventListener("pointerup", () => drag = null);
+  async function out(){
+    if(!st.img){ alert(TT(o.need)); return; }
+    const c = document.createElement("canvas"); c.width = W(); c.height = H(); render(c);
+    const limit = Math.max(5, +$(o.k).value || 100) * 1024;
+    let blob = null;
+    for(let q = 0.95; q >= 0.2; q -= 0.05){ blob = await new Promise(r => c.toBlob(r, "image/jpeg", q)); if(blob.size <= limit) break; }
+    const ok = blob.size <= limit;
+    $(o.res).innerHTML = (ok ? '<span class="ok">✓ ' : "⚠ ") + W() + " × " + H() + " px · " + Math.max(1, Math.round(blob.size / 1024)) + " KB</span>";
+    DPLResult.file(blob, o.name);
+  }
+  $(o.dl).onclick = out;
+  return {fit: fit, draw: draw};
+}
+function brightBg(g, w, h){
+  if(!$("pwhite").checked) return;
+  const im = g.getImageData(0, 0, w, h), d = im.data;
+  for(let i = 0; i < d.length; i += 4){
+    const mx = Math.max(d[i], d[i + 1], d[i + 2]), mn = Math.min(d[i], d[i + 1], d[i + 2]);
+    if(mx > 170 && mx - mn < 40){ const t = Math.min(1, (mx - 170) / 60); d[i] += (255 - d[i]) * t; d[i + 1] += (255 - d[i + 1]) * t; d[i + 2] += (255 - d[i + 2]) * t; }
+  }
+  g.putImageData(im, 0, 0);
+}
+function cleanInk(g, w, h){
+  if(!$("sclean").checked) return;
+  const im = g.getImageData(0, 0, w, h), d = im.data, hist = new Uint32Array(256), n = d.length / 4;
+  for(let i = 0; i < d.length; i += 4) hist[(d[i] * 0.3 + d[i + 1] * 0.59 + d[i + 2] * 0.11) | 0]++;
+  let s = 0, paper = 200; for(let v = 255; v >= 0; v--){ s += hist[v]; if(s > n * 0.5){ paper = v; break; } }
+  const cut = paper * 0.82;
+  for(let i = 0; i < d.length; i += 4){
+    const y = d[i] * 0.3 + d[i + 1] * 0.59 + d[i + 2] * 0.11;
+    if(y > cut){ d[i] = d[i + 1] = d[i + 2] = 255; }
+    else { const k = Math.max(0, y / cut) * 0.55; d[i] *= k; d[i + 1] *= k; d[i + 2] *= k; }
+  }
+  g.putImageData(im, 0, 0);
+}
+const P = Editor({w: "pw", h: "ph", k: "pk", c: "pc", f: "pframe", z: "pz", file: "pf", dl: "pdl", res: "pres", name: "photo.jpg", need: "Choose a photo first.", post: brightBg});
+const S = Editor({w: "sw", h: "sh", k: "sk", c: "sc", f: "sframe", z: "sz", file: "sf", dl: "sdl", res: "sres", name: "signature.jpg", need: "Choose a signature photo first.", post: cleanInk});
+$("pwhite").onchange = () => P.draw(); $("sclean").onchange = () => S.draw();
+window.addEventListener("resize", () => { P.fit(); S.fit(); });
+P.fit(); S.fit();
+</script>
+<section class="box seo guide" data-notr>
+  <h2>About photo and signature sizes</h2>
+  <p>Most Bangladesh government job applications are filled in on Teletalk sites, and they reject photos and signatures that are the wrong size. The usual rule is a colour photo of 300 × 300 pixels no larger than 100 KB and a signature of 300 × 80 pixels no larger than 60 KB. This tool cuts your pictures to exactly those sizes and keeps the file under the limit, and you can change the numbers if your circular asks for something different.</p>
+  <h2>How to prepare them</h2>
+  <ol><li>Choose a preset, or type the width, height and KB limit from your circular.</li><li>Choose your photo. Drag it and use Zoom so your face is in the middle with a little space above the head.</li><li>Sign on plain white paper with a dark pen, take a photo and choose it under Signature. Leave <b>Clean paper</b> on to make the background white and the ink dark.</li><li>Download each one and upload it to the form.</li></ol>
+  <h2>Tips</h2>
+  <p>Use a recent photo with a plain light background and even light on your face. For the signature, fill the frame with your signature so it is not tiny inside the 300 × 80 box. Always read the circular: university admissions sometimes allow bigger files, and a few forms ask for different sizes. For passport and visa photos, use the <a href="passport-photo.html">Passport photo</a> tool.</p>
+  <h2>Frequently asked questions</h2>
+  <details><summary>What size is a Teletalk photo?</summary><p>Usually 300 × 300 pixels and up to 100 KB, in JPG.</p></details><details><summary>What size is a Teletalk signature?</summary><p>Usually 300 × 80 pixels and up to 60 KB, in JPG.</p></details><details><summary>Are my photo and signature uploaded?</summary><p>No, everything is done on your device.</p></details>
+  <p class="links">Related tools: <a href="passport-photo.html">Passport photo</a> <a href="image-to-kb.html">Resize image to KB</a> <a href="signature-maker.html">Signature maker</a></p>
+</section>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What size is a Teletalk photo?", "acceptedAnswer": {"@type": "Answer", "text": "Usually 300 × 300 pixels and up to 100 KB, in JPG."}}, {"@type": "Question", "name": "What size is a Teletalk signature?", "acceptedAnswer": {"@type": "Answer", "text": "Usually 300 × 80 pixels and up to 60 KB, in JPG."}}, {"@type": "Question", "name": "Are my photo and signature uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No, everything is done on your device."}}]}</script>
+<script src="nav.js"></script>
+<script src="install.js"></script>
+</body>
+</html>

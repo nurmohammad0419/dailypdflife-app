@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#ffffff">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="DailyPdfLife">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<title>ZATCA QR Code Generator for Saudi E-Invoices (Fatoora) – Free | DailyPdfLife</title>
+<meta name="description" content="Make the ZATCA e-invoice QR code for a simplified tax invoice: seller name, VAT number, date and time, total with VAT and VAT amount, encoded as TLV Base64. Download it as PNG or copy the text.">
+<link rel="canonical" href="https://dailypdflife.com/zatca-qr">
+<meta property="og:title" content="ZATCA QR Code Generator for Saudi E-Invoices (Fatoora) – Free | DailyPdfLife">
+<meta property="og:description" content="Make the ZATCA e-invoice QR code for a simplified tax invoice: seller name, VAT number, date and time, total with VAT and VAT amount, encoded as TLV Base64. Download it as PNG or copy the text.">
+<meta property="og:url" content="https://dailypdflife.com/zatca-qr">
+<meta property="og:image" content="https://dailypdflife.com/banner.png">
+<link rel="stylesheet" href="app.css">
+<script src="lang.js"></script>
+<script src="result.js"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3528972294042151"
+     crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<style>
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+  .grid label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:650;color:var(--ink)}
+  .grid label small{font-weight:500;color:var(--ink-3)}
+  .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .row input{flex:1;min-width:120px}
+  .bad{color:#c92a2a !important}
+  .out{display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start}
+  .out canvas{width:220px;height:220px;border:1px solid var(--line);border-radius:12px;background:#fff;image-rendering:pixelated}
+  .out .side{flex:1;min-width:240px}
+  .b64{width:100%;min-height:90px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;word-break:break-all}
+  .tbl{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+  .tbl td{padding:7px 6px;border-bottom:1px solid #f0f2f5;vertical-align:top}
+  .tbl td:first-child{color:var(--ink-3);white-space:nowrap;width:40px}
+  .btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .warnbox{background:#fff8e6;border:1px solid #f5d48a;border-radius:12px;padding:10px 14px;font-size:13.5px;color:#6b4a00;margin-top:12px}
+  html[data-theme=dark] .warnbox{background:#2b2210;border-color:#5a4511;color:#f0d59a}
+</style>
+</head>
+<body>
+<div class="box">
+  <div class="grid">
+    <label>Seller name <small>As registered with ZATCA, Arabic or English</small><input id="seller" placeholder="مؤسسة المثال التجارية" value=""></label>
+    <label>VAT registration number <small>15 digits, starts and ends with 3</small><input id="vat" inputmode="numeric" maxlength="15" placeholder="300000000000003"></label>
+    <label>Invoice date and time<input id="dt" type="datetime-local" step="1"></label>
+    <label>Invoice total including VAT (SAR)<input id="total" type="number" min="0" step="0.01" placeholder="115.00"></label>
+    <label>VAT amount (SAR)<span class="row"><input id="tax" type="number" min="0" step="0.01" placeholder="15.00"><button id="auto" type="button">15% of total</button></span></label>
+  </div>
+  <p class="note" id="msg"></p>
+</div>
+<div class="box">
+  <div class="out">
+    <canvas id="qr" width="660" height="660"></canvas>
+    <div class="side">
+      <label class="note">Text inside the QR code (Base64)</label>
+      <textarea class="b64" id="b64" readonly></textarea>
+      <div class="btns">
+        <button id="png">⬇ Download QR (PNG)</button>
+        <button id="copy">📋 Copy Base64</button>
+      </div>
+      <table class="tbl" id="check"></table>
+    </div>
+  </div>
+  <p class="warnbox">This makes the basic e-invoice QR code with the five fields every simplified tax invoice needs (Phase 1). If ZATCA has told your business to join Phase 2 (integration), your invoices must come from a ZATCA-connected e-invoicing system, which adds a signed QR code.</p>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const TT = s => (window.T ? T(s) : s);
+const enc = new TextEncoder();
+function pad(n){ return String(n).padStart(2, "0"); }
+(function(){ const d = new Date(); $("dt").value = d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()) + "T" + pad(d.getHours()) + ":" + pad(d.getMinutes()) + ":" + pad(d.getSeconds()); })();
+try{ const s = JSON.parse(localStorage.getItem("dpl_zatca") || "{}"); if(s.seller) $("seller").value = s.seller; if(s.vat) $("vat").value = s.vat; }catch(e){}
+
+/* TLV: one byte tag, one byte length, then the UTF-8 bytes of the value */
+function tlv(fields){
+  const parts = [];
+  fields.forEach((v, i) => {
+    const b = enc.encode(v);
+    if(b.length > 255) throw new Error("too long");
+    parts.push(i + 1, b.length, ...b);
+  });
+  return new Uint8Array(parts);
+}
+function b64(bytes){ let s = ""; bytes.forEach(x => s += String.fromCharCode(x)); return btoa(s); }
+function decode(str){
+  const bin = atob(str), out = []; let i = 0;
+  const bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
+  while(i < bytes.length){ const t = bytes[i], l = bytes[i + 1]; out.push([t, new TextDecoder().decode(bytes.slice(i + 2, i + 2 + l))]); i += 2 + l; }
+  return out;
+}
+function stamp(){
+  const v = $("dt").value; if(!v) return "";
+  const d = new Date(v); if(isNaN(d)) return "";
+  return d.toISOString().replace(/\.\d{3}Z$/, "Z");
+}
+function draw(text){
+  const qr = qrcode(0, "M");
+  qrcode.stringToBytes = qrcode.stringToBytesFuncs["UTF-8"];
+  qr.addData(text, "Byte"); qr.make();
+  const n = qr.getModuleCount(), c = $("qr"), g = c.getContext("2d"), q = 4, cell = Math.floor(c.width / (n + q * 2));
+  const off = Math.floor((c.width - cell * n) / 2);
+  g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.fillStyle = "#000";
+  for(let r = 0; r < n; r++) for(let k = 0; k < n; k++) if(qr.isDark(r, k)) g.fillRect(off + k * cell, off + r * cell, cell, cell);
+}
+const NAMES = ["Seller name", "VAT number", "Date and time", "Total with VAT", "VAT amount"];
+function update(){
+  const seller = $("seller").value.trim(), vat = $("vat").value.replace(/\D/g, ""), ts = stamp();
+  const total = $("total").value, tax = $("tax").value;
+  const msg = [];
+  if(vat && !/^3\d{13}3$/.test(vat)) msg.push(TT("The VAT number should have 15 digits and start and end with 3."));
+  if(total !== "" && tax !== "" && +tax > +total) msg.push(TT("The VAT amount can't be more than the total."));
+  $("vat").classList.toggle("bad", !!vat && !/^3\d{13}3$/.test(vat));
+  $("msg").textContent = msg.join(" ");
+  if(!seller || !vat || !ts || total === "" || tax === ""){
+    $("b64").value = ""; $("check").innerHTML = "";
+    const g = $("qr").getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, 660, 660);
+    g.fillStyle = "#9aa1ae"; g.font = "28px system-ui"; g.textAlign = "center"; g.fillText(TT("Fill in all five fields"), 330, 340);
+    return;
+  }
+  try{
+    const s = b64(tlv([seller, vat, ts, (+total).toFixed(2), (+tax).toFixed(2)]));
+    $("b64").value = s; draw(s);
+    $("check").innerHTML = decode(s).map(([t, v]) => "<tr><td>" + t + "</td><td>" + TT(NAMES[t - 1]) + "</td><td dir=\"auto\"><b>" + v.replace(/</g, "&lt;") + "</b></td></tr>").join("");
+    try{ localStorage.setItem("dpl_zatca", JSON.stringify({seller: seller, vat: vat})); }catch(e){}
+  }catch(e){ $("msg").textContent = TT("The seller name is too long."); }
+}
+["seller", "vat", "dt", "total", "tax"].forEach(id => $(id).addEventListener("input", update));
+$("auto").onclick = () => { const t = +$("total").value; if(t > 0){ $("tax").value = (t * 15 / 115).toFixed(2); update(); } };
+$("png").onclick = () => { if(!$("b64").value) return alert(TT("Fill in all five fields")); $("qr").toBlob(b => DPLResult.file(b, "zatca-qr.png"), "image/png"); };
+$("copy").onclick = () => { if($("b64").value){ navigator.clipboard.writeText($("b64").value); $("copy").textContent = "✓ " + TT("Copied"); setTimeout(() => $("copy").textContent = "📋 " + TT("Copy Base64"), 1500); } };
+update();
+</script>
+<section class="box seo guide" data-notr>
+  <h2>About the ZATCA QR code</h2>
+  <p>In Saudi Arabia every simplified tax invoice, the kind a shop, café or workshop gives to a customer, must carry a QR code. When the customer scans it with the ZATCA VAT app, it shows five details: the seller's name, the seller's VAT registration number, the date and time of the invoice, the invoice total including VAT and the VAT amount. Inside the code these five values are stored in a format called TLV (tag, length, value) and then written as Base64 text. This tool builds that text exactly to the format and draws the QR code, so you can print it on an invoice or add it to a template.</p>
+  <h2>How to make the QR code</h2>
+  <ol><li>Type the seller name as it is registered with ZATCA. Arabic and English both work.</li><li>Enter the 15-digit VAT number. It starts and ends with 3.</li><li>Check the invoice date and time.</li><li>Enter the total including VAT. Tap <b>15% of total</b> to work out the VAT part automatically, or type it yourself.</li><li>Download the QR code as a PNG, or copy the Base64 text into your own system. The table under the code shows what a scanner will read.</li></ol>
+  <h2>Phase 1 and Phase 2</h2>
+  <p>This tool makes the five-field QR code from the first phase of Saudi e-invoicing. In the second phase (integration), ZATCA calls businesses in waves; once yours is called, invoices must be issued by an e-invoicing system connected to ZATCA, and that system adds a signed QR code with more fields. Your seller name and VAT number are remembered on this device only, so the next invoice is quicker. To make a full invoice, use the <a href="invoice-maker">Invoice &amp; quotation</a> maker and add this QR code to it.</p>
+  <h2>Frequently asked questions</h2>
+  <details><summary>Is the QR code accepted by the ZATCA VAT app?</summary><p>It follows the published Phase 1 format, the same five TLV fields used by e-invoicing software, so the VAT app can read it. Always scan one test code before you print many.</p></details><details><summary>Why must the VAT number start and end with 3?</summary><p>Saudi VAT registration numbers are 15 digits long and begin and end with 3; a different number usually means a typing mistake.</p></details><details><summary>Is my business data uploaded?</summary><p>No. The code is made on your device, and nothing is sent anywhere.</p></details><details><summary>Does this replace an e-invoicing system?</summary><p>No. It is for making the basic QR code. Businesses that ZATCA has moved to Phase 2 need an approved, connected system.</p></details>
+  <p class="links">Related tools: <a href="invoice-maker">Invoice & quotation</a> <a href="vat-calculator">VAT calculator</a> <a href="qr-code">QR code</a></p>
+</section>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is the QR code accepted by the ZATCA VAT app?", "acceptedAnswer": {"@type": "Answer", "text": "It follows the published Phase 1 format, the same five TLV fields used by e-invoicing software, so the VAT app can read it. Always scan one test code before you print many."}}, {"@type": "Question", "name": "Why must the VAT number start and end with 3?", "acceptedAnswer": {"@type": "Answer", "text": "Saudi VAT registration numbers are 15 digits long and begin and end with 3; a different number usually means a typing mistake."}}, {"@type": "Question", "name": "Is my business data uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. The code is made on your device, and nothing is sent anywhere."}}, {"@type": "Question", "name": "Does this replace an e-invoicing system?", "acceptedAnswer": {"@type": "Answer", "text": "No. It is for making the basic QR code. Businesses that ZATCA has moved to Phase 2 need an approved, connected system."}}]}</script>
+<script src="nav.js"></script>
+<script src="install.js"></script>
+</body>
+</html>

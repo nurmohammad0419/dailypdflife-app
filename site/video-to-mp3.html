@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#ffffff">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="DailyPdfLife">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<title>Video to MP3 Converter – Extract Audio from MP4 Free, No Upload | DailyPdfLife</title>
+<meta name="description" content="Take the sound out of an MP4, MOV or WebM video and save it as an MP3 from 96 to 320 kbps, in stereo or mono, with optional start and end times. Runs on your phone, nothing is uploaded.">
+<link rel="canonical" href="https://dailypdflife.com/video-to-mp3">
+<meta property="og:title" content="Video to MP3 Converter – Extract Audio from MP4 Free, No Upload | DailyPdfLife">
+<meta property="og:description" content="Take the sound out of an MP4, MOV or WebM video and save it as an MP3 from 96 to 320 kbps, in stereo or mono, with optional start and end times. Runs on your phone, nothing is uploaded.">
+<meta property="og:url" content="https://dailypdflife.com/video-to-mp3">
+<meta property="og:image" content="https://dailypdflife.com/banner.png">
+<link rel="stylesheet" href="app.css">
+<script src="lang.js"></script>
+<script src="result.js"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3528972294042151"
+     crossorigin="anonymous"></script>
+<script src="lib/lame.min.js"></script>
+<style>
+  .opts{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end;margin-top:14px}
+  .opts label{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:650}
+  .opts input[type=number]{width:100px}
+  .pri{background:#e5322d;color:#fff;border:0;padding:13px 26px !important;font-size:15.5px;border-radius:12px !important;margin-top:16px}
+  .prog{height:10px;border-radius:6px;background:#eef0f4;overflow:hidden;margin-top:14px;display:none}
+  .prog i{display:block;height:100%;width:0;background:#e5322d;transition:width .2s}
+  audio,video{width:100%;max-width:560px;margin-top:12px;border-radius:10px}
+  .info{font-size:14px;color:var(--ink-2);margin-top:8px}
+</style>
+</head>
+<body>
+<div class="box">
+  <div class="drop" id="drop">
+    <p><b>Choose a video</b> (MP4, MOV, WebM) or an audio file</p>
+    <input type="file" id="file" accept="video/*,audio/*">
+  </div>
+  <video id="vid" controls hidden playsinline></video>
+  <p class="info" id="meta"></p>
+  <div class="opts">
+    <label>Quality <select id="br"><option value="96">96 kbps (smallest)</option><option value="128" selected>128 kbps (good)</option><option value="192">192 kbps (high)</option><option value="256">256 kbps</option><option value="320">320 kbps (best)</option></select></label>
+    <label>Channels <select id="ch"><option value="2">Stereo</option><option value="1">Mono (half the size)</option></select></label>
+    <label>Start (seconds) <input type="number" id="from" min="0" value="0" step="0.1"></label>
+    <label>End (seconds) <input type="number" id="to" min="0" step="0.1" placeholder="end"></label>
+  </div>
+  <button class="pri" id="go">🎵 Make MP3</button>
+  <div class="prog" id="prog"><i id="bar"></i></div>
+  <p class="info" id="status"></p>
+  <audio id="aud" controls hidden></audio>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const TT = s => (window.T ? T(s) : s);
+let file = null;
+const fmt = s => { s = Math.max(0, s); const m = Math.floor(s / 60), r = Math.round(s % 60); return m + ":" + String(r).padStart(2, "0"); };
+function pick(f){
+  if(!f) return; file = f;
+  const v = $("vid"); v.hidden = !f.type.startsWith("video/"); v.src = URL.createObjectURL(f);
+  v.onloadedmetadata = () => { $("meta").textContent = f.name + " · " + fmt(v.duration) + " · " + (f.size / 1048576).toFixed(1) + " MB"; $("to").placeholder = v.duration.toFixed(1); };
+  $("meta").textContent = f.name + " · " + (f.size / 1048576).toFixed(1) + " MB";
+  $("aud").hidden = true; $("status").textContent = "";
+}
+$("file").onchange = e => pick(e.target.files[0]);
+const d = $("drop");
+d.ondragover = e => { e.preventDefault(); d.classList.add("over"); };
+d.ondragleave = () => d.classList.remove("over");
+d.ondrop = e => { e.preventDefault(); d.classList.remove("over"); pick(e.dataTransfer.files[0]); };
+const tick = () => new Promise(r => setTimeout(r, 0));
+$("go").onclick = async () => {
+  if(!file) return alert(TT("Choose a video first."));
+  if(file.size > 700 * 1048576 && !confirm(TT("This file is very large and may be slow on a phone. Continue?"))) return;
+  const btn = $("go"); btn.disabled = true; $("prog").style.display = "block"; $("bar").style.width = "0";
+  $("status").textContent = TT("Reading the sound…");
+  try{
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const buf = await ctx.decodeAudioData(await file.arrayBuffer());
+    ctx.close && ctx.close();
+    const rate = buf.sampleRate, chans = Math.min(+$("ch").value, buf.numberOfChannels) === 2 ? 2 : 1;
+    const a = Math.max(0, Math.floor((+$("from").value || 0) * rate));
+    const endS = +$("to").value || buf.duration, b = Math.min(buf.length, Math.floor(endS * rate));
+    if(b <= a) throw new Error("range");
+    const L = buf.getChannelData(0).subarray(a, b), R = buf.numberOfChannels > 1 ? buf.getChannelData(1).subarray(a, b) : L;
+    const toI16 = (f32, mix) => { const o = new Int16Array(f32.length); for(let i = 0; i < f32.length; i++){ let s = mix ? (f32[i] + mix[i]) / 2 : f32[i]; s = s < -1 ? -1 : s > 1 ? 1 : s; o[i] = s < 0 ? s * 0x8000 : s * 0x7fff; } return o; };
+    const l16 = chans === 2 ? toI16(L) : toI16(L, buf.numberOfChannels > 1 ? R : null), r16 = chans === 2 ? toI16(R) : null;
+    const mp3 = new lamejs.Mp3Encoder(chans, rate, +$("br").value), parts = [], step = 1152 * 40;
+    $("status").textContent = TT("Making the MP3…");
+    for(let i = 0; i < l16.length; i += step){
+      const chunk = chans === 2 ? mp3.encodeBuffer(l16.subarray(i, i + step), r16.subarray(i, i + step)) : mp3.encodeBuffer(l16.subarray(i, i + step));
+      if(chunk.length) parts.push(new Uint8Array(chunk));
+      $("bar").style.width = Math.round(i / l16.length * 100) + "%";
+      if((i / step) % 8 === 0) await tick();
+    }
+    const end = mp3.flush(); if(end.length) parts.push(new Uint8Array(end));
+    const blob = new Blob(parts, {type: "audio/mpeg"});
+    $("bar").style.width = "100%";
+    $("status").textContent = "✅ " + fmt((b - a) / rate) + " · " + (blob.size / 1048576).toFixed(2) + " MB";
+    $("aud").src = URL.createObjectURL(blob); $("aud").hidden = false;
+    DPLResult.file(blob, file.name.replace(/\.[^.]+$/, "") + ".mp3");
+  }catch(e){
+    console.error(e);
+    $("status").textContent = "❌ " + (e.message === "range" ? TT("The end time must be after the start time.") : TT("This file's sound could not be read. Try an MP4 or another file."));
+  }
+  btn.disabled = false; setTimeout(() => $("prog").style.display = "none", 800);
+};
+</script>
+<section class="box seo guide" data-notr>
+  <h2>About Video to MP3</h2>
+  <p>Keep the audio of a lecture, a waz, a song you recorded or a voice message from a video, without the large video file. The video is read on your own device, its sound is decoded and then saved as an MP3 that plays everywhere. You can cut it to just the part you need by typing a start and end time.</p>
+  <h2>How to convert</h2>
+  <ol><li>Choose a video or audio file.</li><li>Pick the quality: 128 kbps is good for speech and most music; 192 or 320 for the best sound.</li><li>Optionally type a start and end time in seconds.</li><li>Tap <b>Make MP3</b>, listen to it, and save it.</li></ol>
+  <h2>Tips</h2>
+  <p>Mono halves the file size and is ideal for speech. Very long or very large videos need a lot of memory, so on a phone try clips under an hour. If a file's sound can't be read, it may use an unusual format; MP4 from phones and WhatsApp works best. Only convert recordings you own or have permission to use.</p>
+  <h2>Frequently asked questions</h2>
+  <details><summary>Is the video uploaded?</summary><p>No, the conversion happens in your browser.</p></details><details><summary>Which formats work?</summary><p>MP4, MOV and WebM from phones and cameras, and most audio files such as M4A, WAV and OGG.</p></details><details><summary>Can I cut a part of the audio?</summary><p>Yes, enter the start and end time in seconds.</p></details>
+  <p class="links">Related tools: <a href="compress-video">Compress video</a> <a href="zip-files">ZIP files</a> <a href="image-tools#compress">Compress image</a></p>
+</section>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is the video uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No, the conversion happens in your browser."}}, {"@type": "Question", "name": "Which formats work?", "acceptedAnswer": {"@type": "Answer", "text": "MP4, MOV and WebM from phones and cameras, and most audio files such as M4A, WAV and OGG."}}, {"@type": "Question", "name": "Can I cut a part of the audio?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, enter the start and end time in seconds."}}]}</script>
+<script src="nav.js"></script>
+<script src="install.js"></script>
+</body>
+</html>

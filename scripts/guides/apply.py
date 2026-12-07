@@ -8,9 +8,10 @@ from g3 import G as C
 from g4 import G as D
 from g5 import G as E
 from g6 import G as F
+from g7 import G as H
 
 SITE = sys.argv[1]
-G = {**A, **B, **C, **D, **E, **F}
+G = {**A, **B, **C, **D, **E, **F, **H}
 BASE = "https://dailypdflife.com/"
 
 def strip(s):
