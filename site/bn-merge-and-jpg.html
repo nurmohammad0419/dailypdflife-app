@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+
+<html lang="bn">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="manifest.webmanifest" rel="manifest"/>
+<meta content="#ffffff" name="theme-color"/>
+<link href="apple-touch-icon.png" rel="apple-touch-icon"/>
+<meta content="yes" name="apple-mobile-web-app-capable"/>
+<meta content="yes" name="mobile-web-app-capable"/>
+<meta content="DailyPdfLife" name="apple-mobile-web-app-title"/>
+<meta content="default" name="apple-mobile-web-app-status-bar-style"/>
+<link href="favicon.svg" rel="icon" type="image/svg+xml"/>
+<title>PDF জোড়া লাগান — ফ্রি অনলাইন, বাংলায় | DailyPdfLife</title>
+<meta content="কয়েকটা PDF জুড়ে একটা ফাইল বানান। একদম ফ্রি, সাইন-আপ লাগে না, ফাইল আপলোড হয় না।" name="description"/>
+<link href="https://dailypdflife.com/bn-merge-and-jpg" rel="canonical"/>
+<meta content="PDF জোড়া লাগান — ফ্রি অনলাইন, বাংলায় | DailyPdfLife" property="og:title"/>
+<meta content="কয়েকটা PDF জুড়ে একটা ফাইল বানান। একদম ফ্রি, সাইন-আপ লাগে না, ফাইল আপলোড হয় না।" property="og:description"/>
+<meta content="https://dailypdflife.com/bn-merge-and-jpg" property="og:url"/>
+<meta content="https://dailypdflife.com/banner.png" property="og:image"/>
+<script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+<style>
+  body{font-family:Arial,sans-serif;background:#f4f6fb;margin:0;padding:30px;text-align:center}
+  .box{background:#fff;max-width:700px;margin:0 auto 30px;padding:30px;border-radius:12px;box-shadow:0 2px 10px #0002}
+  h1{margin-top:0}
+  .merge h1{color:#e5322d} .img h1{color:#2e9d4a}
+  input{margin:15px 0}
+  button{color:#fff;border:none;padding:12px 30px;font-size:16px;border-radius:8px;cursor:pointer}
+  .merge button{background:#e5322d} .img button{background:#2e9d4a}
+  ul{text-align:left;max-width:450px;margin:auto}
+</style>
+<link href="app.css" rel="stylesheet"/>
+<script>window.DPL_FORCE_LANG="bn"</script>
+<script src="lang.js"></script>
+<script src="result.js"></script>
+<script async="" crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3528972294042151"></script>
+<link href="https://dailypdflife.com/merge-and-jpg" hreflang="en" rel="alternate"/>
+<link href="https://dailypdflife.com/bn-merge-and-jpg" hreflang="bn" rel="alternate"/>
+<link href="https://dailypdflife.com/merge-and-jpg" hreflang="x-default" rel="alternate"/>
+<script data-dpl="seo" type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "PDF জোড়া লাগান", "url": "https://dailypdflife.com/bn-merge-and-jpg", "description": "কয়েকটা PDF জুড়ে একটা ফাইল বানান।", "applicationCategory": "BusinessApplication", "operatingSystem": "Any (web browser), Android", "browserRequirements": "Requires JavaScript", "inLanguage": ["en", "bn"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "DailyPdfLife", "url": "https://dailypdflife.com/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "DailyPdfLife", "item": "https://dailypdflife.com/bn"}, {"@type": "ListItem", "position": 2, "name": "PDF টুল", "item": "https://dailypdflife.com/bn"}, {"@type": "ListItem", "position": 3, "name": "PDF জোড়া লাগান", "item": "https://dailypdflife.com/bn-merge-and-jpg"}]}]</script>
+</head>
+<body>
+<div class="box merge" id="merge">
+<h1>PDF জোড়া লাগান</h1>
+<p>একাধিক PDF বেছে নিন (Ctrl চেপে ধরে), যে ক্রমে বেছে নেবেন সেই ক্রমে জোড়া লাগবে।</p>
+<input accept="application/pdf" id="pdfs" multiple="" onchange="showFiles('pdfs','pdfList')" type="file"/><br/>
+<ul id="pdfList"></ul>
+<button onclick="mergePdfs()">PDF জোড়া লাগান</button>
+<p id="s1"></p>
+</div>
+<div class="box img" id="jpg">
+<h1>JPG থেকে PDF</h1>
+<p>এক বা একাধিক ছবি (JPG বা PNG) বেছে নিন, প্রতিটা ছবি একটা করে পেজ হবে।</p>
+<input accept="image/jpeg,image/png" id="imgs" multiple="" onchange="showFiles('imgs','imgList')" type="file"/><br/>
+<ul id="imgList"></ul>
+<button onclick="imagesToPdf()">কনভার্ট করুন PDF</button>
+<p id="s2"></p>
+</div>
+<script>
+const { PDFDocument } = PDFLib;
+function showFiles(inputId, listId){
+  const ul = document.getElementById(listId);
+  ul.innerHTML = "";
+  [...document.getElementById(inputId).files].forEach(f => {
+    const li = document.createElement("li"); li.textContent = f.name; ul.appendChild(li);
+  });
+}
+function download(bytes, name){
+  DPLResult.file(new Blob([bytes], {type: "application/pdf"}), name);
+}
+async function mergePdfs(){
+  const files = [...document.getElementById("pdfs").files];
+  const s = document.getElementById("s1");
+  if(files.length < 2){ alert(T("Pick at least two PDFs")); return; }
+  s.textContent = "Working...";
+  try{
+    const merged = await PDFDocument.create();
+    for(const f of files){
+      const src = await PDFDocument.load(await f.arrayBuffer(), {ignoreEncryption: true});
+      const pages = await merged.copyPages(src, src.getPageIndices());
+      pages.forEach(p => merged.addPage(p));
+    }
+    download(await merged.save(), "merged.pdf");
+    s.textContent = "Done! " + files.length + " PDFs joined.";
+  }catch(e){
+    s.textContent = "Something went wrong: one of the PDFs may be password-protected or damaged.";
+  }
+}
+async function imagesToPdf(){
+  const files = [...document.getElementById("imgs").files];
+  const s = document.getElementById("s2");
+  if(!files.length){ alert(T("Choose an image first")); return; }
+  s.textContent = "Working...";
+  const pdf = await PDFDocument.create();
+  const A4 = [595.28, 841.89], margin = 20;
+  for(const f of files){
+    const bytes = await f.arrayBuffer();
+    const img = f.type === "image/png" ? await pdf.embedPng(bytes) : await pdf.embedJpg(bytes);
+    const [pw, ph] = img.width > img.height ? [A4[1], A4[0]] : A4;
+    const scale = Math.min((pw - 2*margin) / img.width, (ph - 2*margin) / img.height);
+    const w = img.width * scale, h = img.height * scale;
+    const page = pdf.addPage([pw, ph]);
+    page.drawImage(img, {x: (pw - w)/2, y: (ph - h)/2, width: w, height: h});
+  }
+  download(await pdf.save(), "images.pdf");
+  s.textContent = "Done! " + files.length + " images turned into a PDF.";
+}
+</script>
+<section class="box seo guide" lang="en">
+<h2>PDF জোড়া লাগান, ছবি থেকে PDF বানান</h2>
+<p>কয়েকটা PDF এক ফাইলে জোড়া লাগাতে, বা মোবাইলের ছবি থেকে একটা PDF বানাতে এই টুল। সার্টিফিকেট, ব্যাংক স্টেটমেন্ট বা আবেদনের কাগজ এক ফাইলে জমা দিতে কাজে লাগে।</p>
+<h2>কীভাবে করবেন</h2>
+<ol><li>PDF বা ছবিগুলো বাছুন।</li><li>টেনে ক্রম ঠিক করুন।</li><li>জোড়া লাগান চাপুন, তারপর ডাউনলোড করুন।</li></ol>
+<h2>সাধারণ প্রশ্ন</h2>
+<details><summary>কতগুলো ফাইল জোড়া লাগানো যায়?</summary><p>যতগুলো দরকার; শুধু ফোনের মেমরির উপর নির্ভর করে।</p></details><details><summary>ফাইল কি আপলোড হয়?</summary><p>না।</p></details>
+</section>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "bn", "mainEntity": [{"@type": "Question", "name": "কতগুলো ফাইল জোড়া লাগানো যায়?", "acceptedAnswer": {"@type": "Answer", "text": "যতগুলো দরকার; শুধু ফোনের মেমরির উপর নির্ভর করে।"}}, {"@type": "Question", "name": "ফাইল কি আপলোড হয়?", "acceptedAnswer": {"@type": "Answer", "text": "না।"}}]}</script>
+<script src="nav.js"></script>
+<script src="install.js"></script>
+</body>
+</html>

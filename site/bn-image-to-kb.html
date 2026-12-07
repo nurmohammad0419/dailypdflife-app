@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+
+<html lang="bn">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="manifest.webmanifest" rel="manifest"/>
+<meta content="#ffffff" name="theme-color"/>
+<link href="apple-touch-icon.png" rel="apple-touch-icon"/>
+<meta content="yes" name="apple-mobile-web-app-capable"/>
+<meta content="yes" name="mobile-web-app-capable"/>
+<meta content="DailyPdfLife" name="apple-mobile-web-app-title"/>
+<meta content="default" name="apple-mobile-web-app-status-bar-style"/>
+<link href="favicon.svg" rel="icon" type="image/svg+xml"/>
+<title>ছবি KB-তে ছোট করুন — ফ্রি অনলাইন, বাংলায় | DailyPdfLife</title>
+<meta content="ছবিকে ঠিক ২০, ৫০, ১০০ KB বা যেকোনো সাইজে আনুন। একদম ফ্রি, সাইন-আপ লাগে না, ফাইল আপলোড হয় না।" name="description"/>
+<link href="https://dailypdflife.com/bn-image-to-kb" rel="canonical"/>
+<meta content="ছবি KB-তে ছোট করুন — ফ্রি অনলাইন, বাংলায় | DailyPdfLife" property="og:title"/>
+<meta content="ছবিকে ঠিক ২০, ৫০, ১০০ KB বা যেকোনো সাইজে আনুন। একদম ফ্রি, সাইন-আপ লাগে না, ফাইল আপলোড হয় না।" property="og:description"/>
+<meta content="https://dailypdflife.com/bn-image-to-kb" property="og:url"/>
+<meta content="https://dailypdflife.com/banner.png" property="og:image"/>
+<link href="app.css" rel="stylesheet"/>
+<script>window.DPL_FORCE_LANG="bn"</script>
+<script src="lang.js"></script>
+<script src="result.js"></script>
+<script async="" crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3528972294042151"></script>
+<style>
+  .presets{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+  .presets button{padding:8px 14px !important;border-radius:999px !important;font-size:13.5px}
+  .presets button.on{background:#111827;color:#fff;border-color:#111827}
+  .opts{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end;margin-top:12px}
+  .opts label{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:650;color:var(--ink)}
+  .opts input{width:120px}
+  .pri{background:#1c7ed6;color:#fff;border:0;padding:13px 26px !important;font-size:15px;margin-top:16px}
+  .cmp{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+  .cmp figure{margin:0;background:#f7f8fa;border-radius:14px;padding:10px;text-align:center}
+  .cmp img{max-width:100%;max-height:260px;border-radius:8px}
+  .cmp figcaption{font-size:13.5px;color:var(--ink-2);margin-top:6px}
+  .cmp b{color:var(--ink)}
+  .ok{color:#1f7a3a !important}
+  @media(max-width:700px){.cmp{grid-template-columns:1fr}}
+</style>
+<link href="https://dailypdflife.com/image-to-kb" hreflang="en" rel="alternate"/>
+<link href="https://dailypdflife.com/bn-image-to-kb" hreflang="bn" rel="alternate"/>
+<link href="https://dailypdflife.com/image-to-kb" hreflang="x-default" rel="alternate"/>
+<script data-dpl="seo" type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "ছবি KB-তে ছোট করুন", "url": "https://dailypdflife.com/bn-image-to-kb", "description": "ছবিকে ঠিক ২০, ৫০, ১০০ KB বা যেকোনো সাইজে আনুন।", "applicationCategory": "MultimediaApplication", "operatingSystem": "Any (web browser), Android", "browserRequirements": "Requires JavaScript", "inLanguage": ["en", "bn"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "DailyPdfLife", "url": "https://dailypdflife.com/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "DailyPdfLife", "item": "https://dailypdflife.com/bn"}, {"@type": "ListItem", "position": 2, "name": "ফটো টুল", "item": "https://dailypdflife.com/bn"}, {"@type": "ListItem", "position": 3, "name": "ছবি KB-তে ছোট করুন", "item": "https://dailypdflife.com/bn-image-to-kb"}]}]</script>
+</head>
+<body>
+<div class="box">
+<h3>১. ছবি বেছে নিন</h3>
+<input accept="image/*" id="file" type="file"/>
+<h3>২. কাঙ্ক্ষিত সাইজ</h3>
+<div class="presets" id="presets">
+<button data-kb="20">20 KB</button><button data-kb="50">50 KB</button><button class="on" data-kb="100">100 KB</button>
+<button data-kb="200">200 KB</button><button data-kb="300">300 KB</button><button data-kb="500">500 KB</button><button data-kb="1024">1 MB</button>
+</div>
+<div class="opts">
+<label>অথবা লিখুন (KB) <input id="kb" min="5" type="number" value="100"/></label>
+<label>প্রস্থ (px, ঐচ্ছিক) <input id="w" min="10" placeholder="auto" type="number"/></label>
+<label>উচ্চতা (px, ঐচ্ছিক) <input id="h" min="10" placeholder="auto" type="number"/></label>
+<label>ফরম্যাট <select id="fmt"><option value="image/jpeg">JPG</option><option value="image/webp">WEBP</option></select></label>
+</div>
+<p class="note">অনেক ফর্মে নির্দিষ্ট সাইজের ছবি চায়, যেমন ৫০ KB-এর কম বা ঠিক ৩০০ × ৩০০ পিক্সেল। ফর্মে নির্দিষ্ট পিক্সেল চাইলে তবেই প্রস্থ-উচ্চতা দিন।</p>
+<button class="pri" id="go">⇲ এই সাইজ করুন</button>
+<p class="note" id="status"></p>
+<div class="cmp" hidden="" id="cmp">
+<figure><img id="a"/><figcaption id="ca"></figcaption></figure>
+<figure><img id="b"/><figcaption id="cb"></figcaption></figure>
+</div>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const TT = s => (window.T ? T(s) : s);
+const kb = n => n >= 1048576 ? (n / 1048576).toFixed(2) + " MB" : (n / 1024).toFixed(1) + " KB";
+$("presets").querySelectorAll("button").forEach(b => b.onclick = () => { $("kb").value = b.dataset.kb; $("presets").querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); });
+$("kb").oninput = () => $("presets").querySelectorAll("button").forEach(x => x.classList.toggle("on", x.dataset.kb === $("kb").value));
+function load(f){ return new Promise((ok, bad) => { const im = new Image(); im.onload = () => ok(im); im.onerror = bad; im.src = URL.createObjectURL(f); }); }
+function draw(im, w, h){ const c = document.createElement("canvas"); c.width = w; c.height = h; const g = c.getContext("2d");
+  g.fillStyle = "#fff"; g.fillRect(0, 0, w, h); g.imageSmoothingQuality = "high";
+  /* fill the exact box like a passport photo: crop the centre instead of stretching */
+  const s = Math.max(w / im.naturalWidth, h / im.naturalHeight), dw = im.naturalWidth * s, dh = im.naturalHeight * s;
+  g.drawImage(im, (w - dw) / 2, (h - dh) / 2, dw, dh); return c; }
+const blobOf = (c, type, q) => new Promise(r => c.toBlob(r, type, q));
+$("go").onclick = async () => {
+  const f = $("file").files[0]; if(!f) return alert(TT("Choose a photo first"));
+  const target = Math.max(5, Number($("kb").value) || 100) * 1024, type = $("fmt").value;
+  let im; try{ im = await load(f); }catch(e){ return alert(TT("This image could not be opened. For iPhone HEIC photos, use HEIC to JPG first.")); }
+  $("status").textContent = TT("Working…");
+  const fw = Number($("w").value), fh = Number($("h").value), r = im.naturalHeight / im.naturalWidth;
+  let w = fw || (fh ? Math.round(fh / r) : im.naturalWidth), h = fh || (fw ? Math.round(fw * r) : im.naturalHeight);
+  const fixed = !!(fw || fh);
+  let best = null;
+  for(let round = 0; round < 12; round++){
+    const c = draw(im, w, h); let lo = 0.05, hi = 0.95, found = null;
+    for(let i = 0; i < 9; i++){ const q = (lo + hi) / 2, b = await blobOf(c, type, q); if(b.size <= target){ found = b; lo = q; } else hi = q; }
+    if(!found){ const b = await blobOf(c, type, 0.05); if(b.size <= target) found = b; }
+    if(found){ best = {blob: found, w, h}; break; }
+    if(fixed){ best = {blob: await blobOf(c, type, 0.05), w, h, over: true}; break; }
+    const small = await blobOf(c, type, 0.6), k = Math.max(0.5, Math.min(0.9, Math.sqrt(target / small.size)));
+    w = Math.max(16, Math.round(w * k)); h = Math.max(16, Math.round(h * k));
+  }
+  $("status").textContent = "";
+  if(!best) return alert(TT("Could not reach that size. Try a larger target."));
+  $("a").src = URL.createObjectURL(f); $("ca").innerHTML = "<b>" + TT("Before") + "</b> · " + kb(f.size) + " · " + im.naturalWidth + "×" + im.naturalHeight;
+  $("b").src = URL.createObjectURL(best.blob);
+  $("cb").innerHTML = "<b class='" + (best.over ? "" : "ok") + "'>" + TT("After") + "</b> · " + kb(best.blob.size) + " · " + best.w + "×" + best.h + (best.over ? " · " + TT("smallest possible at this pixel size") : "");
+  $("cmp").hidden = false;
+  const ext = type === "image/webp" ? "webp" : "jpg";
+  DPLResult.file(best.blob, f.name.replace(/\.[^.]+$/, "") + "-" + Math.round(best.blob.size / 1024) + "kb." + ext);
+};
+</script>
+<section class="box seo guide" lang="en">
+<h2>ছবি KB-তে ছোট করা কেন দরকার</h2>
+<p>সরকারি চাকরির আবেদন, পাসপোর্ট, ভিসা, ভর্তি পরীক্ষা বা ব্যাংকের ফর্মে প্রায়ই বলে দেওয়া থাকে ছবি ২০ KB, ৫০ KB বা ১০০ KB-এর বেশি হতে পারবে না। ফোনের ছবি সাধারণত ২–৫ MB হয়, তাই আপলোড হয় না। এই টুলে আপনি যত KB চান লিখে দিলেই ছবিটা ঠিক ততটুকুর মধ্যে চলে আসবে, আর যতটা সম্ভব স্পষ্ট থাকবে।</p>
+<h2>কীভাবে করবেন</h2>
+<ol><li>ছবিটা বাছুন বা ক্যামেরা দিয়ে তুলুন।</li><li>কত KB চান লিখুন, যেমন ৫০ বা ১০০।</li><li>দরকার হলে প্রস্থ-উচ্চতা (পিক্সেল) দিন।</li><li>ছোট করা ছবিটা দেখে ডাউনলোড করুন।</li></ol>
+<h2>কিছু পরামর্শ</h2>
+<p>খুব ছোট KB (যেমন ১০–২০ KB) চাইলে ছবির মাপও কমিয়ে দিন, তাহলে ছবি ঘোলা হবে না। টেলিটকের চাকরির ফর্মের জন্য <a href="bn-photo-signature-resizer">ছবি ও সই</a> টুলে ৩০০×৩০০ আর ৩০০×৮০ মাপ আগে থেকেই বসানো আছে।</p>
+<h2>সাধারণ প্রশ্ন</h2>
+<details><summary>ছবি ১০০ KB-এর নিচে কীভাবে করব?</summary><p>সীমা ১০০ লিখে ছবি দিন, টুল নিজেই মান ঠিক করে ১০০ KB-এর নিচে নিয়ে আসবে।</p></details><details><summary>ছবি কি আপলোড হয়?</summary><p>না, সব কাজ আপনার ফোনেই হয়।</p></details><details><summary>JPG ছাড়া অন্য ফরম্যাট চলে?</summary><p>PNG, WEBP, HEIC সহ বেশিরভাগ ছবি দেওয়া যায়; ফলাফল JPG হয়।</p></details>
+</section>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "bn", "mainEntity": [{"@type": "Question", "name": "ছবি ১০০ KB-এর নিচে কীভাবে করব?", "acceptedAnswer": {"@type": "Answer", "text": "সীমা ১০০ লিখে ছবি দিন, টুল নিজেই মান ঠিক করে ১০০ KB-এর নিচে নিয়ে আসবে।"}}, {"@type": "Question", "name": "ছবি কি আপলোড হয়?", "acceptedAnswer": {"@type": "Answer", "text": "না, সব কাজ আপনার ফোনেই হয়।"}}, {"@type": "Question", "name": "JPG ছাড়া অন্য ফরম্যাট চলে?", "acceptedAnswer": {"@type": "Answer", "text": "PNG, WEBP, HEIC সহ বেশিরভাগ ছবি দেওয়া যায়; ফলাফল JPG হয়।"}}]}</script>
+<script src="nav.js"></script>
+<script src="install.js"></script>
+</body>
+</html>

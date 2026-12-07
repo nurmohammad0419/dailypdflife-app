@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+
+<html lang="bn">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="manifest.webmanifest" rel="manifest"/>
+<meta content="#ffffff" name="theme-color"/>
+<link href="apple-touch-icon.png" rel="apple-touch-icon"/>
+<meta content="yes" name="apple-mobile-web-app-capable"/>
+<meta content="yes" name="mobile-web-app-capable"/>
+<meta content="DailyPdfLife" name="apple-mobile-web-app-title"/>
+<meta content="default" name="apple-mobile-web-app-status-bar-style"/>
+<link href="favicon.svg" rel="icon" type="image/svg+xml"/>
+<title>বয়স ক্যালকুলেটর — ফ্রি অনলাইন, বাংলায় | DailyPdfLife</title>
+<meta content="বছর, মাস ও দিনে সঠিক বয়স, হিজরিতেও। একদম ফ্রি, সাইন-আপ লাগে না, ফাইল আপলোড হয় না।" name="description"/>
+<link href="https://dailypdflife.com/bn-age-calculator" rel="canonical"/>
+<meta content="বয়স ক্যালকুলেটর — ফ্রি অনলাইন, বাংলায় | DailyPdfLife" property="og:title"/>
+<meta content="বছর, মাস ও দিনে সঠিক বয়স, হিজরিতেও। একদম ফ্রি, সাইন-আপ লাগে না, ফাইল আপলোড হয় না।" property="og:description"/>
+<meta content="https://dailypdflife.com/bn-age-calculator" property="og:url"/>
+<meta content="https://dailypdflife.com/banner.png" property="og:image"/>
+<link href="app.css" rel="stylesheet"/>
+<script>window.DPL_FORCE_LANG="bn"</script>
+<script src="lang.js"></script>
+<script src="result.js"></script>
+<script async="" crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3528972294042151"></script>
+<style>
+  .lay{display:grid;grid-template-columns:minmax(300px,400px) minmax(0,1fr);gap:18px;align-items:start}
+  .seg{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .seg button{border:0 !important;border-radius:0 !important;padding:10px !important;background:#fff}
+  .seg button.on{background:#1b2030;color:#fff}
+  .inrow{display:flex;gap:8px}
+  .inrow select,.inrow input{flex:1;min-width:0}
+  input[type=date]{width:100%}
+  .big{border-radius:16px;padding:22px;background:linear-gradient(135deg,#7048e8,#5f3dc4);color:#fff}
+  .big small{display:block;font-size:12px;letter-spacing:.8px;text-transform:uppercase;opacity:.85;font-weight:700}
+  .big .n{display:flex;gap:18px;flex-wrap:wrap;margin-top:8px}
+  .big .n div{font-size:15px;opacity:.95}
+  .big .n b{display:block;font-size:40px;line-height:1.05;letter-spacing:-1px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin-top:12px}
+  .card{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff}
+  .card small{display:block;font-size:11.5px;letter-spacing:.6px;text-transform:uppercase;color:var(--ink-3);font-weight:700}
+  .card b{display:block;font-size:19px;margin-top:3px;color:var(--ink)}
+  .card span{display:block;font-size:13px;color:var(--ink-2);margin-top:2px}
+  .bad{color:#c92a2a;font-weight:650}
+  @media(max-width:900px){.lay{grid-template-columns:1fr}}
+</style>
+<link href="https://dailypdflife.com/age-calculator" hreflang="en" rel="alternate"/>
+<link href="https://dailypdflife.com/bn-age-calculator" hreflang="bn" rel="alternate"/>
+<link href="https://dailypdflife.com/age-calculator" hreflang="x-default" rel="alternate"/>
+<script data-dpl="seo" type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "বয়স ক্যালকুলেটর", "url": "https://dailypdflife.com/bn-age-calculator", "description": "বছর, মাস ও দিনে সঠিক বয়স, হিজরিতেও।", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (web browser), Android", "browserRequirements": "Requires JavaScript", "inLanguage": ["en", "bn"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "DailyPdfLife", "url": "https://dailypdflife.com/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "DailyPdfLife", "item": "https://dailypdflife.com/bn"}, {"@type": "ListItem", "position": 2, "name": "ক্যালকুলেটর", "item": "https://dailypdflife.com/bn"}, {"@type": "ListItem", "position": 3, "name": "বয়স ক্যালকুলেটর", "item": "https://dailypdflife.com/bn-age-calculator"}]}]</script>
+</head>
+<body>
+<div class="lay">
+<div class="box">
+<h3>জন্মতারিখ</h3>
+<div class="seg" id="cal"><button class="on" data-c="g">ইংরেজি</button><button data-c="h">হিজরি</button></div>
+<div id="gBox" style="margin-top:10px"><input id="dob" type="date"/></div>
+<div id="hBox" style="margin-top:10px;display:none">
+<div class="inrow"><select id="hD"></select><select id="hM" style="flex:2"></select><input id="hY" max="1600" min="1300" placeholder="সাল" type="number"/></div>
+</div>
+<h3>যে তারিখে বয়স জানতে চান</h3>
+<input id="on" type="date"/>
+<p class="note">আজকের তারিখ রাখুন, অথবা অন্য তারিখ বেছে নিন (যেমন ভিসা বা পরীক্ষার শেষ তারিখ)।</p>
+</div>
+<div>
+<div class="big" id="big"><small>বয়স</small><div class="n" id="ymd"></div></div>
+<div class="grid" id="more"></div>
+</div>
+</div>
+<section class="box seo guide" data-notr="" lang="en">
+<h2>About the Age calculator</h2>
+<p>The age calculator gives your exact age in years, months and days. Enter a date of birth in the Gregorian or Hijri calendar and see the age today, or on any other date you choose, which is useful when a form asks for your age on a specific deadline. It also shows totals such as weeks and days lived and the countdown to your next birthday.</p>
+<h2>How to calculate age</h2>
+<ol><li>Choose <b>Gregorian</b> or <b>Hijri</b> and enter the date of birth.</li><li>Leave <b>Age on this date</b> as today, or pick another date.</li><li>Read the exact age in years, months and days.</li></ol>
+<h2>When you need it</h2>
+<p>Visa, Iqama, school admission, job and exam applications often have age limits counted on a specific date, for example “must be under 35 on 1 January”. Insurance and retirement rules also depend on exact age. Because Hijri years are about 11 days shorter than Gregorian years, a person's Hijri age can be one year more than their Gregorian age. To convert a single date between calendars, use the <a href="bn-hijri-converter">Hijri date converter</a>.</p>
+<h2>Frequently asked questions</h2>
+<details><summary>Can I enter a Hijri date of birth?</summary><p>Yes, switch to Hijri and enter it; the Umm al-Qura calendar is used.</p></details><details><summary>Why is my Hijri age different?</summary><p>Hijri years are about 354 days long, so you have lived more Hijri years than Gregorian years.</p></details><details><summary>Can I find my age on a future date?</summary><p>Yes, change Age on this date to any date.</p></details><details><summary>Is my date of birth saved?</summary><p>No, the calculation happens in your browser.</p></details>
+<p class="links">Related tools: <a href="bn-hijri-converter">Hijri converter</a> <a href="bn-percentage-calculator">Percentage calculator</a> <a href="bn-zakat-calculator">Zakat calculator</a></p>
+</section>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I enter a Hijri date of birth?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, switch to Hijri and enter it; the Umm al-Qura calendar is used."}}, {"@type": "Question", "name": "Why is my Hijri age different?", "acceptedAnswer": {"@type": "Answer", "text": "Hijri years are about 354 days long, so you have lived more Hijri years than Gregorian years."}}, {"@type": "Question", "name": "Can I find my age on a future date?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, change Age on this date to any date."}}, {"@type": "Question", "name": "Is my date of birth saved?", "acceptedAnswer": {"@type": "Answer", "text": "No, the calculation happens in your browser."}}]}</script>
+<script src="nav.js"></script>
+<script src="install.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const TT = s => (window.T ? T(s) : s);
+/* small words translated here only, so they never change text elsewhere */
+const BNW = {"years": "বছর", "months": "মাস", "days": "দিন", "about": "প্রায়", "Today!": "আজ!"};
+const W = s => (window.DPL_LANG === "bn" && BNW[s] != null) ? BNW[s] : s;
+const DAY = 86400000;
+const MONTHS = ["Muharram", "Safar", "Rabi al-Awwal", "Rabi al-Thani", "Jumada al-Ula", "Jumada al-Akhirah",
+                "Rajab", "Sha'ban", "Ramadan", "Shawwal", "Dhu al-Qadah", "Dhu al-Hijjah"];
+let CAL = "islamic-umalqura";
+try{ if(new Intl.DateTimeFormat("en-u-ca-islamic-umalqura", {timeZone: "UTC"}).resolvedOptions().calendar !== "islamic-umalqura") CAL = "islamic-civil"; }catch(e){ CAL = "islamic-civil"; }
+const fParts = new Intl.DateTimeFormat("en-u-ca-" + CAL + "-nu-latn", {day: "numeric", month: "numeric", year: "numeric", timeZone: "UTC"});
+const fG = new Intl.DateTimeFormat("en-GB", {day: "numeric", month: "long", year: "numeric", timeZone: "UTC"});
+const fW = new Intl.DateTimeFormat("en-GB", {weekday: "long", timeZone: "UTC"});
+function hij(d){ const p = {}; fParts.formatToParts(d).forEach(x => { if(x.type !== "literal") p[x.type] = parseInt(x.value, 10); }); return {y: p.year, m: p.month, d: p.day}; }
+const key = h => (h.y * 12 + (h.m - 1)) * 31 + h.d;
+function toGreg(y, m, d){
+  let t = Date.UTC(622, 6, 19) + Math.round((y - 1) * 354.36707 + (m - 1) * 29.530589 + (d - 1)) * DAY;
+  const want = key({y: y, m: m, d: d});
+  for(let i = 0; i < 80; i++){ const k = key(hij(new Date(t))); if(k === want) return new Date(t); t += (k < want ? 1 : -1) * DAY; }
+  return null;
+}
+const hDays = (y, m) => toGreg(y, m, 30) ? 30 : 29;
+const utc = s => { const [y, m, d] = s.split("-").map(Number); return new Date(Date.UTC(y, m - 1, d)); };
+const iso = d => d.toISOString().slice(0, 10);
+const nf = n => n.toLocaleString("en-US");
+let cal = "g";
+
+/* exact years, months and days between two dates */
+function diff(a, b){
+  let y = b.getUTCFullYear() - a.getUTCFullYear(), m = b.getUTCMonth() - a.getUTCMonth(), d = b.getUTCDate() - a.getUTCDate();
+  if(d < 0){ m--; d += new Date(Date.UTC(b.getUTCFullYear(), b.getUTCMonth(), 0)).getUTCDate(); }
+  if(m < 0){ y--; m += 12; }
+  return {y, m, d};
+}
+function hdiff(a, b){
+  const A = hij(a), B = hij(b);
+  let y = B.y - A.y, m = B.m - A.m, d = B.d - A.d;
+  if(d < 0){ m--; const pm = B.m === 1 ? 12 : B.m - 1, py = B.m === 1 ? B.y - 1 : B.y; d += hDays(py, pm); }
+  if(m < 0){ y--; m += 12; }
+  return {y, m, d};
+}
+function birth(){
+  if(cal === "g") return $("dob").value ? utc($("dob").value) : null;
+  const y = Number($("hY").value), m = Number($("hM").value), d = Number($("hD").value);
+  if(!y || y < 1300 || y > 1600) return null;
+  return toGreg(y, m, d) || "bad";
+}
+function card(label, value, sub){
+  return '<div class="card"><small>' + TT(label) + "</small><b>" + value + "</b>" + (sub ? "<span>" + sub + "</span>" : "") + "</div>";
+}
+function calc(){
+  const b = birth(), on = $("on").value ? utc($("on").value) : null;
+  if(b === "bad"){ $("ymd").innerHTML = '<div class="bad" style="color:#fff">' + MONTHS[$("hM").value - 1] + " " + $("hY").value + " " + TT("has only 29 days.") + "</div>"; $("more").innerHTML = ""; return; }
+  if(!b || !on){ $("ymd").innerHTML = "<div>" + TT("Enter your date of birth.") + "</div>"; $("more").innerHTML = ""; return; }
+  if(b > on){ $("ymd").innerHTML = "<div>" + TT("The date of birth is after the chosen date.") + "</div>"; $("more").innerHTML = ""; return; }
+  const a = diff(b, on);
+  $("ymd").innerHTML = "<div><b>" + a.y + "</b>" + W("years") + "</div><div><b>" + a.m + "</b>" + W("months") + "</div><div><b>" + a.d + "</b>" + W("days") + "</div>";
+  const days = Math.round((on - b) / DAY), h = hdiff(b, on), hb = hij(b);
+  /* next birthday (29 Feb falls on 1 Mar in other years) */
+  let nb = new Date(Date.UTC(on.getUTCFullYear(), b.getUTCMonth(), b.getUTCDate()));
+  if(nb < on) nb = new Date(Date.UTC(on.getUTCFullYear() + 1, b.getUTCMonth(), b.getUTCDate()));
+  const toNext = Math.round((nb - on) / DAY);
+  let html = "";
+  html += card("Next birthday", toNext === 0 ? "🎉 " + W("Today!") : nf(toNext) + " " + W("days"), TT(fW.format(nb)) + ", " + fG.format(nb));
+  html += card("Age in Hijri years", h.y + " " + W("years") + " " + h.m + " " + W("months"), h.d + " " + W("days"));
+  html += card("Born on", TT(fW.format(b)), fG.format(b));
+  html += card("Hijri birth date", hb.d + " " + MONTHS[hb.m - 1] + " " + hb.y, "AH");
+  html += card("Total months", nf(a.y * 12 + a.m), "+ " + a.d + " " + W("days"));
+  html += card("Total weeks", nf(Math.floor(days / 7)), "+ " + days % 7 + " " + W("days"));
+  html += card("Total days", nf(days), "");
+  html += card("Total hours", "≈ " + nf(days * 24), "");
+  $("more").innerHTML = html;
+}
+for(let i = 1; i <= 30; i++){ const o = document.createElement("option"); o.value = i; o.textContent = i; $("hD").appendChild(o); }
+MONTHS.forEach((n, i) => { const o = document.createElement("option"); o.value = i + 1; o.textContent = (i + 1) + ". " + n; $("hM").appendChild(o); });
+const today = new Date(), t0 = new Date(Date.UTC(today.getFullYear(), today.getMonth(), today.getDate()));
+$("on").value = iso(t0); $("dob").max = iso(t0);
+document.querySelectorAll("#cal button").forEach(b => b.onclick = () => {
+  /* carry the date over when switching calendars */
+  const cur = birth();
+  cal = b.dataset.c; document.querySelectorAll("#cal button").forEach(x => x.classList.toggle("on", x === b));
+  $("gBox").style.display = cal === "g" ? "" : "none"; $("hBox").style.display = cal === "h" ? "" : "none";
+  if(cur && cur !== "bad"){ if(cal === "g") $("dob").value = iso(cur); else { const h = hij(cur); $("hD").value = h.d; $("hM").value = h.m; $("hY").value = h.y; } }
+  calc();
+});
+["dob", "on", "hD", "hM", "hY"].forEach(id => $(id).addEventListener("input", calc));
+calc();
+</script>
+</body>
+</html>

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+
+<html lang="bn">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="manifest.webmanifest" rel="manifest"/>
+<meta content="#ffffff" name="theme-color"/>
+<link href="apple-touch-icon.png" rel="apple-touch-icon"/>
+<meta content="yes" name="apple-mobile-web-app-capable"/>
+<meta content="yes" name="mobile-web-app-capable"/>
+<meta content="DailyPdfLife" name="apple-mobile-web-app-title"/>
+<meta content="default" name="apple-mobile-web-app-status-bar-style"/>
+<link href="favicon.svg" rel="icon" type="image/svg+xml"/>
+<title>QR কোড — ফ্রি অনলাইন, বাংলায় | DailyPdfLife</title>
+<meta content="লিংক, WhatsApp, WiFi-এর QR কোড বানান। একদম ফ্রি, সাইন-আপ লাগে না, ফাইল আপলোড হয় না।" name="description"/>
+<link href="https://dailypdflife.com/bn-qr-code" rel="canonical"/>
+<meta content="QR কোড — ফ্রি অনলাইন, বাংলায় | DailyPdfLife" property="og:title"/>
+<meta content="লিংক, WhatsApp, WiFi-এর QR কোড বানান। একদম ফ্রি, সাইন-আপ লাগে না, ফাইল আপলোড হয় না।" property="og:description"/>
+<meta content="https://dailypdflife.com/bn-qr-code" property="og:url"/>
+<meta content="https://dailypdflife.com/banner.png" property="og:image"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<style>
+  *{box-sizing:border-box}
+  body{font-family:Arial,sans-serif;background:#f4f6fb;margin:0;padding:20px}
+  .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:center;align-items:flex-start}
+  .panel{background:#fff;padding:22px;border-radius:12px;box-shadow:0 2px 10px #0002;width:430px;max-width:100%}
+  h2{color:#212529;margin-top:0}
+  h3{margin:16px 0 6px;color:#444;font-size:15px}
+  .tabs{display:flex;flex-wrap:wrap;gap:6px}
+  .tabs button{flex:1 1 30%;padding:9px 4px;border:2px solid #212529;background:#fff;border-radius:8px;cursor:pointer;font-size:13px}
+  .tabs button.on{background:#212529;color:#fff}
+  input,textarea,select{width:100%;padding:9px;margin:4px 0;border:1px solid #ccc;border-radius:6px;font-size:14px;font-family:inherit}
+  .row{display:flex;gap:8px;align-items:center}
+  .row input[type=color]{height:40px;padding:2px}
+  .f{display:none}
+  .f.on{display:block}
+  #qr{max-width:100%;width:320px;border-radius:8px;box-shadow:0 2px 10px #0002}
+  .dl{width:100%;color:#fff;border:none;padding:13px;font-size:15px;border-radius:8px;cursor:pointer;margin-top:8px;background:#212529}
+  .tip{font-size:13px;color:#777}
+</style>
+<link href="app.css" rel="stylesheet"/>
+<script>window.DPL_FORCE_LANG="bn"</script>
+<script src="lang.js"></script>
+<script src="result.js"></script>
+<script async="" crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3528972294042151"></script>
+<link href="https://dailypdflife.com/qr-code" hreflang="en" rel="alternate"/>
+<link href="https://dailypdflife.com/bn-qr-code" hreflang="bn" rel="alternate"/>
+<link href="https://dailypdflife.com/qr-code" hreflang="x-default" rel="alternate"/>
+<script data-dpl="seo" type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "QR কোড", "url": "https://dailypdflife.com/bn-qr-code", "description": "লিংক, WhatsApp, WiFi-এর QR কোড বানান।", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (web browser), Android", "browserRequirements": "Requires JavaScript", "inLanguage": ["en", "bn"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "DailyPdfLife", "url": "https://dailypdflife.com/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "DailyPdfLife", "item": "https://dailypdflife.com/bn"}, {"@type": "ListItem", "position": 2, "name": "দৈনন্দিন টুল", "item": "https://dailypdflife.com/bn"}, {"@type": "ListItem", "position": 3, "name": "QR কোড", "item": "https://dailypdflife.com/bn-qr-code"}]}]</script>
+</head>
+<body>
+<div class="wrap">
+<div class="panel" id="form">
+<h2>🔳 QR Code Generator</h2>
+<div class="tabs">
+<button class="on" data-t="url">🔗 লিংক</button>
+<button data-t="text">📝 লেখা</button>
+<button data-t="wa">💬 WhatsApp</button>
+<button data-t="wifi">📶 WiFi</button>
+<button data-t="card">👤 কন্টাক্ট</button>
+<button data-t="mail">✉ ইমেইল</button>
+</div>
+<div class="f on" id="f-url"><h3>ওয়েবসাইটের লিংক</h3><input id="url" placeholder="https://example.com"/></div>
+<div class="f" id="f-text"><h3>যেকোনো লেখা</h3><textarea id="text" placeholder="বাংলা, ইংরেজি, আরবি সব চলবে" rows="3"></textarea></div>
+<div class="f" id="f-wa"><h3>WhatsApp</h3>
+<input id="waNum" placeholder="দেশের কোডসহ নম্বর, যেমন: 9665XXXXXXXX"/>
+<textarea id="waMsg" placeholder="আগে থেকে লেখা মেসেজ (ঐচ্ছিক)" rows="2"></textarea></div>
+<div class="f" id="f-wifi"><h3>WiFi</h3>
+<input id="ssid" placeholder="WiFi-এর নাম"/>
+<input id="wpass" placeholder="পাসওয়ার্ড"/>
+<select id="wsec"><option value="WPA">WPA/WPA2</option><option value="WEP">WEP</option><option value="nopass">পাসওয়ার্ড নেই</option></select>
+<p class="tip">স্ক্যান করলেই ফোন WiFi-তে যুক্ত হয়ে যাবে।</p></div>
+<div class="f" id="f-card"><h3>কন্টাক্ট কার্ড</h3>
+<input id="cName" placeholder="নাম"/><input id="cPhone" placeholder="ফোন"/>
+<input id="cEmail" placeholder="ইমেইল"/><input id="cOrg" placeholder="কোম্পানি"/>
+<p class="tip">স্ক্যান করলে নম্বরটা সরাসরি ফোনে সেভ করা যাবে।</p></div>
+<div class="f" id="f-mail"><h3>ইমেইল</h3>
+<input id="mTo" placeholder="ইমেইল ঠিকানা"/><input id="mSub" placeholder="বিষয়"/>
+<textarea id="mBody" placeholder="মেসেজ" rows="2"></textarea></div>
+<h3>ডিজাইন</h3>
+<div class="row">
+<label>রং <input id="fg" type="color" value="#000000"/></label>
+<label>ব্যাকগ্রাউন্ড <input id="bg" type="color" value="#ffffff"/></label>
+<select id="style"><option value="sq">চৌকো</option><option value="dot">গোল ডট</option><option value="rd">নরম কোণা</option></select>
+</div>
+<h3>মাঝখানে লোগো (ঐচ্ছিক)</h3>
+<div class="row"><input accept="image/*" id="logo" type="file"/><button onclick="logo=null;$('logo').value='';draw()" style="width:auto;padding:8px">✕</button></div>
+<h3>সাইজ</h3>
+<select id="size"><option value="512">ছোট (512 px)</option><option selected="" value="1024">মাঝারি (1024 px)</option><option value="2048">বড়, প্রিন্টের জন্য (2048 px)</option></select>
+</div>
+<div class="panel" style="text-align:center">
+<canvas id="qr"></canvas>
+<p class="tip" id="info"></p>
+<button class="dl" onclick="dl()">⬇ PNG ডাউনলোড করুন</button>
+<p class="tip">ডাউনলোডের আগে নিজের ফোন দিয়ে একবার স্ক্যান করে দেখে নিন।</p>
+</div>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+let type = "url", logo = null;
+document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => {
+  type = b.dataset.t;
+  document.querySelectorAll(".tabs button").forEach(x => x.classList.toggle("on", x === b));
+  document.querySelectorAll(".f").forEach(x => x.classList.toggle("on", x.id === "f-" + type));
+  draw();
+});
+const v = id => $(id).value.trim();
+const wesc = s => s.replace(/([\\;,:"])/g, "\\$1");
+function content(){
+  switch(type){
+    case "url": { let u = v("url"); if(u && !/^[a-z]+:/i.test(u)) u = "https://" + u; return u; }
+    case "text": return $("text").value;
+    case "wa": { const n = v("waNum").replace(/\D/g, ""); if(!n) return "";
+                 return "https://wa.me/" + n + (v("waMsg") ? "?text=" + encodeURIComponent(v("waMsg")) : ""); }
+    case "wifi": return v("ssid") ? "WIFI:T:" + $("wsec").value + ";S:" + wesc(v("ssid")) + ";" +
+                 ($("wsec").value !== "nopass" ? "P:" + wesc(v("wpass")) + ";" : "") + ";" : "";
+    case "card": return v("cName") || v("cPhone") ? ["BEGIN:VCARD", "VERSION:3.0", "FN:" + v("cName"),
+                 v("cPhone") && "TEL:" + v("cPhone"), v("cEmail") && "EMAIL:" + v("cEmail"),
+                 v("cOrg") && "ORG:" + v("cOrg"), "END:VCARD"].filter(Boolean).join("\n") : "";
+    case "mail": { if(!v("mTo")) return ""; const p = [];
+                   if(v("mSub")) p.push("subject=" + encodeURIComponent(v("mSub")));
+                   if(v("mBody")) p.push("body=" + encodeURIComponent(v("mBody")));
+                   return "mailto:" + v("mTo") + (p.length ? "?" + p.join("&") : ""); }
+  }
+}
+function draw(){
+  const data = content() || "https://example.com";
+  const qr = qrcode(0, logo ? "H" : "M");
+  qrcode.stringToBytes = qrcode.stringToBytesFuncs["UTF-8"];
+  try{ qr.addData(data, "Byte"); qr.make(); }
+  catch(e){ $("info").textContent = "That text is too long — shorten it a little."; return; }
+  const n = qr.getModuleCount(), size = Number($("size").value);
+  const quiet = 4, cell = size / (n + quiet * 2);
+  const c = $("qr"); c.width = c.height = size;
+  const g = c.getContext("2d");
+  g.fillStyle = $("bg").value; g.fillRect(0, 0, size, size);
+  g.fillStyle = $("fg").value;
+  const st = $("style").value;
+  for(let r = 0; r < n; r++) for(let col = 0; col < n; col++){
+    if(!qr.isDark(r, col)) continue;
+    const x = (col + quiet) * cell, y = (r + quiet) * cell;
+    const finder = (r < 7 && col < 7) || (r < 7 && col >= n - 7) || (r >= n - 7 && col < 7);
+    if(st === "dot" && !finder){
+      g.beginPath(); g.arc(x + cell / 2, y + cell / 2, cell * 0.45, 0, Math.PI * 2); g.fill();
+    }else if(st === "rd" && !finder && g.roundRect){
+      g.beginPath(); g.roundRect(x + cell * 0.05, y + cell * 0.05, cell * 0.9, cell * 0.9, cell * 0.3); g.fill();
+    }else g.fillRect(x, y, cell + 0.5, cell + 0.5);
+  }
+  if(logo){
+    const L = size * 0.22, lx = (size - L) / 2;
+    g.fillStyle = $("bg").value;
+    if(g.roundRect){ g.beginPath(); g.roundRect(lx - cell, lx - cell, L + cell * 2, L + cell * 2, cell * 2); g.fill(); }
+    else g.fillRect(lx - cell, lx - cell, L + cell * 2, L + cell * 2);
+    const s = Math.min(L / logo.naturalWidth, L / logo.naturalHeight);
+    const w = logo.naturalWidth * s, h = logo.naturalHeight * s;
+    g.drawImage(logo, (size - w) / 2, (size - h) / 2, w, h);
+  }
+  $("info").textContent = content() ? "" : "Fill in the details above and the QR code updates instantly.";
+}
+$("logo").onchange = e => {
+  const f = e.target.files[0]; if(!f) return;
+  const i = new Image(); i.onload = () => { logo = i; draw(); }; i.src = URL.createObjectURL(f);
+};
+$("form").addEventListener("input", draw);
+$("form").addEventListener("change", draw);
+function dl(){
+  $("qr").toBlob(b => DPLResult.file(b, "qr-" + type + ".png"));
+}
+draw();
+</script>
+<section class="box seo guide" data-notr="" lang="en">
+<h2>About the QR code generator</h2>
+<p>Make a QR code that people can scan with their phone camera. Link to a website or menu, open a WhatsApp chat with you, connect guests to your WiFi without typing the password, save your phone number as a contact, or start an email. Customise colours and dot style, add your logo in the middle and download a high-resolution PNG for printing. The codes never expire.</p>
+<h2>How to make a QR code</h2>
+<ol><li>Pick a type: <b>Link</b>, <b>Text</b>, <b>WhatsApp</b>, <b>WiFi</b>, <b>Contact</b> or <b>Email</b>.</li><li>Fill in the details, for example the WiFi name, password and security type.</li><li>Choose colours, dot style and an optional logo.</li><li>Pick a size. Use Large (2048 px) for posters and printing.</li><li>Scan it once with your phone to test it, then tap <b>Download PNG</b>.</li></ol>
+<h2>Ideas and tips</h2>
+<p>Put a WhatsApp QR on your shop counter or business card so customers can message you in one scan, place a WiFi QR in a guest room or office reception, or print a link QR on a flyer that points to your menu or price list. Keep strong contrast, dark dots on a light background, and don't make the logo too big, or some phones won't scan it.</p>
+<h2>Frequently asked questions</h2>
+<details><summary>Do these QR codes expire?</summary><p>No. They contain the information directly, so they work forever.</p></details><details><summary>How does the WiFi QR code work?</summary><p>Scanning it lets the phone join the network without typing the password.</p></details><details><summary>Can I add my logo?</summary><p>Yes, add a small logo in the middle and test the code before printing.</p></details><details><summary>Is my data uploaded?</summary><p>No, QR codes are made on your device.</p></details>
+<p class="links">Related tools: <a href="bn-invoice-maker">Invoice maker</a> <a href="bn-text-on-photo">Text on photo</a> <a href="bn-image-watermark">Image watermark</a></p>
+</section>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do these QR codes expire?", "acceptedAnswer": {"@type": "Answer", "text": "No. They contain the information directly, so they work forever."}}, {"@type": "Question", "name": "How does the WiFi QR code work?", "acceptedAnswer": {"@type": "Answer", "text": "Scanning it lets the phone join the network without typing the password."}}, {"@type": "Question", "name": "Can I add my logo?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, add a small logo in the middle and test the code before printing."}}, {"@type": "Question", "name": "Is my data uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No, QR codes are made on your device."}}]}</script>
+<script src="nav.js"></script>
+<script src="install.js"></script>
+</body>
+</html>

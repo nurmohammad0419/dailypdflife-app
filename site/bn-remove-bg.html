@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+
+<html lang="bn">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="manifest.webmanifest" rel="manifest"/>
+<meta content="#ffffff" name="theme-color"/>
+<link href="apple-touch-icon.png" rel="apple-touch-icon"/>
+<meta content="yes" name="apple-mobile-web-app-capable"/>
+<meta content="yes" name="mobile-web-app-capable"/>
+<meta content="DailyPdfLife" name="apple-mobile-web-app-title"/>
+<meta content="default" name="apple-mobile-web-app-status-bar-style"/>
+<link href="favicon.svg" rel="icon" type="image/svg+xml"/>
+<title>ব্যাকগ্রাউন্ড সরান — ফ্রি অনলাইন, বাংলায় | DailyPdfLife</title>
+<meta content="AI দিয়ে ছবির ব্যাকগ্রাউন্ড সরান। একদম ফ্রি, সাইন-আপ লাগে না, ফাইল আপলোড হয় না।" name="description"/>
+<link href="https://dailypdflife.com/bn-remove-bg" rel="canonical"/>
+<meta content="ব্যাকগ্রাউন্ড সরান — ফ্রি অনলাইন, বাংলায় | DailyPdfLife" property="og:title"/>
+<meta content="AI দিয়ে ছবির ব্যাকগ্রাউন্ড সরান। একদম ফ্রি, সাইন-আপ লাগে না, ফাইল আপলোড হয় না।" property="og:description"/>
+<meta content="https://dailypdflife.com/bn-remove-bg" property="og:url"/>
+<meta content="https://dailypdflife.com/banner.png" property="og:image"/>
+<style>
+  *{box-sizing:border-box}
+  body{font-family:Arial,sans-serif;background:#f4f6fb;margin:0;padding:30px;text-align:center}
+  .box{background:#fff;max-width:900px;margin:auto;padding:30px;border-radius:12px;box-shadow:0 2px 10px #0002}
+  h1{color:#7b3fe4;margin-top:0}
+  .drop{display:block;border:3px dashed #c5b3f0;border-radius:12px;padding:40px;cursor:pointer;color:#666}
+  .drop:hover{background:#f7f3ff}
+  .views{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+  .views div{flex:1;min-width:260px}
+  .views img,.views canvas{max-width:100%;max-height:380px;border-radius:8px;border:1px solid #ddd}
+  .chk{background:repeating-conic-gradient(#ddd 0% 25%,#fff 0% 50%) 50%/20px 20px}
+  .opts{margin:20px 0;display:none}
+  .colors span{display:inline-block;width:34px;height:34px;border-radius:50%;cursor:pointer;margin:4px;border:2px solid #ccc;vertical-align:middle}
+  button{color:#fff;border:none;padding:12px 26px;font-size:15px;border-radius:8px;cursor:pointer;margin:5px;background:#7b3fe4}
+  button.g{background:#2e9d4a}
+  #status{color:#555;margin:15px 0;min-height:20px}
+  .bar{height:8px;background:#eee;border-radius:4px;overflow:hidden;max-width:400px;margin:auto;display:none}
+  .bar i{display:block;height:100%;width:0;background:#7b3fe4;transition:.2s}
+</style>
+<link href="app.css" rel="stylesheet"/>
+<script>window.DPL_FORCE_LANG="bn"</script>
+<script src="lang.js"></script>
+<script src="result.js"></script>
+<link href="https://dailypdflife.com/remove-bg" hreflang="en" rel="alternate"/>
+<link href="https://dailypdflife.com/bn-remove-bg" hreflang="bn" rel="alternate"/>
+<link href="https://dailypdflife.com/remove-bg" hreflang="x-default" rel="alternate"/>
+<script data-dpl="seo" type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "ব্যাকগ্রাউন্ড সরান", "url": "https://dailypdflife.com/bn-remove-bg", "description": "AI দিয়ে ছবির ব্যাকগ্রাউন্ড সরান।", "applicationCategory": "MultimediaApplication", "operatingSystem": "Any (web browser), Android", "browserRequirements": "Requires JavaScript", "inLanguage": ["en", "bn"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "DailyPdfLife", "url": "https://dailypdflife.com/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "DailyPdfLife", "item": "https://dailypdflife.com/bn"}, {"@type": "ListItem", "position": 2, "name": "ফটো টুল", "item": "https://dailypdflife.com/bn"}, {"@type": "ListItem", "position": 3, "name": "ব্যাকগ্রাউন্ড সরান", "item": "https://dailypdflife.com/bn-remove-bg"}]}]</script>
+</head>
+<body>
+<div class="box">
+<h1>🪄 Remove পেছনে</h1>
+<p>AI দিয়ে এক ক্লিকে ছবির পেছনের অংশ সরান। ছবি কোথাও আপলোড হয় না।</p>
+<label class="drop" id="drop">
+    📁 এখানে ক্লিক করে ছবি বেছে নিন, অথবা টেনে এনে ছেড়ে দিন
+    <input accept="image/*" hidden="" id="file" type="file"/>
+</label>
+<div id="status"></div>
+<div class="bar" id="bar"><i id="barIn"></i></div>
+<div class="views">
+<div><p><b>আগে</b></p><img id="before" style="display:none"/></div>
+<div><p><b>পরে</b></p><canvas class="chk" id="after" style="display:none"></canvas></div>
+</div>
+<div class="opts" id="opts">
+<p><b>নতুন ব্যাকগ্রাউন্ড:</b></p>
+<div class="colors">
+<span class="chk" onclick="setBg(null)" title="স্বচ্ছ"></span>
+<span onclick="setBg('#ffffff')" style="background:#fff"></span>
+<span onclick="setBg('#000000')" style="background:#000"></span>
+<span onclick="setBg('#dbe9f7')" style="background:#dbe9f7"></span>
+<span onclick="setBg('#5b8fd6')" style="background:#5b8fd6"></span>
+<span onclick="setBg('#e5322d')" style="background:#e5322d"></span>
+<span onclick="setBg('#2e9d4a')" style="background:#2e9d4a"></span>
+<input onchange="setBg(this.value)" style="width:40px;height:36px;vertical-align:middle" title="নিজের রং" type="color"/>
+</div>
+<p>অথবা নিজের ছবি পেছনে দিন: <input accept="image/*" id="bgImg" type="file"/></p>
+<button class="g" onclick="dl('png')">⬇ PNG ডাউনলোড করুন</button>
+<button onclick="dl('jpg')">⬇ JPG ডাউনলোড</button>
+</div>
+</div>
+<script type="module">
+import { removeBackground } from "https://cdn.jsdelivr.net/npm/@imgly/background-removal/+esm";
+const $ = id => document.getElementById(id);
+let cut = null, bgColor = null, bgPic = null, name = "image";
+async function start(f){
+  if(!f || !f.type.startsWith("image/")) return;
+  name = f.name.replace(/\.[^.]+$/, "");
+  $("before").src = URL.createObjectURL(f); $("before").style.display = "inline";
+  $("after").style.display = "none"; $("opts").style.display = "none";
+  $("bar").style.display = "block"; $("barIn").style.width = "0";
+  $("status").textContent = "Working... the AI model takes a moment to download the first time";
+  try{
+    const blob = await removeBackground(f, {
+      progress: (k, cur, total) => {
+        if(total){ $("barIn").style.width = Math.round(cur / total * 100) + "%";
+                   $("status").textContent = "Downloading AI model: " + Math.round(cur / total * 100) + "%"; }
+      }
+    });
+    cut = new Image();
+    cut.onload = () => {
+      $("bar").style.display = "none";
+      $("status").textContent = "✅ Done! Add a new background if you like, then download.";
+      $("after").style.display = "inline"; $("opts").style.display = "block";
+      render();
+    };
+    cut.src = URL.createObjectURL(blob);
+  }catch(e){
+    $("bar").style.display = "none";
+    $("status").textContent = "❌ Something went wrong. Check your internet and try again.";
+  }
+}
+function render(){
+  const c = $("after"), g = c.getContext("2d");
+  c.width = cut.naturalWidth; c.height = cut.naturalHeight;
+  g.clearRect(0, 0, c.width, c.height);
+  if(bgPic){
+    const s = Math.max(c.width / bgPic.naturalWidth, c.height / bgPic.naturalHeight);
+    const w = bgPic.naturalWidth * s, h = bgPic.naturalHeight * s;
+    g.drawImage(bgPic, (c.width - w) / 2, (c.height - h) / 2, w, h);
+  }else if(bgColor){ g.fillStyle = bgColor; g.fillRect(0, 0, c.width, c.height); }
+  g.drawImage(cut, 0, 0);
+}
+window.setBg = c => { bgColor = c; bgPic = null; $("bgImg").value = ""; if(cut) render(); };
+$("bgImg").onchange = e => {
+  const f = e.target.files[0]; if(!f) return;
+  const i = new Image(); i.onload = () => { bgPic = i; render(); }; i.src = URL.createObjectURL(f);
+};
+window.dl = type => {
+  const c = $("after");
+  let src = c;
+  if(type === "jpg" && !bgColor && !bgPic){
+    src = document.createElement("canvas"); src.width = c.width; src.height = c.height;
+    const g = src.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.drawImage(c, 0, 0);
+  }
+  src.toBlob(b => DPLResult.file(b, name + "-no-bg." + type),
+             type === "png" ? "image/png" : "image/jpeg", 0.95);
+};
+$("file").onchange = e => start(e.target.files[0]);
+const d = $("drop");
+d.ondragover = e => { e.preventDefault(); d.style.background = "#f7f3ff"; };
+d.ondragleave = () => d.style.background = "";
+d.ondrop = e => { e.preventDefault(); d.style.background = ""; start(e.dataTransfer.files[0]); };
+</script>
+<p class="lic">পেছনে removal is powered by
+  <a href="https://github.com/imgly/background-removal-js" rel="noopener" target="_blank">IMG.LY background-removal</a>,
+  licensed under AGPL-3.0. The code of this page is offered under the same licence — use your browser's "View page source" to get it.</p>
+<section class="box seo guide" lang="en">
+<h2>ছবির ব্যাকগ্রাউন্ড মুছুন</h2>
+<p>ছবি থেকে পেছনের অংশ স্বয়ংক্রিয়ভাবে মুছে স্বচ্ছ বা সাদা ব্যাকগ্রাউন্ড বানান। পণ্যের ছবি, প্রোফাইল ছবি বা পাসপোর্ট ছবির জন্য কাজের।</p>
+<h2>কীভাবে করবেন</h2>
+<ol><li>ছবি বাছুন।</li><li>কয়েক সেকেন্ড অপেক্ষা করুন।</li><li>স্বচ্ছ PNG বা সাদা ব্যাকগ্রাউন্ডে ডাউনলোড করুন।</li></ol>
+<h2>সাধারণ প্রশ্ন</h2>
+<details><summary>টাকা লাগে?</summary><p>না, ফ্রি।</p></details><details><summary>ছবি কি আপলোড হয়?</summary><p>না, ফোনেই প্রসেস হয়।</p></details>
+</section>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "bn", "mainEntity": [{"@type": "Question", "name": "টাকা লাগে?", "acceptedAnswer": {"@type": "Answer", "text": "না, ফ্রি।"}}, {"@type": "Question", "name": "ছবি কি আপলোড হয়?", "acceptedAnswer": {"@type": "Answer", "text": "না, ফোনেই প্রসেস হয়।"}}]}</script>
+<script src="nav.js"></script>
+<script src="install.js"></script>
+</body>
+</html>

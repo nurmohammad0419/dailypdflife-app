@@ -1497,13 +1497,19 @@
 
   var saved = null;
   try { saved = localStorage.getItem("dpl_lang"); } catch (e) {}
-  var lang = (saved === "bn") ? "bn" : "en";          /* English is the default */
+  /* A Bangla address (bn-*.html) always shows Bangla; elsewhere English is the default */
+  var lang = window.DPL_FORCE_LANG || ((saved === "bn") ? "bn" : "en");
   window.DPL_LANG = lang;
   document.documentElement.setAttribute("data-lang", lang);
   document.documentElement.lang = lang;
 
   window.DPL_setLang = function (l) {
     try { localStorage.setItem("dpl_lang", l); } catch (e) {}
+    /* on the website, go to the page's own English or Bangla address when it has one */
+    var alt = document.querySelector('link[rel="alternate"][hreflang="' + l + '"]');
+    if (alt && /(^|\.)dailypdflife\.com$/.test(location.hostname) && alt.href.split("#")[0] !== location.href.split("#")[0]) {
+      location.href = alt.href + location.hash; return;
+    }
     location.reload();
   };
 

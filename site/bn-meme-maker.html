@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+
+<html lang="bn">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="manifest.webmanifest" rel="manifest"/>
+<meta content="#ffffff" name="theme-color"/>
+<link href="apple-touch-icon.png" rel="apple-touch-icon"/>
+<meta content="yes" name="apple-mobile-web-app-capable"/>
+<meta content="yes" name="mobile-web-app-capable"/>
+<meta content="DailyPdfLife" name="apple-mobile-web-app-title"/>
+<meta content="default" name="apple-mobile-web-app-status-bar-style"/>
+<link href="favicon.svg" rel="icon" type="image/svg+xml"/>
+<title>মিম মেকার — ফ্রি অনলাইন, বাংলায় | DailyPdfLife</title>
+<meta content="উপরে-নিচে লেখা বা ক্যাপশন দিয়ে মিম বানান। একদম ফ্রি, সাইন-আপ লাগে না, ফাইল আপলোড হয় না।" name="description"/>
+<link href="https://dailypdflife.com/bn-meme-maker" rel="canonical"/>
+<meta content="মিম মেকার — ফ্রি অনলাইন, বাংলায় | DailyPdfLife" property="og:title"/>
+<meta content="উপরে-নিচে লেখা বা ক্যাপশন দিয়ে মিম বানান। একদম ফ্রি, সাইন-আপ লাগে না, ফাইল আপলোড হয় না।" property="og:description"/>
+<meta content="https://dailypdflife.com/bn-meme-maker" property="og:url"/>
+<meta content="https://dailypdflife.com/banner.png" property="og:image"/>
+<link href="app.css" rel="stylesheet"/>
+<script>window.DPL_FORCE_LANG="bn"</script>
+<script src="lang.js"></script>
+<script src="result.js"></script>
+<script async="" crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3528972294042151"></script>
+<style>
+  @import url("https://fonts.googleapis.com/css2?family=Anton&display=swap");
+  .lay{display:grid;grid-template-columns:320px minmax(0,1fr);gap:18px;align-items:start}
+  .side{position:sticky;top:80px}
+  .styles{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .styles button{padding:10px 6px !important;font-size:13px}
+  .styles button.on{background:#111827;color:#fff;border-color:#111827}
+  .side textarea{width:100%;min-height:58px;font-size:16px;resize:vertical}
+  .side label{display:block;font-size:13px;font-weight:650;color:var(--ink);margin:10px 0 5px}
+  .row{display:flex;gap:8px;align-items:center;font-size:13.5px;margin-top:8px}
+  .row input[type=range]{flex:1}
+  .pri{width:100%;background:#f59f00;color:#111;border:0;padding:12px !important;margin-top:14px;font-size:15px}
+  .stage{background:#eef0f4;border-radius:14px;padding:14px;display:flex;justify-content:center}
+  #cv{max-width:100%;max-height:74vh;box-shadow:0 3px 14px rgba(20,25,40,.18)}
+  .blank{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px;font-size:14px}
+  @media(max-width:900px){.lay{grid-template-columns:1fr}.side{position:static}}
+</style>
+<link href="https://dailypdflife.com/meme-maker" hreflang="en" rel="alternate"/>
+<link href="https://dailypdflife.com/bn-meme-maker" hreflang="bn" rel="alternate"/>
+<link href="https://dailypdflife.com/meme-maker" hreflang="x-default" rel="alternate"/>
+<script data-dpl="seo" type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "মিম মেকার", "url": "https://dailypdflife.com/bn-meme-maker", "description": "উপরে-নিচে লেখা বা ক্যাপশন দিয়ে মিম বানান।", "applicationCategory": "MultimediaApplication", "operatingSystem": "Any (web browser), Android", "browserRequirements": "Requires JavaScript", "inLanguage": ["en", "bn"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "DailyPdfLife", "url": "https://dailypdflife.com/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "DailyPdfLife", "item": "https://dailypdflife.com/bn"}, {"@type": "ListItem", "position": 2, "name": "ফটো টুল", "item": "https://dailypdflife.com/bn"}, {"@type": "ListItem", "position": 3, "name": "মিম মেকার", "item": "https://dailypdflife.com/bn-meme-maker"}]}]</script>
+</head>
+<body>
+<div class="box">
+<input accept="image/*" id="file" type="file"/>
+<div class="blank">অথবা সাদামাটা ব্যাকগ্রাউন্ড দিয়ে শুরু করুন <input id="bg" type="color" value="#111827"/> <button id="useBg">রং ব্যবহার</button></div>
+</div>
+<div class="lay" hidden="" id="lay">
+<div class="box side">
+<h3>ধরন</h3>
+<div class="styles" id="styles"><button class="on" data-s="classic">ক্লাসিক (ছবির উপর লেখা)</button><button data-s="caption">উপরে ক্যাপশন বার</button></div>
+<label id="l1">উপরের লেখা</label><textarea dir="auto" id="t1"></textarea>
+<label id="l2">নিচের লেখা</label><textarea dir="auto" id="t2"></textarea>
+<div class="row">সাইজ <input id="size" max="16" min="5" step="0.5" type="range" value="10"/></div>
+<div class="row">রং <input id="col" type="color" value="#ffffff"/><span style="flex:1"></span><label style="margin:0;font-weight:500"><input checked="" id="caps" type="checkbox"/> বড় হাতের</label></div>
+<button class="pri" id="save">⬇ মিম সেভ</button>
+</div>
+<div class="box"><div class="stage"><canvas id="cv"></canvas></div></div>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const TT = s => (window.T ? T(s) : s);
+let img = null, style = "classic", name = "meme";
+const FONT = "Anton, Impact, 'Arial Black', 'Noto Sans Bengali', sans-serif";
+function wrap(g, text, maxW){
+  const out = []; text.split("\n").forEach(par => { let line = ""; par.split(" ").forEach(w => { const t = line ? line + " " + w : w;
+    if(g.measureText(t).width > maxW && line){ out.push(line); line = w; } else line = t; }); out.push(line); }); return out.filter((l, i, a) => l || a.length === 1);
+}
+function render(c, W){
+  const g = c.getContext("2d"), H0 = img ? Math.round(W * img.naturalHeight / img.naturalWidth) : Math.round(W * 0.8);
+  const up = v => $("caps").checked ? v.toUpperCase() : v, t1 = up($("t1").value.trim()), t2 = up($("t2").value.trim());
+  if(style === "caption"){
+    const fs = W * Number($("size").value) / 180, pad = fs * 0.9;
+    g.font = `600 ${fs}px Arial, "Segoe UI", "Noto Sans Bengali", sans-serif`; const lines = t1 ? wrap(g, t1, W - pad * 2) : [];
+    const barH = lines.length ? lines.length * fs * 1.3 + pad * 2 : 0;
+    c.width = W; c.height = H0 + barH; g.fillStyle = "#fff"; g.fillRect(0, 0, W, barH);
+    if(img) g.drawImage(img, 0, barH, W, H0); else { g.fillStyle = $("bg").value; g.fillRect(0, barH, W, H0); }
+    g.font = `600 ${fs}px Arial, "Segoe UI", "Noto Sans Bengali", sans-serif`; g.fillStyle = "#111"; g.textBaseline = "top";
+    lines.forEach((l, i) => g.fillText(l, pad, pad + i * fs * 1.3));
+    return;
+  }
+  c.width = W; c.height = H0;
+  if(img) g.drawImage(img, 0, 0, W, H0); else { g.fillStyle = $("bg").value; g.fillRect(0, 0, W, H0); }
+  const fs = W * Number($("size").value) / 100; g.font = `${fs}px ${FONT}`; g.textAlign = "center"; g.lineJoin = "round";
+  g.lineWidth = fs * 0.16; g.strokeStyle = "#000"; g.fillStyle = $("col").value;
+  const put = (lines, top) => lines.forEach((l, i) => { const y = top ? fs * 0.25 + fs * 1.05 * (i + 1) - fs * 0.15 : H0 - fs * 0.3 - fs * 1.05 * (lines.length - 1 - i);
+    g.strokeText(l, W / 2, y); g.fillText(l, W / 2, y); });
+  if(t1) put(wrap(g, t1, W * 0.94), true); if(t2) put(wrap(g, t2, W * 0.94), false);
+}
+function preview(){ render($("cv"), 900); }
+function start(){ $("lay").hidden = false; if(!$("t1").value) $("t1").value = TT("When the PDF finally"); if(!$("t2").value) $("t2").value = TT("fits under 1 MB"); preview(); }
+$("file").onchange = e => { const f = e.target.files[0]; if(!f) return; name = f.name.replace(/\.[^.]+$/, "");
+  const im = new Image(); im.onload = () => { img = im; start(); }; im.src = URL.createObjectURL(f); };
+$("useBg").onclick = () => { img = null; start(); };
+["t1", "t2", "size", "col", "caps", "bg"].forEach(id => $(id).addEventListener("input", preview));
+$("styles").querySelectorAll("button").forEach(b => b.onclick = () => { style = b.dataset.s; $("styles").querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b));
+  $("l1").textContent = TT(style === "caption" ? "Caption" : "Top text"); $("l2").hidden = $("t2").hidden = style === "caption"; preview(); });
+document.fonts && document.fonts.load("40px Anton").then(preview).catch(() => {});
+$("save").onclick = () => { const c = document.createElement("canvas"); render(c, img ? Math.min(2000, img.naturalWidth) : 1200);
+  c.toBlob(b => DPLResult.file(b, name + "-meme.jpg"), "image/jpeg", 0.92); };
+</script>
+<section class="box seo guide" data-notr="" lang="en">
+<h2>About the Meme maker</h2>
+<p>Turn any photo into a meme. Choose the classic look with big white letters and a black outline at the top and bottom, or the modern caption style with a white bar of text above the picture, as seen on social media. You can also start with a plain coloured background for text-only posts. There's no watermark and nothing is uploaded.</p>
+<h2>How to make a meme</h2>
+<ol><li>Choose a photo, or a plain background colour.</li><li>Pick <b>Classic</b> or <b>Caption bar on top</b>.</li><li>Type your text, and adjust the size and colour.</li><li>Tap <b>Save meme</b> and share it.</li></ol>
+<h2>Make it land</h2>
+<p>Short text works best: a few words at the top set up the joke and the bottom line delivers it. Use photos you took yourself or have permission to use, and keep jokes kind. For more text styles and several text boxes, try <a href="bn-text-on-photo">Text on photo</a>; to combine pictures first, use <a href="bn-photo-collage">Photo collage</a>.</p>
+<h2>Frequently asked questions</h2>
+<details><summary>Can I write in Bangla?</summary><p>Yes, Bangla and Arabic text appear correctly.</p></details><details><summary>Is there a watermark?</summary><p>No.</p></details><details><summary>What size is the saved meme?</summary><p>Up to 2000 pixels wide, sharp enough for any social network.</p></details><details><summary>Is my photo uploaded?</summary><p>No.</p></details>
+<p class="links">Related tools: <a href="bn-text-on-photo">Text on photo</a> <a href="bn-photo-collage">Photo collage</a> <a href="bn-crop-image">Crop image</a></p>
+</section>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I write in Bangla?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, Bangla and Arabic text appear correctly."}}, {"@type": "Question", "name": "Is there a watermark?", "acceptedAnswer": {"@type": "Answer", "text": "No."}}, {"@type": "Question", "name": "What size is the saved meme?", "acceptedAnswer": {"@type": "Answer", "text": "Up to 2000 pixels wide, sharp enough for any social network."}}, {"@type": "Question", "name": "Is my photo uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No."}}]}</script>
+<script src="nav.js"></script>
+<script src="install.js"></script>
+</body>
+</html>

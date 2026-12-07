@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+
+<html lang="bn">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="manifest.webmanifest" rel="manifest"/>
+<meta content="#ffffff" name="theme-color"/>
+<link href="apple-touch-icon.png" rel="apple-touch-icon"/>
+<meta content="yes" name="apple-mobile-web-app-capable"/>
+<meta content="yes" name="mobile-web-app-capable"/>
+<meta content="DailyPdfLife" name="apple-mobile-web-app-title"/>
+<meta content="default" name="apple-mobile-web-app-status-bar-style"/>
+<link href="favicon.svg" rel="icon" type="image/svg+xml"/>
+<title>শব্দ গণনা — ফ্রি অনলাইন, বাংলায় | DailyPdfLife</title>
+<meta content="শব্দ, অক্ষর, বাক্য আর পড়ার সময় গুনুন। বড়-ছোট হাতের অক্ষর বদলান, বাড়তি স্পেস মুছুন। একদম ফ্রি, সাইন-আপ লাগে না, ফাইল আপলোড হয় না।" name="description"/>
+<link href="https://dailypdflife.com/bn-word-counter" rel="canonical"/>
+<meta content="শব্দ গণনা — ফ্রি অনলাইন, বাংলায় | DailyPdfLife" property="og:title"/>
+<meta content="শব্দ, অক্ষর, বাক্য আর পড়ার সময় গুনুন। বড়-ছোট হাতের অক্ষর বদলান, বাড়তি স্পেস মুছুন। একদম ফ্রি, সাইন-আপ লাগে না, ফাইল আপলোড হয় না।" property="og:description"/>
+<meta content="https://dailypdflife.com/bn-word-counter" property="og:url"/>
+<meta content="https://dailypdflife.com/banner.png" property="og:image"/>
+<link href="app.css" rel="stylesheet"/>
+<script>window.DPL_FORCE_LANG="bn"</script>
+<script src="lang.js"></script>
+<script src="result.js"></script>
+<script async="" crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3528972294042151"></script>
+<style>
+  .ta{width:100%;min-height:280px;font-size:16.5px;line-height:1.7;resize:vertical}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:14px}
+  .stats div{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:#fafbfd}
+  .stats b{display:block;font-size:26px;font-weight:800;letter-spacing:-.5px;line-height:1.1}
+  .stats span{font-size:12.5px;color:var(--ink-3);font-weight:600}
+  .btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .btns button{padding:8px 12px !important;font-size:13.5px}
+  .kw{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+  .kw span{background:#f1f3f7;border-radius:999px;padding:5px 11px;font-size:13.5px}
+  .kw span i{font-style:normal;color:var(--ink-3);margin-left:4px}
+  html[data-theme=dark] .kw span{background:#232733}
+</style>
+<link href="https://dailypdflife.com/word-counter" hreflang="en" rel="alternate"/>
+<link href="https://dailypdflife.com/bn-word-counter" hreflang="bn" rel="alternate"/>
+<link href="https://dailypdflife.com/word-counter" hreflang="x-default" rel="alternate"/>
+<script data-dpl="seo" type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "শব্দ গণনা", "url": "https://dailypdflife.com/bn-word-counter", "description": "শব্দ, অক্ষর, বাক্য আর পড়ার সময় গুনুন। বড়-ছোট হাতের অক্ষর বদলান, বাড়তি স্পেস মুছুন।", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (web browser), Android", "browserRequirements": "Requires JavaScript", "inLanguage": ["en", "bn"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "DailyPdfLife", "url": "https://dailypdflife.com/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "DailyPdfLife", "item": "https://dailypdflife.com/bn"}, {"@type": "ListItem", "position": 2, "name": "দৈনন্দিন টুল", "item": "https://dailypdflife.com/bn"}, {"@type": "ListItem", "position": 3, "name": "শব্দ গণনা", "item": "https://dailypdflife.com/bn-word-counter"}]}]</script>
+</head>
+<body>
+<div class="box">
+<div class="stats">
+<div><b id="w">0</b><span>Words</span></div>
+<div><b id="c">0</b><span>অক্ষর</span></div>
+<div><b id="cn">0</b><span>স্পেস ছাড়া</span></div>
+<div><b id="s">0</b><span>বাক্য</span></div>
+<div><b id="p">0</b><span>অনুচ্ছেদ</span></div>
+<div><b id="rt">0 min</b><span>পড়ার সময়</span></div>
+<div><b id="st">0 min</b><span>বলার সময়</span></div>
+</div>
+<textarea class="ta" dir="auto" id="t" placeholder="এখানে লেখা টাইপ বা পেস্ট করুন। ইংরেজি, বাংলা, আরবি সবই চলে।"></textarea>
+<div class="btns">
+<button data-a="up">UPPER CASE</button><button data-a="low">lower case</button><button data-a="title">Title Case</button>
+<button data-a="sent">Sentence case</button><button data-a="space">বাড়তি স্পেস মুছুন</button><button data-a="lines">খালি লাইন মুছুন</button>
+<button data-a="copy">📋 কপি করুন</button><button data-a="clear">✕ মুছুন</button>
+</div>
+</div>
+<div class="box">
+<h3>সবচেয়ে বেশি ব্যবহৃত শব্দ</h3>
+<div class="kw" id="kw"><span class="note">Common words like "the" and "and" are left out.</span></div>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const TT = s => (window.T ? T(s) : s);
+const STOP = new Set("a an the and or but if of to in on at by for with from as is are was were be been it its this that these those i you he she we they me my your our their his her them not no so do does did have has had will would can could should there here what which who whom when where why how all any some more most also than then too very just about into over out up down এবং ও কিন্তু যে এই সেই একটি তার আমি আমার তুমি আপনি করে হয় না জন্য থেকে কে কি في من على إلى عن مع هذا هذه التي الذي و أو ثم".split(" "));
+const seg = (typeof Intl !== "undefined" && Intl.Segmenter) ? new Intl.Segmenter(undefined, {granularity: "word"}) : null;
+function words(t){
+  if(seg) return [...seg.segment(t)].filter(x => x.isWordLike).map(x => x.segment);
+  return t.split(/\s+/).filter(Boolean);
+}
+const mins = n => n < 1 ? Math.max(0, Math.round(n * 60)) + " " + TT("sec") : Math.round(n) + " " + TT("min");
+function update(){
+  const t = $("t").value, w = words(t);
+  $("w").textContent = w.length.toLocaleString();
+  $("c").textContent = [...t].length.toLocaleString();
+  $("cn").textContent = [...t.replace(/\s/g, "")].length.toLocaleString();
+  $("s").textContent = (t.match(/[^.!?।؟\n]+[.!?।؟]+/g) || (t.trim() ? [1] : [])).length.toLocaleString();
+  $("p").textContent = t.split(/\n\s*\n/).filter(x => x.trim()).length.toLocaleString();
+  $("rt").textContent = mins(w.length / 220); $("st").textContent = mins(w.length / 140);
+  const f = new Map();
+  w.forEach(x => { const k = x.toLowerCase(); if(k.length > 1 && !STOP.has(k) && !/^\d+$/.test(k)) f.set(k, (f.get(k) || 0) + 1); });
+  const top = [...f].sort((a, b) => b[1] - a[1]).slice(0, 15);
+  $("kw").innerHTML = top.length ? top.map(([k, n]) => "<span>" + k.replace(/</g, "&lt;") + "<i>" + n + "</i></span>").join("") : '<span class="note">' + TT('Common words like "the" and "and" are left out.') + "</span>";
+  try{ localStorage.setItem("dpl_wc", t.slice(0, 200000)); }catch(e){}
+}
+const ACT = {
+  up: t => t.toUpperCase(), low: t => t.toLowerCase(),
+  title: t => t.toLowerCase().replace(/(^|[\s(\["'-])(\p{L})/gu, (m, a, b) => a + b.toUpperCase()),
+  sent: t => t.toLowerCase().replace(/(^\s*|[.!?।]\s+)(\p{L})/gu, (m, a, b) => a + b.toUpperCase()),
+  space: t => t.replace(/[ \t]+/g, " ").replace(/ *\n */g, "\n").trim(),
+  lines: t => t.replace(/\n\s*\n+/g, "\n")
+};
+document.querySelectorAll(".btns button").forEach(b => b.onclick = () => {
+  const a = b.dataset.a, ta = $("t");
+  if(a === "copy"){ navigator.clipboard.writeText(ta.value); b.textContent = "✓ " + TT("Copied"); setTimeout(() => b.textContent = "📋 " + TT("Copy"), 1400); return; }
+  if(a === "clear"){ ta.value = ""; update(); ta.focus(); return; }
+  ta.value = ACT[a](ta.value); update();
+});
+$("t").addEventListener("input", update);
+try{ const s = localStorage.getItem("dpl_wc"); if(s) $("t").value = s; }catch(e){}
+update();
+</script>
+<section class="box seo guide" data-notr="" lang="en">
+<h2>About the word counter</h2>
+<p>Essays, job applications, social media posts and forms often have a word or character limit. Paste or type your text and every count updates as you write: words, characters with and without spaces, sentences, paragraphs, and how long it takes to read or say aloud. Words are counted properly in Bangla and Arabic as well as English.</p>
+<h2>How to use it</h2>
+<ol><li>Type or paste your text.</li><li>Read the counts at the top.</li><li>Use the buttons to change to UPPER, lower, Title or Sentence case, or to remove extra spaces and empty lines.</li><li>Tap Copy when you are done.</li></ol>
+<h2>Good to know</h2>
+<p>Reading time assumes about 220 words a minute and speaking time about 140, which suits speeches and video scripts. The most used words list leaves out small common words so you can spot repetition. Your text stays on this device and is kept if you reload the page.</p>
+<h2>Frequently asked questions</h2>
+<details><summary>Does it count Bangla words?</summary><p>Yes, words are split correctly in Bangla, Arabic and most other languages.</p></details><details><summary>Does it count spaces as characters?</summary><p>Both counts are shown: with spaces and without.</p></details><details><summary>Is my text saved online?</summary><p>No, it is only kept in this browser.</p></details>
+<p class="links">Related tools: <a href="bn-bangla-typing">Bangla typing</a> <a href="bn-cover-letter">Cover letter</a> <a href="bn-ocr">OCR</a></p>
+</section>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does it count Bangla words?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, words are split correctly in Bangla, Arabic and most other languages."}}, {"@type": "Question", "name": "Does it count spaces as characters?", "acceptedAnswer": {"@type": "Answer", "text": "Both counts are shown: with spaces and without."}}, {"@type": "Question", "name": "Is my text saved online?", "acceptedAnswer": {"@type": "Answer", "text": "No, it is only kept in this browser."}}]}</script>
+<script src="nav.js"></script>
+<script src="install.js"></script>
+</body>
+</html>

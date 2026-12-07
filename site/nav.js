@@ -108,6 +108,10 @@
 
   var file = (location.pathname.split("/").pop() || "index.html").toLowerCase();
   if (file.indexOf(".") < 0) file += ".html";   /* clean addresses like /merge-and-jpg */
+  /* Bangla addresses: bn.html is the home page, bn-merge-pdf.html is merge-pdf.html */
+  var BNPAGE = window.DPL_FORCE_LANG === "bn";
+  if (file === "bn.html") file = "index.html";
+  else if (file.indexOf("bn-") === 0) file = file.slice(3);
   var hash = (location.hash || "").toLowerCase();
   var isHome = file === "index.html" || file === "";
 
@@ -280,6 +284,16 @@
       [].forEach.call(shell.querySelectorAll(".box h1,.panel h1,.panel h2,.form h2"), function (h) {
         var got = h.textContent.toLowerCase().replace(/[^a-z0-9]/g, "");
         if (got && (got === want || want.indexOf(got) === 0 || got.indexOf(want) === 0)) h.style.display = "none";
+      });
+    }
+
+    /* on a Bangla page, keep links to tools and home on their Bangla addresses */
+    if (BNPAGE) {
+      var hasBn = { "index.html": 1 };
+      GROUPS.forEach(function (g) { g[1].forEach(function (t) { hasBn[t[1].split("#")[0]] = 1; }); });
+      [].forEach.call(document.querySelectorAll("a[href]"), function (a) {
+        var h = a.getAttribute("href"), m = /^([a-z0-9-]+\.html)(#.*)?$/.exec(h);
+        if (m && hasBn[m[1]]) a.setAttribute("href", (m[1] === "index.html" ? "bn.html" : "bn-" + m[1]) + (m[2] || ""));
       });
     }
 

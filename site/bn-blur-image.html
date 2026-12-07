@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+
+<html lang="bn">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="manifest.webmanifest" rel="manifest"/>
+<meta content="#ffffff" name="theme-color"/>
+<link href="apple-touch-icon.png" rel="apple-touch-icon"/>
+<meta content="yes" name="apple-mobile-web-app-capable"/>
+<meta content="yes" name="mobile-web-app-capable"/>
+<meta content="DailyPdfLife" name="apple-mobile-web-app-title"/>
+<meta content="default" name="apple-mobile-web-app-status-bar-style"/>
+<link href="favicon.svg" rel="icon" type="image/svg+xml"/>
+<title>ঝাপসা ও লুকানো — ফ্রি অনলাইন, বাংলায় | DailyPdfLife</title>
+<meta content="ছবির মুখ, নম্বর বা গোপন তথ্য ঝাপসা করুন। একদম ফ্রি, সাইন-আপ লাগে না, ফাইল আপলোড হয় না।" name="description"/>
+<link href="https://dailypdflife.com/bn-blur-image" rel="canonical"/>
+<meta content="ঝাপসা ও লুকানো — ফ্রি অনলাইন, বাংলায় | DailyPdfLife" property="og:title"/>
+<meta content="ছবির মুখ, নম্বর বা গোপন তথ্য ঝাপসা করুন। একদম ফ্রি, সাইন-আপ লাগে না, ফাইল আপলোড হয় না।" property="og:description"/>
+<meta content="https://dailypdflife.com/bn-blur-image" property="og:url"/>
+<meta content="https://dailypdflife.com/banner.png" property="og:image"/>
+<link href="app.css" rel="stylesheet"/>
+<script>window.DPL_FORCE_LANG="bn"</script>
+<script src="lang.js"></script>
+<script src="result.js"></script>
+<script async="" crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3528972294042151"></script>
+<style>
+  .lay{display:grid;grid-template-columns:290px minmax(0,1fr);gap:18px;align-items:start}
+  .drop{display:block;text-align:center;cursor:pointer}
+  .side h3:first-child{margin-top:0}
+  .side select{width:100%}
+  .modes{display:grid;grid-template-columns:1fr;gap:6px}
+  .modes button{text-align:left;padding:10px 12px !important;font-size:14px !important}
+  .modes button.on{background:#5f3dc4;color:#fff;border-color:#5f3dc4}
+  .rng{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--ink-2)}
+  .rng input{flex:1}
+  .row{display:flex;gap:6px;margin-top:12px}
+  .row button{flex:1;padding:8px 4px !important;font-size:13px !important}
+  .pri{background:#5f3dc4;color:#fff;border:0;width:100%;margin-top:16px}
+  .stage{display:flex;justify-content:center;background:#e9ecf3;border-radius:12px;padding:16px}
+  .host{position:relative;touch-action:none;cursor:crosshair;box-shadow:0 3px 14px rgba(20,25,40,.18);line-height:0}
+  #cv{max-width:100%;max-height:72vh;display:block}
+  #sel{position:absolute;border:2px dashed #5f3dc4;background:rgba(95,61,196,.12);pointer-events:none;display:none}
+  .count{font-size:13.5px;color:var(--ink-2);margin-top:10px;font-weight:650}
+  @media(max-width:900px){.lay{grid-template-columns:1fr}}
+</style>
+<link href="https://dailypdflife.com/blur-image" hreflang="en" rel="alternate"/>
+<link href="https://dailypdflife.com/bn-blur-image" hreflang="bn" rel="alternate"/>
+<link href="https://dailypdflife.com/blur-image" hreflang="x-default" rel="alternate"/>
+<script data-dpl="seo" type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "ঝাপসা ও লুকানো", "url": "https://dailypdflife.com/bn-blur-image", "description": "ছবির মুখ, নম্বর বা গোপন তথ্য ঝাপসা করুন।", "applicationCategory": "MultimediaApplication", "operatingSystem": "Any (web browser), Android", "browserRequirements": "Requires JavaScript", "inLanguage": ["en", "bn"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "DailyPdfLife", "url": "https://dailypdflife.com/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "DailyPdfLife", "item": "https://dailypdflife.com/bn"}, {"@type": "ListItem", "position": 2, "name": "ফটো টুল", "item": "https://dailypdflife.com/bn"}, {"@type": "ListItem", "position": 3, "name": "ঝাপসা ও লুকানো", "item": "https://dailypdflife.com/bn-blur-image"}]}]</script>
+</head>
+<body>
+<div class="box">
+<label class="drop" id="drop">🫥 একটা ছবি বা স্ক্রিনশট বেছে নিন, অথবা এখানে টেনে আনুন
+    <input accept="image/*" hidden="" id="file" type="file"/>
+</label>
+</div>
+<div class="lay" id="lay" style="display:none">
+<div class="box side">
+<h3>কীভাবে লুকাবেন</h3>
+<div class="modes" id="modes">
+<button class="on" data-m="blur">🌫 ঝাপসা</button>
+<button data-m="pixel">▦ পিক্সেল</button>
+<button data-m="black">⬛ কালো বক্স</button>
+<button data-m="white">⬜ সাদা বক্স</button>
+</div>
+<h3>মাত্রা</h3>
+<div class="rng"><span>🔅</span><input id="str" max="10" min="1" type="range" value="6"/><span>🔆</span></div>
+<p class="note">যে মুখ, নম্বর বা নাম লুকাতে চান তার ওপর মাউস/আঙুল দিয়ে টেনে দাগ দিন। আইডি নম্বর বা গোপন লেখার জন্য কালো বক্সই সবচেয়ে নিরাপদ।</p>
+<div class="row"><button id="undo">↶ আগের অবস্থা</button><button id="clear">✕ সব মুছুন</button></div>
+<p class="count" id="count"></p>
+<h3>যে ফরম্যাটে সেভ</h3>
+<select id="fmt"><option value="image/jpeg">JPG</option><option value="image/png">PNG</option></select>
+<button class="pri" id="save">⬇ ছবি সেভ করুন</button>
+</div>
+<div class="box">
+<div class="stage"><div class="host" id="host"><canvas id="cv"></canvas><div id="sel"></div></div></div>
+</div>
+</div>
+<section class="box seo guide" data-notr="" lang="en">
+<h2>About Blur &amp; hide</h2>
+<p>Before you share a screenshot or photo, you may want to hide someone's face, a car number plate, a phone number, a bank balance or an ID number. Blur &amp; hide lets you drag over those areas and cover them with blur, pixels, a black box or a white box.</p>
+<h2>How to blur part of an image</h2>
+<ol><li>Choose a photo or screenshot.</li><li>Pick how to hide: <b>Blur</b>, <b>Pixelate</b>, <b>Black box</b> or <b>White box</b>, and set the strength.</li><li>Drag over each area you want to hide.</li><li>Use <b>Undo</b> or <b>Clear all</b> to fix mistakes.</li><li>Save as JPG or PNG.</li></ol>
+<h2>Which method is safest?</h2>
+<p>Light blur can sometimes be reversed or still read, especially on text. For ID numbers, card numbers, passwords and other private text, a <b>black box</b> is the safest choice because nothing of the original is left. Blur and pixelate look nicer for faces and backgrounds. For PDFs, use <a href="bn-redact-pdf">Redact PDF</a>.</p>
+<h2>Frequently asked questions</h2>
+<details><summary>Can blurred text be read again?</summary><p>Weak blur on large text sometimes can. Use a black box for anything sensitive.</p></details><details><summary>Does it work on screenshots?</summary><p>Yes, it works on any JPG, PNG or WEBP image.</p></details><details><summary>Can I blur several areas?</summary><p>Yes, drag over as many areas as you need.</p></details><details><summary>Is my image uploaded?</summary><p>No, all editing happens on your device.</p></details>
+<p class="links">Related tools: <a href="bn-redact-pdf">Redact PDF</a> <a href="bn-crop-image">Crop image</a> <a href="bn-image-watermark">Image watermark</a></p>
+</section>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can blurred text be read again?", "acceptedAnswer": {"@type": "Answer", "text": "Weak blur on large text sometimes can. Use a black box for anything sensitive."}}, {"@type": "Question", "name": "Does it work on screenshots?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, it works on any JPG, PNG or WEBP image."}}, {"@type": "Question", "name": "Can I blur several areas?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, drag over as many areas as you need."}}, {"@type": "Question", "name": "Is my image uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No, all editing happens on your device."}}]}</script>
+<script src="nav.js"></script>
+<script src="install.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const TT = s => (window.T ? T(s) : s);
+let img = null, name = "image", mode = "blur", boxes = [], type0 = "image/jpeg";
+
+/* hide one rectangle; x, y, w, h are fractions of the picture */
+function hide(g, src, W, H, b){
+  const x = Math.round(b.x * W), y = Math.round(b.y * H), w = Math.max(1, Math.round(b.w * W)), h = Math.max(1, Math.round(b.h * H));
+  if(b.m === "black" || b.m === "white"){ g.fillStyle = b.m === "black" ? "#000" : "#fff"; g.fillRect(x, y, w, h); return; }
+  const s = b.s;                                                    /* 1..10 */
+  if(b.m === "pixel"){
+    const cell = Math.max(4, Math.round(Math.max(W, H) * (0.006 + s * 0.004)));
+    const t = document.createElement("canvas"); t.width = Math.max(1, Math.ceil(w / cell)); t.height = Math.max(1, Math.ceil(h / cell));
+    const tg = t.getContext("2d"); tg.imageSmoothingEnabled = true; tg.drawImage(src, x, y, w, h, 0, 0, t.width, t.height);
+    g.save(); g.imageSmoothingEnabled = false; g.drawImage(t, 0, 0, t.width, t.height, x, y, t.width * cell, t.height * cell); g.restore();
+    return;
+  }
+  /* blur: shrink hard, then grow back smoothly a few times (works in every browser) */
+  const f = Math.max(2, Math.round(Math.max(W, H) * (0.004 + s * 0.003)));
+  const pad = f * 2;
+  const sx = Math.max(0, x - pad), sy = Math.max(0, y - pad), sw = Math.min(W - sx, w + pad * 2), sh = Math.min(H - sy, h + pad * 2);
+  let t = document.createElement("canvas"); t.width = Math.max(1, Math.round(sw / f)); t.height = Math.max(1, Math.round(sh / f));
+  let tg = t.getContext("2d"); tg.imageSmoothingQuality = "high"; tg.drawImage(src, sx, sy, sw, sh, 0, 0, t.width, t.height);
+  for(let i = 0; i < 2; i++){                                         /* soften the blocks */
+    const u = document.createElement("canvas"); u.width = Math.max(1, Math.round(t.width / 2)); u.height = Math.max(1, Math.round(t.height / 2));
+    u.getContext("2d").drawImage(t, 0, 0, u.width, u.height);
+    const v = document.createElement("canvas"); v.width = t.width; v.height = t.height;
+    const vg = v.getContext("2d"); vg.imageSmoothingQuality = "high"; vg.drawImage(u, 0, 0, v.width, v.height);
+    t = v;
+  }
+  g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip();
+  g.imageSmoothingEnabled = true; g.imageSmoothingQuality = "high"; g.drawImage(t, 0, 0, t.width, t.height, sx, sy, sw, sh);
+  g.restore();
+}
+function compose(c, W, H){
+  const g = c.getContext("2d");
+  g.drawImage(img, 0, 0, W, H);
+  /* each box reads from a clean copy, so overlapping boxes don't blur twice */
+  const clean = document.createElement("canvas"); clean.width = W; clean.height = H; clean.getContext("2d").drawImage(img, 0, 0, W, H);
+  boxes.forEach(b => hide(g, clean, W, H, b));
+}
+function render(){
+  if(!img) return;
+  const cv = $("cv"), k = Math.min(1, 1400 / Math.max(img.naturalWidth, img.naturalHeight));
+  cv.width = Math.round(img.naturalWidth * k); cv.height = Math.round(img.naturalHeight * k);
+  compose(cv, cv.width, cv.height);
+  $("count").textContent = boxes.length ? boxes.length + " " + TT("areas hidden") : TT("Nothing hidden yet");
+}
+function load(f){
+  if(!f || !/^image\//.test(f.type)) return;
+  name = f.name.replace(/\.[^.]+$/, ""); type0 = f.type;
+  $("fmt").value = /png/.test(f.type) ? "image/png" : "image/jpeg";
+  const im = new Image();
+  im.onload = () => { img = im; boxes = []; $("lay").style.display = ""; render(); };
+  im.onerror = () => alert(TT("This image could not be opened:") + " " + f.name);
+  im.src = URL.createObjectURL(f);
+}
+$("file").onchange = e => load(e.target.files[0]);
+$("drop").ondragover = e => e.preventDefault();
+$("drop").ondrop = e => { e.preventDefault(); load(e.dataTransfer.files[0]); };
+$("modes").querySelectorAll("button").forEach(b => b.onclick = () => {
+  mode = b.dataset.m; $("modes").querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b));
+});
+/* changing strength updates the last box, so you can fine-tune it */
+$("str").oninput = () => { const b = boxes[boxes.length - 1]; if(b && (b.m === "blur" || b.m === "pixel")){ b.s = Number($("str").value); render(); } };
+$("undo").onclick = () => { boxes.pop(); render(); };
+$("clear").onclick = () => { boxes = []; render(); };
+
+/* drag to draw a box */
+let start = null;
+function pt(e){
+  const r = $("cv").getBoundingClientRect();
+  return {x: Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)), y: Math.min(1, Math.max(0, (e.clientY - r.top) / r.height)), r: r};
+}
+$("host").addEventListener("pointerdown", e => { if(!img) return; start = pt(e); $("host").setPointerCapture(e.pointerId); e.preventDefault(); });
+$("host").addEventListener("pointermove", e => {
+  if(!start) return;
+  const p = pt(e), s = $("sel"), r = p.r;
+  s.style.display = "block";
+  s.style.left = Math.min(start.x, p.x) * r.width + "px"; s.style.top = Math.min(start.y, p.y) * r.height + "px";
+  s.style.width = Math.abs(p.x - start.x) * r.width + "px"; s.style.height = Math.abs(p.y - start.y) * r.height + "px";
+});
+$("host").addEventListener("pointerup", e => {
+  if(!start) return;
+  const p = pt(e), w = Math.abs(p.x - start.x), h = Math.abs(p.y - start.y);
+  $("sel").style.display = "none";
+  if(w > 0.005 && h > 0.005) boxes.push({x: Math.min(start.x, p.x), y: Math.min(start.y, p.y), w: w, h: h, m: mode, s: Number($("str").value)});
+  start = null; render();
+});
+
+$("save").onclick = () => {
+  if(!img){ alert(TT("Choose an image first")); return; }
+  if(!boxes.length){ alert(TT("Drag over the part you want to hide first")); return; }
+  const c = document.createElement("canvas"); c.width = img.naturalWidth; c.height = img.naturalHeight;
+  const type = $("fmt").value;
+  if(type === "image/jpeg"){ const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); }
+  compose(c, c.width, c.height);
+  c.toBlob(b => DPLResult.file(b, name + "-hidden." + (type === "image/png" ? "png" : "jpg")), type, 0.92);
+};
+</script>
+</body>
+</html>

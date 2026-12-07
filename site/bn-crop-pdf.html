@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+
+<html lang="bn">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="manifest.webmanifest" rel="manifest"/>
+<meta content="#ffffff" name="theme-color"/>
+<link href="apple-touch-icon.png" rel="apple-touch-icon"/>
+<meta content="yes" name="apple-mobile-web-app-capable"/>
+<meta content="yes" name="mobile-web-app-capable"/>
+<meta content="DailyPdfLife" name="apple-mobile-web-app-title"/>
+<meta content="default" name="apple-mobile-web-app-status-bar-style"/>
+<link href="favicon.svg" rel="icon" type="image/svg+xml"/>
+<title>PDF ক্রপ — ফ্রি অনলাইন, বাংলায় | DailyPdfLife</title>
+<meta content="পেজের কিনারা ছাঁটুন বা ছোট করে কাটুন। একদম ফ্রি, সাইন-আপ লাগে না, ফাইল আপলোড হয় না।" name="description"/>
+<link href="https://dailypdflife.com/bn-crop-pdf" rel="canonical"/>
+<meta content="PDF ক্রপ — ফ্রি অনলাইন, বাংলায় | DailyPdfLife" property="og:title"/>
+<meta content="পেজের কিনারা ছাঁটুন বা ছোট করে কাটুন। একদম ফ্রি, সাইন-আপ লাগে না, ফাইল আপলোড হয় না।" property="og:description"/>
+<meta content="https://dailypdflife.com/bn-crop-pdf" property="og:url"/>
+<meta content="https://dailypdflife.com/banner.png" property="og:image"/>
+<link href="app.css" rel="stylesheet"/>
+<script>window.DPL_FORCE_LANG="bn"</script>
+<script src="lang.js"></script>
+<script src="result.js"></script>
+<script async="" crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3528972294042151"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+<script src="cropbox.js"></script>
+<style>
+  .lay{display:grid;grid-template-columns:300px minmax(0,1fr);gap:18px;align-items:start}
+  .side label.r{display:flex;gap:8px;align-items:center;margin:8px 0}
+  .side button{width:100%;margin-top:8px}
+  .pri{background:#2e9d4a;color:#fff;border:0}
+  .stage{display:flex;flex-direction:column;align-items:center;gap:12px}
+  .host{position:relative;overflow:hidden;box-shadow:0 3px 14px rgba(20,25,40,.18);background:#fff;touch-action:none}
+  .host canvas{display:block}
+  .nav{display:flex;gap:10px;align-items:center}
+  .nav span{min-width:110px;text-align:center;font-weight:650;color:var(--ink-2)}
+  .dims{font-size:13px;color:var(--ink-3)}
+  @media(max-width:900px){.lay{grid-template-columns:1fr}}
+</style>
+<link href="https://dailypdflife.com/crop-pdf" hreflang="en" rel="alternate"/>
+<link href="https://dailypdflife.com/bn-crop-pdf" hreflang="bn" rel="alternate"/>
+<link href="https://dailypdflife.com/crop-pdf" hreflang="x-default" rel="alternate"/>
+<script data-dpl="seo" type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "PDF ক্রপ", "url": "https://dailypdflife.com/bn-crop-pdf", "description": "পেজের কিনারা ছাঁটুন বা ছোট করে কাটুন।", "applicationCategory": "BusinessApplication", "operatingSystem": "Any (web browser), Android", "browserRequirements": "Requires JavaScript", "inLanguage": ["en", "bn"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "DailyPdfLife", "url": "https://dailypdflife.com/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "DailyPdfLife", "item": "https://dailypdflife.com/bn"}, {"@type": "ListItem", "position": 2, "name": "PDF টুল", "item": "https://dailypdflife.com/bn"}, {"@type": "ListItem", "position": 3, "name": "PDF ক্রপ", "item": "https://dailypdflife.com/bn-crop-pdf"}]}]</script>
+</head>
+<body>
+<div class="box">
+<h3>১. একটা PDF বেছে নিন</h3>
+<input accept="application/pdf" id="file" type="file"/>
+</div>
+<div class="lay" id="lay" style="display:none">
+<div class="box side">
+<h3>২. কাটার অংশ</h3>
+<p class="note">বক্স বা তার কোণা টানুন। বক্সের বাইরের সবকিছু কেটে যাবে।</p>
+<button id="auto">✨ সাদা কিনারা নিজে থেকে ছাঁটুন</button>
+<button id="reset">↺ শুরুর মতো</button>
+<h3>৩. যেখানে প্রয়োগ হবে</h3>
+<label class="r"><input checked="" name="mode" type="radio" value="all"/> সব পেজে</label>
+<label class="r"><input name="mode" type="radio" value="one"/> প্রতিটা পেজ আলাদাভাবে</label>
+<p class="dims" id="dims"></p>
+<button class="pri" id="save">✂ কেটে সেভ করুন</button>
+<p class="note">কাটুনping hides the area outside the box. The hidden part still exists inside the file, so use PDF রিড্যাক্ট to remove private information.</p>
+</div>
+<div class="box">
+<div class="stage">
+<div class="nav">
+<button id="prev">◀</button><span id="pn"></span><button id="next">▶</button>
+</div>
+<div class="host" id="host"><canvas id="cv"></canvas></div>
+</div>
+</div>
+</div>
+<section class="box seo guide" data-notr="" lang="en">
+<h2>About Crop PDF</h2>
+<p>Crop PDF trims the edges of PDF pages. Use it to remove wide white margins so text looks bigger on a phone, to cut a scanned receipt out of a full A4 page, or to keep only the part of a page you need. The automatic trim finds the white margins for you in one tap.</p>
+<h2>How to crop a PDF</h2>
+<ol><li>Choose your PDF.</li><li>Drag the crop box or its corners. Everything outside the box will be cut off. Or tap <b>Auto-trim white margins</b>.</li><li>Choose <b>All pages</b> to use the same box everywhere, or <b>Each page separately</b> to set a different box per page using the ◀ ▶ arrows.</li><li>Tap <b>Crop &amp; save</b>.</li></ol>
+<h2>Cropping is not redacting</h2>
+<p>Cropping hides the area outside the box, but that part still exists inside the file and can be brought back with some PDF programs. If you are cutting away private details such as account numbers or addresses, use <a href="bn-redact-pdf">Redact PDF</a> so they are removed for good.</p>
+<h2>Frequently asked questions</h2>
+<details><summary>Does cropping reduce quality?</summary><p>No. The page content is not redrawn; only the visible area changes.</p></details><details><summary>Can I crop just one page?</summary><p>Yes, choose Each page separately and set the box on the page you want.</p></details><details><summary>Will it make the file smaller?</summary><p>Usually not by much, because the hidden area is kept. Use Compress PDF to reduce size.</p></details><details><summary>Is my file uploaded?</summary><p>No, cropping happens in your browser.</p></details>
+<p class="links">Related tools: <a href="bn-redact-pdf">Redact PDF</a> <a href="bn-organize-pdf">Organize PDF</a> <a href="bn-crop-image">Crop image</a></p>
+</section>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does cropping reduce quality?", "acceptedAnswer": {"@type": "Answer", "text": "No. The page content is not redrawn; only the visible area changes."}}, {"@type": "Question", "name": "Can I crop just one page?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, choose Each page separately and set the box on the page you want."}}, {"@type": "Question", "name": "Will it make the file smaller?", "acceptedAnswer": {"@type": "Answer", "text": "Usually not by much, because the hidden area is kept. Use Compress PDF to reduce size."}}, {"@type": "Question", "name": "Is my file uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No, cropping happens in your browser."}}]}</script>
+<script src="nav.js"></script>
+<script src="install.js"></script>
+<script>
+pdfjsLib.GlobalWorkerOptions.workerSrc =
+  "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+const { PDFDocument } = PDFLib;
+const $ = id => document.getElementById(id);
+const TT = s => (window.T ? T(s) : s);
+let bytes = null, fileName = "document", js = null, cur = 0, crop = null;
+let shared = null, per = {}, vpNow = null;
+
+const mode = () => document.querySelector("input[name=mode]:checked").value;
+
+$("file").onchange = async e => {
+  const f = e.target.files[0]; if(!f) return;
+  fileName = f.name.replace(/\.pdf$/i, "");
+  bytes = await f.arrayBuffer();
+  try{ js = await pdfjsLib.getDocument({data: bytes.slice(0)}).promise; }
+  catch(err){ alert(TT("This PDF could not be opened. It may be password-protected.")); return; }
+  shared = null; per = {}; cur = 0;
+  $("lay").style.display = "";
+  await show(0);
+};
+
+async function show(i){
+  cur = i;
+  const po = await js.getPage(i + 1);
+  const v1 = po.getViewport({scale: 1});
+  const maxW = Math.min(760, $("host").parentNode.clientWidth - 10), maxH = window.innerHeight * 0.72;
+  const s = Math.min(maxW / v1.width, maxH / v1.height);
+  vpNow = po.getViewport({scale: s});
+  const c = $("cv");
+  c.width = Math.floor(vpNow.width * 2); c.height = Math.floor(vpNow.height * 2);
+  c.style.width = Math.floor(vpNow.width) + "px"; c.style.height = Math.floor(vpNow.height) + "px";
+  $("host").style.width = Math.floor(vpNow.width) + "px"; $("host").style.height = Math.floor(vpNow.height) + "px";
+  await po.render({canvasContext: c.getContext("2d"), viewport: po.getViewport({scale: s * 2})}).promise;
+  $("pn").textContent = TT("Page") + " " + (i + 1) + " / " + js.numPages;
+  $("prev").disabled = i === 0; $("next").disabled = i === js.numPages - 1;
+  if(!crop) crop = new DPLCrop($("host"), {onchange: saveCrop});
+  const want = mode() === "all" ? shared : per[i];
+  if(want) crop.set(want); else { crop.reset(); }
+  crop.redraw(); dims();
+}
+function saveCrop(r){ if(mode() === "all") shared = r; else per[cur] = r; dims(); }
+function dims(){
+  if(!vpNow || !crop) return;
+  const r = crop.get(), v = vpNow.viewBox;
+  const W = (v[2] - v[0]), H = (v[3] - v[1]);
+  const mm = pt => Math.round(pt / 72 * 25.4);
+  $("dims").textContent = TT("New size") + ": " + mm(r.w * W) + " × " + mm(r.h * H) + " mm";
+}
+document.querySelectorAll("input[name=mode]").forEach(r => r.onchange = () => {
+  if(mode() === "one" && shared){ per[cur] = shared; }
+  if(mode() === "all" && per[cur]){ shared = per[cur]; }
+});
+$("prev").onclick = () => cur > 0 && show(cur - 1);
+$("next").onclick = () => cur < js.numPages - 1 && show(cur + 1);
+$("reset").onclick = () => { crop.set({x: 0, y: 0, w: 1, h: 1}); saveCrop(crop.get()); };
+
+$("auto").onclick = () => {
+  const c = $("cv"), g = c.getContext("2d");
+  const d = g.getImageData(0, 0, c.width, c.height).data, W = c.width, H = c.height;
+  let x0 = W, y0 = H, x1 = -1, y1 = -1;
+  for(let y = 0; y < H; y += 2){
+    for(let x = 0; x < W; x += 2){
+      const i = (y * W + x) * 4;
+      if(d[i] < 235 || d[i + 1] < 235 || d[i + 2] < 235){
+        if(x < x0) x0 = x; if(x > x1) x1 = x; if(y < y0) y0 = y; if(y > y1) y1 = y;
+      }
+    }
+  }
+  if(x1 < 0){ alert(TT("This page looks blank.")); return; }
+  const pad = 0.015;
+  crop.set({x: Math.max(0, x0 / W - pad), y: Math.max(0, y0 / H - pad),
+            w: Math.min(1, (x1 - x0) / W + pad * 2), h: Math.min(1, (y1 - y0) / H + pad * 2)});
+  saveCrop(crop.get());
+};
+
+$("save").onclick = async () => {
+  if(!js){ alert(TT("Choose a PDF first")); return; }
+  const btn = $("save"), old = btn.textContent; btn.disabled = true; btn.textContent = TT("Saving...");
+  try{
+    const doc = await PDFDocument.load(bytes.slice(0), {ignoreEncryption: true});
+    const list = doc.getPages();
+    for(let i = 0; i < list.length; i++){
+      const r = mode() === "all" ? (shared || crop.get()) : per[i];
+      if(!r) continue;
+      const po = await js.getPage(i + 1);
+      const vp = po.getViewport({scale: 1});
+      const a = vp.convertToPdfPoint(r.x * vp.width, r.y * vp.height);
+      const b = vp.convertToPdfPoint((r.x + r.w) * vp.width, (r.y + r.h) * vp.height);
+      const x = Math.min(a[0], b[0]), y = Math.min(a[1], b[1]);
+      const w = Math.abs(b[0] - a[0]), h = Math.abs(b[1] - a[1]);
+      list[i].setMediaBox(x, y, w, h);
+      list[i].setCropBox(x, y, w, h);
+    }
+    DPLResult.file(new Blob([await doc.save()], {type: "application/pdf"}), fileName + "-cropped.pdf");
+  }catch(err){
+    alert(TT("Sorry, this PDF could not be saved. It may be password-protected."));
+  }
+  btn.disabled = false; btn.textContent = old;
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+
+<html lang="bn">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="manifest.webmanifest" rel="manifest"/>
+<meta content="#ffffff" name="theme-color"/>
+<link href="apple-touch-icon.png" rel="apple-touch-icon"/>
+<meta content="yes" name="apple-mobile-web-app-capable"/>
+<meta content="yes" name="mobile-web-app-capable"/>
+<meta content="DailyPdfLife" name="apple-mobile-web-app-title"/>
+<meta content="default" name="apple-mobile-web-app-status-bar-style"/>
+<link href="favicon.svg" rel="icon" type="image/svg+xml"/>
+<title>ছবি ছোট করুন — ফ্রি অনলাইন, বাংলায় | DailyPdfLife</title>
+<meta content="ছবি পরিষ্কার রেখে সাইজ কমান। একদম ফ্রি, সাইন-আপ লাগে না, ফাইল আপলোড হয় না।" name="description"/>
+<link href="https://dailypdflife.com/bn-image-tools" rel="canonical"/>
+<meta content="ছবি ছোট করুন — ফ্রি অনলাইন, বাংলায় | DailyPdfLife" property="og:title"/>
+<meta content="ছবি পরিষ্কার রেখে সাইজ কমান। একদম ফ্রি, সাইন-আপ লাগে না, ফাইল আপলোড হয় না।" property="og:description"/>
+<meta content="https://dailypdflife.com/bn-image-tools" property="og:url"/>
+<meta content="https://dailypdflife.com/banner.png" property="og:image"/>
+<style>
+  body{font-family:Arial,sans-serif;background:#f4f6fb;margin:0;padding:30px;text-align:center}
+  .box{background:#fff;max-width:700px;margin:0 auto 30px;padding:30px;border-radius:12px;box-shadow:0 2px 10px #0002}
+  h1{margin-top:0}
+  .c1 h1{color:#1c7ed6} .c2 h1{color:#f08c00} .c3 h1{color:#0ca678}
+  input,select{margin:8px 4px;padding:8px;font-size:15px}
+  input[type=number]{width:110px}
+  input[type=range]{width:60%}
+  button{color:#fff;border:none;padding:12px 30px;font-size:16px;border-radius:8px;cursor:pointer}
+  .c1 button{background:#1c7ed6} .c2 button{background:#f08c00} .c3 button{background:#0ca678}
+  .res{margin-top:15px}
+  .res div{display:inline-block;margin:8px;font-size:13px;vertical-align:top}
+  .res img{width:150px;height:110px;object-fit:contain;border:1px solid #ddd;background:#fafafa;display:block;margin-bottom:4px}
+  .res a{color:#1c7ed6}
+</style>
+<link href="app.css" rel="stylesheet"/>
+<script>window.DPL_FORCE_LANG="bn"</script>
+<script src="lang.js"></script>
+<script src="result.js"></script>
+<script async="" crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3528972294042151"></script>
+<link href="https://dailypdflife.com/image-tools" hreflang="en" rel="alternate"/>
+<link href="https://dailypdflife.com/bn-image-tools" hreflang="bn" rel="alternate"/>
+<link href="https://dailypdflife.com/image-tools" hreflang="x-default" rel="alternate"/>
+<script data-dpl="seo" type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "ছবি ছোট করুন", "url": "https://dailypdflife.com/bn-image-tools", "description": "ছবি পরিষ্কার রেখে সাইজ কমান।", "applicationCategory": "MultimediaApplication", "operatingSystem": "Any (web browser), Android", "browserRequirements": "Requires JavaScript", "inLanguage": ["en", "bn"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "DailyPdfLife", "url": "https://dailypdflife.com/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "DailyPdfLife", "item": "https://dailypdflife.com/bn"}, {"@type": "ListItem", "position": 2, "name": "ফটো টুল", "item": "https://dailypdflife.com/bn"}, {"@type": "ListItem", "position": 3, "name": "ছবি ছোট করুন", "item": "https://dailypdflife.com/bn-image-tools"}]}]</script>
+</head>
+<body>
+<div class="box c1" id="compress">
+<h1>Compress Image</h1>
+<p>ছবির মান প্রায় একই রেখে সাইজ ছোট করুন।</p>
+<input accept="image/*" id="f1" multiple="" type="file"/><br/>
+  মান: <input id="q1" max="95" min="10" oninput="ql.textContent=this.value+'%'" type="range" value="70"/>
+<span id="ql">70%</span><br/>
+<button onclick="compress()">Compress</button>
+<div class="res" id="r1"></div>
+</div>
+<div class="box c2" id="resize">
+<h1>Resize Image</h1>
+<p>পিক্সেল বা শতাংশ দিয়ে ছবির মাপ বদলান।</p>
+<input accept="image/*" id="f2" multiple="" type="file"/><br/>
+<select id="rmode" onchange="pctBox.style.display=this.value==='pct'?'inline':'none';pxBox.style.display=this.value==='px'?'inline':'none'">
+<option value="pct">শতাংশে</option>
+<option value="px">পিক্সেলে</option>
+</select>
+<span id="pctBox"><input id="pct" max="500" min="1" type="number" value="50"/> %</span>
+<span id="pxBox" style="display:none">
+<input id="w" placeholder="চওড়া" type="number"/> × <input id="h" placeholder="উচ্চতা" type="number"/>
+<label><input checked="" id="keep" type="checkbox"/> অনুপাত ঠিক রাখুন</label>
+</span><br/>
+<button onclick="resize()">Resize</button>
+<div class="res" id="r2"></div>
+</div>
+<div class="box c3" id="convert">
+<h1>কনভার্ট Image</h1>
+<p>JPG, PNG আর WEBP-এর মধ্যে কনভার্ট করুন।</p>
+<input accept="image/*" id="f3" multiple="" type="file"/><br/>
+  কোন ফরম্যাটে:
+  <select id="fmt">
+<option value="image/png">PNG</option>
+<option value="image/jpeg">JPG</option>
+<option value="image/webp">WEBP</option>
+</select><br/>
+<button onclick="convert()">কনভার্ট</button>
+<div class="res" id="r3"></div>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const mb = n => n > 1048576 ? (n/1048576).toFixed(2) + " MB" : Math.round(n/1024) + " KB";
+const ext = {"image/png":"png","image/jpeg":"jpg","image/webp":"webp"};
+function loadImg(file){
+  return new Promise((ok, bad) => {
+    const img = new Image();
+    img.onload = () => ok(img); img.onerror = bad;
+    img.src = URL.createObjectURL(file);
+  });
+}
+async function process(file, w, h, type, quality){
+  const img = await loadImg(file);
+  w = Math.max(1, Math.round(w || img.naturalWidth));
+  h = Math.max(1, Math.round(h || img.naturalHeight));
+  const c = document.createElement("canvas"); c.width = w; c.height = h;
+  const ctx = c.getContext("2d");
+  if(type === "image/jpeg"){ ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, w, h); }
+  ctx.imageSmoothingQuality = "high";
+  ctx.drawImage(img, 0, 0, w, h);
+  return new Promise(ok => c.toBlob(ok, type, quality));
+}
+function show(boxId, blob, name, info){
+  const url = URL.createObjectURL(blob);
+  const d = document.createElement("div");
+  d.innerHTML = '<img src="' + url + '">' + info + '<br><a href="' + url + '" download="' + name + '">⬇ Download</a>';
+  $(boxId).appendChild(d);
+}
+const base = f => f.name.replace(/\.[^.]+$/, "");
+const files = id => { const f = [...$(id).files]; if(!f.length) alert(T("Choose an image first")); return f; };
+async function compress(){
+  $("r1").innerHTML = "";
+  const q = $("q1").value / 100;
+  for(const f of files("f1")){
+    const type = f.type === "image/png" ? "image/webp" : "image/jpeg";
+    const img = await loadImg(f);
+    let blob = await process(f, img.naturalWidth, img.naturalHeight, type, q);
+    let outName = base(f) + "-compressed." + ext[type];
+    if(blob.size >= f.size){ blob = f; outName = f.name; }
+    show("r1", blob, outName, mb(f.size) + " → " + mb(blob.size));
+  }
+}
+async function resize(){
+  $("r2").innerHTML = "";
+  for(const f of files("f2")){
+    const img = await loadImg(f);
+    const W = img.naturalWidth, H = img.naturalHeight;
+    let w, h;
+    if($("rmode").value === "pct"){
+      const p = Number($("pct").value) / 100; w = W * p; h = H * p;
+    }else{
+      w = Number($("w").value); h = Number($("h").value);
+      if($("keep").checked){
+        if(w && !h) h = H * w / W;
+        else if(h && !w) w = W * h / H;
+        else if(w && h){ const s = Math.min(w / W, h / H); w = W * s; h = H * s; }
+      }
+      if(!w || !h){ alert(T("Enter a width or a height")); return; }
+    }
+    const type = f.type === "image/png" ? "image/png" : "image/jpeg";
+    const blob = await process(f, w, h, type, 0.92);
+    show("r2", blob, base(f) + "-" + Math.round(w) + "x" + Math.round(h) + "." + ext[type],
+         W + "×" + H + " → " + Math.round(w) + "×" + Math.round(h));
+  }
+}
+async function convert(){
+  $("r3").innerHTML = "";
+  const type = $("fmt").value;
+  for(const f of files("f3")){
+    const blob = await process(f, 0, 0, type, 0.92);
+    show("r3", blob, base(f) + "." + ext[type], ext[type].toUpperCase() + " · " + mb(blob.size));
+  }
+}
+</script>
+<section class="box seo guide" lang="en">
+<h2>ছবি ছোট, রিসাইজ আর কনভার্ট</h2>
+<p>ছবির সাইজ কমানো, পিক্সেল মাপ বদলানো আর JPG, PNG, WEBP-তে কনভার্ট করার টুল। অনেক ছবি একসাথে করা যায়।</p>
+<h2>কীভাবে করবেন</h2>
+<ol><li>ছবি বাছুন।</li><li>যা করতে চান বাছুন: ছোট করা, রিসাইজ বা কনভার্ট।</li><li>ডাউনলোড করুন।</li></ol>
+<h2>সাধারণ প্রশ্ন</h2>
+<details><summary>নির্দিষ্ট KB-তে আনতে চাই</summary><p>সেজন্য <a href="bn-image-to-kb">ছবি KB-তে ছোট করুন</a> টুল ব্যবহার করুন।</p></details><details><summary>ছবি কি আপলোড হয়?</summary><p>না।</p></details>
+</section>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "bn", "mainEntity": [{"@type": "Question", "name": "নির্দিষ্ট KB-তে আনতে চাই", "acceptedAnswer": {"@type": "Answer", "text": "সেজন্য ছবি KB-তে ছোট করুন টুল ব্যবহার করুন।"}}, {"@type": "Question", "name": "ছবি কি আপলোড হয়?", "acceptedAnswer": {"@type": "Answer", "text": "না।"}}]}</script>
+<script src="nav.js"></script>
+<script src="install.js"></script>
+</body>
+</html>

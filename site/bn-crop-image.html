@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+
+<html lang="bn">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="manifest.webmanifest" rel="manifest"/>
+<meta content="#ffffff" name="theme-color"/>
+<link href="apple-touch-icon.png" rel="apple-touch-icon"/>
+<meta content="yes" name="apple-mobile-web-app-capable"/>
+<meta content="yes" name="mobile-web-app-capable"/>
+<meta content="DailyPdfLife" name="apple-mobile-web-app-title"/>
+<meta content="default" name="apple-mobile-web-app-status-bar-style"/>
+<link href="favicon.svg" rel="icon" type="image/svg+xml"/>
+<title>ছবি ক্রপ — ফ্রি অনলাইন, বাংলায় | DailyPdfLife</title>
+<meta content="ছবি যেকোনো আকারে কাটুন, ঘোরান বা উল্টান। একদম ফ্রি, সাইন-আপ লাগে না, ফাইল আপলোড হয় না।" name="description"/>
+<link href="https://dailypdflife.com/bn-crop-image" rel="canonical"/>
+<meta content="ছবি ক্রপ — ফ্রি অনলাইন, বাংলায় | DailyPdfLife" property="og:title"/>
+<meta content="ছবি যেকোনো আকারে কাটুন, ঘোরান বা উল্টান। একদম ফ্রি, সাইন-আপ লাগে না, ফাইল আপলোড হয় না।" property="og:description"/>
+<meta content="https://dailypdflife.com/bn-crop-image" property="og:url"/>
+<meta content="https://dailypdflife.com/banner.png" property="og:image"/>
+<link href="app.css" rel="stylesheet"/>
+<script>window.DPL_FORCE_LANG="bn"</script>
+<script src="lang.js"></script>
+<script src="result.js"></script>
+<script async="" crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3528972294042151"></script>
+<script src="cropbox.js"></script>
+<style>
+  .lay{display:grid;grid-template-columns:290px minmax(0,1fr);gap:18px;align-items:start}
+  .drop{display:block;text-align:center;cursor:pointer}
+  .ratios{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+  .ratios button:first-child{grid-column:span 3}
+  .ratios button{padding:8px 4px !important;font-size:13px !important}
+  .ratios button.on{background:#1b2030;color:#fff;border-color:#1b2030}
+  .row{display:flex;gap:6px}
+  .row button{flex:1;padding:8px 4px !important;font-size:13px !important}
+  .side select{width:100%}
+  .pri{background:#2e9d4a;color:#fff;border:0;width:100%;margin-top:14px}
+  .stage{display:flex;justify-content:center;background:#e9ecf3;border-radius:12px;padding:16px;min-height:300px;align-items:center}
+  .host{position:relative;overflow:hidden;touch-action:none;box-shadow:0 3px 14px rgba(20,25,40,.18)}
+  .host canvas{display:block}
+  .dims{font-size:13.5px;color:var(--ink-2);margin-top:10px;font-weight:650}
+  @media(max-width:900px){.lay{grid-template-columns:1fr}}
+</style>
+<link href="https://dailypdflife.com/crop-image" hreflang="en" rel="alternate"/>
+<link href="https://dailypdflife.com/bn-crop-image" hreflang="bn" rel="alternate"/>
+<link href="https://dailypdflife.com/crop-image" hreflang="x-default" rel="alternate"/>
+<script data-dpl="seo" type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "ছবি ক্রপ", "url": "https://dailypdflife.com/bn-crop-image", "description": "ছবি যেকোনো আকারে কাটুন, ঘোরান বা উল্টান।", "applicationCategory": "MultimediaApplication", "operatingSystem": "Any (web browser), Android", "browserRequirements": "Requires JavaScript", "inLanguage": ["en", "bn"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "DailyPdfLife", "url": "https://dailypdflife.com/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "DailyPdfLife", "item": "https://dailypdflife.com/bn"}, {"@type": "ListItem", "position": 2, "name": "ফটো টুল", "item": "https://dailypdflife.com/bn"}, {"@type": "ListItem", "position": 3, "name": "ছবি ক্রপ", "item": "https://dailypdflife.com/bn-crop-image"}]}]</script>
+</head>
+<body>
+<div class="box">
+<label class="drop">🖼 একটা ছবি (JPG, PNG, WEBP) বেছে নিন, অথবা টেনে এনে ছাড়ুন
+    <input accept="image/*" hidden="" id="file" type="file"/>
+</label>
+</div>
+<div class="lay" id="lay" style="display:none">
+<div class="box side">
+<h3>আকার</h3>
+<div class="ratios" id="ratios">
+<button class="on" data-r="0">যেকোনো আকার</button>
+<button data-r="1">1:1</button>
+<button data-r="1.3333">4:3</button>
+<button data-r="1.7778">16:9</button>
+<button data-r="0.75">3:4</button>
+<button data-r="0.5625">9:16</button>
+</div>
+<h3>ঘোরান</h3>
+<div class="row">
+<button id="rl">↺ বামে</button><button id="rr">↻ ডানে</button>
+<button id="fh">⇋ উল্টান</button>
+</div>
+<h3>যে ফরম্যাটে সেভ</h3>
+<select id="fmt"><option value="image/jpeg">JPG</option><option value="image/png">PNG</option><option value="image/webp">WEBP</option></select>
+<p class="dims" id="dims"></p>
+<button class="pri" id="save">✂ কেটে সেভ করুন</button>
+</div>
+<div class="box">
+<div class="stage"><div class="host" id="host"><canvas id="cv"></canvas></div></div>
+</div>
+</div>
+<section class="box seo guide" data-notr="" lang="en">
+<h2>About Crop image</h2>
+<p>Crop image cuts a photo down to just the part you want. Use free shape cropping, or lock it to a common ratio such as 1:1 for profile pictures and Instagram, 16:9 for YouTube thumbnails and presentations, or 9:16 for WhatsApp status and stories. You can also rotate the photo left or right and flip it like a mirror.</p>
+<h2>How to crop an image</h2>
+<ol><li>Choose a JPG, PNG or WEBP image.</li><li>Pick a shape: Any shape, 1:1, 4:3, 16:9, 3:4 or 9:16.</li><li>Drag the crop box and its corners over the area you want to keep.</li><li>Use <b>Left</b>, <b>Right</b> or <b>Flip</b> if needed.</li><li>Choose JPG, PNG or WEBP and tap <b>Crop &amp; save</b>.</li></ol>
+<h2>Useful crops</h2>
+<p>Cut a document out of a photo before sending it, remove a stranger from the edge of a picture, crop a screenshot to just the important message, or prepare a square photo for a CV or profile. To hide private information inside the picture instead of cutting it away, use <a href="bn-blur-image">Blur &amp; hide</a>.</p>
+<h2>Frequently asked questions</h2>
+<details><summary>Does cropping lower the quality?</summary><p>No, the part you keep stays at its original sharpness.</p></details><details><summary>What ratio should I use for Instagram?</summary><p>1:1 for square posts, 4:5 or 3:4 for portrait posts, and 9:16 for stories.</p></details><details><summary>Can I rotate without cropping?</summary><p>Yes, rotate or flip and keep the crop box over the whole picture.</p></details><details><summary>Is my photo uploaded?</summary><p>No, everything is done on your device.</p></details>
+<p class="links">Related tools: <a href="bn-image-tools#resize">Resize image</a> <a href="bn-blur-image">Blur image</a> <a href="bn-text-on-photo">Text on photo</a></p>
+</section>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does cropping lower the quality?", "acceptedAnswer": {"@type": "Answer", "text": "No, the part you keep stays at its original sharpness."}}, {"@type": "Question", "name": "What ratio should I use for Instagram?", "acceptedAnswer": {"@type": "Answer", "text": "1:1 for square posts, 4:5 or 3:4 for portrait posts, and 9:16 for stories."}}, {"@type": "Question", "name": "Can I rotate without cropping?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, rotate or flip and keep the crop box over the whole picture."}}, {"@type": "Question", "name": "Is my photo uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No, everything is done on your device."}}]}</script>
+<script src="nav.js"></script>
+<script src="install.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const TT = s => (window.T ? T(s) : s);
+let img = null, rot = 0, flip = false, crop = null, name = "image", ratio = 0;
+
+function base(){
+  /* the image after rotate/flip, at full resolution */
+  const r = rot % 180 !== 0;
+  const c = document.createElement("canvas");
+  c.width = r ? img.naturalHeight : img.naturalWidth; c.height = r ? img.naturalWidth : img.naturalHeight;
+  const g = c.getContext("2d");
+  g.translate(c.width / 2, c.height / 2); g.rotate(rot * Math.PI / 180); if(flip) g.scale(-1, 1);
+  g.drawImage(img, -img.naturalWidth / 2, -img.naturalHeight / 2);
+  return c;
+}
+function show(){
+  const b = base(), cv = $("cv");
+  const maxW = Math.min(900, $("host").parentNode.clientWidth - 32), maxH = window.innerHeight * 0.7;
+  const k = Math.min(1, maxW / b.width, maxH / b.height);
+  cv.width = b.width; cv.height = b.height;
+  cv.style.width = Math.round(b.width * k) + "px"; cv.style.height = Math.round(b.height * k) + "px";
+  cv.getContext("2d").drawImage(b, 0, 0);
+  $("host").style.width = cv.style.width; $("host").style.height = cv.style.height;
+  if(!crop) crop = new DPLCrop($("host"), {onchange: dims});
+  crop.setRatio(ratio); crop.reset(); dims();
+}
+function dims(){
+  if(!crop) return;
+  const r = crop.get(), cv = $("cv");
+  $("dims").textContent = TT("Size") + ": " + Math.round(r.w * cv.width) + " × " + Math.round(r.h * cv.height) + " px";
+}
+function load(f){
+  if(!f || !/^image\//.test(f.type)) return;
+  name = f.name.replace(/\.[^.]+$/, "");
+  const im = new Image();
+  im.onload = () => { img = im; rot = 0; flip = false; $("lay").style.display = ""; show(); };
+  im.onerror = () => alert(TT("This image could not be opened:") + " " + f.name);
+  im.src = URL.createObjectURL(f);
+}
+$("file").onchange = e => load(e.target.files[0]);
+document.querySelector(".drop").ondragover = e => e.preventDefault();
+document.querySelector(".drop").ondrop = e => { e.preventDefault(); load(e.dataTransfer.files[0]); };
+document.querySelectorAll("#ratios button").forEach(b => b.onclick = () => {
+  document.querySelectorAll("#ratios button").forEach(x => x.classList.toggle("on", x === b));
+  ratio = Number(b.dataset.r); if(crop){ crop.setRatio(ratio); dims(); }
+});
+$("rl").onclick = () => { rot = (rot + 270) % 360; show(); };
+$("rr").onclick = () => { rot = (rot + 90) % 360; show(); };
+$("fh").onclick = () => { flip = !flip; show(); };
+$("save").onclick = () => {
+  if(!img){ alert(TT("Choose an image first")); return; }
+  const r = crop.get(), cv = $("cv");
+  const sx = Math.round(r.x * cv.width), sy = Math.round(r.y * cv.height);
+  const sw = Math.max(1, Math.round(r.w * cv.width)), sh = Math.max(1, Math.round(r.h * cv.height));
+  const out = document.createElement("canvas"); out.width = sw; out.height = sh;
+  const g = out.getContext("2d");
+  const type = $("fmt").value;
+  if(type === "image/jpeg"){ g.fillStyle = "#fff"; g.fillRect(0, 0, sw, sh); }
+  g.drawImage(cv, sx, sy, sw, sh, 0, 0, sw, sh);
+  const ext = {"image/jpeg": "jpg", "image/png": "png", "image/webp": "webp"}[type];
+  out.toBlob(b => DPLResult.file(b, name + "-cropped." + ext), type, 0.92);
+};
+</script>
+</body>
+</html>

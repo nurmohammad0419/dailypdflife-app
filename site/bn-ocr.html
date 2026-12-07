@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+
+<html lang="bn">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="manifest.webmanifest" rel="manifest"/>
+<meta content="#ffffff" name="theme-color"/>
+<link href="apple-touch-icon.png" rel="apple-touch-icon"/>
+<meta content="yes" name="apple-mobile-web-app-capable"/>
+<meta content="yes" name="mobile-web-app-capable"/>
+<meta content="DailyPdfLife" name="apple-mobile-web-app-title"/>
+<meta content="default" name="apple-mobile-web-app-status-bar-style"/>
+<link href="favicon.svg" rel="icon" type="image/svg+xml"/>
+<title>OCR — ফ্রি অনলাইন, বাংলায় | DailyPdfLife</title>
+<meta content="ছবি বা স্ক্যান করা PDF থেকে লেখা বের করুন। একদম ফ্রি, সাইন-আপ লাগে না, ফাইল আপলোড হয় না।" name="description"/>
+<link href="https://dailypdflife.com/bn-ocr" rel="canonical"/>
+<meta content="OCR — ফ্রি অনলাইন, বাংলায় | DailyPdfLife" property="og:title"/>
+<meta content="ছবি বা স্ক্যান করা PDF থেকে লেখা বের করুন। একদম ফ্রি, সাইন-আপ লাগে না, ফাইল আপলোড হয় না।" property="og:description"/>
+<meta content="https://dailypdflife.com/bn-ocr" property="og:url"/>
+<meta content="https://dailypdflife.com/banner.png" property="og:image"/>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<style>
+  *{box-sizing:border-box}
+  body{font-family:Arial,sans-serif;background:#f4f6fb;margin:0;padding:30px;text-align:center}
+  .box{background:#fff;max-width:900px;margin:auto;padding:30px;border-radius:12px;box-shadow:0 2px 10px #0002}
+  h1{color:#e8590c;margin-top:0}
+  .drop{display:block;border:3px dashed #f5b38a;border-radius:12px;padding:35px;cursor:pointer;color:#666}
+  .drop:hover{background:#fff6ef}
+  .langs{margin:18px 0}
+  .langs label{display:inline-block;margin:5px 10px;font-size:15px;cursor:pointer}
+  button{color:#fff;border:none;padding:12px 26px;font-size:15px;border-radius:8px;cursor:pointer;margin:5px;background:#e8590c}
+  button.s{background:#555}
+  #status{color:#555;margin:12px 0;min-height:20px}
+  .bar{height:8px;background:#eee;border-radius:4px;overflow:hidden;max-width:450px;margin:auto;display:none}
+  .bar i{display:block;height:100%;width:0;background:#e8590c;transition:.2s}
+  #preview{max-width:100%;max-height:250px;margin-top:15px;border:1px solid #ddd;border-radius:8px;display:none}
+  textarea{width:100%;height:320px;margin-top:20px;padding:14px;font-size:16px;line-height:1.6;border:1px solid #ccc;border-radius:8px;font-family:inherit}
+  #actions{display:none}
+</style>
+<link href="app.css" rel="stylesheet"/>
+<script>window.DPL_FORCE_LANG="bn"</script>
+<script src="lang.js"></script>
+<script src="result.js"></script>
+<script async="" crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3528972294042151"></script>
+<link href="https://dailypdflife.com/ocr" hreflang="en" rel="alternate"/>
+<link href="https://dailypdflife.com/bn-ocr" hreflang="bn" rel="alternate"/>
+<link href="https://dailypdflife.com/ocr" hreflang="x-default" rel="alternate"/>
+<script data-dpl="seo" type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "OCR", "url": "https://dailypdflife.com/bn-ocr", "description": "ছবি বা স্ক্যান করা PDF থেকে লেখা বের করুন।", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (web browser), Android", "browserRequirements": "Requires JavaScript", "inLanguage": ["en", "bn"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "DailyPdfLife", "url": "https://dailypdflife.com/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "DailyPdfLife", "item": "https://dailypdflife.com/bn"}, {"@type": "ListItem", "position": 2, "name": "দৈনন্দিন টুল", "item": "https://dailypdflife.com/bn"}, {"@type": "ListItem", "position": 3, "name": "OCR", "item": "https://dailypdflife.com/bn-ocr"}]}]</script>
+</head>
+<body>
+<div class="box">
+<h1>🔍 OCR: ছবি বা PDF থেকে লেখা বের করুন</h1>
+<p>স্ক্যান করা কাগজ, ছবি বা স্ক্যান করা PDF থেকে লেখা কপি করার মতো বানিয়ে দেয়।</p>
+<label class="drop" id="drop">
+    📁 ছবি (JPG, PNG) বা PDF বেছে নিন, অথবা টেনে এনে ছেড়ে দিন
+    <input accept="image/*,application/pdf" hidden="" id="file" type="file"/>
+</label>
+<img id="preview"/>
+<div class="langs">
+<b>লেখাটা কোন ভাষায়?</b><br/>
+<label><input checked="" type="checkbox" value="eng"/> English</label>
+<label><input type="checkbox" value="ben"/> বাংলা</label>
+<label><input type="checkbox" value="ara"/> العربية</label>
+<label><input type="checkbox" value="hin"/> हिन्दी</label>
+<label><input type="checkbox" value="urd"/> اردو</label>
+</div>
+<button onclick="run()">🔍 লেখা বের করুন</button>
+<div id="status"></div>
+<div class="bar" id="bar"><i id="barIn"></i></div>
+<textarea id="out" placeholder="বের করা লেখা এখানে আসবে..."></textarea>
+<div id="actions">
+<button class="s" onclick="copyText()">📋 কপি করুন</button>
+<button class="s" onclick="westernDigits()" title="আরবি সংখ্যাকে 0-9 করুন">١٢٣ → 123</button>
+<button class="s" onclick="saveTxt()">⬇ TXT ডাউনলোড</button>
+<button class="s" onclick="saveDoc()">⬇ Word ডাউনলোড</button>
+</div>
+</div>
+<script>
+pdfjsLib.GlobalWorkerOptions.workerSrc =
+  "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+const $ = id => document.getElementById(id);
+let file = null, name = "text";
+function pick(f){
+  if(!f) return;
+  file = f; name = f.name.replace(/\.[^.]+$/, "");
+  if(f.type.startsWith("image/")){ $("preview").src = URL.createObjectURL(f); $("preview").style.display = "inline"; }
+  else $("preview").style.display = "none";
+  $("status").textContent = "File selected: " + f.name;
+}
+$("file").onchange = e => pick(e.target.files[0]);
+const d = $("drop");
+d.ondragover = e => { e.preventDefault(); d.style.background = "#fff6ef"; };
+d.ondragleave = () => d.style.background = "";
+d.ondrop = e => { e.preventDefault(); d.style.background = ""; pick(e.dataTransfer.files[0]); };
+async function pdfToCanvases(f){
+  const pdf = await pdfjsLib.getDocument({data: await f.arrayBuffer()}).promise;
+  const list = [];
+  for(let i = 1; i <= pdf.numPages; i++){
+    const page = await pdf.getPage(i);
+    const vp = page.getViewport({scale: 2.5});
+    const c = document.createElement("canvas"); c.width = vp.width; c.height = vp.height;
+    await page.render({canvasContext: c.getContext("2d"), viewport: vp}).promise;
+    list.push(c);
+  }
+  return list;
+}
+/* Make text easier to read: enlarge small pictures and stretch the contrast.
+   This helps Arabic most, where dots and small marks carry meaning. */
+async function prep(src){
+  let img = src;
+  if(!(src instanceof HTMLCanvasElement)){
+    img = await new Promise((ok, bad) => { const im = new Image(); im.onload = () => ok(im); im.onerror = bad; im.src = URL.createObjectURL(src); });
+  }
+  const w0 = img.naturalWidth || img.width, h0 = img.naturalHeight || img.height;
+  const k = Math.min(3, Math.max(1, 2400 / w0), 4200 / Math.max(w0, h0));
+  const c = document.createElement("canvas"); c.width = Math.round(w0 * k); c.height = Math.round(h0 * k);
+  const g = c.getContext("2d", {willReadFrequently: true}); g.imageSmoothingQuality = "high";
+  g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
+  const im = g.getImageData(0, 0, c.width, c.height), d = im.data, hist = new Uint32Array(256), n = d.length / 4;
+  for(let i = 0; i < d.length; i += 4){ const v = (d[i] * 0.299 + d[i + 1] * 0.587 + d[i + 2] * 0.114) | 0; d[i] = v; hist[v]++; }
+  const at = p => { let s = 0; for(let i = 0; i < 256; i++){ s += hist[i]; if(s >= n * p) return i; } return 255; };
+  const lo = at(0.01), hi = Math.max(lo + 1, at(0.9));
+  for(let i = 0; i < d.length; i += 4){ const v = Math.max(0, Math.min(255, (d[i] - lo) * 255 / (hi - lo))); d[i] = d[i + 1] = d[i + 2] = v; }
+  g.putImageData(im, 0, 0);
+  return c;
+}
+const toWestern = s => s.replace(/[\u0660-\u0669]/g, ch => ch.charCodeAt(0) - 0x660).replace(/[\u06F0-\u06F9]/g, ch => ch.charCodeAt(0) - 0x6F0);
+async function run(){
+  if(!file){ alert(T("Choose an image or PDF first")); return; }
+  const langs = [...document.querySelectorAll(".langs input:checked")].map(x => x.value);
+  if(!langs.length){ alert(T("Pick at least one language")); return; }
+  $("out").value = ""; $("actions").style.display = "none";
+  $("bar").style.display = "block"; $("barIn").style.width = "0";
+  let pageNo = 1, pages = 1;
+  $("out").dir = langs.includes("ara") ? "auto" : "ltr";
+  const worker = await Tesseract.createWorker(langs.join("+"), 1, {
+    logger: m => {
+      const p = Math.round((m.progress || 0) * 100);
+      $("barIn").style.width = p + "%";
+      if(m.status === "recognizing text")
+        $("status").textContent = "Reading text" + (pages > 1 ? " (page " + pageNo + "/" + pages + ")" : "") + ": " + p + "%";
+      else $("status").textContent = "Loading language data... (takes a moment the first time)";
+    }
+  });
+  try{
+    await worker.setParameters({preserve_interword_spaces: "1"});
+    const images = file.type === "application/pdf" ? await pdfToCanvases(file) : [file];
+    pages = images.length;
+    let all = "";
+    for(const im of images){
+      const { data } = await worker.recognize(await prep(im));
+      all += (pages > 1 ? "----- Page " + pageNo + " -----\n" : "") + data.text.trim() + "\n\n";
+      $("out").value = all; pageNo++;
+    }
+    $("status").textContent = all.trim() ? "✅ Done! Fix up the text if you need to." : "No text found.";
+    if(all.trim()) $("actions").style.display = "block";
+  }catch(e){
+    $("status").textContent = "❌ Something went wrong. Check your internet and try again.";
+  }
+  await worker.terminate();
+  $("bar").style.display = "none";
+}
+function westernDigits(){ $("out").value = toWestern($("out").value); }
+function copyText(){ navigator.clipboard.writeText($("out").value); $("status").textContent = "📋 Copied!"; }
+function download(blob, fn){ DPLResult.file(blob, fn); }
+function saveTxt(){ download(new Blob(["\ufeff" + $("out").value], {type: "text/plain;charset=utf-8"}), name + ".txt"); }
+function saveDoc(){
+  const esc = s => s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  const html = $("out").value.split("\n").map(l => "<p>" + (esc(l) || "&nbsp;") + "</p>").join("");
+  const doc = '<html xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="UTF-8"></head><body>' + html + "</body></html>";
+  download(new Blob(["\ufeff", doc], {type: "application/msword"}), name + ".doc");
+}
+</script>
+<section class="box seo guide" lang="en">
+<h2>ছবি থেকে লেখা বের করুন (OCR)</h2>
+<p>ছবি বা স্ক্যান করা PDF থেকে লেখা বের করে কপি করার মতো টেক্সট বানান। বাংলা, ইংরেজি, আরবি, হিন্দি আর উর্দু পড়তে পারে। আরবি সংখ্যা এক ক্লিকে 0–9 করা যায়।</p>
+<h2>কীভাবে করবেন</h2>
+<ol><li>ছবি বা PDF বাছুন।</li><li>ভাষা বাছুন।</li><li>লেখা বের করুন চাপুন, তারপর কপি বা ডাউনলোড করুন।</li></ol>
+<h2>সাধারণ প্রশ্ন</h2>
+<details><summary>বাংলা লেখা পড়তে পারে?</summary><p>হ্যাঁ, ছাপা বাংলা ভালো পড়ে; হাতের লেখা কঠিন।</p></details><details><summary>ফাইল কি আপলোড হয়?</summary><p>না।</p></details>
+</section>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "bn", "mainEntity": [{"@type": "Question", "name": "বাংলা লেখা পড়তে পারে?", "acceptedAnswer": {"@type": "Answer", "text": "হ্যাঁ, ছাপা বাংলা ভালো পড়ে; হাতের লেখা কঠিন।"}}, {"@type": "Question", "name": "ফাইল কি আপলোড হয়?", "acceptedAnswer": {"@type": "Answer", "text": "না।"}}]}</script>
+<script src="nav.js"></script>
+<script src="install.js"></script>
+</body>
+</html>

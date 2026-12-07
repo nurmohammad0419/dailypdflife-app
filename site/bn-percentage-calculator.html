@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+
+<html lang="bn">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="manifest.webmanifest" rel="manifest"/>
+<meta content="#ffffff" name="theme-color"/>
+<link href="apple-touch-icon.png" rel="apple-touch-icon"/>
+<meta content="yes" name="apple-mobile-web-app-capable"/>
+<meta content="yes" name="mobile-web-app-capable"/>
+<meta content="DailyPdfLife" name="apple-mobile-web-app-title"/>
+<meta content="default" name="apple-mobile-web-app-status-bar-style"/>
+<link href="favicon.svg" rel="icon" type="image/svg+xml"/>
+<title>শতাংশ — ফ্রি অনলাইন, বাংলায় | DailyPdfLife</title>
+<meta content="শতাংশ, বৃদ্ধি, হ্রাস আর ছাড়ের হিসাব এক জায়গায়। একদম ফ্রি, সাইন-আপ লাগে না, ফাইল আপলোড হয় না।" name="description"/>
+<link href="https://dailypdflife.com/bn-percentage-calculator" rel="canonical"/>
+<meta content="শতাংশ — ফ্রি অনলাইন, বাংলায় | DailyPdfLife" property="og:title"/>
+<meta content="শতাংশ, বৃদ্ধি, হ্রাস আর ছাড়ের হিসাব এক জায়গায়। একদম ফ্রি, সাইন-আপ লাগে না, ফাইল আপলোড হয় না।" property="og:description"/>
+<meta content="https://dailypdflife.com/bn-percentage-calculator" property="og:url"/>
+<meta content="https://dailypdflife.com/banner.png" property="og:image"/>
+<link href="app.css" rel="stylesheet"/>
+<script>window.DPL_FORCE_LANG="bn"</script>
+<script src="lang.js"></script>
+<script src="result.js"></script>
+<script async="" crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3528972294042151"></script>
+<style>
+  .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+  .q{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:15.5px;color:var(--ink);font-weight:600}
+  .q input{width:120px !important;font-size:17px !important;font-weight:700;text-align:center}
+  .ans{margin-top:14px;border-radius:12px;padding:14px 16px;background:#f3f0ff;border:1px solid #d0bfff;font-size:15px;color:var(--ink-2);min-height:52px}
+  .ans b{font-size:24px;color:#5f3dc4;display:block;letter-spacing:-.3px}
+  .ans.up b{color:#2b8a3e} .ans.down b{color:#c92a2a}
+  .ex{font-size:12.5px;color:var(--ink-3);margin-top:8px}
+  @media(max-width:860px){.grid{grid-template-columns:1fr}}
+</style>
+<link href="https://dailypdflife.com/percentage-calculator" hreflang="en" rel="alternate"/>
+<link href="https://dailypdflife.com/bn-percentage-calculator" hreflang="bn" rel="alternate"/>
+<link href="https://dailypdflife.com/percentage-calculator" hreflang="x-default" rel="alternate"/>
+<script data-dpl="seo" type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "শতাংশ", "url": "https://dailypdflife.com/bn-percentage-calculator", "description": "শতাংশ, বৃদ্ধি, হ্রাস আর ছাড়ের হিসাব এক জায়গায়।", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (web browser), Android", "browserRequirements": "Requires JavaScript", "inLanguage": ["en", "bn"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "DailyPdfLife", "url": "https://dailypdflife.com/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "DailyPdfLife", "item": "https://dailypdflife.com/bn"}, {"@type": "ListItem", "position": 2, "name": "ক্যালকুলেটর", "item": "https://dailypdflife.com/bn"}, {"@type": "ListItem", "position": 3, "name": "শতাংশ", "item": "https://dailypdflife.com/bn-percentage-calculator"}]}]</script>
+</head>
+<body>
+<div class="grid">
+<div class="box">
+<h3>সংখ্যার শতাংশ</h3>
+<div class="q" data-bn="{b1}-এর {a1}% কত?">What is <input id="a1" step="any" type="number" value="15"/> % of <input id="b1" step="any" type="number" value="2000"/> ?</div>
+<div class="ans" id="r1"></div>
+<p class="ex">উদাহরণ: ২,০০০-এর ওপর ১৫% VAT।</p>
+</div>
+<div class="box">
+<h3>কত শতাংশ?</h3>
+<div class="q" data-bn="{a2}, {b2}-এর কত %?"><input id="a2" step="any" type="number" value="45"/> is what % of <input id="b2" step="any" type="number" value="60"/> ?</div>
+<div class="ans" id="r2"></div>
+<p class="ex">উদাহরণ: ৬০-এর মধ্যে ৪৫ নম্বর।</p>
+</div>
+<div class="box">
+<h3>বাড়া বা কমা</h3>
+<div class="q" data-bn="{a3} থেকে {b3}">থেকে <input id="a3" step="any" type="number" value="1500"/> to <input id="b3" step="any" type="number" value="1800"/></div>
+<div class="ans" id="r3"></div>
+<p class="ex">উদাহরণ: বেতন ১,৫০০ থেকে ১,৮০০ হয়েছে।</p>
+</div>
+<div class="box">
+<h3>ডিসকাউন্ট</h3>
+<div class="q" data-bn="দাম {a4}, ছাড় {b4} %">দাম <input id="a4" step="any" type="number" value="250"/> with <input id="b4" step="any" type="number" value="20"/> % off</div>
+<div class="ans" id="r4"></div>
+<p class="ex">উদাহরণ: ২৫০ দামের জিনিসে ২০% ছাড়।</p>
+</div>
+<div class="box">
+<h3>শতাংশ যোগ করুন</h3>
+<div class="q" data-bn="{a5} + {b5} %"><input id="a5" step="any" type="number" value="1000"/> plus <input id="b5" step="any" type="number" value="10"/> %</div>
+<div class="ans" id="r5"></div>
+<p class="ex">উদাহরণ: ১০% বেতন বৃদ্ধি বা লাভ যোগ।</p>
+</div>
+<div class="box">
+<h3>আসল সংখ্যা বের করুন</h3>
+<div class="q" data-bn="{a6} হলো কোন সংখ্যার {b6} %?"><input id="a6" step="any" type="number" value="80"/> is <input id="b6" step="any" type="number" value="40"/> % of what?</div>
+<div class="ans" id="r6"></div>
+<p class="ex">উদাহরণ: ৮০ হলো ৪০% অংশ — পুরোটা কত ছিল?</p>
+</div>
+</div>
+<section class="box seo guide" data-notr="" lang="en">
+<h2>About the Percentage calculator</h2>
+<p>Six common percentage questions in one place, each with its own box so you never need to remember a formula. Results update as you type.</p><ul><li><b>Percent of a number</b>: 15% of 2,000.</li><li><b>What percent is it</b>: 45 out of 60.</li><li><b>Increase or decrease</b>: a salary going from 1,500 to 1,800.</li><li><b>Discount</b>: price after 20% off.</li><li><b>Add a percent</b>: a 10% raise or markup.</li><li><b>Find the original</b>: 80 is 40% of what?</li></ul>
+<h2>The formulas</h2>
+<p>X% of Y = Y × X ÷ 100. Percent of = part ÷ whole × 100. Change % = (new − old) ÷ old × 100. Price after discount = price × (1 − discount ÷ 100). Original value = part ÷ percent × 100. The calculator does these for you, but knowing them helps you check a shop's offer or a salary letter.</p>
+<h2>Everyday examples</h2>
+<p>Work out exam marks as a percentage, check whether a “50% off then extra 20% off” sale is really 70% (it's actually 60%), see how much your rent or salary changed, or add a markup to your cost price. For tax, the <a href="bn-vat-calculator">VAT calculator</a> adds or removes VAT in one step.</p>
+<h2>Frequently asked questions</h2>
+<details><summary>How do I calculate percentage increase?</summary><p>Subtract the old value from the new one, divide by the old value and multiply by 100.</p></details><details><summary>Is 50% off plus 20% off the same as 70% off?</summary><p>No, it's 60% off, because the second discount applies to the already reduced price.</p></details><details><summary>How do I remove a percentage from a total?</summary><p>Use Find the original, or the VAT calculator for tax.</p></details><details><summary>Is it free?</summary><p>Yes, and nothing you type is sent anywhere.</p></details>
+<p class="links">Related tools: <a href="bn-vat-calculator">VAT calculator</a> <a href="bn-loan-calculator">Loan calculator</a> <a href="bn-unit-converter">Unit converter</a></p>
+</section>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I calculate percentage increase?", "acceptedAnswer": {"@type": "Answer", "text": "Subtract the old value from the new one, divide by the old value and multiply by 100."}}, {"@type": "Question", "name": "Is 50% off plus 20% off the same as 70% off?", "acceptedAnswer": {"@type": "Answer", "text": "No, it's 60% off, because the second discount applies to the already reduced price."}}, {"@type": "Question", "name": "How do I remove a percentage from a total?", "acceptedAnswer": {"@type": "Answer", "text": "Use Find the original, or the VAT calculator for tax."}}, {"@type": "Question", "name": "Is it free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, and nothing you type is sent anywhere."}}]}</script>
+<script src="nav.js"></script>
+<script src="install.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const TT = s => (window.T ? T(s) : s);
+const f = n => isFinite(n) ? Number(n.toFixed(6)).toLocaleString("en-US", {maximumFractionDigits: 4}) : "—";
+const v = id => $(id).value === "" ? NaN : Number($(id).value);
+/* Bangla puts the words in a different order, so rebuild each question */
+if(window.DPL_LANG === "bn") document.querySelectorAll(".q").forEach(q => {
+  const ins = {}; q.querySelectorAll("input").forEach(i => ins[i.id] = i);
+  q.innerHTML = "";
+  q.dataset.bn.split(/(\{\w+\})/).forEach(part => {
+    const m = part.match(/^\{(\w+)\}$/);
+    if(m) q.appendChild(ins[m[1]]); else if(part) q.appendChild(document.createTextNode(part));
+  });
+  q.setAttribute("data-notr", "");
+});
+function put(id, big, small, cls){
+  const el = $(id); el.className = "ans" + (cls ? " " + cls : "");
+  el.innerHTML = "<b></b><span></span>"; el.querySelector("b").textContent = big; el.querySelector("span").textContent = small || "";
+}
+function calc(){
+  let a = v("a1"), b = v("b1"); put("r1", f(a * b / 100), "");
+  a = v("a2"); b = v("b2"); put("r2", b ? f(a / b * 100) + "%" : "—", "");
+  a = v("a3"); b = v("b3");
+  if(a){ const p = (b - a) / Math.abs(a) * 100; put("r3", (p > 0 ? "▲ +" : p < 0 ? "▼ " : "") + f(p) + "%", (p >= 0 ? TT("Increase of") : TT("Decrease of")) + " " + f(Math.abs(b - a)), p > 0 ? "up" : p < 0 ? "down" : ""); }
+  else put("r3", "—", "");
+  a = v("a4"); b = v("b4"); put("r4", f(a - a * b / 100), TT("You save") + " " + f(a * b / 100));
+  a = v("a5"); b = v("b5"); put("r5", f(a + a * b / 100), TT("Added") + " " + f(a * b / 100));
+  a = v("a6"); b = v("b6"); put("r6", b ? f(a * 100 / b) : "—", "");
+}
+document.querySelectorAll("input").forEach(i => i.addEventListener("input", calc));
+calc();
+</script>
+</body>
+</html>

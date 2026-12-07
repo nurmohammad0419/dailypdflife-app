@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+
+<html lang="bn">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="manifest.webmanifest" rel="manifest"/>
+<meta content="#ffffff" name="theme-color"/>
+<link href="apple-touch-icon.png" rel="apple-touch-icon"/>
+<meta content="yes" name="apple-mobile-web-app-capable"/>
+<meta content="yes" name="mobile-web-app-capable"/>
+<meta content="DailyPdfLife" name="apple-mobile-web-app-title"/>
+<meta content="default" name="apple-mobile-web-app-status-bar-style"/>
+<link href="favicon.svg" rel="icon" type="image/svg+xml"/>
+<title>HEIC থেকে JPG — ফ্রি অনলাইন, বাংলায় | DailyPdfLife</title>
+<meta content="iPhone-এর ছবি JPG বা PNG করুন। একদম ফ্রি, সাইন-আপ লাগে না, ফাইল আপলোড হয় না।" name="description"/>
+<link href="https://dailypdflife.com/bn-heic-to-jpg" rel="canonical"/>
+<meta content="HEIC থেকে JPG — ফ্রি অনলাইন, বাংলায় | DailyPdfLife" property="og:title"/>
+<meta content="iPhone-এর ছবি JPG বা PNG করুন। একদম ফ্রি, সাইন-আপ লাগে না, ফাইল আপলোড হয় না।" property="og:description"/>
+<meta content="https://dailypdflife.com/bn-heic-to-jpg" property="og:url"/>
+<meta content="https://dailypdflife.com/banner.png" property="og:image"/>
+<link href="app.css" rel="stylesheet"/>
+<script>window.DPL_FORCE_LANG="bn"</script>
+<script src="lang.js"></script>
+<script src="result.js"></script>
+<script async="" crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3528972294042151"></script>
+<script src="https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js"></script>
+<style>
+  .drop{display:block;text-align:center;cursor:pointer}
+  .opts{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-top:14px}
+  .opts label{display:flex;gap:7px;align-items:center}
+  .go{background:#f59f00;color:#fff;border:0}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px;margin-top:6px}
+  .it{border:1px solid var(--line);border-radius:12px;padding:10px;background:#fff;text-align:center;font-size:13px}
+  .it .th{height:150px;display:flex;align-items:center;justify-content:center;background:#f5f6fa;border-radius:8px;margin-bottom:8px;overflow:hidden}
+  .it img{max-width:100%;max-height:150px}
+  .it .nm{color:var(--ink);font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .it .st{color:var(--ink-3);margin-top:3px}
+  .it .st.bad{color:#c92a2a}
+  .it button{margin-top:8px;padding:6px 12px !important;font-size:13px !important}
+  .bar{display:flex;gap:10px;align-items:center;margin-top:14px}
+</style>
+<link href="https://dailypdflife.com/heic-to-jpg" hreflang="en" rel="alternate"/>
+<link href="https://dailypdflife.com/bn-heic-to-jpg" hreflang="bn" rel="alternate"/>
+<link href="https://dailypdflife.com/heic-to-jpg" hreflang="x-default" rel="alternate"/>
+<script data-dpl="seo" type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "HEIC থেকে JPG", "url": "https://dailypdflife.com/bn-heic-to-jpg", "description": "iPhone-এর ছবি JPG বা PNG করুন।", "applicationCategory": "MultimediaApplication", "operatingSystem": "Any (web browser), Android", "browserRequirements": "Requires JavaScript", "inLanguage": ["en", "bn"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "DailyPdfLife", "url": "https://dailypdflife.com/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "DailyPdfLife", "item": "https://dailypdflife.com/bn"}, {"@type": "ListItem", "position": 2, "name": "ফটো টুল", "item": "https://dailypdflife.com/bn"}, {"@type": "ListItem", "position": 3, "name": "HEIC থেকে JPG", "item": "https://dailypdflife.com/bn-heic-to-jpg"}]}]</script>
+</head>
+<body>
+<div class="box">
+<label class="drop" id="drop">
+    📱 iPhone-এর ছবি (.heic / .heif) বেছে নিন, অথবা টেনে এনে ছাড়ুন
+    <input accept=".heic,.heif,image/heic,image/heif" hidden="" id="files" multiple="" type="file"/>
+</label>
+<div class="opts">
+<label>কনভার্ট করুন
+      <select id="fmt"><option value="image/jpeg">JPG</option><option value="image/png">PNG</option></select>
+</label>
+<label>মান <input id="q" max="100" min="50" type="range" value="90"/> <span id="qv">90%</span></label>
+<button class="go" id="go">⇄ কনভার্ট</button>
+</div>
+</div>
+<div class="box" id="out" style="display:none">
+<div class="grid" id="grid"></div>
+<div class="bar"><span class="note" id="sum" style="flex:1"></span><button id="all">⬇ সব ডাউনলোড</button></div>
+</div>
+<section class="box seo guide" data-notr="" lang="en">
+<h2>About HEIC to JPG</h2>
+<p>iPhones save photos in the HEIC format to save space. Many websites, Windows computers, older Android phones and government or job portals cannot open HEIC files. This tool converts them to the universal JPG format, or to PNG, right in your browser, so your photos never leave your device.</p>
+<h2>How to convert HEIC to JPG</h2>
+<ol><li>Choose your .heic or .heif photos, or drag them onto the page. You can pick many at once.</li><li>Choose <b>JPG</b> or <b>PNG</b> and set the quality. 90% gives a sharp picture with a sensible file size.</li><li>Tap <b>Convert</b>, then <b>Download all</b>.</li></ol>
+<h2>Stop your iPhone saving HEIC</h2>
+<p>If you often need JPG, you can change the camera setting on your iPhone: go to <b>Settings → Camera → Formats</b> and choose <b>Most Compatible</b>. New photos will then be saved as JPG. Photos you already took stay HEIC, and this converter handles those.</p>
+<h2>Frequently asked questions</h2>
+<details><summary>Will I lose quality converting HEIC to JPG?</summary><p>At 90% or higher the difference is not visible for normal use.</p></details><details><summary>Can I convert many photos at once?</summary><p>Yes, select as many as you like and download them all together.</p></details><details><summary>Should I choose JPG or PNG?</summary><p>JPG is smaller and works everywhere. PNG is larger but lossless.</p></details><details><summary>Are my photos uploaded?</summary><p>No, the conversion happens on your device.</p></details>
+<p class="links">Related tools: <a href="bn-image-tools#compress">Compress image</a> <a href="bn-merge-and-jpg#jpg">JPG to PDF</a> <a href="bn-image-tools#resize">Resize image</a></p>
+</section>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Will I lose quality converting HEIC to JPG?", "acceptedAnswer": {"@type": "Answer", "text": "At 90% or higher the difference is not visible for normal use."}}, {"@type": "Question", "name": "Can I convert many photos at once?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, select as many as you like and download them all together."}}, {"@type": "Question", "name": "Should I choose JPG or PNG?", "acceptedAnswer": {"@type": "Answer", "text": "JPG is smaller and works everywhere. PNG is larger but lossless."}}, {"@type": "Question", "name": "Are my photos uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No, the conversion happens on your device."}}]}</script>
+<script src="nav.js"></script>
+<script src="install.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const TT = s => (window.T ? T(s) : s);
+let files = [], results = [];
+const kb = n => n > 1048576 ? (n / 1048576).toFixed(1) + " MB" : Math.max(1, Math.round(n / 1024)) + " KB";
+
+$("q").oninput = () => $("qv").textContent = $("q").value + "%";
+$("files").onchange = e => { files = [...e.target.files]; listFiles(); };
+$("drop").ondragover = e => e.preventDefault();
+$("drop").ondrop = e => { e.preventDefault(); files = [...e.dataTransfer.files]; listFiles(); };
+
+function listFiles(){
+  $("out").style.display = files.length ? "" : "none";
+  $("grid").innerHTML = ""; results = [];
+  files.forEach((f, i) => {
+    const d = document.createElement("div"); d.className = "it";
+    d.innerHTML = '<div class="th">🖼</div><div class="nm"></div><div class="st"></div>';
+    d.querySelector(".nm").textContent = f.name;
+    d.querySelector(".st").textContent = kb(f.size) + " · " + TT("ready");
+    $("grid").appendChild(d); f._el = d;
+  });
+  $("sum").textContent = files.length + " " + TT("photos selected");
+}
+
+$("go").onclick = async () => {
+  if(!files.length){ alert(TT("Choose a photo first")); return; }
+  const type = $("fmt").value, ext = type === "image/png" ? "png" : "jpg", q = $("q").value / 100;
+  const btn = $("go"); btn.disabled = true; results = [];
+  let done = 0;
+  for(const f of files){
+    const st = f._el.querySelector(".st");
+    st.className = "st"; st.textContent = TT("Converting...");
+    try{
+      let out = await heic2any({blob: f, toType: type, quality: q});
+      if(Array.isArray(out)) out = out[0];
+      const name = f.name.replace(/\.(heic|heif)$/i, "") + "." + ext;
+      const url = URL.createObjectURL(out);
+      f._el.querySelector(".th").innerHTML = '<img src="' + url + '">';
+      st.textContent = kb(out.size) + " · " + ext.toUpperCase();
+      const b = document.createElement("button"); b.textContent = "⬇ " + TT("Download");
+      b.onclick = () => DPLResult.save(out, name);
+      f._el.appendChild(b);
+      results.push({blob: out, name: name}); done++;
+    }catch(err){
+      st.className = "st bad";
+      st.textContent = /ERR_USER|format not supported/i.test(String(err && err.message || err))
+        ? TT("Not a HEIC photo") : TT("Could not convert this photo");
+    }
+  }
+  $("sum").textContent = done + " / " + files.length + " " + TT("photos converted");
+  btn.disabled = false;
+  if(results.length) DPLResult.files(results);
+};
+$("all").onclick = () => { if(results.length) DPLResult.files(results); };
+</script>
+</body>
+</html>

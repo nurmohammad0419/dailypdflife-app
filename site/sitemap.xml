@@ -1,51 +1,177 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://dailypdflife.com/</loc><lastmod>2026-12-07</lastmod></url>
-  <url><loc>https://dailypdflife.com/merge-and-jpg</loc><lastmod>2026-11-27</lastmod></url>
-  <url><loc>https://dailypdflife.com/split-and-compress</loc><lastmod>2026-11-27</lastmod></url>
-  <url><loc>https://dailypdflife.com/pdf-editor</loc><lastmod>2026-11-27</lastmod></url>
-  <url><loc>https://dailypdflife.com/more-tools</loc><lastmod>2026-11-27</lastmod></url>
-  <url><loc>https://dailypdflife.com/pdf-password</loc><lastmod>2026-11-27</lastmod></url>
-  <url><loc>https://dailypdflife.com/pdf-to-word</loc><lastmod>2026-11-27</lastmod></url>
-  <url><loc>https://dailypdflife.com/pdf-to-jpg</loc><lastmod>2026-11-27</lastmod></url>
-  <url><loc>https://dailypdflife.com/remove-bg</loc><lastmod>2026-11-27</lastmod></url>
-  <url><loc>https://dailypdflife.com/image-tools</loc><lastmod>2026-11-27</lastmod></url>
-  <url><loc>https://dailypdflife.com/passport-photo</loc><lastmod>2026-11-27</lastmod></url>
-  <url><loc>https://dailypdflife.com/cv-maker</loc><lastmod>2026-11-27</lastmod></url>
-  <url><loc>https://dailypdflife.com/invoice-maker</loc><lastmod>2026-11-27</lastmod></url>
-  <url><loc>https://dailypdflife.com/cover-letter</loc><lastmod>2026-11-27</lastmod></url>
-  <url><loc>https://dailypdflife.com/ocr</loc><lastmod>2026-12-06</lastmod></url>
-  <url><loc>https://dailypdflife.com/qr-code</loc><lastmod>2026-11-27</lastmod></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://dailypdflife.com/</loc><lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn"/>
+  </url>
+  <url><loc>https://dailypdflife.com/merge-and-jpg</loc><lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/merge-and-jpg"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-merge-and-jpg"/>
+  </url>
+  <url><loc>https://dailypdflife.com/split-and-compress</loc><lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/split-and-compress"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-split-and-compress"/>
+  </url>
+  <url><loc>https://dailypdflife.com/pdf-editor</loc><lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/pdf-editor"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-pdf-editor"/>
+  </url>
+  <url><loc>https://dailypdflife.com/more-tools</loc><lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/more-tools"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-more-tools"/>
+  </url>
+  <url><loc>https://dailypdflife.com/pdf-password</loc><lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/pdf-password"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-pdf-password"/>
+  </url>
+  <url><loc>https://dailypdflife.com/pdf-to-word</loc><lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/pdf-to-word"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-pdf-to-word"/>
+  </url>
+  <url><loc>https://dailypdflife.com/pdf-to-jpg</loc><lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/pdf-to-jpg"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-pdf-to-jpg"/>
+  </url>
+  <url><loc>https://dailypdflife.com/remove-bg</loc><lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/remove-bg"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-remove-bg"/>
+  </url>
+  <url><loc>https://dailypdflife.com/image-tools</loc><lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/image-tools"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-image-tools"/>
+  </url>
+  <url><loc>https://dailypdflife.com/passport-photo</loc><lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/passport-photo"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-passport-photo"/>
+  </url>
+  <url><loc>https://dailypdflife.com/cv-maker</loc><lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/cv-maker"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-cv-maker"/>
+  </url>
+  <url><loc>https://dailypdflife.com/invoice-maker</loc><lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/invoice-maker"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-invoice-maker"/>
+  </url>
+  <url><loc>https://dailypdflife.com/cover-letter</loc><lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/cover-letter"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-cover-letter"/>
+  </url>
+  <url><loc>https://dailypdflife.com/ocr</loc><lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/ocr"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-ocr"/>
+  </url>
+  <url><loc>https://dailypdflife.com/qr-code</loc><lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/qr-code"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-qr-code"/>
+  </url>
   <url><loc>https://dailypdflife.com/about</loc><lastmod>2026-11-27</lastmod></url>
   <url><loc>https://dailypdflife.com/contact</loc><lastmod>2026-11-27</lastmod></url>
   <url><loc>https://dailypdflife.com/privacy</loc><lastmod>2026-11-27</lastmod></url>
   <url><loc>https://dailypdflife.com/terms</loc><lastmod>2026-11-27</lastmod></url>
-  <url><loc>https://dailypdflife.com/organize-pdf</loc><lastmod>2026-11-27</lastmod></url>
-  <url><loc>https://dailypdflife.com/unlock-pdf</loc><lastmod>2026-11-27</lastmod></url>
-  <url><loc>https://dailypdflife.com/fill-pdf-forms</loc><lastmod>2026-11-27</lastmod></url>
-  <url><loc>https://dailypdflife.com/redact-pdf</loc><lastmod>2026-11-27</lastmod></url>
-  <url><loc>https://dailypdflife.com/crop-pdf</loc><lastmod>2026-11-27</lastmod></url>
-  <url><loc>https://dailypdflife.com/word-to-pdf</loc><lastmod>2026-11-27</lastmod></url>
-  <url><loc>https://dailypdflife.com/heic-to-jpg</loc><lastmod>2026-11-27</lastmod></url>
-  <url><loc>https://dailypdflife.com/scan-to-pdf</loc><lastmod>2026-11-27</lastmod></url>
-  <url><loc>https://dailypdflife.com/crop-image</loc><lastmod>2026-11-27</lastmod></url>
-  <url><loc>https://dailypdflife.com/hijri-converter</loc><lastmod>2026-11-27</lastmod></url>
-  <url><loc>https://dailypdflife.com/vat-calculator</loc><lastmod>2026-11-27</lastmod></url>
-  <url><loc>https://dailypdflife.com/excel-to-pdf</loc><lastmod>2026-11-27</lastmod></url>
-  <url><loc>https://dailypdflife.com/pdf-to-excel</loc><lastmod>2026-11-27</lastmod></url>
-  <url><loc>https://dailypdflife.com/photo-collage</loc><lastmod>2026-11-27</lastmod></url>
-  <url><loc>https://dailypdflife.com/image-watermark</loc><lastmod>2026-11-27</lastmod></url>
-  <url><loc>https://dailypdflife.com/blur-image</loc><lastmod>2026-11-27</lastmod></url>
-  <url><loc>https://dailypdflife.com/zakat-calculator</loc><lastmod>2026-11-27</lastmod></url>
-  <url><loc>https://dailypdflife.com/remove-pages</loc><lastmod>2026-11-27</lastmod></url>
-  <url><loc>https://dailypdflife.com/stamp-pdf</loc><lastmod>2026-11-27</lastmod></url>
-  <url><loc>https://dailypdflife.com/text-on-photo</loc><lastmod>2026-11-27</lastmod></url>
-  <url><loc>https://dailypdflife.com/age-calculator</loc><lastmod>2026-11-27</lastmod></url>
-  <url><loc>https://dailypdflife.com/unit-converter</loc><lastmod>2026-11-27</lastmod></url>
-  <url><loc>https://dailypdflife.com/construction-calculator</loc><lastmod>2026-11-27</lastmod></url>
-  <url><loc>https://dailypdflife.com/loan-calculator</loc><lastmod>2026-11-27</lastmod></url>
-  <url><loc>https://dailypdflife.com/percentage-calculator</loc><lastmod>2026-11-27</lastmod></url>
-  <url><loc>https://dailypdflife.com/pdf-viewer</loc><lastmod>2026-11-27</lastmod></url>
+  <url><loc>https://dailypdflife.com/organize-pdf</loc><lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/organize-pdf"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-organize-pdf"/>
+  </url>
+  <url><loc>https://dailypdflife.com/unlock-pdf</loc><lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/unlock-pdf"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-unlock-pdf"/>
+  </url>
+  <url><loc>https://dailypdflife.com/fill-pdf-forms</loc><lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/fill-pdf-forms"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-fill-pdf-forms"/>
+  </url>
+  <url><loc>https://dailypdflife.com/redact-pdf</loc><lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/redact-pdf"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-redact-pdf"/>
+  </url>
+  <url><loc>https://dailypdflife.com/crop-pdf</loc><lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/crop-pdf"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-crop-pdf"/>
+  </url>
+  <url><loc>https://dailypdflife.com/word-to-pdf</loc><lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/word-to-pdf"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-word-to-pdf"/>
+  </url>
+  <url><loc>https://dailypdflife.com/heic-to-jpg</loc><lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/heic-to-jpg"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-heic-to-jpg"/>
+  </url>
+  <url><loc>https://dailypdflife.com/scan-to-pdf</loc><lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/scan-to-pdf"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-scan-to-pdf"/>
+  </url>
+  <url><loc>https://dailypdflife.com/crop-image</loc><lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/crop-image"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-crop-image"/>
+  </url>
+  <url><loc>https://dailypdflife.com/hijri-converter</loc><lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/hijri-converter"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-hijri-converter"/>
+  </url>
+  <url><loc>https://dailypdflife.com/vat-calculator</loc><lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/vat-calculator"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-vat-calculator"/>
+  </url>
+  <url><loc>https://dailypdflife.com/excel-to-pdf</loc><lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/excel-to-pdf"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-excel-to-pdf"/>
+  </url>
+  <url><loc>https://dailypdflife.com/pdf-to-excel</loc><lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/pdf-to-excel"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-pdf-to-excel"/>
+  </url>
+  <url><loc>https://dailypdflife.com/photo-collage</loc><lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/photo-collage"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-photo-collage"/>
+  </url>
+  <url><loc>https://dailypdflife.com/image-watermark</loc><lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/image-watermark"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-image-watermark"/>
+  </url>
+  <url><loc>https://dailypdflife.com/blur-image</loc><lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/blur-image"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-blur-image"/>
+  </url>
+  <url><loc>https://dailypdflife.com/zakat-calculator</loc><lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/zakat-calculator"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-zakat-calculator"/>
+  </url>
+  <url><loc>https://dailypdflife.com/remove-pages</loc><lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/remove-pages"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-remove-pages"/>
+  </url>
+  <url><loc>https://dailypdflife.com/stamp-pdf</loc><lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/stamp-pdf"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-stamp-pdf"/>
+  </url>
+  <url><loc>https://dailypdflife.com/text-on-photo</loc><lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/text-on-photo"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-text-on-photo"/>
+  </url>
+  <url><loc>https://dailypdflife.com/age-calculator</loc><lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/age-calculator"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-age-calculator"/>
+  </url>
+  <url><loc>https://dailypdflife.com/unit-converter</loc><lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/unit-converter"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-unit-converter"/>
+  </url>
+  <url><loc>https://dailypdflife.com/construction-calculator</loc><lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/construction-calculator"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-construction-calculator"/>
+  </url>
+  <url><loc>https://dailypdflife.com/loan-calculator</loc><lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/loan-calculator"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-loan-calculator"/>
+  </url>
+  <url><loc>https://dailypdflife.com/percentage-calculator</loc><lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/percentage-calculator"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-percentage-calculator"/>
+  </url>
+  <url><loc>https://dailypdflife.com/pdf-viewer</loc><lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/pdf-viewer"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-pdf-viewer"/>
+  </url>
   <url><loc>https://dailypdflife.com/saudi-vat-calculator</loc><lastmod>2026-11-27</lastmod></url>
   <url><loc>https://dailypdflife.com/uae-vat-calculator</loc><lastmod>2026-11-27</lastmod></url>
   <url><loc>https://dailypdflife.com/guides</loc><lastmod>2026-11-27</lastmod></url>
@@ -61,35 +187,420 @@
   <url><loc>https://dailypdflife.com/guide-documents-for-visa-iqama-applications</loc><lastmod>2026-11-28</lastmod></url>
   <url><loc>https://dailypdflife.com/guide-heic-photos-not-opening</loc><lastmod>2026-11-28</lastmod></url>
   <url><loc>https://dailypdflife.com/guide-bangla-pdf-text-copy-broken</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://dailypdflife.com/sign-pdf</loc><lastmod>2026-11-27</lastmod></url>
-  <url><loc>https://dailypdflife.com/compare-pdf</loc><lastmod>2026-11-27</lastmod></url>
-  <url><loc>https://dailypdflife.com/flatten-pdf</loc><lastmod>2026-11-27</lastmod></url>
-  <url><loc>https://dailypdflife.com/grayscale-pdf</loc><lastmod>2026-11-27</lastmod></url>
-  <url><loc>https://dailypdflife.com/pdf-to-png</loc><lastmod>2026-11-27</lastmod></url>
-  <url><loc>https://dailypdflife.com/ppt-to-pdf</loc><lastmod>2026-11-27</lastmod></url>
-  <url><loc>https://dailypdflife.com/pdf-to-text</loc><lastmod>2026-11-27</lastmod></url>
-  <url><loc>https://dailypdflife.com/html-to-pdf</loc><lastmod>2026-11-27</lastmod></url>
-  <url><loc>https://dailypdflife.com/zip-files</loc><lastmod>2026-11-27</lastmod></url>
-  <url><loc>https://dailypdflife.com/image-to-kb</loc><lastmod>2026-11-27</lastmod></url>
-  <url><loc>https://dailypdflife.com/signature-maker</loc><lastmod>2026-11-27</lastmod></url>
-  <url><loc>https://dailypdflife.com/photo-enhancer</loc><lastmod>2026-11-27</lastmod></url>
-  <url><loc>https://dailypdflife.com/meme-maker</loc><lastmod>2026-11-27</lastmod></url>
-  <url><loc>https://dailypdflife.com/prayer-times</loc><lastmod>2026-11-27</lastmod></url>
-  <url><loc>https://dailypdflife.com/gratuity-calculator</loc><lastmod>2026-11-27</lastmod></url>
-  <url><loc>https://dailypdflife.com/currency-converter</loc><lastmod>2026-11-27</lastmod></url>
-  <url><loc>https://dailypdflife.com/bmi-calculator</loc><lastmod>2026-11-27</lastmod></url>
-  <url><loc>https://dailypdflife.com/date-calculator</loc><lastmod>2026-11-27</lastmod></url>
-  <url><loc>https://dailypdflife.com/id-card-maker</loc><lastmod>2026-11-27</lastmod></url>
-  <url><loc>https://dailypdflife.com/calendar-maker</loc><lastmod>2026-11-27</lastmod></url>
-  <url><loc>https://dailypdflife.com/emergency-numbers</loc><lastmod>2026-11-27</lastmod></url>
-  <url><loc>https://dailypdflife.com/document-copy</loc><lastmod>2026-12-06</lastmod></url>
-  <url><loc>https://dailypdflife.com/zatca-qr</loc><lastmod>2026-12-07</lastmod></url>
-  <url><loc>https://dailypdflife.com/unicode-bijoy</loc><lastmod>2026-12-07</lastmod></url>
-  <url><loc>https://dailypdflife.com/bangla-typing</loc><lastmod>2026-12-07</lastmod></url>
-  <url><loc>https://dailypdflife.com/photo-signature-resizer</loc><lastmod>2026-12-07</lastmod></url>
-  <url><loc>https://dailypdflife.com/word-counter</loc><lastmod>2026-12-07</lastmod></url>
-  <url><loc>https://dailypdflife.com/video-to-mp3</loc><lastmod>2026-12-07</lastmod></url>
-  <url><loc>https://dailypdflife.com/compress-video</loc><lastmod>2026-12-07</lastmod></url>
-  <url><loc>https://dailypdflife.com/barcode-generator</loc><lastmod>2026-12-07</lastmod></url>
-  <url><loc>https://dailypdflife.com/pdf-to-powerpoint</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://dailypdflife.com/sign-pdf</loc><lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/sign-pdf"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-sign-pdf"/>
+  </url>
+  <url><loc>https://dailypdflife.com/compare-pdf</loc><lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/compare-pdf"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-compare-pdf"/>
+  </url>
+  <url><loc>https://dailypdflife.com/flatten-pdf</loc><lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/flatten-pdf"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-flatten-pdf"/>
+  </url>
+  <url><loc>https://dailypdflife.com/grayscale-pdf</loc><lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/grayscale-pdf"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-grayscale-pdf"/>
+  </url>
+  <url><loc>https://dailypdflife.com/pdf-to-png</loc><lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/pdf-to-png"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-pdf-to-png"/>
+  </url>
+  <url><loc>https://dailypdflife.com/ppt-to-pdf</loc><lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/ppt-to-pdf"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-ppt-to-pdf"/>
+  </url>
+  <url><loc>https://dailypdflife.com/pdf-to-text</loc><lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/pdf-to-text"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-pdf-to-text"/>
+  </url>
+  <url><loc>https://dailypdflife.com/html-to-pdf</loc><lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/html-to-pdf"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-html-to-pdf"/>
+  </url>
+  <url><loc>https://dailypdflife.com/zip-files</loc><lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/zip-files"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-zip-files"/>
+  </url>
+  <url><loc>https://dailypdflife.com/image-to-kb</loc><lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/image-to-kb"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-image-to-kb"/>
+  </url>
+  <url><loc>https://dailypdflife.com/signature-maker</loc><lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/signature-maker"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-signature-maker"/>
+  </url>
+  <url><loc>https://dailypdflife.com/photo-enhancer</loc><lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/photo-enhancer"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-photo-enhancer"/>
+  </url>
+  <url><loc>https://dailypdflife.com/meme-maker</loc><lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/meme-maker"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-meme-maker"/>
+  </url>
+  <url><loc>https://dailypdflife.com/prayer-times</loc><lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/prayer-times"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-prayer-times"/>
+  </url>
+  <url><loc>https://dailypdflife.com/gratuity-calculator</loc><lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/gratuity-calculator"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-gratuity-calculator"/>
+  </url>
+  <url><loc>https://dailypdflife.com/currency-converter</loc><lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/currency-converter"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-currency-converter"/>
+  </url>
+  <url><loc>https://dailypdflife.com/bmi-calculator</loc><lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/bmi-calculator"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-bmi-calculator"/>
+  </url>
+  <url><loc>https://dailypdflife.com/date-calculator</loc><lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/date-calculator"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-date-calculator"/>
+  </url>
+  <url><loc>https://dailypdflife.com/id-card-maker</loc><lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/id-card-maker"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-id-card-maker"/>
+  </url>
+  <url><loc>https://dailypdflife.com/calendar-maker</loc><lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/calendar-maker"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-calendar-maker"/>
+  </url>
+  <url><loc>https://dailypdflife.com/emergency-numbers</loc><lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/emergency-numbers"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-emergency-numbers"/>
+  </url>
+  <url><loc>https://dailypdflife.com/document-copy</loc><lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/document-copy"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-document-copy"/>
+  </url>
+  <url><loc>https://dailypdflife.com/zatca-qr</loc><lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/zatca-qr"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-zatca-qr"/>
+  </url>
+  <url><loc>https://dailypdflife.com/unicode-bijoy</loc><lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/unicode-bijoy"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-unicode-bijoy"/>
+  </url>
+  <url><loc>https://dailypdflife.com/bangla-typing</loc><lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/bangla-typing"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-bangla-typing"/>
+  </url>
+  <url><loc>https://dailypdflife.com/photo-signature-resizer</loc><lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/photo-signature-resizer"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-photo-signature-resizer"/>
+  </url>
+  <url><loc>https://dailypdflife.com/word-counter</loc><lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/word-counter"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-word-counter"/>
+  </url>
+  <url><loc>https://dailypdflife.com/video-to-mp3</loc><lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/video-to-mp3"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-video-to-mp3"/>
+  </url>
+  <url><loc>https://dailypdflife.com/compress-video</loc><lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/compress-video"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-compress-video"/>
+  </url>
+  <url><loc>https://dailypdflife.com/barcode-generator</loc><lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/barcode-generator"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-barcode-generator"/>
+  </url>
+  <url><loc>https://dailypdflife.com/pdf-to-powerpoint</loc><lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/pdf-to-powerpoint"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-pdf-to-powerpoint"/>
+  </url>
+  <url><loc>https://dailypdflife.com/bn-age-calculator</loc><lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/age-calculator"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-age-calculator"/>
+  </url>
+  <url><loc>https://dailypdflife.com/bn-bangla-typing</loc><lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/bangla-typing"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-bangla-typing"/>
+  </url>
+  <url><loc>https://dailypdflife.com/bn-barcode-generator</loc><lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/barcode-generator"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-barcode-generator"/>
+  </url>
+  <url><loc>https://dailypdflife.com/bn-blur-image</loc><lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/blur-image"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-blur-image"/>
+  </url>
+  <url><loc>https://dailypdflife.com/bn-bmi-calculator</loc><lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/bmi-calculator"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-bmi-calculator"/>
+  </url>
+  <url><loc>https://dailypdflife.com/bn-calendar-maker</loc><lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/calendar-maker"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-calendar-maker"/>
+  </url>
+  <url><loc>https://dailypdflife.com/bn-compare-pdf</loc><lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/compare-pdf"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-compare-pdf"/>
+  </url>
+  <url><loc>https://dailypdflife.com/bn-compress-video</loc><lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/compress-video"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-compress-video"/>
+  </url>
+  <url><loc>https://dailypdflife.com/bn-construction-calculator</loc><lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/construction-calculator"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-construction-calculator"/>
+  </url>
+  <url><loc>https://dailypdflife.com/bn-cover-letter</loc><lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/cover-letter"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-cover-letter"/>
+  </url>
+  <url><loc>https://dailypdflife.com/bn-crop-image</loc><lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/crop-image"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-crop-image"/>
+  </url>
+  <url><loc>https://dailypdflife.com/bn-crop-pdf</loc><lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/crop-pdf"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-crop-pdf"/>
+  </url>
+  <url><loc>https://dailypdflife.com/bn-currency-converter</loc><lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/currency-converter"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-currency-converter"/>
+  </url>
+  <url><loc>https://dailypdflife.com/bn-cv-maker</loc><lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/cv-maker"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-cv-maker"/>
+  </url>
+  <url><loc>https://dailypdflife.com/bn-date-calculator</loc><lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/date-calculator"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-date-calculator"/>
+  </url>
+  <url><loc>https://dailypdflife.com/bn-document-copy</loc><lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/document-copy"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-document-copy"/>
+  </url>
+  <url><loc>https://dailypdflife.com/bn-emergency-numbers</loc><lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/emergency-numbers"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-emergency-numbers"/>
+  </url>
+  <url><loc>https://dailypdflife.com/bn-excel-to-pdf</loc><lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/excel-to-pdf"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-excel-to-pdf"/>
+  </url>
+  <url><loc>https://dailypdflife.com/bn-fill-pdf-forms</loc><lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/fill-pdf-forms"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-fill-pdf-forms"/>
+  </url>
+  <url><loc>https://dailypdflife.com/bn-flatten-pdf</loc><lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/flatten-pdf"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-flatten-pdf"/>
+  </url>
+  <url><loc>https://dailypdflife.com/bn-gratuity-calculator</loc><lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/gratuity-calculator"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-gratuity-calculator"/>
+  </url>
+  <url><loc>https://dailypdflife.com/bn-grayscale-pdf</loc><lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/grayscale-pdf"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-grayscale-pdf"/>
+  </url>
+  <url><loc>https://dailypdflife.com/bn-heic-to-jpg</loc><lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/heic-to-jpg"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-heic-to-jpg"/>
+  </url>
+  <url><loc>https://dailypdflife.com/bn-hijri-converter</loc><lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/hijri-converter"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-hijri-converter"/>
+  </url>
+  <url><loc>https://dailypdflife.com/bn-html-to-pdf</loc><lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/html-to-pdf"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-html-to-pdf"/>
+  </url>
+  <url><loc>https://dailypdflife.com/bn-id-card-maker</loc><lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/id-card-maker"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-id-card-maker"/>
+  </url>
+  <url><loc>https://dailypdflife.com/bn-image-to-kb</loc><lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/image-to-kb"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-image-to-kb"/>
+  </url>
+  <url><loc>https://dailypdflife.com/bn-image-tools</loc><lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/image-tools"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-image-tools"/>
+  </url>
+  <url><loc>https://dailypdflife.com/bn-image-watermark</loc><lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/image-watermark"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-image-watermark"/>
+  </url>
+  <url><loc>https://dailypdflife.com/bn</loc><lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn"/>
+  </url>
+  <url><loc>https://dailypdflife.com/bn-invoice-maker</loc><lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/invoice-maker"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-invoice-maker"/>
+  </url>
+  <url><loc>https://dailypdflife.com/bn-loan-calculator</loc><lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/loan-calculator"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-loan-calculator"/>
+  </url>
+  <url><loc>https://dailypdflife.com/bn-meme-maker</loc><lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/meme-maker"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-meme-maker"/>
+  </url>
+  <url><loc>https://dailypdflife.com/bn-merge-and-jpg</loc><lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/merge-and-jpg"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-merge-and-jpg"/>
+  </url>
+  <url><loc>https://dailypdflife.com/bn-more-tools</loc><lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/more-tools"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-more-tools"/>
+  </url>
+  <url><loc>https://dailypdflife.com/bn-ocr</loc><lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/ocr"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-ocr"/>
+  </url>
+  <url><loc>https://dailypdflife.com/bn-organize-pdf</loc><lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/organize-pdf"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-organize-pdf"/>
+  </url>
+  <url><loc>https://dailypdflife.com/bn-passport-photo</loc><lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/passport-photo"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-passport-photo"/>
+  </url>
+  <url><loc>https://dailypdflife.com/bn-pdf-editor</loc><lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/pdf-editor"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-pdf-editor"/>
+  </url>
+  <url><loc>https://dailypdflife.com/bn-pdf-password</loc><lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/pdf-password"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-pdf-password"/>
+  </url>
+  <url><loc>https://dailypdflife.com/bn-pdf-to-excel</loc><lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/pdf-to-excel"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-pdf-to-excel"/>
+  </url>
+  <url><loc>https://dailypdflife.com/bn-pdf-to-jpg</loc><lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/pdf-to-jpg"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-pdf-to-jpg"/>
+  </url>
+  <url><loc>https://dailypdflife.com/bn-pdf-to-png</loc><lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/pdf-to-png"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-pdf-to-png"/>
+  </url>
+  <url><loc>https://dailypdflife.com/bn-pdf-to-powerpoint</loc><lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/pdf-to-powerpoint"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-pdf-to-powerpoint"/>
+  </url>
+  <url><loc>https://dailypdflife.com/bn-pdf-to-text</loc><lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/pdf-to-text"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-pdf-to-text"/>
+  </url>
+  <url><loc>https://dailypdflife.com/bn-pdf-to-word</loc><lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/pdf-to-word"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-pdf-to-word"/>
+  </url>
+  <url><loc>https://dailypdflife.com/bn-pdf-viewer</loc><lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/pdf-viewer"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-pdf-viewer"/>
+  </url>
+  <url><loc>https://dailypdflife.com/bn-percentage-calculator</loc><lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/percentage-calculator"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-percentage-calculator"/>
+  </url>
+  <url><loc>https://dailypdflife.com/bn-photo-collage</loc><lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/photo-collage"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-photo-collage"/>
+  </url>
+  <url><loc>https://dailypdflife.com/bn-photo-enhancer</loc><lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/photo-enhancer"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-photo-enhancer"/>
+  </url>
+  <url><loc>https://dailypdflife.com/bn-photo-signature-resizer</loc><lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/photo-signature-resizer"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-photo-signature-resizer"/>
+  </url>
+  <url><loc>https://dailypdflife.com/bn-ppt-to-pdf</loc><lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/ppt-to-pdf"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-ppt-to-pdf"/>
+  </url>
+  <url><loc>https://dailypdflife.com/bn-prayer-times</loc><lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/prayer-times"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-prayer-times"/>
+  </url>
+  <url><loc>https://dailypdflife.com/bn-qr-code</loc><lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/qr-code"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-qr-code"/>
+  </url>
+  <url><loc>https://dailypdflife.com/bn-redact-pdf</loc><lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/redact-pdf"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-redact-pdf"/>
+  </url>
+  <url><loc>https://dailypdflife.com/bn-remove-bg</loc><lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/remove-bg"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-remove-bg"/>
+  </url>
+  <url><loc>https://dailypdflife.com/bn-remove-pages</loc><lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/remove-pages"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-remove-pages"/>
+  </url>
+  <url><loc>https://dailypdflife.com/bn-scan-to-pdf</loc><lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/scan-to-pdf"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-scan-to-pdf"/>
+  </url>
+  <url><loc>https://dailypdflife.com/bn-sign-pdf</loc><lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/sign-pdf"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-sign-pdf"/>
+  </url>
+  <url><loc>https://dailypdflife.com/bn-signature-maker</loc><lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/signature-maker"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-signature-maker"/>
+  </url>
+  <url><loc>https://dailypdflife.com/bn-split-and-compress</loc><lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/split-and-compress"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-split-and-compress"/>
+  </url>
+  <url><loc>https://dailypdflife.com/bn-stamp-pdf</loc><lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/stamp-pdf"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-stamp-pdf"/>
+  </url>
+  <url><loc>https://dailypdflife.com/bn-text-on-photo</loc><lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/text-on-photo"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-text-on-photo"/>
+  </url>
+  <url><loc>https://dailypdflife.com/bn-unicode-bijoy</loc><lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/unicode-bijoy"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-unicode-bijoy"/>
+  </url>
+  <url><loc>https://dailypdflife.com/bn-unit-converter</loc><lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/unit-converter"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-unit-converter"/>
+  </url>
+  <url><loc>https://dailypdflife.com/bn-unlock-pdf</loc><lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/unlock-pdf"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-unlock-pdf"/>
+  </url>
+  <url><loc>https://dailypdflife.com/bn-vat-calculator</loc><lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/vat-calculator"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-vat-calculator"/>
+  </url>
+  <url><loc>https://dailypdflife.com/bn-video-to-mp3</loc><lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/video-to-mp3"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-video-to-mp3"/>
+  </url>
+  <url><loc>https://dailypdflife.com/bn-word-counter</loc><lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/word-counter"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-word-counter"/>
+  </url>
+  <url><loc>https://dailypdflife.com/bn-word-to-pdf</loc><lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/word-to-pdf"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-word-to-pdf"/>
+  </url>
+  <url><loc>https://dailypdflife.com/bn-zakat-calculator</loc><lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/zakat-calculator"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-zakat-calculator"/>
+  </url>
+  <url><loc>https://dailypdflife.com/bn-zatca-qr</loc><lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/zatca-qr"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-zatca-qr"/>
+  </url>
+  <url><loc>https://dailypdflife.com/bn-zip-files</loc><lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dailypdflife.com/zip-files"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-zip-files"/>
+  </url>
 </urlset>

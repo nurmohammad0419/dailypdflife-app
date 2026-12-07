@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+
+<html lang="bn">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="manifest.webmanifest" rel="manifest"/>
+<meta content="#ffffff" name="theme-color"/>
+<link href="apple-touch-icon.png" rel="apple-touch-icon"/>
+<meta content="yes" name="apple-mobile-web-app-capable"/>
+<meta content="yes" name="mobile-web-app-capable"/>
+<meta content="DailyPdfLife" name="apple-mobile-web-app-title"/>
+<meta content="default" name="apple-mobile-web-app-status-bar-style"/>
+<link href="favicon.svg" rel="icon" type="image/svg+xml"/>
+<title>PDF রিড্যাক্ট — ফ্রি অনলাইন, বাংলায় | DailyPdfLife</title>
+<meta content="গোপন লেখা কালো করে ঢাকুন আর ফাইল থেকে চিরতরে মুছুন। একদম ফ্রি, সাইন-আপ লাগে না, ফাইল আপলোড হয় না।" name="description"/>
+<link href="https://dailypdflife.com/bn-redact-pdf" rel="canonical"/>
+<meta content="PDF রিড্যাক্ট — ফ্রি অনলাইন, বাংলায় | DailyPdfLife" property="og:title"/>
+<meta content="গোপন লেখা কালো করে ঢাকুন আর ফাইল থেকে চিরতরে মুছুন। একদম ফ্রি, সাইন-আপ লাগে না, ফাইল আপলোড হয় না।" property="og:description"/>
+<meta content="https://dailypdflife.com/bn-redact-pdf" property="og:url"/>
+<meta content="https://dailypdflife.com/banner.png" property="og:image"/>
+<link href="app.css" rel="stylesheet"/>
+<script>window.DPL_FORCE_LANG="bn"</script>
+<script src="lang.js"></script>
+<script src="result.js"></script>
+<script async="" crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3528972294042151"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+<style>
+  .tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .tools .sp{flex:1}
+  .tools input[type=text]{min-width:220px;flex:1}
+  .pri{background:#212529;color:#fff;border:0}
+  .find{background:#1c7ed6;color:#fff;border:0}
+  .pages{display:flex;flex-direction:column;align-items:center;gap:18px;margin-top:16px}
+  .pw{position:relative;background:#fff;box-shadow:0 3px 14px rgba(20,25,40,.15);cursor:crosshair;touch-action:none}
+  .pw canvas{display:block}
+  .pw .n{position:absolute;left:-28px;top:0;font-size:12px;color:var(--ink-3)}
+  .rb{position:absolute;background:rgba(0,0,0,.82);outline:1px solid #000}
+  .rb button{position:absolute;right:-9px;top:-9px;width:20px;height:20px;padding:0 !important;border-radius:50% !important;
+             font-size:11px !important;line-height:1;background:#fff;border:1px solid #ccd;display:none;cursor:pointer}
+  .rb:hover button{display:block}
+  .warn{background:#fff8e6;border:1px solid #f6e7bf;border-radius:12px;padding:12px 14px;font-size:13.5px;color:var(--ink-2)}
+  @media(max-width:760px){.pw .n{display:none}}
+</style>
+<link href="https://dailypdflife.com/redact-pdf" hreflang="en" rel="alternate"/>
+<link href="https://dailypdflife.com/bn-redact-pdf" hreflang="bn" rel="alternate"/>
+<link href="https://dailypdflife.com/redact-pdf" hreflang="x-default" rel="alternate"/>
+<script data-dpl="seo" type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "PDF রিড্যাক্ট", "url": "https://dailypdflife.com/bn-redact-pdf", "description": "গোপন লেখা কালো করে ঢাকুন আর ফাইল থেকে চিরতরে মুছুন।", "applicationCategory": "BusinessApplication", "operatingSystem": "Any (web browser), Android", "browserRequirements": "Requires JavaScript", "inLanguage": ["en", "bn"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "DailyPdfLife", "url": "https://dailypdflife.com/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "DailyPdfLife", "item": "https://dailypdflife.com/bn"}, {"@type": "ListItem", "position": 2, "name": "PDF টুল", "item": "https://dailypdflife.com/bn"}, {"@type": "ListItem", "position": 3, "name": "PDF রিড্যাক্ট", "item": "https://dailypdflife.com/bn-redact-pdf"}]}]</script>
+</head>
+<body>
+<div class="box">
+<h3>১. একটা PDF বেছে নিন</h3>
+<input accept="application/pdf" id="file" type="file"/>
+<h3>২. যা মুছবেন তা চিহ্নিত করুন</h3>
+<div class="tools">
+<input id="q" placeholder="মুছে ফেলার শব্দ খুঁজুন, যেমন নাম, ফোন বা আইডি নম্বর" type="text"/>
+<button class="find" id="findBtn">🔎 খুঁজে চিহ্নিত করুন</button>
+<span class="sp"></span>
+<button id="undo">↶ আগের অবস্থা</button>
+<button id="clear">সব মুছুন</button>
+<button class="pri" id="save">⬛ রিড্যাক্ট করে সেভ</button>
+</div>
+<p class="note" id="info">পেজের উপর টেনে কোনো অংশ কালো করুন, অথবা শব্দ খুঁজে সব জায়গায় চিহ্নিত করুন।</p>
+</div>
+<div class="box warn">
+<b>সত্যিকারের রিড্যাক্ট:</b> on every page you mark, the hidden text is removed থেকে the file for good — not just covered.
+  To do that, those পেজ are saved as images, so their text can no longer be selected. পেজs without marks are kept as they are.
+</div>
+<div class="pages" id="pages"></div>
+<section class="box seo guide" data-notr="" lang="en">
+<h2>About Redact PDF</h2>
+<p>Redacting means removing private information from a document before you share it. Simply drawing a black rectangle in a PDF editor is not enough, because the text underneath is often still there and can be copied out. Redact PDF really removes it: on every page you mark, the hidden text is deleted from the file for good. Pages without marks are kept exactly as they were.</p>
+<h2>How to redact a PDF</h2>
+<ol><li>Choose your PDF.</li><li>Drag across the page to black out an area, or use <b>Find &amp; mark</b> to search for a word or number and mark every place it appears.</li><li>Check each page. Use <b>Undo</b> or <b>Clear all</b> to fix mistakes.</li><li>Tap <b>Redact &amp; save</b>.</li></ol>
+<h2>What to redact</h2>
+<p>Typical items are passport, Iqama and ID numbers, bank account and card numbers, phone numbers, home addresses, salaries and signatures. Redact these when you share a contract with a friend for advice, post a document as an example, or send copies to someone who only needs part of the information. To make removal permanent, marked pages are saved as images, so their text can no longer be selected. Keep your original file if you still need it.</p>
+<h2>Frequently asked questions</h2>
+<details><summary>Is the redacted text really gone?</summary><p>Yes. Marked pages are rebuilt without the hidden text, so it can't be copied or recovered from the file.</p></details><details><summary>Why can't I select text on the redacted pages?</summary><p>To remove the text completely, those pages are saved as images. Unmarked pages keep their selectable text.</p></details><details><summary>Can I redact every place a name appears?</summary><p>Yes, Find &amp; mark searches the whole document and marks every match.</p></details><details><summary>Is my document uploaded?</summary><p>No. Redaction happens on your own device.</p></details>
+<p class="links">Related tools: <a href="bn-blur-image">Blur image</a> <a href="bn-pdf-password">Protect PDF</a> <a href="bn-pdf-editor">PDF editor</a></p>
+</section>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is the redacted text really gone?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Marked pages are rebuilt without the hidden text, so it can't be copied or recovered from the file."}}, {"@type": "Question", "name": "Why can't I select text on the redacted pages?", "acceptedAnswer": {"@type": "Answer", "text": "To remove the text completely, those pages are saved as images. Unmarked pages keep their selectable text."}}, {"@type": "Question", "name": "Can I redact every place a name appears?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, Find & mark searches the whole document and marks every match."}}, {"@type": "Question", "name": "Is my document uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. Redaction happens on your own device."}}]}</script>
+<script src="nav.js"></script>
+<script src="install.js"></script>
+<script>
+pdfjsLib.GlobalWorkerOptions.workerSrc =
+  "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+const { PDFDocument } = PDFLib;
+const $ = id => document.getElementById(id);
+const TT = s => (window.T ? T(s) : s);
+let bytes = null, fileName = "document", js = null, pages = [], boxes = [], hist = [], S = 1;
+
+$("file").onchange = async e => {
+  const f = e.target.files[0]; if(!f) return;
+  fileName = f.name.replace(/\.pdf$/i, "");
+  bytes = await f.arrayBuffer();
+  try{ js = await pdfjsLib.getDocument({data: bytes.slice(0)}).promise; }
+  catch(err){ alert(TT("This PDF could not be opened. It may be password-protected.")); return; }
+  boxes = []; hist = []; pages = [];
+  const host = $("pages"); host.innerHTML = "";
+  const maxW = Math.min(900, document.querySelector(".shell").clientWidth - 40);
+  for(let i = 1; i <= js.numPages; i++){
+    const po = await js.getPage(i);
+    const v1 = po.getViewport({scale: 1});
+    if(i === 1) S = Math.min(1.6, maxW / v1.width);
+    const vp = po.getViewport({scale: S});
+    const w = document.createElement("div"); w.className = "pw";
+    w.style.width = Math.floor(vp.width) + "px"; w.style.height = Math.floor(vp.height) + "px";
+    const c = document.createElement("canvas");
+    c.width = Math.floor(vp.width * 1.5); c.height = Math.floor(vp.height * 1.5);
+    c.style.width = Math.floor(vp.width) + "px";
+    await po.render({canvasContext: c.getContext("2d"), viewport: po.getViewport({scale: S * 1.5})}).promise;
+    const n = document.createElement("div"); n.className = "n"; n.textContent = i;
+    w.append(c, n); host.appendChild(w);
+    const pg = {po: po, el: w, v1: v1, text: null};
+    pages.push(pg); hookDraw(pg, i - 1);
+  }
+  draw();
+};
+
+function hookDraw(pg, idx){
+  pg.el.addEventListener("pointerdown", ev => {
+    if(ev.target.tagName === "BUTTON") return;
+    ev.preventDefault();
+    const r = pg.el.getBoundingClientRect();
+    const x0 = (ev.clientX - r.left) / S, y0 = (ev.clientY - r.top) / S;
+    const b = {page: idx, x: x0, y: y0, w: 0, h: 0};
+    boxes.push(b);
+    pg.el.setPointerCapture(ev.pointerId);
+    const move = e => {
+      const x1 = (e.clientX - r.left) / S, y1 = (e.clientY - r.top) / S;
+      b.x = Math.min(x0, x1); b.y = Math.min(y0, y1); b.w = Math.abs(x1 - x0); b.h = Math.abs(y1 - y0);
+      draw();
+    };
+    const up = () => {
+      pg.el.removeEventListener("pointermove", move); pg.el.removeEventListener("pointerup", up);
+      if(b.w < 3 || b.h < 3) boxes.splice(boxes.indexOf(b), 1); else hist.push([b]);
+      draw();
+    };
+    pg.el.addEventListener("pointermove", move); pg.el.addEventListener("pointerup", up);
+  });
+}
+
+function draw(){
+  document.querySelectorAll(".rb").forEach(n => n.remove());
+  boxes.forEach(b => {
+    const d = document.createElement("div"); d.className = "rb";
+    d.style.left = b.x * S + "px"; d.style.top = b.y * S + "px";
+    d.style.width = b.w * S + "px"; d.style.height = b.h * S + "px";
+    const x = document.createElement("button"); x.textContent = "✕"; x.title = TT("Remove");
+    x.onclick = ev => { ev.stopPropagation(); boxes.splice(boxes.indexOf(b), 1); draw(); };
+    d.appendChild(x);
+    pages[b.page].el.appendChild(d);
+  });
+  const n = boxes.length, pp = new Set(boxes.map(b => b.page)).size;
+  $("info").textContent = n ? n + " " + TT("areas marked on") + " " + pp + " " + TT("pages") + "."
+                            : TT("Drag across the page to black out an area, or search for words to mark every place they appear.");
+}
+
+$("findBtn").onclick = async () => {
+  const q = $("q").value.trim();
+  if(!js){ alert(TT("Choose a PDF first")); return; }
+  if(!q) return;
+  const ql = q.toLowerCase(), added = [];
+  for(let i = 0; i < pages.length; i++){
+    const pg = pages[i];
+    if(!pg.text) pg.text = await pg.po.getTextContent();
+    const vp = pg.po.getViewport({scale: 1});
+    pg.text.items.forEach(it => {
+      const s = it.str || ""; if(!s) return;
+      const low = s.toLowerCase();
+      let k = low.indexOf(ql);
+      if(k < 0) return;
+      const tx = pdfjsLib.Util.transform(vp.transform, it.transform);
+      const fh = Math.hypot(tx[2], tx[3]);
+      const cw = it.width / Math.max(1, s.length);
+      while(k >= 0){
+        const b = {page: i, x: tx[4] + k * cw - 1.5, y: tx[5] - fh * 0.95, w: ql.length * cw + 3, h: fh * 1.25};
+        boxes.push(b); added.push(b);
+        k = low.indexOf(ql, k + ql.length);
+      }
+    });
+  }
+  if(added.length) hist.push(added);
+  draw();
+  if(!added.length) $("info").textContent = TT("No matches found. Scanned pages have no searchable text — mark them by hand.");
+};
+$("q").onkeydown = e => { if(e.key === "Enter") $("findBtn").click(); };
+$("undo").onclick = () => { const last = hist.pop(); if(last){ boxes = boxes.filter(b => last.indexOf(b) < 0); draw(); } };
+$("clear").onclick = () => { if(boxes.length){ hist.push(boxes.slice()); } boxes = []; draw(); };
+
+$("save").onclick = async () => {
+  if(!js){ alert(TT("Choose a PDF first")); return; }
+  if(!boxes.length){ alert(TT("Mark at least one area first")); return; }
+  const btn = $("save"), old = btn.textContent; btn.disabled = true;
+  try{
+    const src = await PDFDocument.load(bytes.slice(0), {ignoreEncryption: true});
+    const out = await PDFDocument.create();
+    for(let i = 0; i < pages.length; i++){
+      const mine = boxes.filter(b => b.page === i);
+      btn.textContent = TT("Page") + " " + (i + 1) + " / " + pages.length;
+      if(!mine.length){
+        const [cp] = await out.copyPages(src, [i]); out.addPage(cp); continue;
+      }
+      const R = 2.2, vp = pages[i].po.getViewport({scale: R});
+      const c = document.createElement("canvas"); c.width = Math.floor(vp.width); c.height = Math.floor(vp.height);
+      const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height);
+      await pages[i].po.render({canvasContext: g, viewport: vp}).promise;
+      g.fillStyle = "#000";
+      mine.forEach(b => g.fillRect(Math.floor(b.x * R), Math.floor(b.y * R), Math.ceil(b.w * R) + 1, Math.ceil(b.h * R) + 1));
+      const jpg = await out.embedJpg(await (await fetch(c.toDataURL("image/jpeg", 0.9))).arrayBuffer());
+      const v1 = pages[i].v1;
+      const np = out.addPage([v1.width, v1.height]);
+      np.drawImage(jpg, {x: 0, y: 0, width: v1.width, height: v1.height});
+    }
+    out.setTitle(""); out.setAuthor(""); out.setSubject(""); out.setKeywords([]); out.setProducer("DailyPdfLife"); out.setCreator("DailyPdfLife");
+    DPLResult.file(new Blob([await out.save()], {type: "application/pdf"}), fileName + "-redacted.pdf");
+  }catch(err){
+    alert(TT("Sorry, this PDF could not be saved. It may be password-protected."));
+  }
+  btn.disabled = false; btn.textContent = old;
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+
+<html lang="bn">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="manifest.webmanifest" rel="manifest"/>
+<meta content="#ffffff" name="theme-color"/>
+<link href="apple-touch-icon.png" rel="apple-touch-icon"/>
+<meta content="yes" name="apple-mobile-web-app-capable"/>
+<meta content="yes" name="mobile-web-app-capable"/>
+<meta content="DailyPdfLife" name="apple-mobile-web-app-title"/>
+<meta content="default" name="apple-mobile-web-app-status-bar-style"/>
+<link href="favicon.svg" rel="icon" type="image/svg+xml"/>
+<title>VAT ক্যালকুলেটর — ফ্রি অনলাইন, বাংলায় | DailyPdfLife</title>
+<meta content="সৌদি আরব, আমিরাত ও অন্যান্য দেশের VAT যোগ বা বাদ দিন। একদম ফ্রি, সাইন-আপ লাগে না, ফাইল আপলোড হয় না।" name="description"/>
+<link href="https://dailypdflife.com/bn-vat-calculator" rel="canonical"/>
+<meta content="VAT ক্যালকুলেটর — ফ্রি অনলাইন, বাংলায় | DailyPdfLife" property="og:title"/>
+<meta content="সৌদি আরব, আমিরাত ও অন্যান্য দেশের VAT যোগ বা বাদ দিন। একদম ফ্রি, সাইন-আপ লাগে না, ফাইল আপলোড হয় না।" property="og:description"/>
+<meta content="https://dailypdflife.com/bn-vat-calculator" property="og:url"/>
+<meta content="https://dailypdflife.com/banner.png" property="og:image"/>
+<link href="app.css" rel="stylesheet"/>
+<script>window.DPL_FORCE_LANG="bn"</script>
+<script src="lang.js"></script>
+<script src="result.js"></script>
+<script async="" crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3528972294042151"></script>
+<style>
+  .lay{display:grid;grid-template-columns:minmax(300px,420px) minmax(0,1fr);gap:18px;align-items:start}
+  .seg{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .seg button{border:0 !important;border-radius:0 !important;padding:11px !important;background:#fff}
+  .seg button.on{background:#1b2030;color:#fff}
+  .amt{display:flex;gap:8px}
+  .amt input{flex:1 1 auto;min-width:0;width:auto !important;font-size:22px !important;font-weight:700;padding:12px 14px !important}
+  .amt select{flex:0 0 100px;width:100px !important}
+  .rates{display:flex;flex-wrap:wrap;gap:6px}
+  .rates button{padding:7px 11px !important;font-size:13px !important}
+  .rates button.on{background:#0b7285;color:#fff;border-color:#0b7285}
+  .rates input{width:90px}
+  .out{display:grid;gap:12px}
+  .card{border-radius:14px;padding:18px 20px;border:1px solid var(--line);background:#fff}
+  .card small{display:block;font-size:12px;letter-spacing:.8px;text-transform:uppercase;color:var(--ink-3);font-weight:700}
+  .card b{display:block;font-size:26px;margin-top:4px;letter-spacing:-.4px;color:var(--ink)}
+  .card.tot{background:linear-gradient(135deg,#0b7285,#095c6b);border:0}
+  .card.tot small{color:rgba(255,255,255,.75)} .card.tot b{color:#fff;font-size:32px}
+  .card.vat b{color:#0b7285}
+  .acts{display:flex;gap:8px;flex-wrap:wrap}
+  @media(max-width:900px){.lay{grid-template-columns:1fr}}
+</style>
+<link href="https://dailypdflife.com/vat-calculator" hreflang="en" rel="alternate"/>
+<link href="https://dailypdflife.com/bn-vat-calculator" hreflang="bn" rel="alternate"/>
+<link href="https://dailypdflife.com/vat-calculator" hreflang="x-default" rel="alternate"/>
+<script data-dpl="seo" type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "VAT ক্যালকুলেটর", "url": "https://dailypdflife.com/bn-vat-calculator", "description": "সৌদি আরব, আমিরাত ও অন্যান্য দেশের VAT যোগ বা বাদ দিন।", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (web browser), Android", "browserRequirements": "Requires JavaScript", "inLanguage": ["en", "bn"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "DailyPdfLife", "url": "https://dailypdflife.com/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "DailyPdfLife", "item": "https://dailypdflife.com/bn"}, {"@type": "ListItem", "position": 2, "name": "ক্যালকুলেটর", "item": "https://dailypdflife.com/bn"}, {"@type": "ListItem", "position": 3, "name": "VAT ক্যালকুলেটর", "item": "https://dailypdflife.com/bn-vat-calculator"}]}]</script>
+</head>
+<body>
+<div class="lay">
+<div class="box">
+<h3>হিসাব</h3>
+<div class="seg" id="mode">
+<button class="on" data-m="add">＋ VAT যোগ করুন</button>
+<button data-m="remove">− VAT বাদ দিন</button>
+</div>
+<p class="note" id="modeHint" style="margin:8px 0 0"></p>
+<h3>পরিমাণ</h3>
+<div class="amt">
+<input id="amount" inputmode="decimal" min="0" placeholder="0.00" step="0.01" type="number" value="1000"/>
+<select id="cur"><option>SAR</option><option>AED</option><option>BHD</option><option>OMR</option><option>BDT</option><option>USD</option><option>EUR</option></select>
+</div>
+<h3>VAT হার</h3>
+<div class="rates" id="rates">
+<button class="on" data-c="SAR" data-r="15">🇸🇦 15%</button>
+<button data-c="AED" data-r="5">🇦🇪 5%</button>
+<button data-c="BHD" data-r="10">🇧🇭 10%</button>
+<button data-c="OMR" data-r="5">🇴🇲 5%</button>
+<button data-c="BDT" data-r="15">🇧🇩 15%</button>
+<input id="rate" max="100" min="0" step="0.01" title="Custom rate %" type="number" value="15"/>
+</div>
+</div>
+<div class="box">
+<h3>ফলাফল</h3>
+<div class="out">
+<div class="card"><small>VAT ছাড়া অংক</small><b id="net"></b></div>
+<div class="card vat"><small id="vatL">VAT</small><b id="vat"></b></div>
+<div class="card tot"><small>VAT সহ মোট</small><b id="tot"></b></div>
+<div class="acts">
+<button id="copy">📋 হিসাব কপি করুন</button>
+</div>
+</div>
+</div>
+</div>
+<section class="box seo">
+<h2>VAT ক্যালকুলেটর সম্পর্কে</h2>
+<p>কয়েক সেকেন্ডে দামের সাথে VAT যোগ করুন বা মোট টাকা থেকে VAT বাদ দিন। সৌদি (১৫%), আমিরাত (৫%), বাহরাইন (১০%), ওমান (৫%) বা বাংলাদেশ (১৫%) বেছে নিন, অথবা যেকোনো হার লিখুন। আসল দাম, VAT আর মোট দেখায়, ইনভয়েসে কপি করার জন্য তৈরি। ফ্রি, সাইন-আপ লাগে না।</p>
+<h2>সাধারণ প্রশ্ন</h2>
+<details><summary>দামের সাথে VAT কীভাবে যোগ করব?</summary><p>“Add VAT” বেছে নিন, ট্যাক্সের আগের দাম লিখুন আর হার বেছে নিন। টুল (১ + হার) দিয়ে গুণ করে VAT আর মোট দেখায়।</p></details><details><summary>মোট টাকা থেকে VAT কীভাবে বাদ দেব?</summary><p>“Remove VAT” বেছে নিয়ে মোট টাকা লিখুন। টুল (১ + হার) দিয়ে ভাগ করে, যেমন সৌদিতে ১.১৫ দিয়ে, আসল দাম আর VAT দেখায়।</p></details><details><summary>কোন কোন VAT হার আগে থেকে আছে?</summary><p>সৌদি ১৫%, আমিরাত ৫%, বাহরাইন ১০%, ওমান ৫% আর বাংলাদেশ ১৫%। অন্য যেকোনো হারও লেখা যায়।</p></details>
+<p class="links">সম্পর্কিত টুল: <a href="saudi-vat-calculator">সৌদি VAT ক্যালকুলেটর (১৫%)</a> <a href="uae-vat-calculator">আমিরাত VAT ক্যালকুলেটর (৫%)</a> <a href="bn-invoice-maker">ইনভয়েস মেকার</a></p>
+</section>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I add VAT to a price?", "acceptedAnswer": {"@type": "Answer", "text": "Choose “Add VAT”, enter the price before tax and pick the rate. The tool multiplies by (1 + rate) and shows the VAT and the total."}}, {"@type": "Question", "name": "How do I remove VAT from a total?", "acceptedAnswer": {"@type": "Answer", "text": "Choose “Remove VAT” and enter the total. The tool divides it by (1 + rate), for example by 1.15 in Saudi Arabia, to show the net price and the VAT included."}}, {"@type": "Question", "name": "Which VAT rates are built in?", "acceptedAnswer": {"@type": "Answer", "text": "Saudi Arabia 15%, UAE 5%, Bahrain 10%, Oman 5% and Bangladesh 15%. You can also type any other rate."}}]}</script>
+<script src="nav.js"></script>
+<script src="install.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const TT = s => (window.T ? T(s) : s);
+let mode = "add";
+const dec = c => (c === "BHD" || c === "OMR") ? 3 : 2;
+const fmt = (n, c) => c + " " + n.toLocaleString("en-US", {minimumFractionDigits: dec(c), maximumFractionDigits: dec(c)});
+
+function calc(){
+  const a = Math.max(0, Number($("amount").value) || 0), r = Math.max(0, Number($("rate").value) || 0), c = $("cur").value;
+  let net, vat, tot;
+  if(mode === "add"){ net = a; vat = a * r / 100; tot = a + vat; }
+  else { tot = a; net = a / (1 + r / 100); vat = tot - net; }
+  $("net").textContent = fmt(net, c); $("vat").textContent = fmt(vat, c); $("tot").textContent = fmt(tot, c);
+  $("vatL").textContent = TT("VAT") + " (" + r + "%)";
+  $("modeHint").textContent = mode === "add" ? TT("The amount you enter does not include VAT yet.")
+                                             : TT("The amount you enter already includes VAT.");
+  document.querySelectorAll("#rates button").forEach(b => b.classList.toggle("on", Number(b.dataset.r) === r && b.dataset.c === c));
+  return {net, vat, tot, r, c};
+}
+document.querySelectorAll("#mode button").forEach(b => b.onclick = () => {
+  mode = b.dataset.m; document.querySelectorAll("#mode button").forEach(x => x.classList.toggle("on", x === b)); calc();
+});
+document.querySelectorAll("#rates button").forEach(b => b.onclick = () => { $("rate").value = b.dataset.r; $("cur").value = b.dataset.c; calc(); });
+["amount", "rate", "cur"].forEach(id => $(id).oninput = calc);
+$("copy").onclick = () => {
+  const x = calc();
+  const t = TT("Amount before VAT") + ": " + fmt(x.net, x.c) + "\n" + TT("VAT") + " (" + x.r + "%): " + fmt(x.vat, x.c) + "\n" + TT("Total with VAT") + ": " + fmt(x.tot, x.c);
+  try{ navigator.clipboard.writeText(t); $("copy").textContent = "✓ " + TT("Copied"); setTimeout(() => $("copy").textContent = "📋 " + TT("Copy summary"), 1500); }catch(e){}
+};
+calc();
+</script>
+</body>
+</html>

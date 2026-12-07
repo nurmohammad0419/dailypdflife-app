@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+
+<html lang="bn">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="manifest.webmanifest" rel="manifest"/>
+<meta content="#ffffff" name="theme-color"/>
+<link href="apple-touch-icon.png" rel="apple-touch-icon"/>
+<meta content="yes" name="apple-mobile-web-app-capable"/>
+<meta content="yes" name="mobile-web-app-capable"/>
+<meta content="DailyPdfLife" name="apple-mobile-web-app-title"/>
+<meta content="default" name="apple-mobile-web-app-status-bar-style"/>
+<link href="favicon.svg" rel="icon" type="image/svg+xml"/>
+<title>Excel থেকে PDF — ফ্রি অনলাইন, বাংলায় | DailyPdfLife</title>
+<meta content="Excel বা CSV শিট থেকে সুন্দর PDF বানান। একদম ফ্রি, সাইন-আপ লাগে না, ফাইল আপলোড হয় না।" name="description"/>
+<link href="https://dailypdflife.com/bn-excel-to-pdf" rel="canonical"/>
+<meta content="Excel থেকে PDF — ফ্রি অনলাইন, বাংলায় | DailyPdfLife" property="og:title"/>
+<meta content="Excel বা CSV শিট থেকে সুন্দর PDF বানান। একদম ফ্রি, সাইন-আপ লাগে না, ফাইল আপলোড হয় না।" property="og:description"/>
+<meta content="https://dailypdflife.com/bn-excel-to-pdf" property="og:url"/>
+<meta content="https://dailypdflife.com/banner.png" property="og:image"/>
+<link href="app.css" rel="stylesheet"/>
+<script>window.DPL_FORCE_LANG="bn"</script>
+<script src="lang.js"></script>
+<script src="result.js"></script>
+<script async="" crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3528972294042151"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<style>
+  .opts{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end}
+  .opts label{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:650;color:var(--ink)}
+  .opts label.ck{flex-direction:row;align-items:center;gap:7px;padding-bottom:10px}
+  .go{background:#1d6f42;color:#fff;border:0}
+  .sheetbox{background:#e9ecf3 !important;padding:22px !important}
+  #doc{width:794px;min-height:1123px;margin:0 auto;background:#fff;box-shadow:0 4px 18px rgba(20,25,40,.16);
+       padding:57px;color:#111;font-family:Calibri,Carlito,"Segoe UI",Arial,sans-serif;font-size:10pt;box-sizing:border-box}
+  #doc .sh{margin-bottom:18px}
+  #doc .sh + .sh{break-before:page;page-break-before:always}
+  #doc h4{margin:0 0 8px;font-size:12pt;color:#1d6f42}
+  #doc .tw{transform-origin:top left}
+  #doc table{border-collapse:collapse}
+  #doc td{padding:3px 6px;vertical-align:top;white-space:nowrap}
+  #doc.grid td{border:1px solid #b9bec9}
+  #doc tr:first-child td{font-weight:700;background:#f1f5f2}
+  #doc.nohead tr:first-child td{font-weight:400;background:none}
+  .empty{color:var(--ink-3);text-align:center;padding-top:300px}
+  @media print{
+    .noprint{display:none !important}
+    .sheetbox{background:#fff !important;padding:0 !important;margin:0 !important}
+    .paper{height:auto !important;overflow:visible !important}
+    #doc{width:auto !important;min-height:0 !important;padding:0 !important;box-shadow:none !important;transform:none !important}
+    #doc tr:first-child td{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
+</style>
+<style id="pageRule">@page{size:A4 portrait;margin:15mm}</style>
+<link href="https://dailypdflife.com/excel-to-pdf" hreflang="en" rel="alternate"/>
+<link href="https://dailypdflife.com/bn-excel-to-pdf" hreflang="bn" rel="alternate"/>
+<link href="https://dailypdflife.com/excel-to-pdf" hreflang="x-default" rel="alternate"/>
+<script data-dpl="seo" type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Excel থেকে PDF", "url": "https://dailypdflife.com/bn-excel-to-pdf", "description": "Excel বা CSV শিট থেকে সুন্দর PDF বানান।", "applicationCategory": "BusinessApplication", "operatingSystem": "Any (web browser), Android", "browserRequirements": "Requires JavaScript", "inLanguage": ["en", "bn"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "DailyPdfLife", "url": "https://dailypdflife.com/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "DailyPdfLife", "item": "https://dailypdflife.com/bn"}, {"@type": "ListItem", "position": 2, "name": "কনভার্ট", "item": "https://dailypdflife.com/bn"}, {"@type": "ListItem", "position": 3, "name": "Excel থেকে PDF", "item": "https://dailypdflife.com/bn-excel-to-pdf"}]}]</script>
+</head>
+<body>
+<div class="box noprint">
+<h3>১. একটা স্প্রেডশিট বেছে নিন (.xlsx, .xls, .csv, .ods)</h3>
+<input accept=".xlsx,.xlsm,.xls,.csv,.ods" id="file" type="file"/>
+<h3>২. পেজ সেটআপ</h3>
+<div class="opts">
+<label>কোন শিট <select id="sheet"><option value="*">সব শিট</option></select></label>
+<label>পেজের মাপ
+      <select id="size"><option value="A4">A4</option><option value="Letter">Letter</option></select>
+</label>
+<label>পেজের দিক
+      <select id="orient"><option value="portrait">লম্বালম্বি</option><option value="landscape">আড়াআড়ি</option></select>
+</label>
+<label class="ck"><input checked="" id="fit" type="checkbox"/> পেজের চওড়ায় মিলিয়ে নিন</label>
+<label class="ck"><input checked="" id="grid" type="checkbox"/> ঘরের দাগ</label>
+<label class="ck"><input checked="" id="head" type="checkbox"/> প্রথম সারি বোল্ড</label>
+<button class="go" id="save">⬇ PDF হিসেবে সেভ</button>
+</div>
+<p class="note">প্রিন্ট উইন্ডোতে "Save as PDF" বেছে নিন এবং "Background graphics" টিক দিন। আরবি ও বাংলা লেখাও ঠিক থাকবে।</p>
+</div>
+<div class="box sheetbox">
+<div class="grid" data-notr="" id="doc"><p class="empty">Your sheet will appear here.</p></div>
+</div>
+<section class="box seo guide" data-notr="" lang="en">
+<h2>About Excel to PDF</h2>
+<p>Spreadsheets often print badly: columns spill onto extra pages and gridlines disappear. Excel to PDF lays your sheet out neatly on A4 or Letter pages, fits it to the page width, and lets you choose portrait or landscape, gridlines and a bold header row. It works with .xlsx, .xls, .csv and .ods files, and Arabic and Bangla text appear correctly.</p>
+<h2>How to convert Excel to PDF</h2>
+<ol><li>Choose your spreadsheet.</li><li>Pick which sheet to include, or all sheets.</li><li>Choose page size and orientation. Landscape is best for wide tables.</li><li>Keep <b>Fit to page width</b> on so no columns are cut off. Turn gridlines and a bold first row on or off.</li><li>Tap <b>Save as PDF</b>, choose <b>Save as PDF</b> in the print window and tick <b>Background graphics</b>.</li></ol>
+<h2>Where it helps</h2>
+<p>Send price lists, timesheets, attendance sheets, material lists, quotations and reports to clients who don't have Excel, or attach them to emails in a format that can't be changed by accident. To go the other way, <a href="bn-pdf-to-excel">PDF to Excel</a> pulls tables from a PDF back into a spreadsheet.</p>
+<h2>Frequently asked questions</h2>
+<details><summary>Which file types are supported?</summary><p>.xlsx, .xls, .csv and .ods.</p></details><details><summary>My table is too wide. What should I do?</summary><p>Choose Landscape and keep Fit to page width turned on.</p></details><details><summary>Are formulas kept?</summary><p>The PDF shows the calculated values, as a printed sheet would.</p></details><details><summary>Is my spreadsheet uploaded?</summary><p>No, it's converted on your own device.</p></details>
+<p class="links">Related tools: <a href="bn-pdf-to-excel">PDF to Excel</a> <a href="bn-word-to-pdf">Word to PDF</a> <a href="bn-invoice-maker">Invoice maker</a></p>
+</section>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which file types are supported?", "acceptedAnswer": {"@type": "Answer", "text": ".xlsx, .xls, .csv and .ods."}}, {"@type": "Question", "name": "My table is too wide. What should I do?", "acceptedAnswer": {"@type": "Answer", "text": "Choose Landscape and keep Fit to page width turned on."}}, {"@type": "Question", "name": "Are formulas kept?", "acceptedAnswer": {"@type": "Answer", "text": "The PDF shows the calculated values, as a printed sheet would."}}, {"@type": "Question", "name": "Is my spreadsheet uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No, it's converted on your own device."}}]}</script>
+<script src="nav.js"></script>
+<script src="install.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const TT = s => (window.T ? T(s) : s);
+let wb = null, fileName = "sheet";
+const PAGE = {A4: [794, 1123], Letter: [816, 1056]}, MARGIN = 57;
+
+function pageW(){
+  const p = PAGE[$("size").value];
+  return $("orient").value === "landscape" ? [p[1], p[0]] : p;
+}
+function render(){
+  const [w, h] = pageW(), d = $("doc");
+  $("pageRule").textContent = "@page{size:" + $("size").value + " " + $("orient").value + ";margin:15mm}";
+  d.style.width = w + "px"; d.style.minHeight = h + "px";
+  d.classList.toggle("grid", $("grid").checked);
+  d.classList.toggle("nohead", !$("head").checked);
+  if(!wb){ if(window.DPL_fitPaper) DPL_fitPaper(); return; }
+  const names = $("sheet").value === "*" ? wb.SheetNames : [$("sheet").value];
+  d.innerHTML = "";
+  let shown = 0;
+  names.forEach(n => {
+    const ws = wb.Sheets[n];
+    if(!ws || !ws["!ref"]) return;
+    const html = XLSX.utils.sheet_to_html(ws, {header: "", footer: ""});
+    const box = document.createElement("div"); box.className = "sh";
+    if(names.length > 1){ const t = document.createElement("h4"); t.textContent = n; box.appendChild(t); }
+    const tw = document.createElement("div"); tw.className = "tw";
+    tw.innerHTML = html;
+    tw.querySelectorAll("td").forEach(td => td.setAttribute("dir", "auto"));
+    box.appendChild(tw); d.appendChild(box); shown++;
+  });
+  if(!shown){ d.innerHTML = '<p class="empty">' + TT("This sheet is empty.") + "</p>"; }
+  /* shrink wide tables so they fit across the page */
+  const avail = w - 2 * MARGIN;
+  d.querySelectorAll(".tw").forEach(tw => {
+    tw.style.zoom = "";
+    const tbl = tw.querySelector("table"); if(!tbl) return;
+    if($("fit").checked && tbl.scrollWidth > avail) tw.style.zoom = Math.max(0.3, avail / tbl.scrollWidth).toFixed(3);
+  });
+  if(window.DPL_fitPaper) DPL_fitPaper();
+}
+["size", "orient", "fit", "grid", "head", "sheet"].forEach(id => $(id).onchange = render);
+
+$("file").onchange = async e => {
+  const f = e.target.files[0]; if(!f) return;
+  fileName = f.name.replace(/\.[^.]+$/, "");
+  try{
+    wb = XLSX.read(await f.arrayBuffer(), {type: "array", cellDates: true});
+  }catch(err){
+    wb = null; alert(TT("This spreadsheet could not be read. It may be damaged or password-protected.")); return;
+  }
+  const s = $("sheet"); s.innerHTML = '<option value="*">' + TT("All sheets") + "</option>";
+  wb.SheetNames.forEach(n => { const o = document.createElement("option"); o.value = n; o.textContent = n; s.appendChild(o); });
+  if(wb.SheetNames.length === 1) s.value = wb.SheetNames[0];
+  /* wide sheets read better on a landscape page */
+  const first = wb.Sheets[wb.SheetNames[0]];
+  if(first && first["!ref"] && XLSX.utils.decode_range(first["!ref"]).e.c >= 7) $("orient").value = "landscape";
+  document.title = fileName;
+  render();
+};
+
+$("save").onclick = () => {
+  if(!wb){ alert(TT("Choose a spreadsheet first")); return; }
+  document.title = fileName;
+  window.print();
+};
+render();
+</script>
+</body>
+</html>

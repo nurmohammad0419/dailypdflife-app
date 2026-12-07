@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+
+<html lang="bn">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="manifest.webmanifest" rel="manifest"/>
+<meta content="#ffffff" name="theme-color"/>
+<link href="apple-touch-icon.png" rel="apple-touch-icon"/>
+<meta content="yes" name="apple-mobile-web-app-capable"/>
+<meta content="yes" name="mobile-web-app-capable"/>
+<meta content="DailyPdfLife" name="apple-mobile-web-app-title"/>
+<meta content="default" name="apple-mobile-web-app-status-bar-style"/>
+<link href="favicon.svg" rel="icon" type="image/svg+xml"/>
+<title>তারিখ ক্যালকুলেটর — ফ্রি অনলাইন, বাংলায় | DailyPdfLife</title>
+<meta content="দুই তারিখের মাঝে কত দিন, বা তারিখে দিন যোগ। একদম ফ্রি, সাইন-আপ লাগে না, ফাইল আপলোড হয় না।" name="description"/>
+<link href="https://dailypdflife.com/bn-date-calculator" rel="canonical"/>
+<meta content="তারিখ ক্যালকুলেটর — ফ্রি অনলাইন, বাংলায় | DailyPdfLife" property="og:title"/>
+<meta content="দুই তারিখের মাঝে কত দিন, বা তারিখে দিন যোগ। একদম ফ্রি, সাইন-আপ লাগে না, ফাইল আপলোড হয় না।" property="og:description"/>
+<meta content="https://dailypdflife.com/bn-date-calculator" property="og:url"/>
+<meta content="https://dailypdflife.com/banner.png" property="og:image"/>
+<link href="app.css" rel="stylesheet"/>
+<script>window.DPL_FORCE_LANG="bn"</script>
+<script src="lang.js"></script>
+<script src="result.js"></script>
+<script async="" crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3528972294042151"></script>
+<style>
+  .seg{display:inline-grid;grid-template-columns:1fr 1fr;gap:4px;background:#f1f3f7;border-radius:999px;padding:4px;margin-bottom:12px}
+  .seg button{border:0 !important;background:transparent;padding:8px 18px !important;border-radius:999px !important}
+  .seg button.on{background:#fff;box-shadow:0 1px 3px rgba(16,24,40,.12)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;align-items:end}
+  .grid label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:650;color:var(--ink)}
+  .chk{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;font-size:14px}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:4px}
+  .card{border:1px solid var(--line);border-radius:16px;padding:14px 16px;background:#fff}
+  .card small{display:block;font-size:12px;letter-spacing:.6px;text-transform:uppercase;color:var(--ink-3);font-weight:700}
+  .card b{display:block;font-size:20px;margin-top:4px;color:var(--ink)}
+  .card.main{grid-column:1/-1;background:linear-gradient(135deg,#1c7ed6,#1864ab);border:0}
+  .card.main small{color:rgba(255,255,255,.8)} .card.main b{color:#fff;font-size:28px}
+  .today{font-size:13px;padding:4px 10px !important;border-radius:999px !important}
+</style>
+<link href="https://dailypdflife.com/date-calculator" hreflang="en" rel="alternate"/>
+<link href="https://dailypdflife.com/bn-date-calculator" hreflang="bn" rel="alternate"/>
+<link href="https://dailypdflife.com/date-calculator" hreflang="x-default" rel="alternate"/>
+<script data-dpl="seo" type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "তারিখ ক্যালকুলেটর", "url": "https://dailypdflife.com/bn-date-calculator", "description": "দুই তারিখের মাঝে কত দিন, বা তারিখে দিন যোগ।", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (web browser), Android", "browserRequirements": "Requires JavaScript", "inLanguage": ["en", "bn"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "DailyPdfLife", "url": "https://dailypdflife.com/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "DailyPdfLife", "item": "https://dailypdflife.com/bn"}, {"@type": "ListItem", "position": 2, "name": "ক্যালকুলেটর", "item": "https://dailypdflife.com/bn"}, {"@type": "ListItem", "position": 3, "name": "তারিখ ক্যালকুলেটর", "item": "https://dailypdflife.com/bn-date-calculator"}]}]</script>
+</head>
+<body>
+<div class="box">
+<div class="seg" id="mode"><button class="on" data-m="diff">দুই তারিখের মাঝে দিন</button><button data-m="add">দিন যোগ বা বিয়োগ</button></div>
+<div id="m-diff">
+<div class="grid">
+<label>শুরুর তারিখ <input id="a" type="date"/></label>
+<label>শেষ তারিখ <input id="b" type="date"/></label>
+<label>সাপ্তাহিক ছুটি (কর্মদিবসের জন্য) <select id="wk"><option value="5,6">শুক্রবার + শনিবার (সৌদি আরব, Gulf)</option><option value="6,0">শনিবার + রবিবার (UAE, most countries)</option><option value="5">শুক্রবার only (বাংলাদেশ, some offices)</option><option value="5,6x">শুক্রবার + শনিবার (বাংলাদেশ govt.)</option><option value="0">রবিবার only</option><option value="">No weekend</option></select></label>
+</div>
+<div class="chk"><label><input id="incl" type="checkbox"/> শেষ তারিখও গুনুন</label></div>
+</div>
+<div hidden="" id="m-add">
+<div class="grid">
+<label>শুরুর তারিখ <input id="s" type="date"/></label>
+<label>যোগ / বিয়োগ <select id="op"><option value="1">যোগ (+)</option><option value="-1">বিয়োগ (−)</option></select></label>
+<label>বছর <input id="ay" min="0" type="number" value="0"/></label>
+<label>মাস <input id="am" min="0" type="number" value="0"/></label>
+<label>সপ্তাহ <input id="aw" min="0" type="number" value="0"/></label>
+<label>দিন <input id="ad" min="0" type="number" value="90"/></label>
+</div>
+<div class="chk"><label><input id="workOnly" type="checkbox"/> শুধু কর্মদিবস গুনুন (শুক্র + শনি বাদ)</label></div>
+</div>
+</div>
+<div class="box"><div class="cards" id="out"></div></div>
+<script>
+const $ = id => document.getElementById(id);
+const TT = s => (window.T ? T(s) : s);
+let mode = "diff";
+const iso = d => d.toISOString().slice(0, 10);
+const parse = s => { const [y, m, d] = s.split("-").map(Number); return new Date(Date.UTC(y, m - 1, d)); };
+const long = d => d.toLocaleDateString(window.DPL_LANG === "bn" ? "bn-BD" : "en-GB", {weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC"});
+const card = (l, v, main) => `<div class="card${main ? " main" : ""}"><small>${TT(l)}</small><b>${v}</b></div>`;
+function ymd(a, b){ let y = b.getUTCFullYear() - a.getUTCFullYear(), m = b.getUTCMonth() - a.getUTCMonth(), d = b.getUTCDate() - a.getUTCDate();
+  if(d < 0){ m--; d += new Date(Date.UTC(b.getUTCFullYear(), b.getUTCMonth(), 0)).getUTCDate(); } if(m < 0){ y--; m += 12; } return [y, m, d]; }
+function calc(){
+  if(mode === "diff"){
+    if(!$("a").value || !$("b").value) return; let a = parse($("a").value), b = parse($("b").value), neg = b < a; if(neg) [a, b] = [b, a];
+    let days = Math.round((b - a) / 864e5) + ($("incl").checked ? 1 : 0);
+    const wk = $("wk").value.replace("x", "").split(",").filter(Boolean).map(Number);
+    let work = 0; const end = new Date(b); if($("incl").checked) end.setUTCDate(end.getUTCDate() + 1);
+    for(let d = new Date(a); d < end; d.setUTCDate(d.getUTCDate() + 1)) if(!wk.includes(d.getUTCDay())) work++;
+    const [y, m, d] = ymd(a, b);
+    $("out").innerHTML = card("Total days", days.toLocaleString() + " " + TT("days"), true)
+      + card("Years, months, days", `${y} ${TT("y")} ${m} ${TT("m")} ${d} ${TT("d")}`)
+      + card("Weeks", Math.floor(days / 7) + " " + TT("weeks") + (days % 7 ? " " + days % 7 + " " + TT("days") : ""))
+      + card("Working days", work.toLocaleString()) + card("Weekend days", (days - work).toLocaleString())
+      + card("Hours", (days * 24).toLocaleString()) + card("Months (approx.)", (days / 30.4375).toFixed(1));
+  } else {
+    if(!$("s").value) return; const sg = Number($("op").value); let d = parse($("s").value);
+    const Y = Number($("ay").value) || 0, M = Number($("am").value) || 0, W = Number($("aw").value) || 0, D = Number($("ad").value) || 0;
+    if(Y || M){ const day = d.getUTCDate(); d.setUTCDate(1); d.setUTCFullYear(d.getUTCFullYear() + sg * Y); d.setUTCMonth(d.getUTCMonth() + sg * M);
+      d.setUTCDate(Math.min(day, new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 0)).getUTCDate())); }
+    let n = W * 7 + D;
+    if($("workOnly").checked){ while(n > 0){ d.setUTCDate(d.getUTCDate() + sg); if(![5, 6].includes(d.getUTCDay())) n--; } }
+    else d.setUTCDate(d.getUTCDate() + sg * n);
+    $("out").innerHTML = card("Result date", long(d), true) + card("Date (DD/MM/YYYY)", iso(d).split("-").reverse().join("/"))
+      + card("Days from start", Math.round(Math.abs(d - parse($("s").value)) / 864e5).toLocaleString());
+  }
+}
+$("mode").querySelectorAll("button").forEach(b => b.onclick = () => { mode = b.dataset.m; $("mode").querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b));
+  $("m-diff").hidden = mode !== "diff"; $("m-add").hidden = mode !== "add"; calc(); });
+document.querySelectorAll("input,select").forEach(i => i.addEventListener("input", calc));
+const t = new Date(), today = iso(new Date(Date.UTC(t.getFullYear(), t.getMonth(), t.getDate())));
+$("a").value = today; $("s").value = today; const e = new Date(Date.UTC(t.getFullYear(), 11, 31)); $("b").value = iso(e);
+calc();
+</script>
+<section class="box seo guide" data-notr="" lang="en">
+<h2>About the Date calculator</h2>
+<p>How many days until a visa expires? What date is 90 days after the contract starts? How many working days are in this month? The Date calculator answers these in two modes: <b>Days between dates</b> gives the total days, years-months-days, weeks and working days; <b>Add or subtract</b> gives the date after or before a number of days, weeks, months or years.</p>
+<h2>How to use it</h2>
+<ol><li>Choose a mode.</li><li>For days between: pick the start and end dates and your weekend, such as Friday + Saturday for Saudi Arabia or Saturday + Sunday for the UAE.</li><li>Tick <b>Count the end date too</b> if both days should count, as with leave requests.</li><li>For add or subtract: pick a date and the amount to add, and optionally skip weekends.</li></ol>
+<h2>Useful for</h2>
+<p>Notice periods, probation end dates, visit visa and Iqama validity, payment due dates, pregnancy and exam countdowns, project deadlines and leave planning. Public holidays are not subtracted from working days, so remove them yourself if needed. To convert a date to Hijri, use the <a href="bn-hijri-converter">Hijri date converter</a>.</p>
+<h2>Frequently asked questions</h2>
+<details><summary>Does it count public holidays?</summary><p>No, only the weekend days you choose are skipped.</p></details><details><summary>Should I count the end date?</summary><p>For leave and contract periods, usually yes. For “days until”, no.</p></details><details><summary>How are months added to the 31st?</summary><p>If the month is shorter, the last day of that month is used.</p></details><details><summary>Is anything saved?</summary><p>No.</p></details>
+<p class="links">Related tools: <a href="bn-age-calculator">Age calculator</a> <a href="bn-hijri-converter">Hijri converter</a> <a href="bn-gratuity-calculator">End of service</a></p>
+</section>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does it count public holidays?", "acceptedAnswer": {"@type": "Answer", "text": "No, only the weekend days you choose are skipped."}}, {"@type": "Question", "name": "Should I count the end date?", "acceptedAnswer": {"@type": "Answer", "text": "For leave and contract periods, usually yes. For “days until”, no."}}, {"@type": "Question", "name": "How are months added to the 31st?", "acceptedAnswer": {"@type": "Answer", "text": "If the month is shorter, the last day of that month is used."}}, {"@type": "Question", "name": "Is anything saved?", "acceptedAnswer": {"@type": "Answer", "text": "No."}}]}</script>
+<script src="nav.js"></script>
+<script src="install.js"></script>
+</body>
+</html>

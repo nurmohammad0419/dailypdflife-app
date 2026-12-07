@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+
+<html lang="bn">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="manifest.webmanifest" rel="manifest"/>
+<meta content="#ffffff" name="theme-color"/>
+<link href="apple-touch-icon.png" rel="apple-touch-icon"/>
+<meta content="yes" name="apple-mobile-web-app-capable"/>
+<meta content="yes" name="mobile-web-app-capable"/>
+<meta content="DailyPdfLife" name="apple-mobile-web-app-title"/>
+<meta content="default" name="apple-mobile-web-app-status-bar-style"/>
+<title>DailyPdfLife — ফ্রি PDF, ছবি ও ডকুমেন্ট টুল বাংলায়</title>
+<link href="https://dailypdflife.com/bn" rel="canonical"/>
+<link href="favicon.svg" rel="icon" type="image/svg+xml"/>
+<meta content="বাংলায় ৭৯টি ফ্রি টুল: PDF জোড়া, ছোট করা, PDF থেকে Word, পাসপোর্ট ছবি, ছবি KB-তে রিসাইজ, সিভি, ইকামা কপি, বিজয় কনভার্টার। সাইন-আপ লাগে না, ফাইল আপলোড হয় না।" name="description"/>
+<meta content="DailyPdfLife — ফ্রি PDF, ছবি ও ডকুমেন্ট টুল বাংলায়" property="og:title"/>
+<meta content="বাংলায় ৭৯টি ফ্রি টুল: PDF জোড়া, ছোট করা, PDF থেকে Word, পাসপোর্ট ছবি, ছবি KB-তে রিসাইজ, সিভি, ইকামা কপি, বিজয় কনভার্টার। সাইন-আপ লাগে না, ফাইল আপলোড হয় না।" property="og:description"/>
+<meta content="banner.svg" property="og:image"/>
+<meta content="https://dailypdflife.com/bn" property="og:url"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<link href="app.css" rel="stylesheet"/>
+<script>window.DPL_FORCE_LANG="bn"</script>
+<script src="lang.js"></script>
+<script src="result.js"></script>
+<style>
+  .hero{position:relative;text-align:center;padding:64px 24px 54px;margin:-8px 0 26px;border-radius:28px;overflow:hidden;
+        background:#fff;border:1px solid var(--line);box-shadow:var(--shadow)}
+  .hero:before{content:"";position:absolute;inset:0;pointer-events:none;
+        background:radial-gradient(520px 260px at 15% 0%,rgba(229,50,45,.10),transparent 70%),
+                   radial-gradient(520px 280px at 90% 10%,rgba(123,63,228,.09),transparent 70%),
+                   radial-gradient(600px 240px at 50% 120%,rgba(28,126,214,.08),transparent 70%)}
+  .hero>*{position:relative}
+  .hero .kick{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:#374151;
+        background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px 6px 8px;margin-bottom:22px;box-shadow:0 1px 2px rgba(16,24,40,.05)}
+  .hero .kick i{font-style:normal;background:#e8f7ee;color:#17935a;border-radius:999px;padding:2px 9px;font-weight:700;font-size:12px}
+  .hero h1{margin:0 auto 14px;font-size:52px;line-height:1.06;letter-spacing:-1.8px;font-weight:800;color:#111827;max-width:900px;text-wrap:balance}
+  .hero h1 em{font-style:normal;background:linear-gradient(90deg,#e5322d,#c2255c 55%,#7b3fe4);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p{margin:0 auto 30px;color:#4b5563;font-size:17.5px;max-width:600px;line-height:1.55}
+  .sbox{position:relative;max-width:600px;margin:0 auto}
+  .sbox input{width:100%;height:60px;padding:0 20px 0 54px !important;border:1px solid #e3e6ec !important;border-radius:999px !important;
+        font-size:16.5px !important;background:#fff !important;box-shadow:0 10px 30px rgba(16,24,40,.08) !important}
+  .sbox input:focus{border-color:#f0a19c !important;box-shadow:0 0 0 5px rgba(229,50,45,.10),0 10px 30px rgba(16,24,40,.08) !important}
+  .sbox span{position:absolute;left:21px;top:50%;transform:translateY(-50%);font-size:18px;opacity:.45}
+  .pop{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:18px;font-size:13.5px;color:var(--ink-3);align-items:center}
+  .pop a{color:#374151;text-decoration:none;font-weight:600;background:#f4f5f8;border-radius:999px;padding:7px 14px;transition:background .15s,color .15s}
+  .pop a:hover{background:#fff1f0;color:var(--brand-ink)}
+  .stats{display:flex;gap:10px;justify-content:center;margin-top:30px;flex-wrap:wrap}
+  .stats div{display:flex;align-items:center;gap:6px;font-size:13.5px;color:#4b5563;font-weight:500}
+  .stats div:before{content:"✓";width:20px;height:20px;border-radius:50%;background:#e8f7ee;color:#17935a;font-size:11.5px;font-weight:800;
+        display:flex;align-items:center;justify-content:center}
+  .stats div+div{margin-left:12px}
+  .stats b{font-weight:700;color:#111827}
+
+  .sosbar{display:flex;align-items:center;gap:14px;margin:0 0 22px;padding:14px 18px;border-radius:18px;background:#fff5f5;border:1px solid #ffc9c9;text-decoration:none;color:#111827}
+  .sosbar:hover{background:#ffe3e3}
+  .sosbar .i{width:44px;height:44px;border-radius:13px;background:#e03131;display:flex;align-items:center;justify-content:center;font-size:22px;flex:none}
+  .sosbar b{display:block;color:#c92a2a;font-size:16px}.sosbar i{font-style:normal;font-size:13.5px;color:#4b5563}
+  .sosbar .go{margin-left:auto;color:#c92a2a;font-weight:800;font-size:20px}
+  .chips{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px;padding:5px;background:#eef0f4;border-radius:999px;width:max-content;max-width:100%}
+  .chips button{padding:8px 16px !important;border-radius:999px !important;font-size:13.5px;font-weight:600;border:0 !important;background:transparent;color:#4b5563}
+  .chips button:hover{background:rgba(255,255,255,.6);filter:none}
+  .chips button.on{background:#fff;color:#111827;box-shadow:0 1px 3px rgba(16,24,40,.12)}
+  .tsec h2{font-size:12px;letter-spacing:1.2px;text-transform:uppercase;color:#9aa1ae;margin:34px 0 12px;font-weight:700;display:flex;align-items:center;gap:8px}
+  .tsec h2 span{background:#eef0f4;color:#8a93a3;border-radius:20px;padding:1px 8px;font-size:11px}
+  .tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+  .tcard{position:relative;display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid var(--line);
+        border-radius:18px;padding:18px;text-decoration:none;color:inherit;box-shadow:0 1px 2px rgba(16,24,40,.03);
+        transition:box-shadow .18s,transform .18s,border-color .18s}
+  .tcard:hover{transform:translateY(-3px);box-shadow:var(--shadow-hi);border-color:transparent}
+  .tcard:after{content:"→";position:absolute;right:16px;top:16px;color:var(--c);font-weight:700;opacity:0;transform:translateX(-4px);transition:.18s}
+  .tcard:hover:after{opacity:1;transform:none}
+  .tcard .ic{width:44px;height:44px;border-radius:13px;flex:none;display:flex;align-items:center;justify-content:center;font-size:20px;
+        color:var(--c);background:#f1f3f6;background:color-mix(in srgb,var(--c) 11%,#fff)}
+  .tcard .tx{min-width:0;padding-right:10px}
+  .tcard b{display:block;font-size:15px;font-weight:650;margin-bottom:3px;color:#111827}
+  .tcard i{font-style:normal;font-size:13.5px;color:#6b7280;line-height:1.45;display:block}
+  .none{display:none;color:var(--ink-3);padding:30px 4px}
+  .foot{margin-top:34px;padding-top:18px;border-top:1px solid var(--line);color:var(--ink-3);font-size:13px;
+        display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+  @media(max-width:620px){.hero{padding:40px 16px 34px;border-radius:22px}.hero h1{font-size:33px;letter-spacing:-1px}.hero p{font-size:15.5px}.sbox input{height:54px}.stats div+div{margin-left:4px}.chips{width:auto;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-left:-2px;margin-right:-2px}.chips::-webkit-scrollbar{display:none}.chips button{flex:none}.hero .kick{font-size:11.5px;padding:5px 12px 5px 6px;white-space:nowrap}.tcard{padding:15px}}
+
+  /* category hubs */
+  .hubs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:0 0 26px}
+  .hub{position:relative;display:flex;flex-direction:column;gap:10px;padding:20px;border-radius:22px;text-decoration:none;color:#111827;
+       background:#fff;border:1px solid var(--line);box-shadow:var(--shadow);transition:transform .18s,box-shadow .18s;overflow:hidden}
+  .hub:before{content:"";position:absolute;inset:0;background:linear-gradient(140deg,color-mix(in srgb,var(--c) 12%,#fff),#fff 60%);pointer-events:none}
+  .hub>*{position:relative}
+  .hub:hover{transform:translateY(-3px);box-shadow:var(--shadow-hi)}
+  .hub .ic{width:52px;height:52px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:26px;background:var(--c);
+       box-shadow:0 8px 18px color-mix(in srgb,var(--c) 35%,transparent)}
+  .hub b{display:block;font-size:17px;font-weight:750;letter-spacing:-.2px}
+  .hub i{display:block;font-style:normal;font-size:13.5px;color:#6b7280;line-height:1.45;margin-top:2px}
+  .hub em{font-style:normal;font-size:12.5px;font-weight:700;color:var(--c);margin-top:auto}
+  /* one category open */
+  .cathead{display:none;margin:0 0 14px}
+  .cathead .back{display:inline-block;font-size:13.5px;font-weight:650;color:var(--ink-2);text-decoration:none;background:#eef0f4;border-radius:999px;padding:6px 13px;margin-bottom:12px}
+  .cathead h2{margin:0;font-size:28px;letter-spacing:-.7px;font-weight:800}
+  .cathead p{margin:4px 0 0;color:var(--ink-2)}
+  body.incat .hero,body.incat .hubs,body.incat .sosbar{display:none}
+  body.incat .cathead{display:block}
+  body.incat .tsec h2{margin-top:22px}
+  .chips{position:sticky;top:calc(var(--top) + 8px);z-index:60;box-shadow:0 4px 14px rgba(16,24,40,.06)}
+  .tsec{scroll-margin-top:130px}
+  .tsec h2 em{font-style:normal;font-size:15px;letter-spacing:0}
+  @media(min-width:621px){.hero{padding:40px 24px 34px}.hero .kick{margin-bottom:16px}.hero h1{font-size:46px}.hero p{margin-bottom:22px}.stats{margin-top:20px}}
+  @media(max-width:980px){.hubs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:620px){
+    .hubs{gap:10px;margin-bottom:18px}
+    .hub{padding:14px;border-radius:18px;gap:8px}
+    .hub .ic{width:42px;height:42px;font-size:21px;border-radius:13px}
+    .hub b{font-size:15px}.hub i{font-size:12.5px}
+    .hero .kick,.hero .stats,.hero .pop{display:none}
+    .hero{padding:26px 14px 22px;margin-bottom:16px}
+    .hero h1{font-size:27px;margin-bottom:8px}.hero p{font-size:14.5px;margin-bottom:16px}
+    .sosbar{padding:11px 13px;margin-bottom:16px}.sosbar .i{width:38px;height:38px;font-size:19px}.sosbar b{font-size:15px}.sosbar i{font-size:12.5px}
+    /* app-style tool grid: icon and name, three across */
+    .tgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+    .tcard{flex-direction:column;align-items:center;text-align:center;gap:8px;padding:14px 6px 12px;border-radius:16px}
+    .tcard .ic{width:46px;height:46px;font-size:21px}
+    .tcard .tx{padding:0}
+    .tcard b{font-size:12.5px;line-height:1.25;font-weight:650;margin:0}
+    .tcard i{display:none}
+    .tcard:after{display:none}
+    .tcard:hover{transform:none}
+    .tsec h2{margin:24px 0 10px}
+    .chips{top:calc(var(--top) + 6px);border-radius:16px}
+    .cathead h2{font-size:23px}
+  }
+  @media(max-width:350px){.tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+  html[data-theme=dark] .hero{background:#161920;border-color:var(--line)}
+  html[data-theme=dark] .hero:before{opacity:.6}
+  html[data-theme=dark] .hero h1,html[data-theme=dark] .tcard b,html[data-theme=dark] .hub,html[data-theme=dark] .stats b,html[data-theme=dark] .sosbar{color:var(--ink)}
+  html[data-theme=dark] .hero p,html[data-theme=dark] .stats div{color:var(--ink-2)}
+  html[data-theme=dark] .hero .kick{background:#1d2028;border-color:var(--line);color:var(--ink-2)}
+  html[data-theme=dark] .hero .kick i{background:#173826;color:#5fd394}
+  html[data-theme=dark] .sbox input{background:#11141a !important;border-color:#323846 !important}
+  html[data-theme=dark] .pop a{background:#1f232c;color:var(--ink-2)}
+  html[data-theme=dark] .stats div:before{background:#173826;color:#5fd394}
+  html[data-theme=dark] .sosbar{background:#2a1517;border-color:#5c2326}
+  html[data-theme=dark] .sosbar:hover{background:#341a1c}
+  html[data-theme=dark] .sosbar b,html[data-theme=dark] .sosbar .go{color:#ff8787}
+  html[data-theme=dark] .sosbar i,html[data-theme=dark] .tcard i,html[data-theme=dark] .hub i{color:#9aa1ae}
+  html[data-theme=dark] .chips{background:#1d2028}
+  html[data-theme=dark] .chips button{color:#9aa1ae}
+  html[data-theme=dark] .chips button.on{background:#323745;color:#fff}
+  html[data-theme=dark] .tsec h2 span{background:#232733;color:#8d94a2}
+  html[data-theme=dark] .tcard,html[data-theme=dark] .hub{background:var(--surface);border-color:var(--line)}
+  html[data-theme=dark] .tcard .ic{background:color-mix(in srgb,var(--c) 20%,#181b22)}
+  html[data-theme=dark] .hub:before{background:linear-gradient(140deg,color-mix(in srgb,var(--c) 22%,#181b22),#181b22 60%)}
+  html[data-theme=dark] .hub em{color:color-mix(in srgb,var(--c) 70%,#fff)}
+  html[data-theme=dark] .cathead .back{background:#232733;color:var(--ink-2)}
+
+  .scanbtn{display:flex;align-items:center;gap:14px;max-width:620px;margin:14px auto 0;padding:14px 18px;border-radius:18px;text-decoration:none;color:#fff;text-align:left;
+    background:linear-gradient(135deg,#e5322d,#c2185b);box-shadow:0 10px 26px rgba(229,50,45,.32);transition:transform .15s,box-shadow .15s}
+  .scanbtn:hover{transform:translateY(-2px);box-shadow:0 14px 32px rgba(229,50,45,.4)}
+  .scanbtn .cam{width:48px;height:48px;border-radius:14px;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:24px;flex:none}
+  .scanbtn .st{flex:1;min-width:0}
+  .scanbtn b{display:block;font-size:18px;font-weight:800;letter-spacing:-.2px;color:#fff}
+  .scanbtn i{display:block;font-style:normal;font-size:13.5px;opacity:.9;color:#fff}
+  .scanbtn .go{font-size:22px;font-weight:700}
+  html[data-theme=dark] .scanbtn,html[data-theme=dark] .scanbtn b,html[data-theme=dark] .scanbtn i{color:#fff !important}
+  @media(max-width:620px){.scanbtn{margin-top:12px;padding:12px 14px}.scanbtn .cam{width:42px;height:42px;font-size:21px}.scanbtn b{font-size:16.5px}.scanbtn i{font-size:12.5px}}
+
+  .copybtn{display:flex;align-items:center;gap:12px;max-width:620px;margin:10px auto 0;padding:11px 16px;border-radius:16px;text-decoration:none;text-align:left;
+    background:#e6f4f6;border:1px solid #b6dde3;color:#0b5560}
+  .copybtn span{font-size:22px}
+  .copybtn b{font-size:15.5px;font-weight:750;color:#0b5560;white-space:nowrap}
+  .copybtn i{flex:1;font-style:normal;font-size:13px;color:#2f6f78;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .copybtn em{font-style:normal;font-weight:700}
+  html[data-theme=dark] .copybtn{background:#0f2b30;border-color:#1d4a52}
+  html[data-theme=dark] .copybtn b,html[data-theme=dark] .copybtn em{color:#7fd3df}
+  html[data-theme=dark] .copybtn i{color:#9cc9cf}
+  @media(max-width:620px){.copybtn{padding:10px 13px}.copybtn i{display:none}.copybtn b{flex:1}}
+</style>
+<script async="" crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3528972294042151"></script>
+<link href="https://dailypdflife.com/" hreflang="en" rel="alternate"/>
+<link href="https://dailypdflife.com/bn" hreflang="bn" rel="alternate"/>
+<link href="https://dailypdflife.com/" hreflang="x-default" rel="alternate"/>
+<script data-dpl="seo" type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebSite", "name": "DailyPdfLife", "alternateName": "Daily PDF Life", "url": "https://dailypdflife.com/", "inLanguage": ["en", "bn"]}, {"@context": "https://schema.org", "@type": "Organization", "name": "DailyPdfLife", "url": "https://dailypdflife.com/", "logo": "https://dailypdflife.com/icon-512.png", "email": "contact@dailypdflife.com"}]</script>
+</head>
+<body>
+<div class="hero">
+<div class="kick"><i>ফ্রি</i>সাইন-আপ লাগবে না · ফোন ও কম্পিউটারে চলে</div>
+<h1>সব <em>PDF ও ডকুমেন্টের</em> কাজ, এক জায়গায়</h1>
+<p>৭৯টি ফ্রি টুল, সব চলে আপনার ব্রাউজারেই। কিছু আপলোড হয় না, কিছু জমা থাকে না, সাইন-আপও লাগে না।</p>
+<div class="sbox"><span>🔍</span><input id="q" placeholder="টুল খুঁজুন… যেমন merge, CV, passport"/></div>
+<a class="scanbtn" href="bn-scan-to-pdf"><span class="cam">📷</span><span class="st"><b>স্ক্যান করে PDF</b><i>যেকোনো কাগজের ছবি তুলুন, পরিষ্কার PDF পান</i></span><span class="go">→</span></a>
+<a class="copybtn" href="bn-document-copy"><span>🪪</span><b>ইকামা ও ডকুমেন্ট কপি</b><i>Absher, Qiwa, Muqeem-এর সাইজে</i><em>→</em></a>
+<div class="pop">জনপ্রিয়: <a href="bn-merge-and-jpg#merge">PDF জোড়া লাগান</a><a href="bn-split-and-compress#compress">PDF ছোট করুন</a><a href="bn-pdf-to-word">PDF থেকে Word</a><a href="bn-pdf-editor">PDF এডিট</a><a href="bn-remove-bg">ব্যাকগ্রাউন্ড সরান</a><a href="bn-passport-photo">পাসপোর্ট ছবি</a></div>
+<div class="stats">
+<div><b>79</b>টুল</div>
+<div><b>0</b>ফাইল আপলোড</div>
+<div><b>ফ্রি</b>অ্যাকাউন্ট লাগে না</div>
+</div>
+</div>
+<a class="sosbar" href="bn-emergency-numbers"><span class="i">🆘</span><span class="t"><b>জরুরি নম্বর</b><i>আপনার দেশ ও শহরের পুলিশ, অ্যাম্বুলেন্স আর ফায়ার সার্ভিস। চাপলেই কল।</i></span><span class="go">→</span></a>
+<div class="hubs" id="hubs"><a class="hub" data-tab="pdf" href="#pdf" style="--c:#e5322d"><span class="ic">📄</span><span class="hx"><b>PDF টুল</b><i>PDF এডিট, জোড়া, সই, ছোট করা আর কনভার্ট</i></span><em><span>33</span> <span>টুল</span></em></a><a class="hub" data-tab="photo" href="#photo" style="--c:#7b3fe4"><span class="ic">🖼</span><span class="hx"><b>ফটো টুল</b><i>পাসপোর্ট ছবি, ব্যাকগ্রাউন্ড রিমুভ, KB-তে রিসাইজ, ভিডিও থেকে MP3</i></span><em><span>18</span> <span>টুল</span></em></a><a class="hub" data-tab="docs" href="#docs" style="--c:#1c7ed6"><span class="ic">📝</span><span class="hx"><b>ডকুমেন্ট</b><i>সিভি, ইনভয়েস, ZATCA QR, আইডি কার্ড আর ক্যালেন্ডার</i></span><em><span>6</span> <span>টুল</span></em></a><a class="hub" data-tab="tools" href="#tools" style="--c:#0ca678"><span class="ic">🧮</span><span class="hx"><b>দৈনন্দিন ও ক্যালকুলেটর</b><i>ভ্যাট, মুদ্রা, গ্র্যাচুইটি, নামাজের সময়, QR</i></span><em><span>22</span> <span>টুল</span></em></a></div>
+<div class="cathead" id="cathead"><a class="back" href="/">← সব টুল</a><h2 id="catname"></h2><p id="catblurb"></p></div>
+<div class="chips" id="chips"><button class="on" data-tab="all">সব</button><button data-tab="pdf">📄 <span>PDF টুল</span></button><button data-tab="photo">🖼 <span>ফটো টুল</span></button><button data-tab="docs">📝 <span>ডকুমেন্ট</span></button><button data-tab="tools">🧮 <span>দৈনন্দিন ও ক্যালকুলেটর</span></button></div>
+<section class="tsec" data-c="PDF tools" data-tab="pdf" id="sec-pdf-pdf">
+<h2><em>📄</em>PDF টুল <span>21</span></h2>
+<div class="tgrid">
+<a class="tcard" data-k="pdf viewer open and read a pdf: zoom, search and night mode. viewer reader read open" href="bn-pdf-viewer" style="--c:#e5322d">
+<span class="ic">📖</span>
+<span class="tx"><b>PDF ভিউয়ার</b><i>PDF খুলে পড়ুন: জুম, সার্চ আর নাইট মোড।</i></span>
+</a>
+<a class="tcard" data-k="edit pdf add text, shapes, images and signatures. edit sign annotate" href="bn-pdf-editor" style="--c:#c2255c">
+<span class="ic">✏</span>
+<span class="tx"><b>PDF এডিট</b><i>লেখা, আকার, ছবি আর সই যোগ করুন।</i></span>
+</a>
+<a class="tcard" data-k="merge pdf join several pdfs into one file. merge join" href="bn-merge-and-jpg#merge" style="--c:#e5322d">
+<span class="ic">⧉</span>
+<span class="tx"><b>PDF জোড়া লাগান</b><i>কয়েকটা PDF জুড়ে একটা ফাইল বানান।</i></span>
+</a>
+<a class="tcard" data-k="split pdf split pages apart or pull out the ones you need. split pages" href="bn-split-and-compress#split" style="--c:#f76707">
+<span class="ic">✂</span>
+<span class="tx"><b>PDF ভাগ করুন</b><i>পেজ আলাদা করুন বা নির্দিষ্ট পেজ বের করুন।</i></span>
+</a>
+<a class="tcard" data-k="compress pdf make a pdf file smaller. compress size" href="bn-split-and-compress#compress" style="--c:#7b3fe4">
+<span class="ic">⇲</span>
+<span class="tx"><b>PDF ছোট করুন</b><i>PDF ফাইলের সাইজ ছোট করুন।</i></span>
+</a>
+<a class="tcard" data-k="sign pdf draw, type or upload your signature and place it on a pdf. sign signature e-sign" href="bn-sign-pdf" style="--c:#1a3fb0">
+<span class="ic">✍</span>
+<span class="tx"><b>PDF সাইন</b><i>সাইন আঁকুন, টাইপ করুন বা ছবি দিন, তারপর PDF-এ বসান।</i></span>
+</a>
+<a class="tcard" data-k="organize pdf reorder, rotate, remove and combine pages. organize reorder sort delete pages" href="bn-organize-pdf" style="--c:#1971c2">
+<span class="ic">▦</span>
+<span class="tx"><b>PDF সাজান</b><i>পেজ সাজান, ঘোরান, মুছুন আর একসাথে জুড়ুন।</i></span>
+</a>
+<a class="tcard" data-k="remove pages delete the pages you don't need from a pdf. remove delete pages" href="bn-remove-pages" style="--c:#e03131">
+<span class="ic">🗑</span>
+<span class="tx"><b>পেজ মুছুন</b><i>PDF থেকে অপ্রয়োজনীয় পেজ মুছে ফেলুন।</i></span>
+</a>
+<a class="tcard" data-k="extract pages save only the pages you choose as a new pdf. extract select pages" href="bn-remove-pages#extract" style="--c:#1971c2">
+<span class="ic">📤</span>
+<span class="tx"><b>পেজ আলাদা করুন</b><i>বেছে নেওয়া পেজগুলো দিয়ে নতুন PDF বানান।</i></span>
+</a>
+<a class="tcard" data-k="rotate pdf turn pages right, left or upside down. rotate" href="bn-more-tools#rotate" style="--c:#f08c00">
+<span class="ic">↻</span>
+<span class="tx"><b>PDF ঘোরান</b><i>পেজ ডানে, বামে বা উল্টো ঘোরান।</i></span>
+</a>
+<a class="tcard" data-k="crop pdf trim the margins or cut pages to a smaller area. crop trim margins" href="bn-crop-pdf" style="--c:#e8590c">
+<span class="ic">⌗</span>
+<span class="tx"><b>PDF ক্রপ</b><i>পেজের কিনারা ছাঁটুন বা ছোট করে কাটুন।</i></span>
+</a>
+<a class="tcard" data-k="page numbers put a number on every page. page number" href="bn-more-tools#numbers" style="--c:#1c7ed6">
+<span class="ic">#</span>
+<span class="tx"><b>পেজ নম্বর</b><i>প্রতিটা পেজে নম্বর বসান।</i></span>
+</a>
+<a class="tcard" data-k="watermark stamp a watermark across every page. watermark" href="bn-more-tools#watermark" style="--c:#0ca678">
+<span class="ic">💧</span>
+<span class="tx"><b>ওয়াটারমার্ক</b><i>প্রতিটা পেজে ওয়াটারমার্ক বসান।</i></span>
+</a>
+<a class="tcard" data-k="stamp pdf add a paid or approved stamp, or your company seal. stamp seal paid approved signature image" href="bn-stamp-pdf" style="--c:#c92a2a">
+<span class="ic">🔖</span>
+<span class="tx"><b>PDF-এ সিল</b><i>PAID বা APPROVED সিল, অথবা কোম্পানির সিল বসান।</i></span>
+</a>
+<a class="tcard" data-k="fill pdf forms type into the boxes of a fillable pdf form. fill form acroform" href="bn-fill-pdf-forms" style="--c:#5f3dc4">
+<span class="ic">☑</span>
+<span class="tx"><b>PDF ফর্ম পূরণ</b><i>PDF ফর্মের ঘরগুলোতে লিখে পূরণ করুন।</i></span>
+</a>
+<a class="tcard" data-k="protect pdf lock a pdf with a password. password protect" href="bn-pdf-password" style="--c:#c92a2a">
+<span class="ic">🔒</span>
+<span class="tx"><b>PDF সুরক্ষা</b><i>শক্তিশালী AES-256 এনক্রিপশন দিয়ে PDF লক করুন।</i></span>
+</a>
+<a class="tcard" data-k="unlock pdf remove the password and restrictions from a pdf. unlock password remove decrypt" href="bn-unlock-pdf" style="--c:#0b7285">
+<span class="ic">🔓</span>
+<span class="tx"><b>PDF আনলক</b><i>PDF থেকে পাসওয়ার্ড আর বাধা সরান।</i></span>
+</a>
+<a class="tcard" data-k="redact pdf black out private text and remove it for good. redact black out hide private" href="bn-redact-pdf" style="--c:#212529">
+<span class="ic">⬛</span>
+<span class="tx"><b>PDF রিড্যাক্ট</b><i>গোপন লেখা কালো করে চিরতরে মুছুন।</i></span>
+</a>
+<a class="tcard" data-k="compare pdf see what changed between two versions of a pdf. compare difference diff changes versions" href="bn-compare-pdf" style="--c:#1c7ed6">
+<span class="ic">⇆</span>
+<span class="tx"><b>PDF তুলনা</b><i>একই PDF-এর দুই সংস্করণে কী বদলেছে দেখুন।</i></span>
+</a>
+<a class="tcard" data-k="flatten pdf lock form fields and comments so they can't be changed. flatten lock form annotations" href="bn-flatten-pdf" style="--c:#5f3dc4">
+<span class="ic">▤</span>
+<span class="tx"><b>PDF ফ্ল্যাটেন</b><i>ফর্মের ঘর ও কমেন্ট লক করুন, যাতে আর বদলানো না যায়।</i></span>
+</a>
+<a class="tcard" data-k="grayscale pdf turn a colour pdf into grayscale or black and white. grayscale black white monochrome print" href="bn-grayscale-pdf" style="--c:#495057">
+<span class="ic">◐</span>
+<span class="tx"><b>সাদাকালো PDF</b><i>রঙিন PDF-কে ধূসর বা সাদাকালো করুন।</i></span>
+</a>
+</div>
+</section>
+<section class="tsec" data-c="Convert" data-tab="pdf" id="sec-pdf-convert">
+<h2><em>🔄</em>কনভার্ট <span>12</span></h2>
+<div class="tgrid">
+<a class="tcard" data-k="pdf to word pull the text out of a pdf into word. word doc" href="bn-pdf-to-word" style="--c:#2b579a">
+<span class="ic">W</span>
+<span class="tx"><b>PDF থেকে Word</b><i>PDF-এর লেখা Word ফাইলে নিন।</i></span>
+</a>
+<a class="tcard" data-k="word to pdf turn a word (.docx) document into a pdf. word docx doc pdf" href="bn-word-to-pdf" style="--c:#1864ab">
+<span class="ic">W</span>
+<span class="tx"><b>Word থেকে PDF</b><i>Word (.docx) ফাইলকে PDF বানান।</i></span>
+</a>
+<a class="tcard" data-k="pdf to jpg turn every page into a jpg image. jpg image" href="bn-pdf-to-jpg" style="--c:#f59f00">
+<span class="ic">🖼</span>
+<span class="tx"><b>PDF থেকে JPG</b><i>প্রতিটা পেজকে JPG ছবি বানান।</i></span>
+</a>
+<a class="tcard" data-k="jpg to pdf turn images into a pdf. jpg image pdf" href="bn-merge-and-jpg#jpg" style="--c:#2e9d4a">
+<span class="ic">📷</span>
+<span class="tx"><b>JPG থেকে PDF</b><i>ছবি থেকে PDF তৈরি করুন।</i></span>
+</a>
+<a class="tcard" data-k="scan to pdf photograph paper pages and make a clean pdf. scan camera photo document" href="bn-scan-to-pdf" style="--c:#2b8a3e">
+<span class="ic">📄</span>
+<span class="tx"><b>স্ক্যান করে PDF</b><i>কাগজের ছবি তুলে পরিষ্কার PDF বানান।</i></span>
+</a>
+<a class="tcard" data-k="pdf to excel pull tables out of a pdf into an excel sheet. excel xlsx table csv" href="bn-pdf-to-excel" style="--c:#2f9e44">
+<span class="ic">📊</span>
+<span class="tx"><b>PDF থেকে Excel</b><i>PDF-এর টেবিল Excel শিটে নিন।</i></span>
+</a>
+<a class="tcard" data-k="excel to pdf turn an excel or csv sheet into a neat pdf. excel xlsx xls csv sheet spreadsheet" href="bn-excel-to-pdf" style="--c:#1d6f42">
+<span class="ic">X</span>
+<span class="tx"><b>Excel থেকে PDF</b><i>Excel বা CSV শিট থেকে সুন্দর PDF বানান।</i></span>
+</a>
+<a class="tcard" data-k="pdf to png turn pdf pages into sharp png or webp images. png webp image picture" href="bn-pdf-to-png" style="--c:#f08c00">
+<span class="ic">🖼</span>
+<span class="tx"><b>PDF থেকে PNG</b><i>PDF-এর পাতাগুলো ঝকঝকে PNG বা WEBP ছবি করুন।</i></span>
+</a>
+<a class="tcard" data-k="powerpoint to pdf turn a .pptx presentation into a pdf. ppt pptx powerpoint slides presentation" href="bn-ppt-to-pdf" style="--c:#c43e1c">
+<span class="ic">P</span>
+<span class="tx"><b>PowerPoint থেকে PDF</b><i>.pptx প্রেজেন্টেশনকে PDF করুন।</i></span>
+</a>
+<a class="tcard" data-k="pdf to powerpoint turn each pdf page into a slide in a .pptx file, with the page text in the notes. pdf to powerpoint pptx ppt slides convert" href="bn-pdf-to-powerpoint" style="--c:#d9480f">
+<span class="ic">📊</span>
+<span class="tx"><b>PDF থেকে PowerPoint</b><i>PDF-এর প্রতিটা পাতাকে .pptx ফাইলের স্লাইড বানান, পাতার লেখা নোটে থাকবে।</i></span>
+</a>
+<a class="tcard" data-k="pdf to text pull all the text out of a pdf into a .txt file. text txt extract copy" href="bn-pdf-to-text" style="--c:#495057">
+<span class="ic">📝</span>
+<span class="tx"><b>PDF থেকে লেখা</b><i>PDF-এর সব লেখা বের করে .txt ফাইলে নিন।</i></span>
+</a>
+<a class="tcard" data-k="html to pdf turn an html file or pasted content into a pdf. html web page code" href="bn-html-to-pdf" style="--c:#e8590c">
+<span class="ic">‹›</span>
+<span class="tx"><b>HTML থেকে PDF</b><i>HTML ফাইল বা পেস্ট করা লেখাকে PDF করুন।</i></span>
+</a>
+</div>
+</section>
+<section class="tsec" data-c="Photo tools" data-tab="photo" id="sec-photo-photo">
+<h2><em>🖼</em>ফটো টুল <span>18</span></h2>
+<div class="tgrid">
+<a class="tcard" data-k="passport photo make passport and visa photos ready to print. passport visa" href="bn-passport-photo" style="--c:#1971c2">
+<span class="ic">🪪</span>
+<span class="tx"><b>পাসপোর্ট ছবি</b><i>পাসপোর্ট ও ভিসার ছবি বানিয়ে প্রিন্ট করুন।</i></span>
+</a>
+<a class="tcard" data-k="remove background cut the background out of a photo with ai. background remove" href="bn-remove-bg" style="--c:#7b3fe4">
+<span class="ic">🪄</span>
+<span class="tx"><b>ব্যাকগ্রাউন্ড সরান</b><i>AI দিয়ে ছবির ব্যাকগ্রাউন্ড সরান।</i></span>
+</a>
+<a class="tcard" data-k="resize image to kb make a photo exactly 20 kb, 50 kb, 100 kb or any size. kb size reduce photo form 20kb 50kb 100kb" href="bn-image-to-kb" style="--c:#1c7ed6">
+<span class="ic">KB</span>
+<span class="tx"><b>ছবি KB-তে ছোট করুন</b><i>ছবিকে ঠিক ২০, ৫০, ১০০ KB বা যেকোনো সাইজে আনুন।</i></span>
+</a>
+<a class="tcard" data-k="compress image shrink an image while keeping it sharp. image compress" href="bn-image-tools#compress" style="--c:#1c7ed6">
+<span class="ic">🗜</span>
+<span class="tx"><b>ছবি ছোট করুন</b><i>ছবি পরিষ্কার রেখে সাইজ কমান।</i></span>
+</a>
+<a class="tcard" data-k="resize image change an image's size in pixels or percent. image resize" href="bn-image-tools#resize" style="--c:#f08c00">
+<span class="ic">↔</span>
+<span class="tx"><b>ছবির মাপ বদলান</b><i>পিক্সেল বা শতাংশে ছবির মাপ বদলান।</i></span>
+</a>
+<a class="tcard" data-k="crop image cut a photo to any shape, rotate or flip it. crop image cut photo" href="bn-crop-image" style="--c:#c2255c">
+<span class="ic">✂</span>
+<span class="tx"><b>ছবি ক্রপ</b><i>ছবি যেকোনো আকারে কাটুন, ঘোরান বা উল্টান।</i></span>
+</a>
+<a class="tcard" data-k="convert image convert between jpg, png and webp. image convert webp" href="bn-image-tools#convert" style="--c:#0ca678">
+<span class="ic">⇄</span>
+<span class="tx"><b>ছবি কনভার্ট</b><i>JPG, PNG আর WEBP-এর মধ্যে কনভার্ট করুন।</i></span>
+</a>
+<a class="tcard" data-k="photo &amp; signature for bd forms photo 300×300 under 100 kb and signature 300×80 under 60 kb for teletalk job and admission forms. photo signature resize 300x300 300x80 100kb 60kb teletalk job application bangladesh admission" href="bn-photo-signature-resizer" style="--c:#1971c2">
+<span class="ic">✍️</span>
+<span class="tx"><b>বিডি ফর্মের ছবি ও সই</b><i>টেলিটক চাকরি ও ভর্তির ফর্মের জন্য ছবি 300×300 (100 KB-র নিচে) আর সই 300×80 (60 KB-র নিচে)।</i></span>
+</a>
+<a class="tcard" data-k="heic to jpg convert iphone photos to jpg or png. heic heif iphone jpg" href="bn-heic-to-jpg" style="--c:#f59f00">
+<span class="ic">📱</span>
+<span class="tx"><b>HEIC থেকে JPG</b><i>iPhone-এর ছবি JPG বা PNG করুন।</i></span>
+</a>
+<a class="tcard" data-k="photo enhancer brighten, sharpen and fix the colours of a photo. enhance brighten sharpen fix colour quality" href="bn-photo-enhancer" style="--c:#7b3fe4">
+<span class="ic">✨</span>
+<span class="tx"><b>ছবি উন্নত করুন</b><i>ছবি উজ্জ্বল, ঝকঝকে আর রং ঠিক করুন।</i></span>
+</a>
+<a class="tcard" data-k="photo collage put several photos together in one picture. collage grid combine photos" href="bn-photo-collage" style="--c:#d6336c">
+<span class="ic">🧩</span>
+<span class="tx"><b>ফটো কোলাজ</b><i>কয়েকটা ছবি একসাথে এক ছবিতে বসান।</i></span>
+</a>
+<a class="tcard" data-k="text on photo write captions, quotes or meme text on a picture. text caption meme quote" href="bn-text-on-photo" style="--c:#e8590c">
+<span class="ic">🅰</span>
+<span class="tx"><b>ছবিতে লেখা</b><i>ছবির ওপর ক্যাপশন, উক্তি বা মিম লেখা বসান।</i></span>
+</a>
+<a class="tcard" data-k="image watermark add your name or logo to photos. watermark logo copyright photo" href="bn-image-watermark" style="--c:#0ca678">
+<span class="ic">💧</span>
+<span class="tx"><b>ছবিতে ওয়াটারমার্ক</b><i>ছবিতে আপনার নাম বা লোগো বসান।</i></span>
+</a>
+<a class="tcard" data-k="blur &amp; hide blur faces, numbers or private details in a photo. blur pixelate hide censor face" href="bn-blur-image" style="--c:#5f3dc4">
+<span class="ic">🫥</span>
+<span class="tx"><b>ঝাপসা ও লুকানো</b><i>ছবির মুখ, নম্বর বা গোপন তথ্য ঝাপসা করুন।</i></span>
+</a>
+<a class="tcard" data-k="meme maker make a meme with top and bottom text or a caption. meme funny caption" href="bn-meme-maker" style="--c:#f59f00">
+<span class="ic">😂</span>
+<span class="tx"><b>মিম মেকার</b><i>উপরে-নিচে লেখা বা ক্যাপশন দিয়ে মিম বানান।</i></span>
+</a>
+<a class="tcard" data-k="signature maker draw or type a signature and save it as a transparent png. signature sign png transparent" href="bn-signature-maker" style="--c:#1a3fb0">
+<span class="ic">✒</span>
+<span class="tx"><b>সিগনেচার মেকার</b><i>সাইন আঁকুন বা টাইপ করুন, স্বচ্ছ PNG হিসেবে সেভ করুন।</i></span>
+</a>
+<a class="tcard" data-k="video to mp3 take the sound out of any video and save it as an mp3, with quality and trim. video to mp3 audio extract convert mp4 to mp3 sound" href="bn-video-to-mp3" style="--c:#c2255c">
+<span class="ic">🎵</span>
+<span class="tx"><b>ভিডিও থেকে MP3</b><i>যেকোনো ভিডিও থেকে শব্দ বের করে MP3 করুন, মান আর অংশ বেছে।</i></span>
+</a>
+<a class="tcard" data-k="compress video make a video smaller for whatsapp or email: 1080p, 720p, 480p or 360p. compress video reduce video size whatsapp mp4 smaller" href="bn-compress-video" style="--c:#5f3dc4">
+<span class="ic">🎬</span>
+<span class="tx"><b>ভিডিও ছোট করুন</b><i>WhatsApp বা ইমেইলের জন্য ভিডিও ছোট করুন: 1080p, 720p, 480p বা 360p।</i></span>
+</a>
+</div>
+</section>
+<section class="tsec" data-c="Document makers" data-tab="docs" id="sec-docs-document">
+<h2><em>📝</em>ডকুমেন্ট মেকার <span>6</span></h2>
+<div class="tgrid">
+<a class="tcard" data-k="cv maker build a clean cv and download it as a pdf. cv resume" href="bn-cv-maker" style="--c:#7b3fe4">
+<span class="ic">📄</span>
+<span class="tx"><b>CV মেকার</b><i>সুন্দর CV বানিয়ে PDF হিসেবে ডাউনলোড করুন।</i></span>
+</a>
+<a class="tcard" data-k="invoice &amp; quotation create professional invoices and quotations. invoice bill" href="bn-invoice-maker" style="--c:#0b7285">
+<span class="ic">🧾</span>
+<span class="tx"><b>ইনভয়েস ও কোটেশন</b><i>প্রফেশনাল ইনভয়েস ও কোটেশন বানান।</i></span>
+</a>
+<a class="tcard" data-k="cover letter write a cover letter for a job application. cover letter job" href="bn-cover-letter" style="--c:#c2255c">
+<span class="ic">✉</span>
+<span class="tx"><b>কভার লেটার</b><i>চাকরির আবেদনের কভার লেটার বানান।</i></span>
+</a>
+<a class="tcard" data-k="id card maker design employee, student and event id cards, front and back. id card identity badge employee student pass" href="bn-id-card-maker" style="--c:#1c4fa1">
+<span class="ic">🪪</span>
+<span class="tx"><b>আইডি কার্ড মেকার</b><i>কর্মী, ছাত্র ও ইভেন্টের আইডি কার্ড, সামনে-পেছন দুই দিক।</i></span>
+</a>
+<a class="tcard" data-k="calendar maker make a printable calendar with your photos, holidays and hijri or bangla dates. calendar planner year month print photo hijri bangla" href="bn-calendar-maker" style="--c:#e5322d">
+<span class="ic">📆</span>
+<span class="tx"><b>ক্যালেন্ডার মেকার</b><i>নিজের ছবি, ছুটি আর হিজরি বা বাংলা তারিখসহ প্রিন্টযোগ্য ক্যালেন্ডার।</i></span>
+</a>
+<a class="tcard" data-k="zatca qr code make the e-invoice qr code for saudi simplified tax invoices: seller, vat number, date, total and vat. zatca qr code e-invoice fatoora vat invoice saudi tlv base64 simplified tax invoice" href="bn-zatca-qr" style="--c:#2b8a3e">
+<span class="ic">🧾</span>
+<span class="tx"><b>ZATCA QR কোড</b><i>সৌদি সরলীকৃত ট্যাক্স ইনভয়েসের ই-ইনভয়েস QR কোড বানান: বিক্রেতা, VAT নম্বর, তারিখ, মোট আর VAT।</i></span>
+</a>
+</div>
+</section>
+<section class="tsec" data-c="Daily tools" data-tab="tools" id="sec-tools-daily">
+<h2><em>🧰</em>দৈনন্দিন টুল <span>11</span></h2>
+<div class="tgrid">
+<a class="tcard" data-k="emergency numbers police, ambulance and fire numbers for your country and city. emergency police ambulance fire hospital helpline 999 911" href="bn-emergency-numbers" style="--c:#e03131">
+<span class="ic">🆘</span>
+<span class="tx"><b>জরুরি নম্বর</b><i>আপনার দেশ ও শহরের পুলিশ, অ্যাম্বুলেন্স আর ফায়ার সার্ভিসের নম্বর।</i></span>
+</a>
+<a class="tcard" data-k="iqama &amp; document copy iqama, id, passport or certificate copy cropped, cleaned and sized for absher, qiwa and muqeem. iqama id card copy passport copy document certificate portal absher qiwa muqeem upload size kb front back" href="bn-document-copy" style="--c:#0b7285">
+<span class="ic">🪪</span>
+<span class="tx"><b>ইকামা ও ডকুমেন্ট কপি</b><i>ইকামা, আইডি, পাসপোর্ট বা সার্টিফিকেটের কপি: কাটা, পরিষ্কার আর Absher, Qiwa, Muqeem-এর সাইজে।</i></span>
+</a>
+<a class="tcard" data-k="prayer times today's salah times for your city, with a countdown. prayer salah namaz times azan fajr maghrib" href="bn-prayer-times" style="--c:#0b7285">
+<span class="ic">🕌</span>
+<span class="tx"><b>নামাজের সময়</b><i>আপনার শহরের আজকের নামাজের সময়, কাউন্টডাউনসহ।</i></span>
+</a>
+<a class="tcard" data-k="hijri date converter convert between hijri and gregorian dates. hijri islamic umm al-qura date arabic" href="bn-hijri-converter" style="--c:#0ca678">
+<span class="ic">☪</span>
+<span class="tx"><b>হিজরি তারিখ রূপান্তর</b><i>হিজরি আর ইংরেজি তারিখ বদলান।</i></span>
+</a>
+<a class="tcard" data-k="qr code make qr codes for links, whatsapp and wifi. qr whatsapp wifi" href="bn-qr-code" style="--c:#212529">
+<span class="ic">🔳</span>
+<span class="tx"><b>QR কোড</b><i>লিংক, WhatsApp, WiFi-এর QR কোড বানান।</i></span>
+</a>
+<a class="tcard" data-k="barcode generator code 128, ean-13, upc and more as png or svg, or a sheet of labels on a4. barcode generator ean13 code128 upc labels product shop" href="bn-barcode-generator" style="--c:#343a40">
+<span class="ic">▥</span>
+<span class="tx"><b>বারকোড জেনারেটর</b><i>Code 128, EAN-13, UPC আর আরও অনেক — PNG বা SVG, অথবা A4-এ লেবেলের শিট।</i></span>
+</a>
+<a class="tcard" data-k="ocr pull text out of a photo or a scanned pdf. ocr scan text" href="bn-ocr" style="--c:#e8590c">
+<span class="ic">🔍</span>
+<span class="tx"><b>OCR</b><i>ছবি বা স্ক্যান করা PDF থেকে লেখা বের করুন।</i></span>
+</a>
+<a class="tcard" data-k="bangla typing type bangla with english letters: ami turns into আমি. copy as unicode or bijoy. bangla typing phonetic avro english to bangla keyboard" href="bn-bangla-typing" style="--c:#e8590c">
+<span class="ic">অ</span>
+<span class="tx"><b>বাংলা টাইপিং</b><i>ইংরেজি অক্ষরে বাংলা লিখুন: ami হয়ে যাবে আমি। ইউনিকোড বা বিজয়ে কপি করুন।</i></span>
+</a>
+<a class="tcard" data-k="unicode to bijoy convert bangla text between unicode (avro, facebook) and bijoy sutonnymj for word and photoshop. unicode bijoy converter sutonnymj bangla font avro ansi" href="bn-unicode-bijoy" style="--c:#7048e8">
+<span class="ic">🔤</span>
+<span class="tx"><b>ইউনিকোড থেকে বিজয়</b><i>বাংলা লেখা ইউনিকোড (অভ্র, ফেসবুক) আর বিজয় SutonnyMJ-এর মধ্যে বদলান, Word আর Photoshop-এর জন্য।</i></span>
+</a>
+<a class="tcard" data-k="word counter count words, characters, sentences and reading time. change case and tidy spaces. word counter character count letters sentences reading time case converter" href="bn-word-counter" style="--c:#495057">
+<span class="ic">🔢</span>
+<span class="tx"><b>শব্দ গণনা</b><i>শব্দ, অক্ষর, বাক্য আর পড়ার সময় গুনুন। বড়-ছোট হাতের অক্ষর বদলান, বাড়তি স্পেস মুছুন।</i></span>
+</a>
+<a class="tcard" data-k="zip files make a zip from many files, or open a zip. zip unzip extract archive compress" href="bn-zip-files" style="--c:#5f3dc4">
+<span class="ic">🗜</span>
+<span class="tx"><b>ZIP ফাইল</b><i>অনেক ফাইল এক ZIP-এ ভরুন, বা ZIP খুলুন।</i></span>
+</a>
+</div>
+</section>
+<section class="tsec" data-c="Calculators" data-tab="tools" id="sec-tools-calculators">
+<h2><em>🧮</em>ক্যালকুলেটর <span>11</span></h2>
+<div class="tgrid">
+<a class="tcard" data-k="vat calculator add or remove vat for saudi arabia, uae and more. vat tax calculator saudi" href="bn-vat-calculator" style="--c:#0b7285">
+<span class="ic">%</span>
+<span class="tx"><b>VAT ক্যালকুলেটর</b><i>সৌদি আরব, আমিরাত ও অন্যান্য দেশের VAT যোগ বা বাদ দিন।</i></span>
+</a>
+<a class="tcard" data-k="currency converter sar, bdt, aed, usd and more at today's rates. currency exchange rate riyal taka dirham dollar" href="bn-currency-converter" style="--c:#1c7ed6">
+<span class="ic">💱</span>
+<span class="tx"><b>মুদ্রা রূপান্তর</b><i>আজকের রেটে রিয়াল, টাকা, দিরহাম, ডলার ইত্যাদি।</i></span>
+</a>
+<a class="tcard" data-k="end of service (gratuity) saudi and uae end-of-service benefit for your years of work. gratuity end of service eosb benefit saudi uae" href="bn-gratuity-calculator" style="--c:#087f5b">
+<span class="ic">💼</span>
+<span class="tx"><b>চাকরি শেষের টাকা (গ্র্যাচুইটি)</b><i>সৌদি ও আমিরাতে চাকরির বছর অনুযায়ী এন্ড-অফ-সার্ভিস হিসাব।</i></span>
+</a>
+<a class="tcard" data-k="zakat calculator work out the zakat due on your savings, gold and silver. zakat nisab gold silver islamic" href="bn-zakat-calculator" style="--c:#087f5b">
+<span class="ic">☾</span>
+<span class="tx"><b>যাকাত ক্যালকুলেটর</b><i>আপনার সঞ্চয়, সোনা ও রুপার যাকাত হিসাব করুন।</i></span>
+</a>
+<a class="tcard" data-k="loan &amp; emi monthly payment and total profit for any loan or finance. loan emi finance car installment" href="bn-loan-calculator" style="--c:#1c7ed6">
+<span class="ic">🏦</span>
+<span class="tx"><b>লোন ও কিস্তি</b><i>যেকোনো লোন বা ফাইন্যান্সের মাসিক কিস্তি ও মোট মুনাফা।</i></span>
+</a>
+<a class="tcard" data-k="percentage percent of, increase, decrease and discount. percent percentage discount" href="bn-percentage-calculator" style="--c:#7048e8">
+<span class="ic">٪</span>
+<span class="tx"><b>শতাংশ</b><i>শতাংশ, বৃদ্ধি, হ্রাস আর ছাড়ের হিসাব এক জায়গায়।</i></span>
+</a>
+<a class="tcard" data-k="age calculator exact age in years, months and days, also in hijri. age birthday hijri" href="bn-age-calculator" style="--c:#d6336c">
+<span class="ic">🎂</span>
+<span class="tx"><b>বয়স ক্যালকুলেটর</b><i>বছর, মাস ও দিনে সঠিক বয়স, হিজরিতেও।</i></span>
+</a>
+<a class="tcard" data-k="date calculator days between two dates, or add days to a date. date days between difference add working days" href="bn-date-calculator" style="--c:#e8590c">
+<span class="ic">📅</span>
+<span class="tx"><b>তারিখ ক্যালকুলেটর</b><i>দুই তারিখের মাঝে কত দিন, বা তারিখে দিন যোগ।</i></span>
+</a>
+<a class="tcard" data-k="unit converter length, area, weight, pressure, flow, pipe sizes. unit convert feet metre kg psi bar pipe" href="bn-unit-converter" style="--c:#1971c2">
+<span class="ic">⇆</span>
+<span class="tx"><b>একক কনভার্টার</b><i>দৈর্ঘ্য, ক্ষেত্রফল, ওজন, চাপ, প্রবাহ, পাইপের মাপ ইত্যাদি।</i></span>
+</a>
+<a class="tcard" data-k="construction tiles, paint, concrete, blocks, pipes and water tanks. tile paint cement concrete block pipe tank" href="bn-construction-calculator" style="--c:#e67700">
+<span class="ic">🏗</span>
+<span class="tx"><b>নির্মাণ</b><i>টাইলস, রং, ঢালাই, ব্লক, পাইপ আর পানির ট্যাংক।</i></span>
+</a>
+<a class="tcard" data-k="bmi calculator body mass index and the healthy weight for your height. bmi weight height health" href="bn-bmi-calculator" style="--c:#2b8a3e">
+<span class="ic">⚖</span>
+<span class="tx"><b>BMI ক্যালকুলেটর</b><i>BMI আর আপনার উচ্চতার জন্য সুস্থ ওজন।</i></span>
+</a>
+</div>
+</section>
+<p class="none" id="none">No tools matched that. Try another word.</p>
+<section class="box seo guide" lang="en">
+<h2>DailyPdfLife কী?</h2>
+<p>DailyPdfLife হলো PDF, ছবি আর ডকুমেন্টের ৭৯টি ফ্রি টুলের একটা জায়গা। PDF জোড়া লাগানো, ছোট করা, PDF থেকে Word, পাসপোর্ট সাইজ ছবি, ছবি নির্দিষ্ট KB-তে ছোট করা, সিভি বানানো, ইকামার কপি, টেলিটক ফর্মের ছবি ও সই, বিজয় থেকে ইউনিকোড, বাংলা টাইপিং, সৌদির ভ্যাট ও গ্র্যাচুইটি হিসাব — সবই এক জায়গায়, বাংলায়।</p>
+<h2>কেন নিরাপদ</h2>
+<p>সব কাজ আপনার নিজের ফোন বা কম্পিউটারেই হয়। আপনার পাসপোর্ট, ইকামা বা কোনো ফাইল আমাদের সার্ভারে আপলোড হয় না। কোনো অ্যাকাউন্ট খুলতে হয় না, কোনো টাকা লাগে না। Android ফোনে অ্যাপ হিসেবেও ইনস্টল করা যায়।</p>
+<h2>সাধারণ প্রশ্ন</h2>
+<details><summary>টুলগুলো কি সত্যিই ফ্রি?</summary><p>হ্যাঁ, সব টুল ফ্রি, সাইন-আপ লাগে না।</p></details><details><summary>আমার ফাইল কি অন্য কেউ দেখতে পারে?</summary><p>না। ফাইল আপনার ডিভাইসেই প্রসেস হয়, কোথাও পাঠানো হয় না।</p></details><details><summary>মোবাইলে কি চলে?</summary><p>হ্যাঁ, যেকোনো ফোনের ব্রাউজারে চলে, আর Android অ্যাপও আছে।</p></details>
+</section>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "bn", "mainEntity": [{"@type": "Question", "name": "টুলগুলো কি সত্যিই ফ্রি?", "acceptedAnswer": {"@type": "Answer", "text": "হ্যাঁ, সব টুল ফ্রি, সাইন-আপ লাগে না।"}}, {"@type": "Question", "name": "আমার ফাইল কি অন্য কেউ দেখতে পারে?", "acceptedAnswer": {"@type": "Answer", "text": "না। ফাইল আপনার ডিভাইসেই প্রসেস হয়, কোথাও পাঠানো হয় না।"}}, {"@type": "Question", "name": "মোবাইলে কি চলে?", "acceptedAnswer": {"@type": "Answer", "text": "হ্যাঁ, যেকোনো ফোনের ব্রাউজারে চলে, আর Android অ্যাপও আছে।"}}]}</script>
+<script src="nav.js"></script>
+<script src="install.js"></script>
+<script>
+const TABS = {};
+document.querySelectorAll(".hub").forEach(h => TABS[h.dataset.tab] = {name: h.querySelector("b").textContent, blurb: h.querySelector("i").textContent});
+let tab = "all";
+const q = document.getElementById("q");
+function apply(){
+  const s = q.value.trim().toLowerCase();
+  let shown = 0;
+  document.querySelectorAll(".tsec").forEach(sec => {
+    let n = 0;
+    sec.querySelectorAll(".tcard").forEach(c => {
+      const ok = (s || tab === "all" || sec.dataset.tab === tab) && (!s || c.dataset.k.includes(s));
+      c.style.display = ok ? "" : "none"; if(ok) n++;
+    });
+    sec.style.display = n ? "" : "none"; shown += n;
+  });
+  document.getElementById("none").style.display = shown ? "none" : "block";
+}
+function setTab(t, scroll){
+  tab = TABS[t] ? t : "all";
+  document.body.classList.toggle("incat", tab !== "all");
+  document.querySelectorAll("#chips button").forEach(x => x.classList.toggle("on", x.dataset.tab === tab));
+  if (tab !== "all") {
+    document.getElementById("catname").textContent = TABS[tab].name;
+    document.getElementById("catblurb").textContent = TABS[tab].blurb;
+  }
+  document.querySelectorAll(".dpl-tabs a").forEach(a => a.classList.toggle("on", (a.dataset.tab || "home") === (tab === "all" ? "home" : tab)));
+  apply();
+  if (scroll) window.scrollTo(0, 0);
+}
+q.addEventListener("input", apply);
+document.querySelectorAll("#chips button").forEach(b => b.onclick = () => {
+  const t = b.dataset.tab;
+  history.replaceState(null, "", t === "all" ? location.pathname : "#" + t);
+  setTab(t, true);
+});
+window.addEventListener("hashchange", () => setTab(location.hash.slice(1), true));
+setTab(location.hash.slice(1), false);
+window.addEventListener("load", () => setTab(location.hash.slice(1), false));
+</script>
+</body>
+</html>

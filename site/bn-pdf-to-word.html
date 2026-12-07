@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+
+<html lang="bn">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="manifest.webmanifest" rel="manifest"/>
+<meta content="#ffffff" name="theme-color"/>
+<link href="apple-touch-icon.png" rel="apple-touch-icon"/>
+<meta content="yes" name="apple-mobile-web-app-capable"/>
+<meta content="yes" name="mobile-web-app-capable"/>
+<meta content="DailyPdfLife" name="apple-mobile-web-app-title"/>
+<meta content="default" name="apple-mobile-web-app-status-bar-style"/>
+<link href="favicon.svg" rel="icon" type="image/svg+xml"/>
+<title>PDF থেকে Word — ফ্রি অনলাইন, বাংলায় | DailyPdfLife</title>
+<meta content="PDF-এর লেখা Word ফাইলে নিন। একদম ফ্রি, সাইন-আপ লাগে না, ফাইল আপলোড হয় না।" name="description"/>
+<link href="https://dailypdflife.com/bn-pdf-to-word" rel="canonical"/>
+<meta content="PDF থেকে Word — ফ্রি অনলাইন, বাংলায় | DailyPdfLife" property="og:title"/>
+<meta content="PDF-এর লেখা Word ফাইলে নিন। একদম ফ্রি, সাইন-আপ লাগে না, ফাইল আপলোড হয় না।" property="og:description"/>
+<meta content="https://dailypdflife.com/bn-pdf-to-word" property="og:url"/>
+<meta content="https://dailypdflife.com/banner.png" property="og:image"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<style>
+  body{font-family:Arial,sans-serif;background:#f4f6fb;margin:0;padding:30px;text-align:center}
+  h1{color:#2b579a}
+  .box{background:#fff;max-width:700px;margin:auto;padding:30px;border-radius:12px;box-shadow:0 2px 10px #0002}
+  input{margin:20px 0}
+  button{background:#2b579a;color:#fff;border:none;padding:12px 30px;font-size:16px;border-radius:8px;cursor:pointer}
+  #preview{text-align:left;max-height:300px;overflow:auto;border:1px solid #ddd;padding:10px;margin-top:15px;white-space:pre-wrap}
+</style>
+<link href="app.css" rel="stylesheet"/>
+<script>window.DPL_FORCE_LANG="bn"</script>
+<script src="lang.js"></script>
+<script src="result.js"></script>
+<script async="" crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3528972294042151"></script>
+<link href="https://dailypdflife.com/pdf-to-word" hreflang="en" rel="alternate"/>
+<link href="https://dailypdflife.com/bn-pdf-to-word" hreflang="bn" rel="alternate"/>
+<link href="https://dailypdflife.com/pdf-to-word" hreflang="x-default" rel="alternate"/>
+<script data-dpl="seo" type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "PDF থেকে Word", "url": "https://dailypdflife.com/bn-pdf-to-word", "description": "PDF-এর লেখা Word ফাইলে নিন।", "applicationCategory": "BusinessApplication", "operatingSystem": "Any (web browser), Android", "browserRequirements": "Requires JavaScript", "inLanguage": ["en", "bn"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "DailyPdfLife", "url": "https://dailypdflife.com/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "DailyPdfLife", "item": "https://dailypdflife.com/bn"}, {"@type": "ListItem", "position": 2, "name": "কনভার্ট", "item": "https://dailypdflife.com/bn"}, {"@type": "ListItem", "position": 3, "name": "PDF থেকে Word", "item": "https://dailypdflife.com/bn-pdf-to-word"}]}]</script>
+</head>
+<body>
+<div class="box">
+<h1>PDF থেকে Word</h1>
+<p>একটা PDF বেছে নিন, লেখাগুলো Word ফাইল হয়ে যাবে। স্ক্যান করা PDF হলে OCR টুল ব্যবহার করুন।</p>
+<input accept="application/pdf" id="file" type="file"/><br/>
+<button onclick="convert()">কনভার্ট করুন Word</button>
+<p id="status"></p>
+<div id="preview"></div>
+</div>
+<script>
+pdfjsLib.GlobalWorkerOptions.workerSrc =
+  "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+async function convert(){
+  const f = document.getElementById("file").files[0];
+  const status = document.getElementById("status");
+  const preview = document.getElementById("preview");
+  if(!f){ alert(T("Choose a PDF first")); return; }
+  status.textContent = "Working...";
+  const pdf = await pdfjsLib.getDocument({data: await f.arrayBuffer()}).promise;
+  let html = "", plain = "";
+  for(let i = 1; i <= pdf.numPages; i++){
+    const page = await pdf.getPage(i);
+    const content = await page.getTextContent();
+    const lines = {};
+    content.items.forEach(it => {
+      const y = Math.round(it.transform[5]);
+      (lines[y] = lines[y] || []).push(it);
+    });
+    const ys = Object.keys(lines).map(Number).sort((a,b) => b - a);
+    ys.forEach(y => {
+      const text = lines[y].sort((a,b) => a.transform[4] - b.transform[4])
+                           .map(it => it.str).join(" ").trim();
+      if(text){ html += "<p>" + esc(text) + "</p>"; plain += text + "\n"; }
+    });
+    if(i < pdf.numPages){
+      html += '<br style="page-break-before:always">';
+      plain += "\n----- Page " + (i+1) + " -----\n";
+    }
+  }
+  if(!plain.trim()){
+    status.textContent = "No text found in this PDF (it is probably a scan). Use the OCR tool instead.";
+    return;
+  }
+  const doc = '<html xmlns:o="urn:schemas-microsoft-com:office:office" ' +
+    'xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="UTF-8"></head><body>' +
+    html + "</body></html>";
+  DPLResult.file(new Blob(["\ufeff", doc], {type: "application/msword"}),
+                 f.name.replace(/\.pdf$/i, "") + ".doc");
+  preview.textContent = plain;
+  status.textContent = "Done! Your Word file is ready.";
+}
+</script>
+<section class="box seo guide" lang="en">
+<h2>PDF থেকে Word</h2>
+<p>PDF-এর লেখা Word (.docx) ফাইলে নিয়ে আসুন, যাতে এডিট করা যায়। সিভি, চিঠি বা অফিসের কাগজ বদলাতে কাজে লাগে।</p>
+<h2>কীভাবে করবেন</h2>
+<ol><li>PDF বাছুন।</li><li>কনভার্ট চাপুন।</li><li>Word ফাইল ডাউনলোড করে খুলুন।</li></ol>
+<h2>খেয়াল রাখবেন</h2>
+<p>স্ক্যান করা PDF-এ লেখা ছবি হিসেবে থাকে, সেক্ষেত্রে আগে <a href="bn-ocr">OCR</a> দিয়ে লেখা বের করুন।</p>
+<h2>সাধারণ প্রশ্ন</h2>
+<details><summary>বাংলা PDF কি Word হয়?</summary><p>হ্যাঁ, তবে পুরোনো বিজয় ফন্টের PDF হলে লেখা ভেঙে যেতে পারে; তখন বিজয় → ইউনিকোড কনভার্টার ব্যবহার করুন।</p></details><details><summary>ফাইল কি আপলোড হয়?</summary><p>না।</p></details>
+</section>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "bn", "mainEntity": [{"@type": "Question", "name": "বাংলা PDF কি Word হয়?", "acceptedAnswer": {"@type": "Answer", "text": "হ্যাঁ, তবে পুরোনো বিজয় ফন্টের PDF হলে লেখা ভেঙে যেতে পারে; তখন বিজয় → ইউনিকোড কনভার্টার ব্যবহার করুন।"}}, {"@type": "Question", "name": "ফাইল কি আপলোড হয়?", "acceptedAnswer": {"@type": "Answer", "text": "না।"}}]}</script>
+<script src="nav.js"></script>
+<script src="install.js"></script>
+</body>
+</html>

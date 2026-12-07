@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+
+<html lang="bn">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="manifest.webmanifest" rel="manifest"/>
+<meta content="#ffffff" name="theme-color"/>
+<link href="apple-touch-icon.png" rel="apple-touch-icon"/>
+<meta content="yes" name="apple-mobile-web-app-capable"/>
+<meta content="yes" name="mobile-web-app-capable"/>
+<meta content="DailyPdfLife" name="apple-mobile-web-app-title"/>
+<meta content="default" name="apple-mobile-web-app-status-bar-style"/>
+<link href="favicon.svg" rel="icon" type="image/svg+xml"/>
+<title>PDF ঘোরান — ফ্রি অনলাইন, বাংলায় | DailyPdfLife</title>
+<meta content="পেজ ডানে, বামে বা উল্টো ঘোরান। একদম ফ্রি, সাইন-আপ লাগে না, ফাইল আপলোড হয় না।" name="description"/>
+<link href="https://dailypdflife.com/bn-more-tools" rel="canonical"/>
+<meta content="PDF ঘোরান — ফ্রি অনলাইন, বাংলায় | DailyPdfLife" property="og:title"/>
+<meta content="পেজ ডানে, বামে বা উল্টো ঘোরান। একদম ফ্রি, সাইন-আপ লাগে না, ফাইল আপলোড হয় না।" property="og:description"/>
+<meta content="https://dailypdflife.com/bn-more-tools" property="og:url"/>
+<meta content="https://dailypdflife.com/banner.png" property="og:image"/>
+<script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+<style>
+  body{font-family:Arial,sans-serif;background:#f4f6fb;margin:0;padding:30px;text-align:center}
+  .box{background:#fff;max-width:700px;margin:0 auto 30px;padding:30px;border-radius:12px;box-shadow:0 2px 10px #0002}
+  h1{margin-top:0}
+  .rot h1{color:#f08c00} .num h1{color:#1c7ed6} .wm h1{color:#0ca678}
+  input,select{margin:8px 0;padding:8px;font-size:15px}
+  input[type=text]{width:70%}
+  button{color:#fff;border:none;padding:12px 30px;font-size:16px;border-radius:8px;cursor:pointer}
+  .rot button{background:#f08c00} .num button{background:#1c7ed6} .wm button{background:#0ca678}
+</style>
+<link href="app.css" rel="stylesheet"/>
+<script>window.DPL_FORCE_LANG="bn"</script>
+<script src="lang.js"></script>
+<script src="result.js"></script>
+<script async="" crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3528972294042151"></script>
+<link href="https://dailypdflife.com/more-tools" hreflang="en" rel="alternate"/>
+<link href="https://dailypdflife.com/bn-more-tools" hreflang="bn" rel="alternate"/>
+<link href="https://dailypdflife.com/more-tools" hreflang="x-default" rel="alternate"/>
+<script data-dpl="seo" type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "PDF ঘোরান", "url": "https://dailypdflife.com/bn-more-tools", "description": "পেজ ডানে, বামে বা উল্টো ঘোরান।", "applicationCategory": "BusinessApplication", "operatingSystem": "Any (web browser), Android", "browserRequirements": "Requires JavaScript", "inLanguage": ["en", "bn"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "DailyPdfLife", "url": "https://dailypdflife.com/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "DailyPdfLife", "item": "https://dailypdflife.com/bn"}, {"@type": "ListItem", "position": 2, "name": "PDF টুল", "item": "https://dailypdflife.com/bn"}, {"@type": "ListItem", "position": 3, "name": "PDF ঘোরান", "item": "https://dailypdflife.com/bn-more-tools"}]}]</script>
+</head>
+<body>
+<div class="box rot" id="rotate">
+<h1>PDF ঘোরান</h1>
+<input accept="application/pdf" id="rotFile" type="file"/><br/>
+<select id="angle">
+<option value="90">ডানে 90°</option>
+<option value="180">180° (উল্টো)</option>
+<option value="270">বামে 90°</option>
+</select><br/>
+<input id="rotPages" placeholder="কোন পেজ? খালি রাখলে সব পেজ (যেমন: 1, 3-5)" type="text"/><br/>
+<button onclick="rotatePdf()">ঘোরান</button>
+<p id="s1"></p>
+</div>
+<div class="box num" id="numbers">
+<h1>Add পেজ Numbers</h1>
+<input accept="application/pdf" id="numFile" type="file"/><br/>
+<select id="pos">
+<option value="bc">নিচে মাঝখানে</option>
+<option value="br">নিচে ডানে</option>
+<option value="bl">নিচে বামে</option>
+<option value="tc">উপরে মাঝখানে</option>
+</select>
+<select id="fmt">
+<option value="n">1, 2, 3</option>
+<option value="page">পেজ 1 of 10</option>
+</select><br/>
+<button onclick="addNumbers()">Add Numbers</button>
+<p id="s2"></p>
+</div>
+<div class="box wm" id="watermark">
+<h1>Add ওয়াটারমার্ক</h1>
+<input accept="application/pdf" id="wmFile" type="file"/><br/>
+<input id="wmText" placeholder="ওয়াটারমার্কের লেখা (ইংরেজিতে), যেমন: CONFIDENTIAL" type="text"/><br/>
+<select id="wmColor">
+<option value="0.6,0.6,0.6">ধূসর</option>
+<option value="0.85,0.1,0.1">লাল</option>
+<option value="0.1,0.3,0.8">নীল</option>
+</select>
+<select id="wmOpacity">
+<option value="0.15">হালকা</option>
+<option selected="" value="0.3">মাঝারি</option>
+<option value="0.5">গাঢ়</option>
+</select><br/>
+<button onclick="addWatermark()">Add ওয়াটারমার্ক</button>
+<p id="s3"></p>
+</div>
+<script>
+const { PDFDocument, StandardFonts, rgb, degrees } = PDFLib;
+function download(bytes, name){
+  DPLResult.file(new Blob([bytes], {type: "application/pdf"}), name);
+}
+async function load(id){
+  const f = document.getElementById(id).files[0];
+  if(!f){ alert(T("Choose a PDF first")); return null; }
+  const doc = await PDFDocument.load(await f.arrayBuffer(), {ignoreEncryption: true});
+  return {doc, base: f.name.replace(/\.pdf$/i, "")};
+}
+function pick(text, total){
+  if(!text.trim()) return [...Array(total).keys()];
+  const set = new Set();
+  text.split(",").forEach(part => {
+    let [a, b] = part.trim().split("-").map(x => parseInt(x));
+    if(isNaN(a)) return; if(isNaN(b)) b = a;
+    for(let i = Math.max(1, a); i <= Math.min(total, b); i++) set.add(i - 1);
+  });
+  return [...set];
+}
+async function rotatePdf(){
+  const r = await load("rotFile"); if(!r) return;
+  const add = Number(document.getElementById("angle").value);
+  const pages = r.doc.getPages();
+  const list = pick(document.getElementById("rotPages").value, pages.length);
+  list.forEach(i => {
+    const cur = pages[i].getRotation().angle;
+    pages[i].setRotation(degrees((cur + add) % 360));
+  });
+  download(await r.doc.save(), r.base + "-rotated.pdf");
+  document.getElementById("s1").textContent = "Done! " + list.length + " pages rotated.";
+}
+async function addNumbers(){
+  const r = await load("numFile"); if(!r) return;
+  const font = await r.doc.embedFont(StandardFonts.Helvetica);
+  const pos = document.getElementById("pos").value;
+  const fmt = document.getElementById("fmt").value;
+  const pages = r.doc.getPages(), total = pages.length, size = 11, m = 25;
+  pages.forEach((p, i) => {
+    const label = fmt === "n" ? String(i + 1) : "Page " + (i + 1) + " of " + total;
+    const {width, height} = p.getSize();
+    const w = font.widthOfTextAtSize(label, size);
+    let x = (width - w) / 2, y = m;
+    if(pos === "br") x = width - w - m;
+    if(pos === "bl") x = m;
+    if(pos === "tc") y = height - m - size;
+    p.drawText(label, {x, y, size, font, color: rgb(0.2, 0.2, 0.2)});
+  });
+  download(await r.doc.save(), r.base + "-numbered.pdf");
+  document.getElementById("s2").textContent = "Done! " + total + " pages numbered.";
+}
+async function addWatermark(){
+  const text = document.getElementById("wmText").value.trim();
+  if(!text){ alert(T("Enter the watermark text")); return; }
+  if(/[^\x20-\x7E]/.test(text)){ alert(T("Only English characters are supported here for now")); return; }
+  const r = await load("wmFile"); if(!r) return;
+  const font = await r.doc.embedFont(StandardFonts.HelveticaBold);
+  const [cr, cg, cb] = document.getElementById("wmColor").value.split(",").map(Number);
+  const opacity = Number(document.getElementById("wmOpacity").value);
+  r.doc.getPages().forEach(p => {
+    const {width, height} = p.getSize();
+    const diag = Math.sqrt(width*width + height*height);
+    let size = 80;
+    while(font.widthOfTextAtSize(text, size) > diag * 0.7 && size > 10) size -= 2;
+    const w = font.widthOfTextAtSize(text, size);
+    const ang = Math.atan2(height, width);
+    const x = width/2 - (w/2) * Math.cos(ang) + (size/3) * Math.sin(ang);
+    const y = height/2 - (w/2) * Math.sin(ang) - (size/3) * Math.cos(ang);
+    p.drawText(text, {x, y, size, font, color: rgb(cr, cg, cb), opacity,
+                      rotate: degrees(ang * 180 / Math.PI)});
+  });
+  download(await r.doc.save(), r.base + "-watermarked.pdf");
+  document.getElementById("s3").textContent = "Done! The watermark has been added.";
+}
+</script>
+<section class="box seo guide" data-notr="" lang="en">
+<h2>About these PDF tools</h2>
+<p>This page brings together three quick fixes for PDF files. <b>Rotate PDF</b> turns pages that were scanned sideways or upside down. <b>Add page numbers</b> puts a number on every page, at the bottom or top, as plain numbers or as “Page 1 of 10”. <b>Add watermark</b> writes a word such as DRAFT, CONFIDENTIAL or your company name across every page in the colour and strength you choose.</p>
+<h2>How to rotate a PDF</h2>
+<ol><li>Choose the PDF under <b>Rotate PDF</b>.</li><li>Pick 90° right, 180° or 90° left.</li><li>Tap <b>Rotate</b> and save. To rotate only some pages, use <a href="bn-organize-pdf">Organize PDF</a>.</li></ol>
+<h2>How to add page numbers</h2>
+<ol><li>Choose the PDF under <b>Add page numbers</b>.</li><li>Pick the position, such as bottom centre or bottom right, and the style “1, 2, 3” or “Page 1 of 10”.</li><li>Tap <b>Add numbers</b> and save.</li></ol>
+<h2>How to watermark a PDF</h2>
+<ol><li>Choose the PDF under <b>Add watermark</b> and type your text.</li><li>Choose a colour and how strong it should look: light, medium or strong.</li><li>Tap <b>Add watermark</b> and save the new file.</li></ol><p>A light watermark keeps the document easy to read while still showing that it is a draft or a copy. To add a stamp like PAID or APPROVED, or a company seal image, use <a href="bn-stamp-pdf">Stamp PDF</a>.</p>
+<h2>Frequently asked questions</h2>
+<details><summary>Will rotating change the quality of my PDF?</summary><p>No. Only the page direction changes; the text and images stay exactly the same.</p></details><details><summary>Can I start page numbering from a different number?</summary><p>The tool numbers from the first page. Remove or split off a cover page first if you want numbering to start later.</p></details><details><summary>Can the watermark be removed later?</summary><p>The watermark is written onto every page of the saved file, so keep your original if you may need a clean copy.</p></details><details><summary>Are my files uploaded?</summary><p>No, all three tools work on your own device.</p></details>
+<p class="links">Related tools: <a href="bn-organize-pdf">Organize PDF</a> <a href="bn-stamp-pdf">Stamp PDF</a> <a href="bn-pdf-editor">PDF editor</a></p>
+</section>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Will rotating change the quality of my PDF?", "acceptedAnswer": {"@type": "Answer", "text": "No. Only the page direction changes; the text and images stay exactly the same."}}, {"@type": "Question", "name": "Can I start page numbering from a different number?", "acceptedAnswer": {"@type": "Answer", "text": "The tool numbers from the first page. Remove or split off a cover page first if you want numbering to start later."}}, {"@type": "Question", "name": "Can the watermark be removed later?", "acceptedAnswer": {"@type": "Answer", "text": "The watermark is written onto every page of the saved file, so keep your original if you may need a clean copy."}}, {"@type": "Question", "name": "Are my files uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No, all three tools work on your own device."}}]}</script>
+<script src="nav.js"></script>
+<script src="install.js"></script>
+</body>
+</html>
