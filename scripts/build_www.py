@@ -40,8 +40,9 @@ for f in os.listdir(SITE):
     shutil.copy2(src, os.path.join(WWW, f))
 shutil.copytree(VENDOR, os.path.join(WWW, "vendor"))
 # libraries the site serves itself (Bijoy, Avro, JsBarcode, lamejs, PptxGenJS)
-if os.path.isdir(os.path.join(SITE, "lib")):
-    shutil.copytree(os.path.join(SITE, "lib"), os.path.join(WWW, "lib"))
+for sub in ("lib", "fonts"):
+    if os.path.isdir(os.path.join(SITE, sub)):
+        shutil.copytree(os.path.join(SITE, sub), os.path.join(WWW, sub))
 shutil.copy2(os.path.join(ROOT, "web-extra", "app-shell.js"), os.path.join(WWW, "app-shell.js"))
 
 pages = 0

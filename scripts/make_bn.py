@@ -104,7 +104,9 @@ for f in sorted(BNFILES):
     if f == "index.html": extra = ld_tag(HOME_LD)
     else:
         n, g, d = TOOLS[f]; extra = ld_tag(app_ld(f, n, g, d, "en"))
-    t = t.replace("</head>", head_links(f) + extra + "\n</head>", 1)
+    t = re.sub(r'<link rel="preload" href="fonts/[^"]*"[^>]*>\n', "", t)
+    pre = '<link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>\n'
+    t = t.replace("</head>", pre + head_links(f) + extra + "\n</head>", 1)
     open(p, "w", encoding="utf-8").write(t)
 
 # ---- 2. Bangla copies ----
