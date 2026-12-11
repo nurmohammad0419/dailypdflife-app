@@ -28,7 +28,7 @@ LOCAL = {
     "https://cdn.jsdelivr.net/npm/adhan@4.4.3/lib/bundles/adhan.umd.min.js": "vendor/adhan.umd.min.js",
 }
 ADS = re.compile(r'\s*<script async src="https://pagead2\.googlesyndication\.com[^>]*>\s*</script>', re.S)
-SKIP = {"ads.txt", "ads.js", "robots.txt", "sitemap.xml"}
+SKIP = {"ads.txt", "ads.js", "robots.txt", "sitemap.xml", "_headers"}
 
 if os.path.exists(WWW):
     shutil.rmtree(WWW)

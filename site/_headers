@@ -1,0 +1,25 @@
+# Cloudflare: how long browsers may keep each kind of file.
+# Pages are not listed: Cloudflare checks them every time with a fast "not changed" answer.
+
+# Libraries in lib/ never change under the same name.
+/lib/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Scripts and styles: use the saved copy for an hour, then refresh it in the background.
+/*.js
+  Cache-Control: public, max-age=3600, stale-while-revalidate=604800
+/*.css
+  Cache-Control: public, max-age=3600, stale-while-revalidate=604800
+/sw.js
+  ! Cache-Control
+  Cache-Control: no-cache
+
+# Pictures and icons
+/*.png
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=2592000
+/*.svg
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=2592000
+/*.jpg
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=2592000
+/*.webmanifest
+  Cache-Control: public, max-age=86400

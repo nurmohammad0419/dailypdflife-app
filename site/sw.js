@@ -37,14 +37,18 @@ self.addEventListener("fetch", e => {
   const url = new URL(req.url);
   if (SKIP.some(r => r.test(req.url))) return;
 
-  /* pages: try the network first so updates show up, fall back to the saved copy offline */
+  /* pages: open the saved copy at once and fetch a fresh one in the background for next time;
+     the first visit, or a page not saved yet, comes from the network (saved copy if offline) */
   if (req.mode === "navigate") {
-    e.respondWith(
-      fetch(req).then(res => {
-        if (res.ok && url.origin === location.origin) { const copy = res.clone(); caches.open(VERSION).then(c => c.put(stripQuery(req), copy)); }
+    const key = stripQuery(req);
+    e.respondWith(caches.open(VERSION).then(c => c.match(key).then(hit => {
+      const net = fetch(req).then(res => {
+        if (res.ok && res.type === "basic" && url.origin === location.origin) c.put(key, res.clone());
         return res;
-      }).catch(() => caches.match(stripQuery(req)).then(r => r || caches.match("./")))
-    );
+      });
+      if (hit) { e.waitUntil(net.catch(() => {})); return hit; }
+      return net.catch(() => c.match("./").then(r => r || Response.error()));
+    })));
     return;
   }
   /* libraries: saved copy first */

@@ -1,5 +1,5 @@
 import os, json, hashlib, re
-os.chdir('/home/claude/dailypdflife-app/site')
+os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','site'))
 files=sorted(f for f in os.listdir('.') if f.endswith(('.html','.js','.css','.svg','.webmanifest')) and f not in ('sw.js','ads.js') and not (f=='bn.html' or f.startswith('bn-')))
 files+=['icon-192.png','apple-touch-icon.png','logo.png']
 h=hashlib.sha1(b''.join(open(f,'rb').read() for f in files)).hexdigest()[:10]
