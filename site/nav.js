@@ -204,7 +204,14 @@
     "@media(max-width:520px){.appbar .menu span{display:none}}",
     ".appbar .thm{border:0 !important;background:#f1f3f7;width:36px;height:36px;padding:0 !important;border-radius:999px !important;font-size:17px;line-height:36px;margin-right:8px;flex:none}",
     "@media(max-width:480px){.ptlang button.on{display:none}.ptlang button{padding:6px 10px}}",
-    "@media(max-width:420px){.appbar .thm{width:32px;height:32px;font-size:15px;margin-right:4px}}"
+    "@media(max-width:420px){.appbar .thm{width:32px;height:32px;font-size:15px;margin-right:4px}}",
+    /* Phones: keep the whole top bar on screen. Buttons shrink to icons and the logo gets smaller,
+       so the language button is never pushed off the right edge. */
+    "@media(max-width:560px){.appbar{gap:6px;padding:0 10px}.appbar .sp{display:none}",
+    ".appbar .sos{margin-left:auto;margin-right:0;padding:7px 9px}.appbar .sos span{display:none}",
+    ".appbar .thm{margin-right:0}.appbar .dpli-btn{padding:7px 9px}",
+    ".appbar .brand{flex:0 1 auto;min-width:0}.appbar .brand img{height:auto;width:auto;max-height:26px;max-width:100%}",
+    ".ptlang{flex:none}.ptlang button.on{display:none}.ptlang button{padding:6px 10px}}"
   ].join("");
   document.head.appendChild(style);
 
