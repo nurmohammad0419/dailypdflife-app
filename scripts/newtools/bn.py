@@ -110,7 +110,7 @@ BN = {
 "Riyadh": "রিয়াদ", "Jeddah": "জেদ্দা", "Makkah": "মক্কা", "Madinah": "মদিনা", "Dammam": "দাম্মাম", "Dhaka": "ঢাকা", "Chattogram": "চট্টগ্রাম", "Sylhet": "সিলেট", "Feni": "ফেনী",
 "Noakhali": "নোয়াখালী", "Cumilla": "কুমিল্লা", "Khulna": "খুলনা", "Rajshahi": "রাজশাহী", "Barishal": "বরিশাল", "Rangpur": "রংপুর", "Mymensingh": "ময়মনসিংহ", "Dubai": "দুবাই",
 }
-p = sys.argv[1] + "/lang.js"; t = open(p, encoding="utf-8").read()
+p = sys.argv[1] + "/lang-bn.js"; t = open(p, encoding="utf-8").read()
 start = t.index("var BN = {"); end = t.index("\n};", start)
 body = t[start:end]
 add = "".join(f"\n{json.dumps(k, ensure_ascii=False)}: {json.dumps(v, ensure_ascii=False)}," for k, v in BN.items() if f'"{k}":' not in body)

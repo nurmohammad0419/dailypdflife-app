@@ -302,7 +302,11 @@
     var dm = document.querySelector('meta[name="description"]');
     var cm = document.querySelector('meta[name="dpl-crumb"]');
     if (!current && h1m) current = { t: [h1m.content, "", "", "", dm ? dm.content : ""], g: cm ? cm.content : "Calculators" };
-    if (current) {
+    /* the heading may already be in the HTML (scripts/static_h1.py): then it simply moves into place */
+    var sph = null;
+    kids = kids.filter(function (k) { if (!sph && k.nodeType === 1 && k.classList.contains("phead")) { sph = k; return false; } return true; });
+    if (sph) shell.appendChild(sph);
+    else if (current) {
       shell.appendChild(el("div", "phead",
         '<div class="crumb">' + current.g + "</div>" +
         "<h1>" + (h1m ? h1m.content : current.t[0]) + "</h1>" +
@@ -318,7 +322,7 @@
       var want = current.t[0].toLowerCase().replace(/[^a-z0-9]/g, "");
       /* Arabic, Hindi, Urdu: the box heading is already translated, so compare with the translated name */
       var wantL = (/^(ar|hi|ur)$/.test(curLang) && window.T) ? window.T(current.t[0]).replace(/\s+/g, "") : "";
-      [].forEach.call(shell.querySelectorAll(".box h1,.panel h1,.panel h2,.form h2"), function (h) {
+      [].forEach.call(shell.querySelectorAll(".box h1,.box h2.boxh,.panel h1,.panel h2,.form h2"), function (h) {
         var got = h.textContent.toLowerCase().replace(/[^a-z0-9]/g, "");
         if (got && (got === want || want.indexOf(got) === 0 || got.indexOf(want) === 0)) h.style.display = "none";
         else if (wantL && h.textContent.replace(/\s+/g, "") === wantL) h.style.display = "none";

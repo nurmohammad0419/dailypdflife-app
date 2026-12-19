@@ -4,7 +4,7 @@
    Hindi and Urdu copy (bn.html, bn-<tool>.html, ar.html, ar-<tool>.html, hi-..., ur-...)
    whose words are already in that language in the HTML, so Google can find the site from
    searches in that language. lang.js keeps those pages in their language.
-   Bangla words come from lang.js; Arabic, Hindi and Urdu from scripts/i18n/<lang>.json.
+   Bangla words come from lang-bn.js; Arabic, Hindi and Urdu from scripts/i18n/<lang>.json.
 2. hreflang links between each English page and its language copies.
 3. Structured data on tool pages (WebApplication + breadcrumbs).
 4. sitemap.xml listing both languages.
@@ -20,7 +20,7 @@ SITE = sys.argv[1]
 BASE = "https://dailypdflife.com/"
 TODAY = os.environ.get("DPL_DATE") or __import__("datetime").date.today().isoformat()
 
-# ---- dictionaries from lang.js and tool list from nav.js ----
+# ---- dictionaries from lang-bn.js and tool list from nav.js ----
 js = r"""
 const fs=require('fs');const s=fs.readFileSync(process.argv[1],'utf8');
 const pick=name=>{const i=s.indexOf('var '+name+' = {');let d=0,j=s.indexOf('{',i);for(let k=j;k<s.length;k++){if(s[k]==='{')d++;else if(s[k]==='}'){d--;if(!d)return s.slice(j,k+1);}}};
@@ -29,7 +29,7 @@ const n=fs.readFileSync(process.argv[2],'utf8');const g=n.indexOf('var GROUPS = 
 const GROUPS=eval(n.slice(g+13,e+4));
 process.stdout.write(JSON.stringify({BN,BNX,GROUPS}));
 """
-data = json.loads(subprocess.check_output(["node", "-e", js, os.path.join(SITE, "lang.js"), os.path.join(SITE, "nav.js")]))
+data = json.loads(subprocess.check_output(["node", "-e", js, os.path.join(SITE, "lang-bn.js"), os.path.join(SITE, "nav.js")]))
 BN, BNX, GROUPS = data["BN"], data["BNX"], data["GROUPS"]
 keys = sorted(BN, key=len, reverse=True)
 RX = re.compile("|".join(re.escape(k) for k in keys))
@@ -184,7 +184,7 @@ for L, f in [(L, f) for L in LANGS for f in sorted(BNFILES)]:
     t = open(p, encoding="utf-8").read()
     t = t.replace('<html lang="en">', '<html lang="%s"%s>' % (L, ' dir="rtl"' if L in RTL else ""), 1)
     t = t.replace('<script src="lang.js"></script>', '<script>window.DPL_FORCE_LANG="%s"</script>\n%s<script src="lang.js"></script>'
-                  % (L, "" if L == "bn" else '<script src="lang-%s.js"></script>\n' % L), 1)
+                  % (L, '<script src="lang-%s.js"></script>\n' % L), 1)
     if f == "index.html":
         title, desc = HOME_META[L]
     else:

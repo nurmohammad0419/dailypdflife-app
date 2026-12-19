@@ -1,6 +1,6 @@
 """Write site/lang-ar.js, lang-hi.js and lang-ur.js from the translations in scripts/i18n/<lang>.json.
 
-The English texts are the same ones that lang.js translates into Bangla (its BN and BNX lists).
+The English texts are the same ones that lang-bn.js translates into Bangla (its BN and BNX lists).
 A text that has no translation yet simply stays in English.
 
 Run: python3 scripts/i18n/make_langs.py site
@@ -16,7 +16,7 @@ const fs=require('fs');const s=fs.readFileSync(process.argv[1],'utf8');
 const pick=name=>{const i=s.indexOf('var '+name+' = {');let d=0,j=s.indexOf('{',i);for(let k=j;k<s.length;k++){if(s[k]==='{')d++;else if(s[k]==='}'){d--;if(!d)return s.slice(j,k+1);}}};
 process.stdout.write(JSON.stringify({BN:Object.keys(eval('('+pick('BN')+')')),BNX:Object.keys(eval('('+pick('BNX')+')'))}));
 """
-k = json.loads(subprocess.check_output(["node", "-e", js, os.path.join(SITE, "lang.js")]))
+k = json.loads(subprocess.check_output(["node", "-e", js, os.path.join(SITE, "lang-bn.js")]))
 for L in LANGS:
     tr = json.load(open(os.path.join(HERE, L + ".json"), encoding="utf-8"))
     extra_p = os.path.join(HERE, L + "-extra.json")   # texts with no Bangla copy in lang.js
