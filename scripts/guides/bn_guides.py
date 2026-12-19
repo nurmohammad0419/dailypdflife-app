@@ -119,3 +119,11 @@ G["gratuity-calculator.html"] = dict(sections=[
 G["emergency-numbers.html"] = dict(sections=[
  ("জরুরি নম্বর এক জায়গায়", "<p>দেশ আর শহর বাছলেই পুলিশ, অ্যাম্বুলেন্স, ফায়ার সার্ভিস আর অন্যান্য জরুরি নম্বর দেখায়, এক চাপে কল করা যায়। কাছের হাসপাতাল, থানা আর দূতাবাস ম্যাপে খোঁজা যায়, আর WhatsApp-এ নিজের লোকেশন পাঠানো যায়।</p>")],
  faq=[("সৌদিতে জরুরি নম্বর কত?", "রিয়াদ, মক্কা, মদিনা ও পূর্বাঞ্চলে ৯১১; অন্য জায়গায় পুলিশ ৯৯৯, অ্যাম্বুলেন্স ৯৯৭, ফায়ার ৯৯৮।"), ("ইন্টারনেট ছাড়া চলবে?", "নম্বরগুলো দেখতে আর কল করতে চলবে; ম্যাপের জন্য ইন্টারনেট লাগবে।")])
+
+# More Bangla guides (Dec 19, 2026): one file per group of tools.
+from bn_g1 import G as _g1
+from bn_g2 import G as _g2
+from bn_g3 import G as _g3
+from bn_g4 import G as _g4
+from bn_g5 import G as _g5
+for _x in (_g1, _g2, _g3, _g4, _g5): G.update(_x)

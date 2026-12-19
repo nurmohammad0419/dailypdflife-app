@@ -144,18 +144,17 @@ const t0 = new Date(); $("date").value = t0.getFullYear() + "-" + String(t0.getM
 setCity(); if(!localStorage.getItem || !(() => { try{ return JSON.parse(localStorage.getItem("dpl_pt") || "null"); }catch(e){} })()) $("method").value = CITIES[$("city").value][4];
 render();
 </script>
-<section class="box seo guide" data-notr="" lang="en">
-<h2>About Prayer times</h2>
-<p>See today's prayer times for your city, a live countdown to the next prayer, and a table for the next seven days. Pick from cities across Saudi Arabia, the Gulf, Bangladesh, Pakistan, India and beyond, or use your phone's location. Times are calculated on your device from the sun's position, so they work even offline once the page has loaded.</p>
-<h2>How to use it</h2>
-<ol><li>Choose your city, or tap <b>Use my location</b>.</li><li>The calculation method is set for your country, for example Umm al-Qura in Saudi Arabia or Karachi in Bangladesh. You can change it.</li><li>Choose Hanafi for a later Asr time if you follow that school.</li><li>Pick another date to see times for any day.</li></ol>
-<h2>About the methods</h2>
-<p>Methods differ mainly in the sun angle used for Fajr and Isha. Umm al-Qura, used in Saudi Arabia, sets Isha 90 minutes after Maghrib; in Ramadan many mosques there use 120 minutes. Bangladesh and Pakistan commonly use the University of Islamic Sciences, Karachi method. Your local mosque's timetable may differ by a few minutes; follow it where you pray.</p>
-<h2>Frequently asked questions</h2>
-<details><summary>Which method should I choose?</summary><p>The one used by your local mosques; the default for your country is a good start.</p></details><details><summary>What does the Hanafi option change?</summary><p>Only Asr, which becomes later.</p></details><details><summary>Does it need internet?</summary><p>Only to load the page; times are calculated on your device.</p></details><details><summary>Is my location sent anywhere?</summary><p>No, it is used only on your device.</p></details>
-<p class="links">Related tools: <a href="bn-hijri-converter">Hijri converter</a> <a href="bn-zakat-calculator">Zakat calculator</a> <a href="bn-date-calculator">Date calculator</a></p>
+<section class="box seo guide" lang="bn">
+<h2>নামাজের সময়সূচি কী</h2>
+<p>আপনার শহরের আজকের নামাজের সময়, পরের নামাজ পর্যন্ত লাইভ কাউন্টডাউন, আর পরের সাত দিনের সময়ের তালিকা দেখুন। সৌদি আরব, উপসাগরীয় দেশ, বাংলাদেশ, পাকিস্তান, ভারতসহ আরও অনেক দেশের শহর থেকে বাছতে পারেন, অথবা ফোনের লোকেশন ব্যবহার করতে পারেন। সূর্যের অবস্থান থেকে আপনার ডিভাইসেই সময় হিসাব হয়, তাই পেজ একবার লোড হলে ইন্টারনেট ছাড়াও চলে।</p>
+<h2>কীভাবে ব্যবহার করবেন</h2>
+<ol><li>আপনার শহর বাছুন, অথবা <b>আমার লোকেশন (Use my location)</b> চাপুন।</li><li>হিসাবের পদ্ধতি আপনার দেশ অনুযায়ী আগে থেকেই ঠিক করা থাকে, যেমন সৌদিতে উম্মুল কুরা, বাংলাদেশে করাচি। চাইলে বদলাতে পারেন।</li><li>আপনি হানাফি মাযহাব মানলে আসরের দেরির সময়ের জন্য হানাফি বাছুন।</li><li>অন্য যেকোনো দিনের সময় দেখতে অন্য তারিখ বাছুন।</li></ol>
+<h2>হিসাবের পদ্ধতি নিয়ে</h2>
+<p>পদ্ধতিগুলোর মূল পার্থক্য ফজর আর এশার জন্য সূর্যের কোণ কত ধরা হয় তাতে। সৌদিতে ব্যবহৃত উম্মুল কুরা পদ্ধতিতে মাগরিবের ৯০ মিনিট পর এশা ধরা হয়; রমজানে সেখানে অনেক মসজিদ ১২০ মিনিট ধরে। বাংলাদেশ আর পাকিস্তানে সাধারণত ইউনিভার্সিটি অব ইসলামিক সায়েন্সেস, করাচি পদ্ধতি চলে। আপনার এলাকার মসজিদের সময়সূচির সাথে কয়েক মিনিট পার্থক্য হতে পারে; যেখানে নামাজ পড়েন সেখানকার সময় মেনে চলুন।</p>
+<h2>সাধারণ প্রশ্ন</h2>
+<details><summary>কোন পদ্ধতি বাছব?</summary><p>আপনার এলাকার মসজিদগুলো যেটা মানে; শুরুতে আপনার দেশের জন্য দেওয়া পদ্ধতিটাই ভালো।</p></details><details><summary>হানাফি বাছলে কী বদলায়?</summary><p>শুধু আসরের সময়, সেটা একটু পরে হয়।</p></details><details><summary>ইন্টারনেট লাগে?</summary><p>শুধু পেজ লোড করতে; সময়গুলো আপনার ডিভাইসেই হিসাব হয়।</p></details><details><summary>আমার লোকেশন কি কোথাও পাঠানো হয়?</summary><p>না, শুধু আপনার ডিভাইসেই ব্যবহার হয়।</p></details>
 </section>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which method should I choose?", "acceptedAnswer": {"@type": "Answer", "text": "The one used by your local mosques; the default for your country is a good start."}}, {"@type": "Question", "name": "What does the Hanafi option change?", "acceptedAnswer": {"@type": "Answer", "text": "Only Asr, which becomes later."}}, {"@type": "Question", "name": "Does it need internet?", "acceptedAnswer": {"@type": "Answer", "text": "Only to load the page; times are calculated on your device."}}, {"@type": "Question", "name": "Is my location sent anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No, it is used only on your device."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "bn", "mainEntity": [{"@type": "Question", "name": "কোন পদ্ধতি বাছব?", "acceptedAnswer": {"@type": "Answer", "text": "আপনার এলাকার মসজিদগুলো যেটা মানে; শুরুতে আপনার দেশের জন্য দেওয়া পদ্ধতিটাই ভালো।"}}, {"@type": "Question", "name": "হানাফি বাছলে কী বদলায়?", "acceptedAnswer": {"@type": "Answer", "text": "শুধু আসরের সময়, সেটা একটু পরে হয়।"}}, {"@type": "Question", "name": "ইন্টারনেট লাগে?", "acceptedAnswer": {"@type": "Answer", "text": "শুধু পেজ লোড করতে; সময়গুলো আপনার ডিভাইসেই হিসাব হয়।"}}, {"@type": "Question", "name": "আমার লোকেশন কি কোথাও পাঠানো হয়?", "acceptedAnswer": {"@type": "Answer", "text": "না, শুধু আপনার ডিভাইসেই ব্যবহার হয়।"}}]}</script>
 <script src="nav.js"></script>
 <script src="install.js"></script>
 </body>

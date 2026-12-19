@@ -139,18 +139,17 @@ $("jpg").onclick = () => { if(!outCanvas) return alert(TT("Make your signature f
   const c = document.createElement("canvas"); c.width = outCanvas.width; c.height = outCanvas.height; const x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.drawImage(outCanvas, 0, 0);
   c.toBlob(b => DPLResult.file(b, "signature.jpg"), "image/jpeg", 0.95); };
 </script>
-<section class="box seo guide" data-notr="" lang="en">
-<h2>About the Signature maker</h2>
-<p>A clean digital signature is handy for signing PDFs, adding to Word letters and invoices, and uploading to job or exam forms. Draw your signature with your finger or mouse, type your name in one of five handwriting styles, or photograph your real signature on paper and let the tool remove the background. Choose the ink colour and download a transparent PNG or a JPG on white.</p>
-<h2>How to make your signature</h2>
-<ol><li>Choose <b>Draw</b>, <b>Type</b> or <b>From photo</b>.</li><li>Draw slowly, or type your name and pick a style, or upload your photo and adjust the clean-up strength.</li><li>Pick black, blue, green or dark red ink.</li><li>Download the PNG (transparent) or JPG.</li></ol>
-<h2>Using your signature</h2>
-<p>The PNG has no background, so it sits naturally on any document. Open a PDF in <a href="bn-sign-pdf">Sign PDF</a> and your new signature is already loaded. In Word, insert it as a picture and set wrapping to “In front of text”. If a form needs a signature under 20 KB, use <a href="bn-image-to-kb">Resize image to KB</a>. Keep your signature file private.</p>
-<h2>Frequently asked questions</h2>
-<details><summary>What is a transparent PNG?</summary><p>An image without a background, so only the ink shows on top of your document.</p></details><details><summary>Is a typed signature valid?</summary><p>For many everyday documents yes, but a drawn or photographed signature looks more personal.</p></details><details><summary>Can I use it on my phone?</summary><p>Yes, draw with your finger.</p></details><details><summary>Is my signature uploaded?</summary><p>No, it stays on your device.</p></details>
-<p class="links">Related tools: <a href="bn-sign-pdf">Sign PDF</a> <a href="bn-image-to-kb">Resize image to KB</a> <a href="bn-pdf-editor">PDF editor</a></p>
+<section class="box seo guide" lang="bn">
+<h2>সিগনেচার মেকার কী</h2>
+<p>একটা পরিষ্কার ডিজিটাল সই থাকলে PDF-এ সই করা, Word-এর চিঠি আর ইনভয়েসে বসানো, আর চাকরি বা পরীক্ষার ফর্মে আপলোড করা সহজ হয়। আঙুল বা মাউস দিয়ে সই আঁকুন, পাঁচটা হাতের লেখার স্টাইলের একটায় নিজের নাম টাইপ করুন, অথবা কাগজে করা আসল সইয়ের ছবি তুলে দিন — টুল পেছনের অংশ সরিয়ে দেবে। কালির রং বাছুন আর পেছন ছাড়া (ট্রান্সপারেন্ট) PNG বা সাদা পেছনের JPG ডাউনলোড করুন।</p>
+<h2>কীভাবে সই বানাবেন</h2>
+<ol><li><b>আঁকুন (Draw)</b>, <b>টাইপ (Type)</b> বা <b>ছবি থেকে (From photo)</b> বাছুন।</li><li>ধীরে ধীরে সই আঁকুন, অথবা নাম টাইপ করে একটা স্টাইল বাছুন, অথবা ছবি দিয়ে পরিষ্কার করার মাত্রা ঠিক করুন।</li><li>কালো, নীল, সবুজ বা গাঢ় লাল কালি বাছুন।</li><li>PNG (পেছন ছাড়া) বা JPG ডাউনলোড করুন।</li></ol>
+<h2>সই কীভাবে ব্যবহার করবেন</h2>
+<p>PNG-তে কোনো পেছন থাকে না, তাই যেকোনো ডকুমেন্টে স্বাভাবিকভাবে বসে যায়। <a href="bn-sign-pdf.html">PDF-এ সই</a> টুলে PDF খুললে আপনার নতুন সই আগে থেকেই সেখানে থাকবে। Word-এ ছবি হিসেবে ঢুকিয়ে র‍্যাপিং “In front of text” করে দিন। কোনো ফর্মে ২০ KB-এর কম সই চাইলে <a href="bn-image-to-kb.html">ছবি KB-তে ছোট করুন</a> ব্যবহার করুন। সইয়ের ফাইলটা নিজের কাছে গোপন রাখুন।</p>
+<h2>সাধারণ প্রশ্ন</h2>
+<details><summary>ট্রান্সপারেন্ট PNG কী?</summary><p>পেছন ছাড়া ছবি, ফলে ডকুমেন্টের ওপর শুধু কালিটুকু দেখা যায়।</p></details><details><summary>টাইপ করা সই কি চলে?</summary><p>অনেক সাধারণ কাগজপত্রে চলে, তবে আঁকা বা ছবি তোলা সই বেশি নিজের মতো দেখায়।</p></details><details><summary>ফোনে কি ব্যবহার করা যাবে?</summary><p>হ্যাঁ, আঙুল দিয়ে সই আঁকুন।</p></details><details><summary>আমার সই কি আপলোড হয়?</summary><p>না, আপনার ডিভাইসেই থাকে।</p></details>
 </section>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a transparent PNG?", "acceptedAnswer": {"@type": "Answer", "text": "An image without a background, so only the ink shows on top of your document."}}, {"@type": "Question", "name": "Is a typed signature valid?", "acceptedAnswer": {"@type": "Answer", "text": "For many everyday documents yes, but a drawn or photographed signature looks more personal."}}, {"@type": "Question", "name": "Can I use it on my phone?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, draw with your finger."}}, {"@type": "Question", "name": "Is my signature uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No, it stays on your device."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "bn", "mainEntity": [{"@type": "Question", "name": "ট্রান্সপারেন্ট PNG কী?", "acceptedAnswer": {"@type": "Answer", "text": "পেছন ছাড়া ছবি, ফলে ডকুমেন্টের ওপর শুধু কালিটুকু দেখা যায়।"}}, {"@type": "Question", "name": "টাইপ করা সই কি চলে?", "acceptedAnswer": {"@type": "Answer", "text": "অনেক সাধারণ কাগজপত্রে চলে, তবে আঁকা বা ছবি তোলা সই বেশি নিজের মতো দেখায়।"}}, {"@type": "Question", "name": "ফোনে কি ব্যবহার করা যাবে?", "acceptedAnswer": {"@type": "Answer", "text": "হ্যাঁ, আঙুল দিয়ে সই আঁকুন।"}}, {"@type": "Question", "name": "আমার সই কি আপলোড হয়?", "acceptedAnswer": {"@type": "Answer", "text": "না, আপনার ডিভাইসেই থাকে।"}}]}</script>
 <script src="nav.js"></script>
 <script src="install.js"></script>
 </body>

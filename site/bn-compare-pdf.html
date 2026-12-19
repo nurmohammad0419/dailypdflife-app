@@ -142,18 +142,17 @@ $("go").onclick = async () => {
   }catch(err){ $("status").textContent = ""; alert(err.message); }
 };
 </script>
-<section class="box seo guide" data-notr="" lang="en">
-<h2>About Compare PDF</h2>
-<p>When someone sends you “the updated contract”, it is hard to see what actually changed. Compare PDF reads the text of the old and the new version and lists every line that was added, removed or changed, with the exact words highlighted: deleted words in red and new words in green. You can choose to see only the changes or the whole document.</p>
-<h2>How to compare two PDFs</h2>
-<ol><li>Choose the original (old) PDF and the new (changed) PDF.</li><li>Keep <b>Ignore extra spaces</b> on so layout changes don't show as differences.</li><li>Tap <b>Compare PDFs</b>.</li><li>Read the summary, then check each highlighted line.</li></ol>
-<h2>What to look for</h2>
-<p>In contracts and tenancy agreements, pay special attention to amounts, dates, notice periods, penalties and the names of the parties; a single changed number can matter a lot. Compare PDF works on the text inside the file, so it is best for documents made on a computer. Scanned PDFs contain pictures instead of text; run them through <a href="bn-ocr">OCR</a> first.</p>
-<h2>Frequently asked questions</h2>
-<details><summary>Does it compare pictures and layout?</summary><p>No, it compares the text. Changes in images, colours or fonts are not shown.</p></details><details><summary>Can it compare scanned documents?</summary><p>Use OCR on both files first, then compare the results.</p></details><details><summary>Is there a size limit?</summary><p>Very long documents can be slow on phones; split them into parts if needed.</p></details><details><summary>Are my files uploaded?</summary><p>No, both files are read on your device.</p></details>
-<p class="links">Related tools: <a href="bn-pdf-to-text">PDF to text</a> <a href="bn-ocr">OCR</a> <a href="bn-pdf-to-word">PDF to Word</a></p>
+<section class="box seo guide" lang="bn">
+<h2>PDF তুলনা কী</h2>
+<p>কেউ যখন “আপডেট করা চুক্তিপত্র” পাঠায়, তখন আসলে কী বদলেছে তা খুঁজে বের করা কঠিন। PDF তুলনা পুরনো আর নতুন দুই ফাইলের লেখা পড়ে, আর কোন লাইন যোগ হয়েছে, বাদ গেছে বা বদলেছে তার তালিকা দেখায়। ঠিক কোন শব্দ বদলেছে সেটাও রঙ দিয়ে চিহ্নিত করে: বাদ যাওয়া শব্দ লাল, নতুন শব্দ সবুজ। চাইলে শুধু বদলগুলো দেখতে পারেন, অথবা পুরো ডকুমেন্ট।</p>
+<h2>কীভাবে দুটো PDF মেলাবেন</h2>
+<ol><li>আগের (পুরনো) PDF আর নতুন (বদলানো) PDF বাছুন।</li><li><b>বাড়তি স্পেস বাদ দিন (বাড়তি স্পেস বাদ দিন)</b> চালু রাখুন, যাতে শুধু সাজানোর পার্থক্য বদল হিসেবে না দেখায়।</li><li><b>PDF মেলান (PDF তুলনাs)</b> চাপুন।</li><li>সারাংশ পড়ুন, তারপর রঙ করা প্রতিটা লাইন দেখে নিন।</li></ol>
+<h2>কী কী খেয়াল করবেন</h2>
+<p>চুক্তিপত্র আর বাসা ভাড়ার চুক্তিতে টাকার অঙ্ক, তারিখ, নোটিশের সময়, জরিমানা আর দুই পক্ষের নাম ভালো করে দেখুন; একটা সংখ্যা বদলালেও অনেক বড় ব্যাপার হতে পারে। PDF তুলনা ফাইলের ভেতরের লেখা নিয়ে কাজ করে, তাই কম্পিউটারে বানানো ডকুমেন্টে সবচেয়ে ভালো চলে। স্ক্যান করা PDF-এ লেখার বদলে ছবি থাকে; সেগুলো আগে <a href="bn-ocr.html">OCR</a> দিয়ে লেখায় রূপান্তর করে নিন।</p>
+<h2>সাধারণ প্রশ্ন</h2>
+<details><summary>ছবি আর সাজানোও কি মেলায়?</summary><p>না, শুধু লেখা মেলায়। ছবি, রঙ বা ফন্টের বদল দেখায় না।</p></details><details><summary>স্ক্যান করা ডকুমেন্ট মেলানো যাবে?</summary><p>আগে দুটো ফাইলেই OCR চালান, তারপর ফলাফল দুটো মেলান।</p></details><details><summary>ফাইলের মাপের কোনো সীমা আছে?</summary><p>খুব লম্বা ডকুমেন্ট ফোনে ধীরে চলতে পারে; দরকার হলে কয়েক ভাগ করে নিন।</p></details><details><summary>আমার ফাইল কি আপলোড হয়?</summary><p>না, দুটো ফাইলই আপনার ডিভাইসেই পড়া হয়।</p></details>
 </section>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does it compare pictures and layout?", "acceptedAnswer": {"@type": "Answer", "text": "No, it compares the text. Changes in images, colours or fonts are not shown."}}, {"@type": "Question", "name": "Can it compare scanned documents?", "acceptedAnswer": {"@type": "Answer", "text": "Use OCR on both files first, then compare the results."}}, {"@type": "Question", "name": "Is there a size limit?", "acceptedAnswer": {"@type": "Answer", "text": "Very long documents can be slow on phones; split them into parts if needed."}}, {"@type": "Question", "name": "Are my files uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No, both files are read on your device."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "bn", "mainEntity": [{"@type": "Question", "name": "ছবি আর সাজানোও কি মেলায়?", "acceptedAnswer": {"@type": "Answer", "text": "না, শুধু লেখা মেলায়। ছবি, রঙ বা ফন্টের বদল দেখায় না।"}}, {"@type": "Question", "name": "স্ক্যান করা ডকুমেন্ট মেলানো যাবে?", "acceptedAnswer": {"@type": "Answer", "text": "আগে দুটো ফাইলেই OCR চালান, তারপর ফলাফল দুটো মেলান।"}}, {"@type": "Question", "name": "ফাইলের মাপের কোনো সীমা আছে?", "acceptedAnswer": {"@type": "Answer", "text": "খুব লম্বা ডকুমেন্ট ফোনে ধীরে চলতে পারে; দরকার হলে কয়েক ভাগ করে নিন।"}}, {"@type": "Question", "name": "আমার ফাইল কি আপলোড হয়?", "acceptedAnswer": {"@type": "Answer", "text": "না, দুটো ফাইলই আপনার ডিভাইসেই পড়া হয়।"}}]}</script>
 <script src="nav.js"></script>
 <script src="install.js"></script>
 </body>
