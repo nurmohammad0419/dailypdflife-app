@@ -203,9 +203,10 @@ async function ocrWorkers(){
   if(!window.Tesseract) await loadScript("https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js");
   if(!ocrA){
     status(TT("Loading the Arabic reader... (takes a moment the first time)"));
-    ocrA = await Tesseract.createWorker("ara+eng", 1);
+    /* Arabic only: with English mixed in, many Arabic words come out as Latin letters */
+    ocrA = await Tesseract.createWorker("ara", 1);
     await ocrA.setParameters({preserve_interword_spaces: "1"});
-    /* a second English pass reads long numbers that the Arabic reader cuts short */
+    /* a second English pass reads long numbers that the Arabic reader cuts short, and English words */
     ocrE = await Tesseract.createWorker("eng", 1);
     await ocrE.setParameters({tessedit_pageseg_mode: "11"});
   }
@@ -242,10 +243,11 @@ async function ocrPage(canvas){
   const c = prep(canvas);
   const A = (await ocrA.recognize(c, {}, {blocks: true, text: true})).data;
   const E = (await ocrE.recognize(c, {}, {blocks: true})).data;
-  const nums = [];
+  const nums = [], latin = [];
   for(const l of words(E)) for(const x of l.words){
     const m = x.text.match(/[0-9][0-9\/.,:\-]*[0-9]|[0-9]/);
     if(m && m[0].replace(/\D/g, "").length >= 2) nums.push({t: m[0], b: x.bbox});
+    else if(/^[A-Za-z][A-Za-z.,@'\-]{2,}$/.test(x.text) && x.confidence >= 85) latin.push({t: x.text, b: x.bbox});
   }
   const over = (a, b) => Math.min(a.x1, b.x1) - Math.max(a.x0, b.x0) > 0.3 * Math.min(a.x1 - a.x0, b.x1 - b.x0) &&
                          Math.min(a.y1, b.y1) - Math.max(a.y0, b.y0) > 0.4 * Math.min(a.y1 - a.y0, b.y1 - b.y0);
@@ -259,16 +261,25 @@ async function ocrPage(canvas){
       const d = (t.match(/[0-9\u0660-\u0669][0-9\u0660-\u0669\/.,:\-]*/) || [""])[0];
       if(d){
         const m = nums.find(x => over(x.b, w.bbox));
+        if(m && m.used) continue;   /* the rest of a number already filled in from the English pass */
         if(m && m.t.replace(/\D/g, "").length > d.replace(/\D/g, "").length){
+          m.used = true;
           const date = m.t.match(/^\d+?(\d{4}\/\d{1,2}\/\d{1,2})$/);   /* a stroke next to a date is sometimes read as an extra digit */
-          t = t.replace(d, date ? date[1] : m.t);
+          const full = date ? date[1] : m.t;
+          /* a word that is mostly a broken number is replaced whole, keeping a ه or م (Hijri or Gregorian) at its end */
+          t = (t.match(/[\u0600-\u06FF]/g) || []).length <= 2 ? full + ((t.match(/[هم]$/) || [""])[0]) : t.replace(d, full);
         }
+      }
+      else if(w.confidence < 60){
+        const m = latin.find(x => over(x.b, w.bbox));
+        if(m) t = m.t;
       }
       ws.push(t);
     }
     const s = ws.join(" ")
       .replace(/(^|[^\d\/])\d((?:1[34]|20)\d\d\/\d{1,2}\/\d{1,2})(?!\d)/g, "$1$2")   /* no year has five digits */
       .replace(/(^|\s)[|¦]+(?=\s|$)/g, " ")                                             /* table lines read as | */
+      .replace(/(^|\s)9[06](\d{1,2})(?=\s+من(\s|$))/g, "$1$2%")                                /* "25% من" is often read as "9625 من" */
       .replace(/\s+/g, " ").trim();
     if(!s || !/[\p{L}\d]/u.test(s)) continue;
     if(prevB && l.bbox.y0 - prevB.y1 > (prevB.y1 - prevB.y0) * 0.9) out.push("");
