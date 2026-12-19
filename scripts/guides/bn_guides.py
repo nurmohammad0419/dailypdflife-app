@@ -109,4 +109,5 @@ from bn_g2 import G as _g2
 from bn_g3 import G as _g3
 from bn_g4 import G as _g4
 from bn_g5 import G as _g5
-for _x in (_g1, _g2, _g3, _g4, _g5): G.update(_x)
+from bn_g6 import G as _g6
+for _x in (_g1, _g2, _g3, _g4, _g5, _g6): G.update(_x)
