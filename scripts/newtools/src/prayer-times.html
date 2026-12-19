@@ -64,7 +64,7 @@ CITIES.forEach((c, i) => { const o = document.createElement("option"); o.value =
 const geoOpt = document.createElement("option"); geoOpt.value = "geo"; geoOpt.textContent = TT("My location"); geoOpt.hidden = true; $("city").appendChild(geoOpt);
 try{ const s = JSON.parse(localStorage.getItem("dpl_pt") || "null"); if(s){ if(s.city != null && CITIES[s.city]) $("city").value = s.city; if(s.m) $("method").value = s.m; if(s.h) $("madhab").value = s.h; } }catch(e){}
 function setCity(){ const c = CITIES[$("city").value]; if(c){ place = {name: c[0], lat: c[1], lng: c[2], tz: c[3]}; } }
-const tm = (d, tz) => d.toLocaleTimeString(window.DPL_LANG === "bn" ? "bn-BD" : "en-US", {hour: "numeric", minute: "2-digit", timeZone: tz});
+const tm = (d, tz) => d.toLocaleTimeString(window.DPL_LANG && window.DPL_LANG !== "en" ? window.DPL_LOCALE : "en-US", {hour: "numeric", minute: "2-digit", timeZone: tz});
 function times(day){
   const p = adhan.CalculationMethod[$("method").value](); p.madhab = $("madhab").value === "hanafi" ? adhan.Madhab.Hanafi : adhan.Madhab.Shafi;
   if(Math.abs(place.lat) > 48) p.highLatitudeRule = adhan.HighLatitudeRule.recommended(new adhan.Coordinates(place.lat, place.lng));
@@ -83,7 +83,7 @@ function render(){
     + TT("Times are calculated for") + " " + place.name + " (" + place.lat.toFixed(2) + ", " + place.lng.toFixed(2) + "). " + TT("Your local mosque may differ by a few minutes.");
   let html = "<tr><th>" + TT("Date") + "</th>" + NAMES.map(n => "<th>" + TT(n[1]) + "</th>").join("") + "</tr>";
   for(let i = 0; i < 7; i++){ const d = new Date(day.getTime() + i * 864e5), t = times(d);
-    html += `<tr class="${i === 0 ? "today" : ""}"><td>${d.toLocaleDateString(window.DPL_LANG === "bn" ? "bn-BD" : "en-GB", {weekday: "short", day: "numeric", month: "short"})}</td>` + NAMES.map(n => "<td>" + tm(t[n[0]], place.tz) + "</td>").join("") + "</tr>"; }
+    html += `<tr class="${i === 0 ? "today" : ""}"><td>${d.toLocaleDateString(window.DPL_LANG && window.DPL_LANG !== "en" ? window.DPL_LOCALE : "en-GB", {weekday: "short", day: "numeric", month: "short"})}</td>` + NAMES.map(n => "<td>" + tm(t[n[0]], place.tz) + "</td>").join("") + "</tr>"; }
   $("week").innerHTML = html;
   try{ localStorage.setItem("dpl_pt", JSON.stringify({city: $("city").value === "geo" ? null : $("city").value, m: $("method").value, h: $("madhab").value})); }catch(e){}
 }

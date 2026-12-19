@@ -42,7 +42,7 @@ const TT = s => (window.T ? T(s) : s);
 let mode = "diff";
 const iso = d => d.toISOString().slice(0, 10);
 const parse = s => { const [y, m, d] = s.split("-").map(Number); return new Date(Date.UTC(y, m - 1, d)); };
-const long = d => d.toLocaleDateString(window.DPL_LANG === "bn" ? "bn-BD" : "en-GB", {weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC"});
+const long = d => d.toLocaleDateString(window.DPL_LANG && window.DPL_LANG !== "en" ? window.DPL_LOCALE : "en-GB", {weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC"});
 const card = (l, v, main) => `<div class="card${main ? " main" : ""}"><small>${TT(l)}</small><b>${v}</b></div>`;
 function ymd(a, b){ let y = b.getUTCFullYear() - a.getUTCFullYear(), m = b.getUTCMonth() - a.getUTCMonth(), d = b.getUTCDate() - a.getUTCDate();
   if(d < 0){ m--; d += new Date(Date.UTC(b.getUTCFullYear(), b.getUTCMonth(), 0)).getUTCDate(); } if(m < 0){ y--; m += 12; } return [y, m, d]; }

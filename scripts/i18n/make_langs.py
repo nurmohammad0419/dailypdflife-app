@@ -21,6 +21,7 @@ for L in LANGS:
     tr = json.load(open(os.path.join(HERE, L + ".json"), encoding="utf-8"))
     extra_p = os.path.join(HERE, L + "-extra.json")   # texts with no Bangla copy in lang.js
     extra = json.load(open(extra_p, encoding="utf-8")) if os.path.exists(extra_p) else {}
+    tr.update(extra)   # a text in <lang>-extra.json wins: whole-text fixes for texts that came out half translated
     d = {e: tr[e] for e in k["BN"] if e in tr}
     d.update({e: v for e, v in extra.items() if e not in d})
     x = {e: tr[e] for e in k["BNX"] if e in tr}

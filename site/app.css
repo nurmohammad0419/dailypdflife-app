@@ -478,3 +478,8 @@ html[dir=rtl][data-theme=dark] .rail{border-left-color:rgba(255,255,255,.06)}
 .ptlist button{font-family:system-ui,-apple-system,"Segoe UI","Noto Sans Bengali","Noto Sans Arabic","Noto Sans Devanagari",sans-serif !important}
 html[dir=rtl] .scanbtn .go,html[dir=rtl] .copybtn em,html[dir=rtl] .sosbar .go{display:inline-block;transform:scaleX(-1)}
 html[dir=rtl] .tcard:after{content:"←";right:auto;left:16px;transform:translateX(4px)}
+/* English help text on an Arabic or Urdu page reads left to right */
+html[dir=rtl] :is(.seo,.guide):is([dir=ltr],[lang=en]){direction:ltr;text-align:left !important}
+html[dir=rtl] :is(.seo,.guide):is([dir=ltr],[lang=en]) :is(p,li,h2,h3,summary,details,div){text-align:left !important}
+html[dir=rtl] :is(.seo,.guide):is([dir=ltr],[lang=en]) :is(ol,ul){padding-left:22px;padding-right:0}
+html[dir=rtl] :is(.seo,.guide):is([dir=ltr],[lang=en]) .links a{margin:4px 6px 0 0}

@@ -49,9 +49,11 @@ RTL = {"ar", "ur"}
 DICTS = {}
 for L in ["ar", "hi", "ur"]:
     t = json.load(open(os.path.join(os.path.dirname(__file__), "i18n", L + ".json"), encoding="utf-8"))
-    d = {k: t[k] for k in BN if k in t}
     xp = os.path.join(os.path.dirname(__file__), "i18n", L + "-extra.json")
-    if os.path.exists(xp): d.update({k: v for k, v in json.load(open(xp, encoding="utf-8")).items() if k not in d})
+    xt = json.load(open(xp, encoding="utf-8")) if os.path.exists(xp) else {}
+    t.update(xt)   # whole-text fixes in <lang>-extra.json win
+    d = {k: t[k] for k in BN if k in t}
+    d.update({k: v for k, v in xt.items() if k not in d})
     x = {k: t[k] for k in BNX if k in t}
     DICTS[L] = (d, x, re.compile("|".join(re.escape(k) for k in sorted(d, key=len, reverse=True))))
 LAT = re.compile(r"[A-Za-z]"); NB = re.compile(r"[A-Za-z/]")
