@@ -49,12 +49,12 @@ G["grayscale-pdf.html"] = T(
  ("About Grayscale PDF", "<p>Printing colour pages on a colour printer uses expensive ink, and some offices and portals ask for black-and-white copies. Grayscale PDF turns every page into shades of grey, or into crisp black and white that makes scanned text easier to read. It also often makes scanned documents smaller.</p>"),
  ("How to make a PDF grayscale", "<ol><li>Choose your PDF.</li><li>Pick <b>Grayscale</b> for photos and charts, or <b>Black &amp; white</b> for text documents.</li><li>Choose the quality: Normal for email, Print for paper.</li><li>Tap <b>Make it grayscale</b> and save.</li></ol>"),
  "Good to know",
- "<p>Pages are redrawn as images, so text in the new file can't be selected or searched. If you need that, keep the colour original for searching and use the grayscale copy for printing. To reduce the size further, run the result through <a href=\"split-and-compress.html#compress\">Compress PDF</a>.</p>",
+ "<p>Pages are redrawn as images, so text in the new file can't be selected or searched. If you need that, keep the colour original for searching and use the grayscale copy for printing. To reduce the size further, run the result through <a href=\"compress-pdf.html\">Compress PDF</a>.</p>",
  [("Will this save printer ink?", "Yes, printers use only black ink for grayscale pages when set to print in black and white."),
   ("Which option is best for scanned letters?", "Black &amp; white usually gives the cleanest, most readable result."),
   ("Is the text still selectable?", "No, pages become images."),
   ("Is my file uploaded?", "No.")],
- [("Compress PDF", "split-and-compress.html#compress"), ("Scan to PDF", "scan-to-pdf.html"), ("PDF to PNG", "pdf-to-png.html")])
+ [("Compress PDF", "compress-pdf.html"), ("Scan to PDF", "scan-to-pdf.html"), ("PDF to PNG", "pdf-to-png.html")])
 
 G["pdf-to-png.html"] = T(
  "PDF to PNG Converter – High Quality, Transparent Option | DailyPdfLife",
@@ -67,7 +67,7 @@ G["pdf-to-png.html"] = T(
   ("Can I convert only one page?", "Yes, type its number in the Pages box."),
   ("Why are 300 dpi PNG files large?", "PNG is lossless. Choose WEBP or JPG for smaller files."),
   ("Is my PDF uploaded?", "No.")],
- [("PDF to JPG", "pdf-to-jpg.html"), ("JPG to PDF", "merge-and-jpg.html#jpg"), ("Compress image", "image-tools.html#compress")])
+ [("PDF to JPG", "pdf-to-jpg.html"), ("JPG to PDF", "jpg-to-pdf.html"), ("Compress image", "compress-image.html")])
 
 G["ppt-to-pdf.html"] = T(
  "PowerPoint to PDF – Convert PPTX to PDF Free Online | DailyPdfLife",
@@ -80,7 +80,7 @@ G["ppt-to-pdf.html"] = T(
   ("Are animations kept?", "No, a PDF shows each slide as a still page."),
   ("Can I open .ppt files?", "Save them as .pptx in PowerPoint or Google Slides first."),
   ("Is my presentation uploaded?", "No.")],
- [("Word to PDF", "word-to-pdf.html"), ("Excel to PDF", "excel-to-pdf.html"), ("Compress PDF", "split-and-compress.html#compress")])
+ [("Word to PDF", "word-to-pdf.html"), ("Excel to PDF", "excel-to-pdf.html"), ("Compress PDF", "compress-pdf.html")])
 
 G["pdf-to-text.html"] = T(
  "PDF to Text – Extract All Text from a PDF to TXT Free | DailyPdfLife",
@@ -106,7 +106,7 @@ G["html-to-pdf.html"] = T(
   ("Why are my images missing?", "Images with relative paths can't be found. Use full https:// addresses."),
   ("Will JavaScript run?", "No, scripts are removed for safety."),
   ("Is my content uploaded?", "No.")],
- [("Word to PDF", "word-to-pdf.html"), ("PDF to text", "pdf-to-text.html"), ("Merge PDF", "merge-and-jpg.html#merge")])
+ [("Word to PDF", "word-to-pdf.html"), ("PDF to text", "pdf-to-text.html"), ("Merge PDF", "merge-pdf.html")])
 
 G["zip-files.html"] = T(
  "ZIP Files Online – Create ZIP or Unzip Files Free | DailyPdfLife",
@@ -114,12 +114,12 @@ G["zip-files.html"] = T(
  ("About ZIP files", "<p>A ZIP file packs many files into one, which makes them easy to attach to an email or upload to a portal that accepts only one file. Phones often can't open ZIP files someone sends you. This page does both: make a ZIP from any files, and open a ZIP to see and save what's inside.</p>"),
  ("How to make or open a ZIP", "<ol><li>To make one: choose your files (you can add more in several goes), type a name and tap <b>Create ZIP</b>.</li><li>To open one: choose the .zip file. The files inside are listed; save one with ⬇ or tap <b>Save all files</b>.</li></ol>"),
  "Good to know",
- "<p>ZIP compression shrinks text files, spreadsheets and Word documents a lot, but photos, videos and PDFs are already compressed and barely get smaller; use <a href=\"split-and-compress.html#compress\">Compress PDF</a> or <a href=\"image-tools.html#compress\">Compress image</a> for those first. Password-protected ZIP files can't be opened here.</p>",
+ "<p>ZIP compression shrinks text files, spreadsheets and Word documents a lot, but photos, videos and PDFs are already compressed and barely get smaller; use <a href=\"compress-pdf.html\">Compress PDF</a> or <a href=\"compress-image.html\">Compress image</a> for those first. Password-protected ZIP files can't be opened here.</p>",
  [("Can I open RAR or 7z files?", "No, only ZIP files."),
   ("Does it work on iPhone and Android?", "Yes, in Safari and Chrome."),
   ("Is there a size limit?", "It depends on your device's memory; a few hundred MB is usually fine."),
   ("Are my files uploaded?", "No.")],
- [("Compress PDF", "split-and-compress.html#compress"), ("Merge PDF", "merge-and-jpg.html#merge"), ("Compress image", "image-tools.html#compress")])
+ [("Compress PDF", "compress-pdf.html"), ("Merge PDF", "merge-pdf.html"), ("Compress image", "compress-image.html")])
 
 G["image-to-kb.html"] = T(
  "Resize Image to KB – Reduce Photo to 20KB, 50KB, 100KB | DailyPdfLife",
@@ -132,7 +132,7 @@ G["image-to-kb.html"] = T(
   ("How do I make a 300×300 photo under 50 KB?", "Type 300 in width and height and choose 50 KB."),
   ("Which format do forms accept?", "Most want JPG, which is the default."),
   ("Is my photo uploaded?", "No.")],
- [("Passport photo", "passport-photo.html"), ("Compress image", "image-tools.html#compress"), ("Signature maker", "signature-maker.html")])
+ [("Passport photo", "passport-photo.html"), ("Compress image", "compress-image.html"), ("Signature maker", "signature-maker.html")])
 
 G["signature-maker.html"] = T(
  "Signature Maker – Create Transparent PNG Signature Free | DailyPdfLife",
@@ -158,7 +158,7 @@ G["photo-enhancer.html"] = T(
   ("Is the full resolution kept?", "Yes, settings are applied to the original size (up to 4000 pixels)."),
   ("Does it work offline?", "Yes, once the page has loaded."),
   ("Is my photo uploaded?", "No.")],
- [("Remove background", "remove-bg.html"), ("Crop image", "crop-image.html"), ("Compress image", "image-tools.html#compress")])
+ [("Remove background", "remove-bg.html"), ("Crop image", "crop-image.html"), ("Compress image", "compress-image.html")])
 
 G["meme-maker.html"] = T(
  "Meme Maker Online Free – Add Top & Bottom Text | DailyPdfLife",

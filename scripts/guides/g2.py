@@ -47,7 +47,7 @@ G["remove-pages.html"] = dict(
   ("Can I reorder pages here?", "To change the order, use Organize PDF."),
   ("Are my files uploaded?", "No, it all happens on your device."),
  ],
- related=[("Organize PDF","organize-pdf.html"),("Split PDF","split-and-compress.html#split"),("Merge PDF","merge-and-jpg.html#merge")])
+ related=[("Organize PDF","organize-pdf.html"),("Split PDF","split-pdf.html"),("Merge PDF","merge-pdf.html")])
 
 G["stamp-pdf.html"] = dict(
  title="Stamp PDF – Add PAID, APPROVED or Company Seal Free | DailyPdfLife",
@@ -63,7 +63,7 @@ G["stamp-pdf.html"] = dict(
   ("Is the stamp part of the file?", "Yes, it is written into the saved PDF and appears in any PDF reader."),
   ("Are my documents uploaded?", "No, stamping happens in your browser."),
  ],
- related=[("Invoice maker","invoice-maker.html"),("PDF editor","pdf-editor.html"),("Watermark PDF","more-tools.html#watermark")])
+ related=[("Invoice maker","invoice-maker.html"),("PDF editor","pdf-editor.html"),("Watermark PDF","watermark-pdf.html")])
 
 G["pdf-to-word.html"] = dict(
  title="PDF to Word Converter Free – PDF to DOCX Online | DailyPdfLife",
@@ -87,7 +87,7 @@ G["pdf-to-jpg.html"] = dict(
  sections=[
   ("About PDF to JPG", "<p>PDF to JPG turns each page of a PDF into a separate JPG image. Images are easier to post on social media, add to a WhatsApp status, insert into a presentation or upload to a website form that only accepts pictures.</p>"),
   ("How to convert PDF to JPG", "<ol><li>Choose your PDF.</li><li>Tap <b>Convert</b>. Every page is turned into a JPG.</li><li>Save the images you need.</li></ol>"),
-  ("Common uses", "<p>Upload a certificate, ticket or offer letter to a portal that only accepts images; share a single page of a menu or brochure on Instagram; put a page of a report into a PowerPoint slide; or keep a quick picture of a boarding pass in your photo gallery. If you only need one or two pages, first take them out with <a href=\"remove-pages.html#extract\">Extract pages</a>. To go the other way, use <a href=\"merge-and-jpg.html#jpg\">JPG to PDF</a>.</p>"),
+  ("Common uses", "<p>Upload a certificate, ticket or offer letter to a portal that only accepts images; share a single page of a menu or brochure on Instagram; put a page of a report into a PowerPoint slide; or keep a quick picture of a boarding pass in your photo gallery. If you only need one or two pages, first take them out with <a href=\"extract-pages.html\">Extract pages</a>. To go the other way, use <a href=\"jpg-to-pdf.html\">JPG to PDF</a>.</p>"),
  ],
  faq=[
   ("What quality are the images?", "Pages are rendered at a resolution that stays sharp on screens and is clear enough for normal printing."),
@@ -95,7 +95,7 @@ G["pdf-to-jpg.html"] = dict(
   ("Does it work with password-protected PDFs?", "Unlock the file first with Unlock PDF if you know the password."),
   ("Are my files uploaded?", "No, conversion happens in your browser."),
  ],
- related=[("JPG to PDF","merge-and-jpg.html#jpg"),("Compress image","image-tools.html#compress"),("Extract pages","remove-pages.html#extract")])
+ related=[("JPG to PDF","jpg-to-pdf.html"),("Compress image","compress-image.html"),("Extract pages","extract-pages.html")])
 
 G["word-to-pdf.html"] = dict(
  title="Word to PDF Converter – DOCX to PDF Free Online | DailyPdfLife",
@@ -111,7 +111,7 @@ G["word-to-pdf.html"] = dict(
   ("Why do I see a print window?", "Your browser's built-in PDF printer creates the file, which keeps the text sharp. Choose Save as PDF there."),
   ("Is my document uploaded?", "No, it's converted on your own device."),
  ],
- related=[("PDF to Word","pdf-to-word.html"),("Excel to PDF","excel-to-pdf.html"),("Merge PDF","merge-and-jpg.html#merge")])
+ related=[("PDF to Word","pdf-to-word.html"),("Excel to PDF","excel-to-pdf.html"),("Merge PDF","merge-pdf.html")])
 
 G["heic-to-jpg.html"] = dict(
  title="HEIC to JPG Converter – Convert iPhone Photos Free | DailyPdfLife",
@@ -127,7 +127,7 @@ G["heic-to-jpg.html"] = dict(
   ("Should I choose JPG or PNG?", "JPG is smaller and works everywhere. PNG is larger but lossless."),
   ("Are my photos uploaded?", "No, the conversion happens on your device."),
  ],
- related=[("Compress image","image-tools.html#compress"),("JPG to PDF","merge-and-jpg.html#jpg"),("Resize image","image-tools.html#resize")])
+ related=[("Compress image","compress-image.html"),("JPG to PDF","jpg-to-pdf.html"),("Resize image","resize-image.html")])
 
 G["scan-to-pdf.html"] = dict(
  title="Scan to PDF – Phone Camera Document Scanner Free | DailyPdfLife",
@@ -143,7 +143,7 @@ G["scan-to-pdf.html"] = dict(
   ("How do I make the PDF searchable?", "Run the PDF through the OCR tool to pull out the text."),
   ("Are my scans uploaded?", "No, everything stays on your device."),
  ],
- related=[("OCR","ocr.html"),("Compress PDF","split-and-compress.html#compress"),("Merge PDF","merge-and-jpg.html#merge")])
+ related=[("OCR","ocr.html"),("Compress PDF","compress-pdf.html"),("Merge PDF","merge-pdf.html")])
 
 G["excel-to-pdf.html"] = dict(
  title="Excel to PDF Converter – XLSX & CSV to PDF Free | DailyPdfLife",

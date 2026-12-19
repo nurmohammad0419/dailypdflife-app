@@ -194,7 +194,7 @@
 <div class="sbox"><span>🔍</span><input id="q" placeholder="ابحث في الأدوات… مثل: دمج، سيرة ذاتية، جواز"/></div>
 <a class="scanbtn" href="ar-scan-to-pdf"><span class="cam">📷</span><span class="st"><b>مسح ضوئي إلى PDF</b><i>صوّر أي ورقة واحصل على PDF نظيف</i></span><span class="go">→</span></a>
 <a class="copybtn" href="ar-document-copy"><span>🪪</span><b>نسخة الإقامة والمستندات</b><i>بمقاس مناسب لـ Absher وQiwa وMuqeem</i><em>→</em></a>
-<div class="pop">الأكثر استخدامًا: <a href="ar-merge-and-jpg#merge">دمج PDF</a><a href="ar-split-and-compress#compress">ضغط PDF</a><a href="ar-pdf-to-word">PDF إلى Word</a><a href="ar-pdf-editor">تعديل PDF</a><a href="ar-remove-bg">إزالة الخلفية</a><a href="ar-passport-photo">صورة الجواز</a></div>
+<div class="pop">الأكثر استخدامًا: <a href="ar-merge-pdf">دمج PDF</a><a href="ar-compress-pdf">ضغط PDF</a><a href="ar-pdf-to-word">PDF إلى Word</a><a href="ar-pdf-editor">تعديل PDF</a><a href="ar-remove-bg">إزالة الخلفية</a><a href="ar-passport-photo">صورة الجواز</a></div>
 <div class="stats">
 <div><b>79</b>أدوات</div>
 <div><b>0</b>ملفات مرفوعة</div>
@@ -216,15 +216,15 @@
 <span class="ic">✏</span>
 <span class="tx"><b>تعديل PDF</b><i>أضف نصوصًا وأشكالًا وصورًا وتوقيعات.</i></span>
 </a>
-<a class="tcard" data-k="merge pdf join several pdfs into one file. merge join" href="ar-merge-and-jpg#merge" style="--c:#e5322d">
+<a class="tcard" data-k="merge pdf join several pdfs into one file. merge join" href="ar-merge-pdf" style="--c:#e5322d">
 <span class="ic">⧉</span>
 <span class="tx"><b>دمج PDF</b><i>ادمج عدة ملفات PDF في ملف واحد.</i></span>
 </a>
-<a class="tcard" data-k="split pdf split pages apart or pull out the ones you need. split pages" href="ar-split-and-compress#split" style="--c:#f76707">
+<a class="tcard" data-k="split pdf split pages apart or pull out the ones you need. split pages" href="ar-split-pdf" style="--c:#f76707">
 <span class="ic">✂</span>
 <span class="tx"><b>تقسيم PDF</b><i>افصل الصفحات أو استخرج ما تحتاجه منها.</i></span>
 </a>
-<a class="tcard" data-k="compress pdf make a pdf file smaller. compress size" href="ar-split-and-compress#compress" style="--c:#7b3fe4">
+<a class="tcard" data-k="compress pdf make a pdf file smaller. compress size" href="ar-compress-pdf" style="--c:#7b3fe4">
 <span class="ic">⇲</span>
 <span class="tx"><b>ضغط PDF</b><i>صغّر حجم ملف PDF.</i></span>
 </a>
@@ -240,11 +240,11 @@
 <span class="ic">🗑</span>
 <span class="tx"><b>حذف صفحات</b><i>احذف الصفحات التي لا تحتاجها من ملف PDF.</i></span>
 </a>
-<a class="tcard" data-k="extract pages save only the pages you choose as a new pdf. extract select pages" href="ar-remove-pages#extract" style="--c:#1971c2">
+<a class="tcard" data-k="extract pages save only the pages you choose as a new pdf. extract select pages" href="ar-extract-pages" style="--c:#1971c2">
 <span class="ic">📤</span>
 <span class="tx"><b>استخراج صفحات</b><i>احفظ الصفحات التي تختارها فقط كملف PDF جديد.</i></span>
 </a>
-<a class="tcard" data-k="rotate pdf turn pages right, left or upside down. rotate" href="ar-more-tools#rotate" style="--c:#f08c00">
+<a class="tcard" data-k="rotate pdf turn pages right, left or upside down. rotate" href="ar-rotate-pdf" style="--c:#f08c00">
 <span class="ic">↻</span>
 <span class="tx"><b>تدوير PDF</b><i>أدِر الصفحات يمينًا أو يسارًا أو اقلبها.</i></span>
 </a>
@@ -252,11 +252,11 @@
 <span class="ic">⌗</span>
 <span class="tx"><b>قص PDF</b><i>قص الهوامش أو اقطع الصفحات إلى مساحة أصغر.</i></span>
 </a>
-<a class="tcard" data-k="page numbers put a number on every page. page number" href="ar-more-tools#numbers" style="--c:#1c7ed6">
+<a class="tcard" data-k="page numbers put a number on every page. page number" href="ar-add-page-numbers" style="--c:#1c7ed6">
 <span class="ic">#</span>
 <span class="tx"><b>أرقام الصفحات</b><i>ضع رقمًا على كل صفحة.</i></span>
 </a>
-<a class="tcard" data-k="watermark stamp a watermark across every page. watermark" href="ar-more-tools#watermark" style="--c:#0ca678">
+<a class="tcard" data-k="watermark stamp a watermark across every page. watermark" href="ar-watermark-pdf" style="--c:#0ca678">
 <span class="ic">💧</span>
 <span class="tx"><b>علامة مائية</b><i>ضع علامة مائية على كل صفحة.</i></span>
 </a>
@@ -309,7 +309,7 @@
 <span class="ic">🖼</span>
 <span class="tx"><b>PDF إلى JPG</b><i>حوّل كل صفحة إلى صورة JPG.</i></span>
 </a>
-<a class="tcard" data-k="jpg to pdf turn images into a pdf. jpg image pdf" href="ar-merge-and-jpg#jpg" style="--c:#2e9d4a">
+<a class="tcard" data-k="jpg to pdf turn images into a pdf. jpg image pdf" href="ar-jpg-to-pdf" style="--c:#2e9d4a">
 <span class="ic">📷</span>
 <span class="tx"><b>JPG إلى PDF</b><i>حوّل الصور إلى PDF.</i></span>
 </a>
@@ -362,11 +362,11 @@
 <span class="ic">KB</span>
 <span class="tx"><b>تغيير حجم الصورة بالـ KB</b><i>اجعل الصورة 20 KB أو 50 KB أو 100 KB بالضبط أو أي حجم.</i></span>
 </a>
-<a class="tcard" data-k="compress image shrink an image while keeping it sharp. image compress" href="ar-image-tools#compress" style="--c:#1c7ed6">
+<a class="tcard" data-k="compress image shrink an image while keeping it sharp. image compress" href="ar-compress-image" style="--c:#1c7ed6">
 <span class="ic">🗜</span>
 <span class="tx"><b>ضغط الصورة</b><i>صغّر الصورة مع الحفاظ على وضوحها.</i></span>
 </a>
-<a class="tcard" data-k="resize image change an image's size in pixels or percent. image resize" href="ar-image-tools#resize" style="--c:#f08c00">
+<a class="tcard" data-k="resize image change an image's size in pixels or percent. image resize" href="ar-resize-image" style="--c:#f08c00">
 <span class="ic">↔</span>
 <span class="tx"><b>تغيير مقاس الصورة</b><i>غيّر مقاس الصورة بالبكسل أو بالنسبة المئوية.</i></span>
 </a>
@@ -374,7 +374,7 @@
 <span class="ic">✂</span>
 <span class="tx"><b>قص الصورة</b><i>قص الصورة بأي شكل، أو أدِرها أو اعكسها.</i></span>
 </a>
-<a class="tcard" data-k="convert image convert between jpg, png and webp. image convert webp" href="ar-image-tools#convert" style="--c:#0ca678">
+<a class="tcard" data-k="convert image convert between jpg, png and webp. image convert webp" href="ar-convert-image" style="--c:#0ca678">
 <span class="ic">⇄</span>
 <span class="tx"><b>تحويل الصورة</b><i>حوّل بين JPG وPNG وWEBP.</i></span>
 </a>

@@ -194,7 +194,7 @@
 <div class="sbox"><span>🔍</span><input id="q" placeholder="ٹولز تلاش کریں… مثلاً merge، CV، passport"/></div>
 <a class="scanbtn" href="ur-scan-to-pdf"><span class="cam">📷</span><span class="st"><b>اسکین کر کے PDF</b><i>کسی بھی کاغذ کی فوٹو لیں اور صاف PDF حاصل کریں</i></span><span class="go">→</span></a>
 <a class="copybtn" href="ur-document-copy"><span>🪪</span><b>اقامہ اور دستاویز کی کاپی</b><i>Absher، Qiwa، Muqeem کے سائز میں</i><em>→</em></a>
-<div class="pop">مقبول: <a href="ur-merge-and-jpg#merge">PDF مرج کریں</a><a href="ur-split-and-compress#compress">PDF کمپریس کریں</a><a href="ur-pdf-to-word">PDF سے Word</a><a href="ur-pdf-editor">PDF ایڈٹ کریں</a><a href="ur-remove-bg">بیک گراؤنڈ ہٹائیں</a><a href="ur-passport-photo">پاسپورٹ فوٹو</a></div>
+<div class="pop">مقبول: <a href="ur-merge-pdf">PDF مرج کریں</a><a href="ur-compress-pdf">PDF کمپریس کریں</a><a href="ur-pdf-to-word">PDF سے Word</a><a href="ur-pdf-editor">PDF ایڈٹ کریں</a><a href="ur-remove-bg">بیک گراؤنڈ ہٹائیں</a><a href="ur-passport-photo">پاسپورٹ فوٹو</a></div>
 <div class="stats">
 <div><b>79</b>ٹولز</div>
 <div><b>0</b>فائلیں اپ لوڈ</div>
@@ -216,15 +216,15 @@
 <span class="ic">✏</span>
 <span class="tx"><b>PDF ایڈٹ کریں</b><i>متن، شکلیں، تصاویر اور دستخط شامل کریں۔</i></span>
 </a>
-<a class="tcard" data-k="merge pdf join several pdfs into one file. merge join" href="ur-merge-and-jpg#merge" style="--c:#e5322d">
+<a class="tcard" data-k="merge pdf join several pdfs into one file. merge join" href="ur-merge-pdf" style="--c:#e5322d">
 <span class="ic">⧉</span>
 <span class="tx"><b>PDF مرج کریں</b><i>کئی PDF ملا کر ایک فائل بنائیں۔</i></span>
 </a>
-<a class="tcard" data-k="split pdf split pages apart or pull out the ones you need. split pages" href="ur-split-and-compress#split" style="--c:#f76707">
+<a class="tcard" data-k="split pdf split pages apart or pull out the ones you need. split pages" href="ur-split-pdf" style="--c:#f76707">
 <span class="ic">✂</span>
 <span class="tx"><b>PDF اسپلٹ کریں</b><i>پیج الگ کریں یا اپنی ضرورت والے پیج نکالیں۔</i></span>
 </a>
-<a class="tcard" data-k="compress pdf make a pdf file smaller. compress size" href="ur-split-and-compress#compress" style="--c:#7b3fe4">
+<a class="tcard" data-k="compress pdf make a pdf file smaller. compress size" href="ur-compress-pdf" style="--c:#7b3fe4">
 <span class="ic">⇲</span>
 <span class="tx"><b>PDF کمپریس کریں</b><i>PDF فائل چھوٹی کریں۔</i></span>
 </a>
@@ -240,11 +240,11 @@
 <span class="ic">🗑</span>
 <span class="tx"><b>پیج ہٹائیں</b><i>PDF سے غیر ضروری پیج حذف کریں۔</i></span>
 </a>
-<a class="tcard" data-k="extract pages save only the pages you choose as a new pdf. extract select pages" href="ur-remove-pages#extract" style="--c:#1971c2">
+<a class="tcard" data-k="extract pages save only the pages you choose as a new pdf. extract select pages" href="ur-extract-pages" style="--c:#1971c2">
 <span class="ic">📤</span>
 <span class="tx"><b>پیج نکالیں</b><i>صرف منتخب پیجز کو نئی PDF کے طور پر محفوظ کریں۔</i></span>
 </a>
-<a class="tcard" data-k="rotate pdf turn pages right, left or upside down. rotate" href="ur-more-tools#rotate" style="--c:#f08c00">
+<a class="tcard" data-k="rotate pdf turn pages right, left or upside down. rotate" href="ur-rotate-pdf" style="--c:#f08c00">
 <span class="ic">↻</span>
 <span class="tx"><b>PDF گھمائیں</b><i>پیج دائیں، بائیں یا الٹا گھمائیں۔</i></span>
 </a>
@@ -252,11 +252,11 @@
 <span class="ic">⌗</span>
 <span class="tx"><b>PDF کراپ کریں</b><i>حاشیے کاٹیں یا پیجز کو چھوٹے حصے تک کاٹیں۔</i></span>
 </a>
-<a class="tcard" data-k="page numbers put a number on every page. page number" href="ur-more-tools#numbers" style="--c:#1c7ed6">
+<a class="tcard" data-k="page numbers put a number on every page. page number" href="ur-add-page-numbers" style="--c:#1c7ed6">
 <span class="ic">#</span>
 <span class="tx"><b>پیج نمبر</b><i>ہر پیج پر نمبر لگائیں۔</i></span>
 </a>
-<a class="tcard" data-k="watermark stamp a watermark across every page. watermark" href="ur-more-tools#watermark" style="--c:#0ca678">
+<a class="tcard" data-k="watermark stamp a watermark across every page. watermark" href="ur-watermark-pdf" style="--c:#0ca678">
 <span class="ic">💧</span>
 <span class="tx"><b>واٹر مارک</b><i>ہر پیج پر واٹر مارک لگائیں۔</i></span>
 </a>
@@ -309,7 +309,7 @@
 <span class="ic">🖼</span>
 <span class="tx"><b>PDF سے JPG</b><i>ہر پیج کو JPG تصویر میں بدلیں۔</i></span>
 </a>
-<a class="tcard" data-k="jpg to pdf turn images into a pdf. jpg image pdf" href="ur-merge-and-jpg#jpg" style="--c:#2e9d4a">
+<a class="tcard" data-k="jpg to pdf turn images into a pdf. jpg image pdf" href="ur-jpg-to-pdf" style="--c:#2e9d4a">
 <span class="ic">📷</span>
 <span class="tx"><b>JPG سے PDF</b><i>تصاویر کو PDF میں بدلیں۔</i></span>
 </a>
@@ -362,11 +362,11 @@
 <span class="ic">KB</span>
 <span class="tx"><b>تصویر کا سائز KB میں بدلیں</b><i>فوٹو کو بالکل 20 KB، 50 KB، 100 KB یا کسی بھی سائز کا بنائیں۔</i></span>
 </a>
-<a class="tcard" data-k="compress image shrink an image while keeping it sharp. image compress" href="ur-image-tools#compress" style="--c:#1c7ed6">
+<a class="tcard" data-k="compress image shrink an image while keeping it sharp. image compress" href="ur-compress-image" style="--c:#1c7ed6">
 <span class="ic">🗜</span>
 <span class="tx"><b>تصویر کمپریس کریں</b><i>تصویر صاف رکھتے ہوئے چھوٹی کریں۔</i></span>
 </a>
-<a class="tcard" data-k="resize image change an image's size in pixels or percent. image resize" href="ur-image-tools#resize" style="--c:#f08c00">
+<a class="tcard" data-k="resize image change an image's size in pixels or percent. image resize" href="ur-resize-image" style="--c:#f08c00">
 <span class="ic">↔</span>
 <span class="tx"><b>تصویر کا سائز بدلیں</b><i>تصویر کا سائز پکسل یا فیصد میں بدلیں۔</i></span>
 </a>
@@ -374,7 +374,7 @@
 <span class="ic">✂</span>
 <span class="tx"><b>تصویر کراپ کریں</b><i>فوٹو کو کسی بھی شکل میں کاٹیں، گھمائیں یا پلٹیں۔</i></span>
 </a>
-<a class="tcard" data-k="convert image convert between jpg, png and webp. image convert webp" href="ur-image-tools#convert" style="--c:#0ca678">
+<a class="tcard" data-k="convert image convert between jpg, png and webp. image convert webp" href="ur-convert-image" style="--c:#0ca678">
 <span class="ic">⇄</span>
 <span class="tx"><b>تصویر تبدیل کریں</b><i>JPG، PNG اور WEBP کے درمیان تبدیل کریں۔</i></span>
 </a>

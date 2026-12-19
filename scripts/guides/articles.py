@@ -7,7 +7,7 @@ ARTICLES.append(dict(
  title="How to Remove the Password from a Bank Statement PDF | DailyPdfLife",
  desc="Step-by-step: find the password for your bank or salary statement PDF, remove it safely in your browser, and keep a password-free copy for visa and loan applications.",
  date="2026-11-27",
- tools=[("Unlock PDF","unlock-pdf.html"),("PDF to Excel","pdf-to-excel.html"),("Merge PDF","merge-and-jpg.html#merge")],
+ tools=[("Unlock PDF","unlock-pdf.html"),("PDF to Excel","pdf-to-excel.html"),("Merge PDF","merge-pdf.html")],
  body="""
 <p>Most banks in Saudi Arabia, the UAE, Bangladesh and India now email monthly statements, credit card statements and salary certificates as password-protected PDF files. That is good for security, but it becomes a problem the moment you need to use the file: visa portals, embassies, loan applications and landlords often reject locked PDFs, and typing a long password every time you open the file gets tiring. This guide explains how to find the password, remove it safely and keep an unlocked copy.</p>
 
@@ -31,7 +31,7 @@ ARTICLES.append(dict(
 <p>The unlocked file is identical to the original: same pages, same text, same quality. Only the encryption is removed. Because DailyPdfLife works inside your browser, the statement and the password are never uploaded to any server, which matters for a document that shows your balance and transactions.</p>
 
 <h2>Step 3: Put several months into one file</h2>
-<p>Visa and loan applications usually ask for the last three or six months of statements as one document. Unlock each month first, then open <a href="merge-and-jpg.html#merge">Merge PDF</a> and pick the files in date order. If the combined file is too large for the portal, run it through <a href="split-and-compress.html#compress">Compress PDF</a> on the Medium setting.</p>
+<p>Visa and loan applications usually ask for the last three or six months of statements as one document. Unlock each month first, then open <a href="merge-pdf.html">Merge PDF</a> and pick the files in date order. If the combined file is too large for the portal, run it through <a href="compress-pdf.html">Compress PDF</a> on the Medium setting.</p>
 
 <h2>Step 4 (optional): Get the transactions into Excel</h2>
 <p>If you want to check your spending or total your salary credits, open the unlocked statement in <a href="pdf-to-excel.html">PDF to Excel</a> and choose “All pages in one sheet”. You get a spreadsheet of transactions you can sort, filter and add up.</p>
@@ -51,7 +51,7 @@ ARTICLES.append(dict(
  title="Passport & Visa Photo Size by Country – Make One at Home | DailyPdfLife",
  desc="Official passport and visa photo sizes for Saudi Arabia, UAE, Bangladesh, India, Pakistan, UK, USA and more, with tips for taking a photo that gets accepted.",
  date="2026-11-27",
- tools=[("Passport photo maker","passport-photo.html"),("Remove background","remove-bg.html"),("Compress image","image-tools.html#compress")],
+ tools=[("Passport photo maker","passport-photo.html"),("Remove background","remove-bg.html"),("Compress image","compress-image.html")],
  body="""
 <p>A rejected photo is one of the most common reasons a passport, visa or residency application is delayed. The rules are strict about size, background, head position and lighting, and they differ from country to country. The good news is that with a phone camera, a plain wall and the free <a href="passport-photo.html">Passport photo maker</a> you can make a photo that meets the rules and print it for very little money.</p>
 
@@ -88,7 +88,7 @@ ARTICLES.append(dict(
 </ol>
 
 <h2>Uploading to an online portal</h2>
-<p>Many portals have a file size limit, often between 50 KB and 240 KB, and sometimes a pixel size such as 600 × 600. If your photo is too big, use <a href="image-tools.html#resize">Resize image</a> to set the exact pixels and <a href="image-tools.html#compress">Compress image</a> to reduce the file size. Keep the quality around 80% so the face stays clear.</p>
+<p>Many portals have a file size limit, often between 50 KB and 240 KB, and sometimes a pixel size such as 600 × 600. If your photo is too big, use <a href="resize-image.html">Resize image</a> to set the exact pixels and <a href="compress-image.html">Compress image</a> to reduce the file size. Keep the quality around 80% so the face stays clear.</p>
 
 <h2>Reasons photos get rejected</h2>
 <ul>
@@ -107,24 +107,24 @@ ARTICLES.append(dict(
  title="How to Reduce PDF File Size Under 1 MB, 500 KB or 200 KB | DailyPdfLife",
  desc="Practical ways to make a PDF smaller for email and upload limits: compress, remove pages, scan at the right settings and avoid giant phone photos.",
  date="2026-11-27",
- tools=[("Compress PDF","split-and-compress.html#compress"),("Remove pages","remove-pages.html"),("Scan to PDF","scan-to-pdf.html")],
+ tools=[("Compress PDF","compress-pdf.html"),("Remove pages","remove-pages.html"),("Scan to PDF","scan-to-pdf.html")],
  body="""
 <p>“File size must not exceed 1 MB.” Anyone who has applied for a visa, a job, a university place or a government service online has seen a message like this. Phone cameras now take 12 to 50 megapixel photos, so a PDF made from a few photographed pages can easily be 10 or 20 MB. Here is how to bring it down, starting with the quickest fix.</p>
 
 <h2>1. Compress the PDF</h2>
-<p>Open <a href="split-and-compress.html#compress">Compress PDF</a>, choose your file and start with <b>Medium</b>. This lowers the resolution and quality of the images inside the PDF to a level that still looks sharp on screen and prints well, and it usually cuts scanned documents by 60 to 90 percent. If the file is still too big, try <b>Heavy</b>. Check the result by zooming in on small text to make sure it's still readable.</p>
+<p>Open <a href="compress-pdf.html">Compress PDF</a>, choose your file and start with <b>Medium</b>. This lowers the resolution and quality of the images inside the PDF to a level that still looks sharp on screen and prints well, and it usually cuts scanned documents by 60 to 90 percent. If the file is still too big, try <b>Heavy</b>. Check the result by zooming in on small text to make sure it's still readable.</p>
 
 <h2>2. Remove pages you don't need</h2>
 <p>Every page adds size. Blank pages, cover pages, adverts and terms-and-conditions pages are often not required. Use <a href="remove-pages.html">Remove pages</a> to delete them, then compress. If the portal asks for a single document, send only what they asked for.</p>
 
 <h2>3. Split a large file across several uploads</h2>
-<p>Some portals allow several files but limit each one. Use <a href="split-and-compress.html#split">Split PDF</a> with page ranges, for example pages 1-5 in one file and 6-10 in another.</p>
+<p>Some portals allow several files but limit each one. Use <a href="split-pdf.html">Split PDF</a> with page ranges, for example pages 1-5 in one file and 6-10 in another.</p>
 
 <h2>4. Make it smaller from the start</h2>
 <ul>
 <li><b>Use Scan to PDF instead of plain photos.</b> <a href="scan-to-pdf.html">Scan to PDF</a> crops the page and the “Document” look turns it into clean black and white, which is far smaller than a colour photo of paper on a table.</li>
 <li><b>Choose A4 page size</b> rather than “same as photo”, so huge photos are scaled to a normal page.</li>
-<li><b>Resize photos before turning them into a PDF.</b> A width of 1600 pixels is plenty for a document page. Use <a href="image-tools.html#resize">Resize image</a>, then <a href="merge-and-jpg.html#jpg">JPG to PDF</a>.</li>
+<li><b>Resize photos before turning them into a PDF.</b> A width of 1600 pixels is plenty for a document page. Use <a href="resize-image.html">Resize image</a>, then <a href="jpg-to-pdf.html">JPG to PDF</a>.</li>
 <li><b>Export from Word or Excel directly to PDF</b> rather than printing and scanning. A text PDF of 10 pages is often under 200 KB.</li>
 </ul>
 
@@ -200,7 +200,7 @@ ARTICLES.append(dict(
  title="How to Scan Documents with Your Phone into One PDF | DailyPdfLife",
  desc="Turn paper documents into a clean, readable PDF using only your phone camera: lighting, angles, cleaning, combining pages, making text searchable and sending.",
  date="2026-11-27",
- tools=[("Scan to PDF","scan-to-pdf.html"),("OCR","ocr.html"),("Compress PDF","split-and-compress.html#compress")],
+ tools=[("Scan to PDF","scan-to-pdf.html"),("OCR","ocr.html"),("Compress PDF","compress-pdf.html")],
  body="""
 <p>You don't need a scanner to send a professional-looking copy of a contract, a certificate or a signed form. A modern phone camera is sharp enough, as long as you take the photo well and clean it up afterwards. Sending a plain photo taken at an angle on a kitchen table looks careless and is often hard to read; a proper scan looks like it came from an office machine.</p>
 
@@ -227,7 +227,7 @@ ARTICLES.append(dict(
 <p><b>Fix the order or rotation</b> in <a href="organize-pdf.html">Organize PDF</a> if a page ended up in the wrong place or sideways.</p>
 <p><b>Make the text searchable or editable</b> with <a href="ocr.html">OCR</a>, which reads English, Bangla, Arabic, Hindi and Urdu. This is useful for long documents you need to search or for retyping a letter.</p>
 <p><b>Sign it</b> by opening the PDF in the <a href="pdf-editor.html">PDF editor</a> and drawing your signature, so you don't need to print, sign and scan again.</p>
-<p><b>Reduce the size</b> with <a href="split-and-compress.html#compress">Compress PDF</a> if it's too large for email or a portal.</p>
+<p><b>Reduce the size</b> with <a href="compress-pdf.html">Compress PDF</a> if it's too large for email or a portal.</p>
 
 <h2>Scanning ID cards and passports</h2>
 <p>For an ID card, scan the front and back as two pages of the same PDF, or put both photos on one page with <a href="photo-collage.html">Photo collage</a> using the A4 layout. Use Enhanced colour so the holograms and photo stay clear. Before sending a copy of an ID, consider writing its purpose across it with <a href="image-watermark.html">Image watermark</a>, for example “Copy for tenancy contract only”, so it can't easily be misused.</p>
@@ -311,7 +311,7 @@ ARTICLES.append(dict(
 <p>Contracts often need your initials at the bottom of every page. Add a small text box with your initials on each page, or place a small copy of your signature. Businesses can add the company seal with <a href="stamp-pdf.html">Stamp PDF</a>: upload a photo of the seal on white paper and turn on “make the white background see-through” so it looks like a real stamp.</p>
 
 <h2>Step 5: Save and send</h2>
-<p>Tap <b>Save PDF</b>, open the saved file once to check every page, then send it back by email or WhatsApp. If the file is large, use <a href="split-and-compress.html#compress">Compress PDF</a> first.</p>
+<p>Tap <b>Save PDF</b>, open the saved file once to check every page, then send it back by email or WhatsApp. If the file is large, use <a href="compress-pdf.html">Compress PDF</a> first.</p>
 
 <h2>Is a drawn signature legally valid?</h2>
 <p>For everyday documents such as offer letters, school forms, quotations and many private contracts, a signature drawn on a PDF is widely accepted, in the same way as a scanned signed copy. Some government transactions, banking documents and high-value contracts require a certified digital signature or an official e-signature service, such as those offered through national platforms. When in doubt, ask the person who sent the document which form of signature they accept.</p>
@@ -429,7 +429,7 @@ ARTICLES.append(dict(
  title="Prepare Documents as PDF for Visa, Iqama & Online Applications | DailyPdfLife",
  desc="A checklist for getting passport copies, photos, certificates and statements ready for online portals: scanning, file size, naming, merging and keeping copies safe.",
  date="2026-11-28",
- tools=[("Scan to PDF","scan-to-pdf.html"),("Merge PDF","merge-and-jpg.html#merge"),("Compress PDF","split-and-compress.html#compress")],
+ tools=[("Scan to PDF","scan-to-pdf.html"),("Merge PDF","merge-pdf.html"),("Compress PDF","compress-pdf.html")],
  body="""
 <p>Visa applications, residency renewals, family visit requests, university admissions and job portals all ask for the same kind of thing: clear copies of your documents, uploaded as PDF or JPG, under a certain size. Most rejections and delays come from small problems such as a blurry passport copy, a file that's too big, or pages uploaded in the wrong order. This checklist helps you get everything right the first time.</p>
 
@@ -452,13 +452,13 @@ ARTICLES.append(dict(
 <p>For a passport, scan the photo page and, if asked, the page with your current visa or entry stamp. For ID cards, scan the front and back.</p>
 
 <h2>3. Get your photo right</h2>
-<p>Use the <a href="passport-photo.html">Passport photo maker</a> to set the correct size and background. If the portal gives a KB limit, use <a href="image-tools.html#compress">Compress image</a>; if it gives pixels, use <a href="image-tools.html#resize">Resize image</a> first. Our <a href="guide-passport-photo-size.html">passport photo size guide</a> lists common sizes.</p>
+<p>Use the <a href="passport-photo.html">Passport photo maker</a> to set the correct size and background. If the portal gives a KB limit, use <a href="compress-image.html">Compress image</a>; if it gives pixels, use <a href="resize-image.html">Resize image</a> first. Our <a href="guide-passport-photo-size.html">passport photo size guide</a> lists common sizes.</p>
 
 <h2>4. Combine, order and shrink</h2>
 <ol>
-<li>If the portal wants one file, use <a href="merge-and-jpg.html#merge">Merge PDF</a> and pick the files in the order they are listed in the requirements.</li>
+<li>If the portal wants one file, use <a href="merge-pdf.html">Merge PDF</a> and pick the files in the order they are listed in the requirements.</li>
 <li>Fix any page that is sideways or out of order with <a href="organize-pdf.html">Organize PDF</a>.</li>
-<li>Check the size. If it's over the limit, use <a href="split-and-compress.html#compress">Compress PDF</a> on Medium, and zoom in afterwards to make sure numbers and names are still readable.</li>
+<li>Check the size. If it's over the limit, use <a href="compress-pdf.html">Compress PDF</a> on Medium, and zoom in afterwards to make sure numbers and names are still readable.</li>
 <li>Remove password protection from bank statements with <a href="unlock-pdf.html">Unlock PDF</a>, as most portals can't open locked files.</li>
 </ol>
 
@@ -482,7 +482,7 @@ ARTICLES.append(dict(
  title="iPhone HEIC Photos Won't Open on Windows or Portals – How to Fix | DailyPdfLife",
  desc="Why iPhone photos are saved as HEIC, why Windows PCs and upload portals reject them, and three easy fixes: convert to JPG, change your camera setting or transfer settings.",
  date="2026-11-28",
- tools=[("HEIC to JPG","heic-to-jpg.html"),("Compress image","image-tools.html#compress"),("JPG to PDF","merge-and-jpg.html#jpg")],
+ tools=[("HEIC to JPG","heic-to-jpg.html"),("Compress image","compress-image.html"),("JPG to PDF","jpg-to-pdf.html")],
  body="""
 <p>You copy photos from your iPhone to an office computer, or try to upload a photo to a job or visa portal, and you get an error: “file type not supported”, or the file shows a blank icon with the ending <code>.HEIC</code>. Nothing is wrong with your photo. It's simply saved in a format that many systems still don't understand.</p>
 
@@ -496,7 +496,7 @@ ARTICLES.append(dict(
 <li>Pick JPG and a quality of about 90%.</li>
 <li>Tap <b>Convert</b>, then <b>Download all</b>.</li>
 </ol>
-<p>The conversion happens in your browser, so your personal photos are not uploaded to anyone. If the portal also has a size limit, run the JPGs through <a href="image-tools.html#compress">Compress image</a>. If it wants a PDF, use <a href="merge-and-jpg.html#jpg">JPG to PDF</a>.</p>
+<p>The conversion happens in your browser, so your personal photos are not uploaded to anyone. If the portal also has a size limit, run the JPGs through <a href="compress-image.html">Compress image</a>. If it wants a PDF, use <a href="jpg-to-pdf.html">JPG to PDF</a>.</p>
 
 <h2>Fix 2: Make your iPhone save JPG from now on</h2>
 <p>Go to <b>Settings → Camera → Formats</b> and choose <b>Most Compatible</b>. New photos will be saved as JPG (and videos as H.264). Photos you already took stay HEIC, so you'll still need Fix 1 for those. The trade-off is that new photos take more storage space.</p>

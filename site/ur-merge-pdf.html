@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ur">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="manifest.webmanifest" rel="manifest"/>
+<meta content="#ffffff" name="theme-color"/>
+<link href="apple-touch-icon.png" rel="apple-touch-icon"/>
+<meta content="yes" name="apple-mobile-web-app-capable"/>
+<meta content="yes" name="mobile-web-app-capable"/>
+<meta content="DailyPdfLife" name="apple-mobile-web-app-title"/>
+<meta content="default" name="apple-mobile-web-app-status-bar-style"/>
+<link href="favicon.svg" rel="icon" type="image/svg+xml"/>
+<title>PDF مرج کریں — مفت آن لائن، اردو میں | DailyPdfLife</title>
+<meta content="کئی PDF ملا کر ایک فائل بنائیں۔ بالکل مفت، سائن اپ کی ضرورت نہیں، فائل اپ لوڈ نہیں ہوتی۔" name="description"/>
+<link href="https://dailypdflife.com/ur-merge-pdf" rel="canonical"/>
+<meta content="PDF مرج کریں — مفت آن لائن، اردو میں | DailyPdfLife" property="og:title"/>
+<meta content="کئی PDF ملا کر ایک فائل بنائیں۔ بالکل مفت، سائن اپ کی ضرورت نہیں، فائل اپ لوڈ نہیں ہوتی۔" property="og:description"/>
+<meta content="https://dailypdflife.com/ur-merge-pdf" property="og:url"/>
+<meta content="https://dailypdflife.com/banner.png" property="og:image"/>
+<script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+<style>
+  body{font-family:Arial,sans-serif;background:#f4f6fb;margin:0;padding:30px;text-align:center}
+  .box{background:#fff;max-width:700px;margin:0 auto 30px;padding:30px;border-radius:12px;box-shadow:0 2px 10px #0002}
+  h1{margin-top:0}
+  .merge h1{color:#e5322d} .img h1{color:#2e9d4a}
+  input{margin:15px 0}
+  button{color:#fff;border:none;padding:12px 30px;font-size:16px;border-radius:8px;cursor:pointer}
+  .merge button{background:#e5322d} .img button{background:#2e9d4a}
+  ul{text-align:left;max-width:450px;margin:auto}
+</style>
+<link href="app.css" rel="stylesheet"/>
+<script>window.DPL_FORCE_LANG="ur"</script>
+<script src="lang-ur.js"></script>
+<script src="lang.js"></script>
+<script src="result.js"></script>
+<script async="" crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3528972294042151"></script>
+<link as="font" crossorigin="" href="fonts/inter-latin-wght-normal.woff2" rel="preload" type="font/woff2"/>
+<link href="https://dailypdflife.com/merge-pdf" hreflang="en" rel="alternate"/>
+<link href="https://dailypdflife.com/bn-merge-pdf" hreflang="bn" rel="alternate"/>
+<link href="https://dailypdflife.com/ar-merge-pdf" hreflang="ar" rel="alternate"/>
+<link href="https://dailypdflife.com/hi-merge-pdf" hreflang="hi" rel="alternate"/>
+<link href="https://dailypdflife.com/ur-merge-pdf" hreflang="ur" rel="alternate"/>
+<link href="https://dailypdflife.com/merge-pdf" hreflang="x-default" rel="alternate"/>
+<script data-dpl="seo" type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "PDF مرج کریں", "url": "https://dailypdflife.com/ur-merge-pdf", "description": "کئی PDF ملا کر ایک فائل بنائیں۔", "applicationCategory": "BusinessApplication", "operatingSystem": "Any (web browser), Android", "browserRequirements": "Requires JavaScript", "inLanguage": ["en", "bn", "ar", "hi", "ur"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "DailyPdfLife", "url": "https://dailypdflife.com/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "DailyPdfLife", "item": "https://dailypdflife.com/ur"}, {"@type": "ListItem", "position": 2, "name": "PDF ٹولز", "item": "https://dailypdflife.com/ur"}, {"@type": "ListItem", "position": 3, "name": "PDF مرج کریں", "item": "https://dailypdflife.com/ur-merge-pdf"}]}]</script>
+</head>
+<body>
+<div class="box merge" id="merge">
+<h1>PDF مرج کریں</h1>
+<p>کئی PDF منتخب کریں (Ctrl دبا کر رکھیں) — جس ترتیب سے منتخب کریں گے اسی ترتیب سے جڑیں گی۔</p>
+<input accept="application/pdf" id="pdfs" multiple="" onchange="showFiles('pdfs','pdfList')" type="file"/><br/>
+<ul id="pdfList"></ul>
+<button onclick="mergePdfs()">PDF مرج کریں</button>
+<p id="s1"></p>
+</div>
+<script>
+const { PDFDocument } = PDFLib;
+function showFiles(inputId, listId){
+  const ul = document.getElementById(listId);
+  ul.innerHTML = "";
+  [...document.getElementById(inputId).files].forEach(f => {
+    const li = document.createElement("li"); li.textContent = f.name; ul.appendChild(li);
+  });
+}
+function download(bytes, name){
+  DPLResult.file(new Blob([bytes], {type: "application/pdf"}), name);
+}
+async function mergePdfs(){
+  const files = [...document.getElementById("pdfs").files];
+  const s = document.getElementById("s1");
+  if(files.length < 2){ alert(T("Pick at least two PDFs")); return; }
+  s.textContent = "Working...";
+  try{
+    const merged = await PDFDocument.create();
+    for(const f of files){
+      const src = await PDFDocument.load(await f.arrayBuffer(), {ignoreEncryption: true});
+      const pages = await merged.copyPages(src, src.getPageIndices());
+      pages.forEach(p => merged.addPage(p));
+    }
+    download(await merged.save(), "merged.pdf");
+    s.textContent = "Done! " + files.length + " PDFs joined.";
+  }catch(e){
+    s.textContent = "Something went wrong: one of the PDFs may be password-protected or damaged.";
+  }
+}
+async function imagesToPdf(){
+  const files = [...document.getElementById("imgs").files];
+  const s = document.getElementById("s2");
+  if(!files.length){ alert(T("Choose an image first")); return; }
+  s.textContent = "Working...";
+  const pdf = await PDFDocument.create();
+  const A4 = [595.28, 841.89], margin = 20;
+  for(const f of files){
+    const bytes = await f.arrayBuffer();
+    const img = f.type === "image/png" ? await pdf.embedPng(bytes) : await pdf.embedJpg(bytes);
+    const [pw, ph] = img.width > img.height ? [A4[1], A4[0]] : A4;
+    const scale = Math.min((pw - 2*margin) / img.width, (ph - 2*margin) / img.height);
+    const w = img.width * scale, h = img.height * scale;
+    const page = pdf.addPage([pw, ph]);
+    page.drawImage(img, {x: (pw - w)/2, y: (ph - h)/2, width: w, height: h});
+  }
+  download(await pdf.save(), "images.pdf");
+  s.textContent = "Done! " + files.length + " images turned into a PDF.";
+}
+</script>
+<section class="box seo guide" data-notr="" dir="ltr" lang="en">
+<h2>About Merge PDF</h2>
+<p><b>Merge PDF</b> joins several PDF files into a single document. It is the quickest answer when an office, embassy, employer or online portal asks you to send “one PDF file”: put your application form, passport copy, Iqama or ID copy, certificates and letters together and send them as one. The pages are copied exactly as they are, so text stays sharp and can still be selected and searched. Everything happens in your browser, so even private documents stay on your own device.</p>
+<h2>How to merge PDF files</h2>
+<ol><li>Tap the file button and choose the PDFs you want to join. On a computer, hold Ctrl (or Cmd on a Mac) to pick several at once.</li><li>The files are joined in the order you pick them, so choose the first document first.</li><li>Tap <b>Merge PDF</b> and save the combined file.</li></ol><p>Need to change the page order afterwards, turn a page, or drop one? Open the merged file in <a href="ur-organize-pdf">Organize PDF</a>.</p>
+<h2>Tips</h2>
+<p>If the merged file is too big for email or an upload form, run it through <a href="ur-compress-pdf">Compress PDF</a>. Photos of paper pages are best turned into a PDF first with <a href="ur-scan-to-pdf">Scan to PDF</a> or <a href="ur-jpg-to-pdf">JPG to PDF</a>, then merged with your other documents. A password-protected PDF has to be opened first with <a href="ur-unlock-pdf">Unlock PDF</a> (you need to know its password).</p>
+<h2>Frequently asked questions</h2>
+<details><summary>Is there a limit on the number of files?</summary><p>There is no fixed limit. Very large files depend on the memory of your device; most phones handle dozens of normal documents easily.</p></details><details><summary>Will merging reduce the quality?</summary><p>No. Pages are copied as they are, so text stays sharp and selectable.</p></details><details><summary>Can I merge password-protected PDFs?</summary><p>Remove the password first with Unlock PDF (you need to know the password), then merge.</p></details><details><summary>Are my files uploaded?</summary><p>No. The files are joined on your own phone or computer.</p></details>
+<p class="links">Related tools: <a href="ur-organize-pdf">Organize PDF</a> <a href="ur-compress-pdf">Compress PDF</a> <a href="ur-jpg-to-pdf">JPG to PDF</a></p>
+</section>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is there a limit on the number of files?", "acceptedAnswer": {"@type": "Answer", "text": "There is no fixed limit. Very large files depend on the memory of your device; most phones handle dozens of normal documents easily."}}, {"@type": "Question", "name": "Will merging reduce the quality?", "acceptedAnswer": {"@type": "Answer", "text": "No. Pages are copied as they are, so text stays sharp and selectable."}}, {"@type": "Question", "name": "Can I merge password-protected PDFs?", "acceptedAnswer": {"@type": "Answer", "text": "Remove the password first with Unlock PDF (you need to know the password), then merge."}}, {"@type": "Question", "name": "Are my files uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. The files are joined on your own phone or computer."}}]}</script>
+<script src="nav.js"></script>
+<script src="install.js"></script>
+</body>
+</html>

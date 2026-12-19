@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#ffffff">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="DailyPdfLife">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<title>Resize Image Free – Change Photo Size in Pixels or % | DailyPdfLife</title>
+<meta name="description" content="Resize photos by percentage or to exact pixels, keeping the shape so nothing is stretched. Free, fast and private in your browser.">
+<link rel="canonical" href="https://dailypdflife.com/resize-image">
+<meta property="og:title" content="Resize Image Free – Change Photo Size in Pixels or % | DailyPdfLife">
+<meta property="og:description" content="Resize photos by percentage or to exact pixels, keeping the shape so nothing is stretched. Free, fast and private in your browser.">
+<meta property="og:url" content="https://dailypdflife.com/resize-image">
+<meta property="og:image" content="https://dailypdflife.com/banner.png">
+<style>
+  body{font-family:Arial,sans-serif;background:#f4f6fb;margin:0;padding:30px;text-align:center}
+  .box{background:#fff;max-width:700px;margin:0 auto 30px;padding:30px;border-radius:12px;box-shadow:0 2px 10px #0002}
+  h1{margin-top:0}
+  .c1 h1{color:#1c7ed6} .c2 h1{color:#f08c00} .c3 h1{color:#0ca678}
+  input,select{margin:8px 4px;padding:8px;font-size:15px}
+  input[type=number]{width:110px}
+  input[type=range]{width:60%}
+  button{color:#fff;border:none;padding:12px 30px;font-size:16px;border-radius:8px;cursor:pointer}
+  .c1 button{background:#1c7ed6} .c2 button{background:#f08c00} .c3 button{background:#0ca678}
+  .res{margin-top:15px}
+  .res div{display:inline-block;margin:8px;font-size:13px;vertical-align:top}
+  .res img{width:150px;height:110px;object-fit:contain;border:1px solid #ddd;background:#fafafa;display:block;margin-bottom:4px}
+  .res a{color:#1c7ed6}
+</style>
+<link rel="stylesheet" href="app.css">
+<script src="lang.js"></script>
+<script src="result.js"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3528972294042151"
+     crossorigin="anonymous"></script>
+<link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="alternate" hreflang="en" href="https://dailypdflife.com/resize-image">
+<link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-resize-image">
+<link rel="alternate" hreflang="ar" href="https://dailypdflife.com/ar-resize-image">
+<link rel="alternate" hreflang="hi" href="https://dailypdflife.com/hi-resize-image">
+<link rel="alternate" hreflang="ur" href="https://dailypdflife.com/ur-resize-image">
+<link rel="alternate" hreflang="x-default" href="https://dailypdflife.com/resize-image">
+<script type="application/ld+json" data-dpl="seo">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Resize image", "url": "https://dailypdflife.com/resize-image", "description": "Change an image's size in pixels or percent.", "applicationCategory": "MultimediaApplication", "operatingSystem": "Any (web browser), Android", "browserRequirements": "Requires JavaScript", "inLanguage": ["en", "bn", "ar", "hi", "ur"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "DailyPdfLife", "url": "https://dailypdflife.com/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "DailyPdfLife", "item": "https://dailypdflife.com/"}, {"@type": "ListItem", "position": 2, "name": "Photo tools", "item": "https://dailypdflife.com/"}, {"@type": "ListItem", "position": 3, "name": "Resize image", "item": "https://dailypdflife.com/resize-image"}]}]</script>
+</head>
+<body>
+
+<div class="box c2" id="resize">
+  <h1>Resize Image</h1>
+  <p>Resize by pixels or by percentage.</p>
+  <input type="file" id="f2" accept="image/*" multiple><br>
+  <select id="rmode" onchange="pctBox.style.display=this.value==='pct'?'inline':'none';pxBox.style.display=this.value==='px'?'inline':'none'">
+    <option value="pct">By percentage</option>
+    <option value="px">In pixels</option>
+  </select>
+  <span id="pctBox"><input type="number" id="pct" value="50" min="1" max="500"> %</span>
+  <span id="pxBox" style="display:none">
+    <input type="number" id="w" placeholder="Width"> × <input type="number" id="h" placeholder="Height">
+    <label><input type="checkbox" id="keep" checked> Keep aspect ratio</label>
+  </span><br>
+  <button onclick="resize()">Resize</button>
+  <div class="res" id="r2"></div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const mb = n => n > 1048576 ? (n/1048576).toFixed(2) + " MB" : Math.round(n/1024) + " KB";
+const ext = {"image/png":"png","image/jpeg":"jpg","image/webp":"webp"};
+function loadImg(file){
+  return new Promise((ok, bad) => {
+    const img = new Image();
+    img.onload = () => ok(img); img.onerror = bad;
+    img.src = URL.createObjectURL(file);
+  });
+}
+async function process(file, w, h, type, quality){
+  const img = await loadImg(file);
+  w = Math.max(1, Math.round(w || img.naturalWidth));
+  h = Math.max(1, Math.round(h || img.naturalHeight));
+  const c = document.createElement("canvas"); c.width = w; c.height = h;
+  const ctx = c.getContext("2d");
+  if(type === "image/jpeg"){ ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, w, h); }
+  ctx.imageSmoothingQuality = "high";
+  ctx.drawImage(img, 0, 0, w, h);
+  return new Promise(ok => c.toBlob(ok, type, quality));
+}
+function show(boxId, blob, name, info){
+  const url = URL.createObjectURL(blob);
+  const d = document.createElement("div");
+  d.innerHTML = '<img src="' + url + '">' + info + '<br><a href="' + url + '" download="' + name + '">⬇ Download</a>';
+  $(boxId).appendChild(d);
+}
+const base = f => f.name.replace(/\.[^.]+$/, "");
+const files = id => { const f = [...$(id).files]; if(!f.length) alert(T("Choose an image first")); return f; };
+async function compress(){
+  $("r1").innerHTML = "";
+  const q = $("q1").value / 100;
+  for(const f of files("f1")){
+    const type = f.type === "image/png" ? "image/webp" : "image/jpeg";
+    const img = await loadImg(f);
+    let blob = await process(f, img.naturalWidth, img.naturalHeight, type, q);
+    let outName = base(f) + "-compressed." + ext[type];
+    if(blob.size >= f.size){ blob = f; outName = f.name; }
+    show("r1", blob, outName, mb(f.size) + " → " + mb(blob.size));
+  }
+}
+async function resize(){
+  $("r2").innerHTML = "";
+  for(const f of files("f2")){
+    const img = await loadImg(f);
+    const W = img.naturalWidth, H = img.naturalHeight;
+    let w, h;
+    if($("rmode").value === "pct"){
+      const p = Number($("pct").value) / 100; w = W * p; h = H * p;
+    }else{
+      w = Number($("w").value); h = Number($("h").value);
+      if($("keep").checked){
+        if(w && !h) h = H * w / W;
+        else if(h && !w) w = W * h / H;
+        else if(w && h){ const s = Math.min(w / W, h / H); w = W * s; h = H * s; }
+      }
+      if(!w || !h){ alert(T("Enter a width or a height")); return; }
+    }
+    const type = f.type === "image/png" ? "image/png" : "image/jpeg";
+    const blob = await process(f, w, h, type, 0.92);
+    show("r2", blob, base(f) + "-" + Math.round(w) + "x" + Math.round(h) + "." + ext[type],
+         W + "×" + H + " → " + Math.round(w) + "×" + Math.round(h));
+  }
+}
+async function convert(){
+  $("r3").innerHTML = "";
+  const type = $("fmt").value;
+  for(const f of files("f3")){
+    const blob = await process(f, 0, 0, type, 0.92);
+    show("r3", blob, base(f) + "." + ext[type], ext[type].toUpperCase() + " · " + mb(blob.size));
+  }
+}
+</script>
+<section class="box seo guide" data-notr>
+  <h2>About Resize image</h2>
+  <p><b>Resize image</b> changes a photo's width and height, either by a percentage such as 50% or to exact pixels such as 600 × 600. Many online application portals ask for pictures of a certain pixel size, and smaller pictures also make much smaller files. You can resize several images at once, and nothing is uploaded.</p>
+  <h2>How to resize an image</h2>
+  <ol><li>Choose one or more photos.</li><li>Pick <b>By percentage</b> and type a number, or pick <b>In pixels</b> and type the width and height.</li><li>Keep <b>Keep aspect ratio</b> ticked so the picture isn't stretched.</li><li>Tap <b>Resize</b> and save.</li></ol>
+  <h2>Tips</h2>
+  <p>To cut out part of the picture instead, use <a href="crop-image">Crop image</a>. For a passport or visa photo of an exact size, <a href="passport-photo">Passport photo</a> does the measuring for you. After resizing, <a href="compress-image">Compress image</a> makes the file even smaller.</p>
+  <h2>Frequently asked questions</h2>
+  <details><summary>Will the picture look stretched?</summary><p>Not if Keep aspect ratio is ticked: the other side is worked out for you.</p></details><details><summary>Can I make a small photo bigger?</summary><p>Yes, up to 500%, but a small photo made bigger will look softer.</p></details><details><summary>Are my images uploaded?</summary><p>No, resizing happens on your own device.</p></details>
+  <p class="links">Related tools: <a href="crop-image">Crop image</a> <a href="compress-image">Compress image</a> <a href="passport-photo">Passport photo</a></p>
+</section>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Will the picture look stretched?", "acceptedAnswer": {"@type": "Answer", "text": "Not if Keep aspect ratio is ticked: the other side is worked out for you."}}, {"@type": "Question", "name": "Can I make a small photo bigger?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, up to 500%, but a small photo made bigger will look softer."}}, {"@type": "Question", "name": "Are my images uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No, resizing happens on your own device."}}]}</script>
+<script src="nav.js"></script>
+<script src="install.js"></script>
+</body>
+</html>

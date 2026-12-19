@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+
+<html lang="bn">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="manifest.webmanifest" rel="manifest"/>
+<meta content="#ffffff" name="theme-color"/>
+<link href="apple-touch-icon.png" rel="apple-touch-icon"/>
+<meta content="yes" name="apple-mobile-web-app-capable"/>
+<meta content="yes" name="mobile-web-app-capable"/>
+<meta content="DailyPdfLife" name="apple-mobile-web-app-title"/>
+<meta content="default" name="apple-mobile-web-app-status-bar-style"/>
+<link href="favicon.svg" rel="icon" type="image/svg+xml"/>
+<title>JPG থেকে PDF — ফ্রি অনলাইন, বাংলায় | DailyPdfLife</title>
+<meta content="ছবি থেকে PDF তৈরি করুন। একদম ফ্রি, সাইন-আপ লাগে না, ফাইল আপলোড হয় না।" name="description"/>
+<link href="https://dailypdflife.com/bn-jpg-to-pdf" rel="canonical"/>
+<meta content="JPG থেকে PDF — ফ্রি অনলাইন, বাংলায় | DailyPdfLife" property="og:title"/>
+<meta content="ছবি থেকে PDF তৈরি করুন। একদম ফ্রি, সাইন-আপ লাগে না, ফাইল আপলোড হয় না।" property="og:description"/>
+<meta content="https://dailypdflife.com/bn-jpg-to-pdf" property="og:url"/>
+<meta content="https://dailypdflife.com/banner.png" property="og:image"/>
+<script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+<style>
+  body{font-family:Arial,sans-serif;background:#f4f6fb;margin:0;padding:30px;text-align:center}
+  .box{background:#fff;max-width:700px;margin:0 auto 30px;padding:30px;border-radius:12px;box-shadow:0 2px 10px #0002}
+  h1{margin-top:0}
+  .merge h1{color:#e5322d} .img h1{color:#2e9d4a}
+  input{margin:15px 0}
+  button{color:#fff;border:none;padding:12px 30px;font-size:16px;border-radius:8px;cursor:pointer}
+  .merge button{background:#e5322d} .img button{background:#2e9d4a}
+  ul{text-align:left;max-width:450px;margin:auto}
+</style>
+<link href="app.css" rel="stylesheet"/>
+<script>window.DPL_FORCE_LANG="bn"</script>
+<script src="lang.js"></script>
+<script src="result.js"></script>
+<script async="" crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3528972294042151"></script>
+<link as="font" crossorigin="" href="fonts/inter-latin-wght-normal.woff2" rel="preload" type="font/woff2"/>
+<link href="https://dailypdflife.com/jpg-to-pdf" hreflang="en" rel="alternate"/>
+<link href="https://dailypdflife.com/bn-jpg-to-pdf" hreflang="bn" rel="alternate"/>
+<link href="https://dailypdflife.com/ar-jpg-to-pdf" hreflang="ar" rel="alternate"/>
+<link href="https://dailypdflife.com/hi-jpg-to-pdf" hreflang="hi" rel="alternate"/>
+<link href="https://dailypdflife.com/ur-jpg-to-pdf" hreflang="ur" rel="alternate"/>
+<link href="https://dailypdflife.com/jpg-to-pdf" hreflang="x-default" rel="alternate"/>
+<script data-dpl="seo" type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "JPG থেকে PDF", "url": "https://dailypdflife.com/bn-jpg-to-pdf", "description": "ছবি থেকে PDF তৈরি করুন।", "applicationCategory": "BusinessApplication", "operatingSystem": "Any (web browser), Android", "browserRequirements": "Requires JavaScript", "inLanguage": ["en", "bn", "ar", "hi", "ur"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "DailyPdfLife", "url": "https://dailypdflife.com/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "DailyPdfLife", "item": "https://dailypdflife.com/bn"}, {"@type": "ListItem", "position": 2, "name": "কনভার্ট", "item": "https://dailypdflife.com/bn"}, {"@type": "ListItem", "position": 3, "name": "JPG থেকে PDF", "item": "https://dailypdflife.com/bn-jpg-to-pdf"}]}]</script>
+</head>
+<body>
+<div class="box img" id="jpg">
+<h1>JPG থেকে PDF</h1>
+<p>এক বা একাধিক ছবি (JPG বা PNG) বেছে নিন, প্রতিটা ছবি একটা করে পেজ হবে।</p>
+<input accept="image/jpeg,image/png" id="imgs" multiple="" onchange="showFiles('imgs','imgList')" type="file"/><br/>
+<ul id="imgList"></ul>
+<button onclick="imagesToPdf()">কনভার্ট করুন PDF</button>
+<p id="s2"></p>
+</div>
+<script>
+const { PDFDocument } = PDFLib;
+function showFiles(inputId, listId){
+  const ul = document.getElementById(listId);
+  ul.innerHTML = "";
+  [...document.getElementById(inputId).files].forEach(f => {
+    const li = document.createElement("li"); li.textContent = f.name; ul.appendChild(li);
+  });
+}
+function download(bytes, name){
+  DPLResult.file(new Blob([bytes], {type: "application/pdf"}), name);
+}
+async function mergePdfs(){
+  const files = [...document.getElementById("pdfs").files];
+  const s = document.getElementById("s1");
+  if(files.length < 2){ alert(T("Pick at least two PDFs")); return; }
+  s.textContent = "Working...";
+  try{
+    const merged = await PDFDocument.create();
+    for(const f of files){
+      const src = await PDFDocument.load(await f.arrayBuffer(), {ignoreEncryption: true});
+      const pages = await merged.copyPages(src, src.getPageIndices());
+      pages.forEach(p => merged.addPage(p));
+    }
+    download(await merged.save(), "merged.pdf");
+    s.textContent = "Done! " + files.length + " PDFs joined.";
+  }catch(e){
+    s.textContent = "Something went wrong: one of the PDFs may be password-protected or damaged.";
+  }
+}
+async function imagesToPdf(){
+  const files = [...document.getElementById("imgs").files];
+  const s = document.getElementById("s2");
+  if(!files.length){ alert(T("Choose an image first")); return; }
+  s.textContent = "Working...";
+  const pdf = await PDFDocument.create();
+  const A4 = [595.28, 841.89], margin = 20;
+  for(const f of files){
+    const bytes = await f.arrayBuffer();
+    const img = f.type === "image/png" ? await pdf.embedPng(bytes) : await pdf.embedJpg(bytes);
+    const [pw, ph] = img.width > img.height ? [A4[1], A4[0]] : A4;
+    const scale = Math.min((pw - 2*margin) / img.width, (ph - 2*margin) / img.height);
+    const w = img.width * scale, h = img.height * scale;
+    const page = pdf.addPage([pw, ph]);
+    page.drawImage(img, {x: (pw - w)/2, y: (ph - h)/2, width: w, height: h});
+  }
+  download(await pdf.save(), "images.pdf");
+  s.textContent = "Done! " + files.length + " images turned into a PDF.";
+}
+</script>
+<section class="box seo guide" lang="bn">
+<h2>JPG থেকে PDF কী</h2>
+<p><b>JPG থেকে PDF</b> টুল ছবি আর স্ক্রিনশটকে একটা ঠিকঠাক PDF ফাইল বানিয়ে দেয়, প্রতিটা ছবি থাকে আলাদা পাতায়। রসিদ, সার্টিফিকেট, পে-স্লিপ, হাতে লেখা কাগজ বা স্ক্রিনশটের অনেকগুলো আলাদা ছবি না পাঠিয়ে একটা গোছানো ফাইল পাঠাতে এটা কাজে লাগে। JPG আর PNG ছবি দেওয়া যায়, আর সব কাজ আপনার ব্রাউজারেই হয়, তাই ছবি কোথাও আপলোড হয় না।</p>
+<h2>কীভাবে ছবি থেকে PDF বানাবেন</h2>
+<ol><li>ফাইল বাটন চাপুন আর এক বা একাধিক JPG বা PNG ছবি বাছুন।</li><li>যে ক্রমে বাছবেন সেই ক্রমেই পাতা হবে, তাই প্রথম পাতার ছবিটা আগে বাছুন।</li><li><b>PDF বানান (কনভার্ট করুন PDF)</b> চাপুন আর ফাইলটা সেভ করুন। অন্য যেকোনো PDF-এর মতো ইমেইল বা WhatsApp-এ পাঠাতে পারবেন।</li></ol>
+<h2>কাগজের ছবি হলে</h2>
+<p>আপনার ছবিগুলো যদি কাগজের ছবি হয়, তাহলে <a href="bn-scan-to-pdf.html">স্ক্যান করে PDF</a> টুল পাতাটা সোজা করে আর পেছন পরিষ্কার করে দেয়, দেখতে আসল স্ক্যানের মতো লাগে। iফোন-এর HEIC ছবি আগে <a href="bn-heic-to-jpg.html">HEIC থেকে JPG</a> দিয়ে বদলে নিন। নতুন PDF-টা অন্য কাগজের সাথে যোগ করতে <a href="bn-merge-pdf.html">PDF জোড়া লাগান</a> ব্যবহার করুন।</p>
+<h2>সাধারণ প্রশ্ন</h2>
+<details><summary>এক PDF-এ কয়টা ছবি দেওয়া যায়?</summary><p>আপনার ডিভাইসের মেমরি যতটা নিতে পারে; বেশিরভাগ ফোনে সাধারণ কয়েক ডজন ছবি কোনো সমস্যা ছাড়াই হয়।</p></details><details><summary>PNG স্ক্রিনশট দেওয়া যাবে?</summary><p>হ্যাঁ। JPG আর PNG দুটোই চলে, প্রতিটা ছবি একটা করে পাতা হয়।</p></details><details><summary>PDF পাঠানোর জন্য বেশি বড় হয়ে গেছে, কী করব?</summary><p>PDF ছোট করুন টুল দিয়ে ছোট করুন, অথবা আগে ছবি ছোট করুন টুল দিয়ে ছবিগুলো ছোট করে নিন।</p></details><details><summary>আমার ছবি কি আপলোড হয়?</summary><p>না। PDF আপনার নিজের ডিভাইসেই তৈরি হয়।</p></details>
+</section>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "bn", "mainEntity": [{"@type": "Question", "name": "এক PDF-এ কয়টা ছবি দেওয়া যায়?", "acceptedAnswer": {"@type": "Answer", "text": "আপনার ডিভাইসের মেমরি যতটা নিতে পারে; বেশিরভাগ ফোনে সাধারণ কয়েক ডজন ছবি কোনো সমস্যা ছাড়াই হয়।"}}, {"@type": "Question", "name": "PNG স্ক্রিনশট দেওয়া যাবে?", "acceptedAnswer": {"@type": "Answer", "text": "হ্যাঁ। JPG আর PNG দুটোই চলে, প্রতিটা ছবি একটা করে পাতা হয়।"}}, {"@type": "Question", "name": "PDF পাঠানোর জন্য বেশি বড় হয়ে গেছে, কী করব?", "acceptedAnswer": {"@type": "Answer", "text": "PDF ছোট করুন টুল দিয়ে ছোট করুন, অথবা আগে ছবি ছোট করুন টুল দিয়ে ছবিগুলো ছোট করে নিন।"}}, {"@type": "Question", "name": "আমার ছবি কি আপলোড হয়?", "acceptedAnswer": {"@type": "Answer", "text": "না। PDF আপনার নিজের ডিভাইসেই তৈরি হয়।"}}]}</script>
+<script src="nav.js"></script>
+<script src="install.js"></script>
+</body>
+</html>

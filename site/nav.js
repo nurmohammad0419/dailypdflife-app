@@ -5,17 +5,17 @@
     ["PDF tools", [
       ["PDF viewer", "pdf-viewer.html", "📖", "#e5322d", "Open and read a PDF: zoom, search and night mode."],
       ["Edit PDF", "pdf-editor.html", "✏", "#c2255c", "Add text, shapes, images and signatures to a PDF."],
-      ["Merge PDF", "merge-and-jpg.html#merge", "⧉", "#e5322d", "Join several PDFs into one file."],
-      ["Split PDF", "split-and-compress.html#split", "✂", "#f76707", "Split pages apart or pull out the ones you need."],
-      ["Compress PDF", "split-and-compress.html#compress", "⇲", "#7b3fe4", "Make a PDF file smaller."],
+      ["Merge PDF", "merge-pdf.html", "⧉", "#e5322d", "Join several PDFs into one file."],
+      ["Split PDF", "split-pdf.html", "✂", "#f76707", "Split pages apart or pull out the ones you need."],
+      ["Compress PDF", "compress-pdf.html", "⇲", "#7b3fe4", "Make a PDF file smaller."],
       ["Sign PDF", "sign-pdf.html", "✍", "#1a3fb0", "Draw, type or upload your signature and place it on a PDF."],
       ["Organize PDF", "organize-pdf.html", "▦", "#1971c2", "Reorder, rotate, remove and combine pages."],
       ["Remove pages", "remove-pages.html", "🗑", "#e03131", "Delete the pages you don't need from a PDF."],
-      ["Extract pages", "remove-pages.html#extract", "📤", "#1971c2", "Save only the pages you choose as a new PDF."],
-      ["Rotate PDF", "more-tools.html#rotate", "↻", "#f08c00", "Turn pages right, left or upside down."],
+      ["Extract pages", "extract-pages.html", "📤", "#1971c2", "Save only the pages you choose as a new PDF."],
+      ["Rotate PDF", "rotate-pdf.html", "↻", "#f08c00", "Turn pages right, left or upside down."],
       ["Crop PDF", "crop-pdf.html", "⌗", "#e8590c", "Trim the margins or cut pages to a smaller area."],
-      ["Page numbers", "more-tools.html#numbers", "#", "#1c7ed6", "Put a number on every page."],
-      ["Watermark", "more-tools.html#watermark", "💧", "#0ca678", "Stamp a watermark across every page."],
+      ["Page numbers", "add-page-numbers.html", "#", "#1c7ed6", "Put a number on every page."],
+      ["Watermark", "watermark-pdf.html", "💧", "#0ca678", "Stamp a watermark across every page."],
       ["Stamp PDF", "stamp-pdf.html", "🔖", "#c92a2a", "Add a PAID or APPROVED stamp, or your company seal."],
       ["Fill PDF forms", "fill-pdf-forms.html", "☑", "#5f3dc4", "Type into the boxes of a fillable PDF form."],
       ["Protect PDF", "pdf-password.html", "🔒", "#c92a2a", "Lock a PDF with strong AES-256 encryption."],
@@ -29,7 +29,7 @@
       ["PDF to Word", "pdf-to-word.html", "W", "#2b579a", "Pull the text out of a PDF into a Word file."],
       ["Word to PDF", "word-to-pdf.html", "W", "#1864ab", "Turn a Word (.docx) document into a PDF."],
       ["PDF to JPG", "pdf-to-jpg.html", "🖼", "#f59f00", "Turn every page into a JPG image."],
-      ["JPG to PDF", "merge-and-jpg.html#jpg", "📷", "#2e9d4a", "Turn images into a PDF."],
+      ["JPG to PDF", "jpg-to-pdf.html", "📷", "#2e9d4a", "Turn images into a PDF."],
       ["Scan to PDF", "scan-to-pdf.html", "📄", "#2b8a3e", "Photograph paper pages and turn them into a clean PDF."],
       ["PDF to Excel", "pdf-to-excel.html", "📊", "#2f9e44", "Pull tables out of a PDF into an Excel sheet."],
       ["Excel to PDF", "excel-to-pdf.html", "X", "#1d6f42", "Turn an Excel or CSV sheet into a neat PDF."],
@@ -43,10 +43,10 @@
       ["Passport photo", "passport-photo.html", "🪪", "#1971c2", "Make passport and visa photos ready to print."],
       ["Remove background", "remove-bg.html", "🪄", "#7b3fe4", "Cut the background out of a photo with AI."],
       ["Resize image to KB", "image-to-kb.html", "KB", "#1c7ed6", "Make a photo exactly 20 KB, 50 KB, 100 KB or any size."],
-      ["Compress image", "image-tools.html#compress", "🗜", "#1c7ed6", "Shrink an image while keeping it sharp."],
-      ["Resize image", "image-tools.html#resize", "↔", "#f08c00", "Change an image's size in pixels or percent."],
+      ["Compress image", "compress-image.html", "🗜", "#1c7ed6", "Shrink an image while keeping it sharp."],
+      ["Resize image", "resize-image.html", "↔", "#f08c00", "Change an image's size in pixels or percent."],
       ["Crop image", "crop-image.html", "✂", "#c2255c", "Cut a photo to any shape, rotate or flip it."],
-      ["Convert image", "image-tools.html#convert", "⇄", "#0ca678", "Convert between JPG, PNG and WEBP."],
+      ["Convert image", "convert-image.html", "⇄", "#0ca678", "Convert between JPG, PNG and WEBP."],
       ["Photo & signature for BD forms", "photo-signature-resizer.html", "✍️", "#1971c2", "Photo 300×300 under 100 KB and signature 300×80 under 60 KB for Teletalk job and admission forms."],
       ["HEIC to JPG", "heic-to-jpg.html", "📱", "#f59f00", "Convert iPhone photos to JPG or PNG."],
       ["Photo enhancer", "photo-enhancer.html", "✨", "#7b3fe4", "Brighten, sharpen and fix the colours of a photo."],
@@ -107,12 +107,22 @@
   }
 
   var file = (location.pathname.split("/").pop() || "index.html").toLowerCase();
-  if (file.indexOf(".") < 0) file += ".html";   /* clean addresses like /merge-and-jpg */
+  if (file.indexOf(".") < 0) file += ".html";   /* clean addresses like /merge-pdf */
   /* language addresses: bn.html / ar.html is the home page, bn-merge-pdf.html / ar-merge-pdf.html is merge-pdf.html */
   var LPAGE = /^(bn|ar|hi|ur)$/.test(window.DPL_FORCE_LANG || "") ? window.DPL_FORCE_LANG : "";
   if (LPAGE && file === LPAGE + ".html") file = "index.html";
   else if (LPAGE && file.indexOf(LPAGE + "-") === 0) file = file.slice(LPAGE.length + 1);
   var hash = (location.hash || "").toLowerCase();
+  /* old shared pages (merge-and-jpg#jpg and the like) now have one page per tool: open the right one */
+  var OLDPART = { "merge-pdf.html": { "#jpg": "jpg-to-pdf" }, "compress-pdf.html": { "#split": "split-pdf" },
+    "compress-image.html": { "#resize": "resize-image", "#convert": "convert-image" },
+    "rotate-pdf.html": { "#numbers": "add-page-numbers", "#watermark": "watermark-pdf" },
+    "remove-pages.html": { "#extract": "extract-pages" } };
+  if (OLDPART[file] && OLDPART[file][hash]) {
+    var lastPart = location.pathname.split("/").pop();
+    var lpre = (lastPart.match(/^(bn|ar|hi|ur)-/) || [""])[0];
+    location.replace(lpre + OLDPART[file][hash] + (/\.html$/.test(lastPart) ? ".html" : ""));
+  }
   var isHome = file === "index.html" || file === "";
 
   var current = null;
@@ -325,7 +335,7 @@
       });
     }
 
-    /* on the live site, link to clean addresses (/merge-and-jpg) so search engines see no redirects */
+    /* on the live site, link to clean addresses (/merge-pdf) so search engines see no redirects */
     if (/(^|\.)dailypdflife\.com$/.test(location.hostname)) {
       [].forEach.call(document.querySelectorAll("a[href]"), function (a) {
         var h = a.getAttribute("href"), m = /^([a-z0-9-]+)\.html(#.*)?$/.exec(h);

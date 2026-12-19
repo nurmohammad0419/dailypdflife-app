@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+
+<html lang="bn">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="manifest.webmanifest" rel="manifest"/>
+<meta content="#ffffff" name="theme-color"/>
+<link href="apple-touch-icon.png" rel="apple-touch-icon"/>
+<meta content="yes" name="apple-mobile-web-app-capable"/>
+<meta content="yes" name="mobile-web-app-capable"/>
+<meta content="DailyPdfLife" name="apple-mobile-web-app-title"/>
+<meta content="default" name="apple-mobile-web-app-status-bar-style"/>
+<link href="favicon.svg" rel="icon" type="image/svg+xml"/>
+<title>PDF ছোট করুন — ফ্রি অনলাইন, বাংলায় | DailyPdfLife</title>
+<meta content="PDF ফাইলের সাইজ ছোট করুন। একদম ফ্রি, সাইন-আপ লাগে না, ফাইল আপলোড হয় না।" name="description"/>
+<link href="https://dailypdflife.com/bn-compress-pdf" rel="canonical"/>
+<meta content="PDF ছোট করুন — ফ্রি অনলাইন, বাংলায় | DailyPdfLife" property="og:title"/>
+<meta content="PDF ফাইলের সাইজ ছোট করুন। একদম ফ্রি, সাইন-আপ লাগে না, ফাইল আপলোড হয় না।" property="og:description"/>
+<meta content="https://dailypdflife.com/bn-compress-pdf" property="og:url"/>
+<meta content="https://dailypdflife.com/banner.png" property="og:image"/>
+<script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<style>
+  body{font-family:Arial,sans-serif;background:#f4f6fb;margin:0;padding:30px;text-align:center}
+  .box{background:#fff;max-width:700px;margin:0 auto 30px;padding:30px;border-radius:12px;box-shadow:0 2px 10px #0002}
+  h1{margin-top:0}
+  .split h1{color:#e5322d} .comp h1{color:#7b3fe4}
+  input,select{margin:10px 0;padding:8px;font-size:15px}
+  input[type=text]{width:80%}
+  button{color:#fff;border:none;padding:12px 30px;font-size:16px;border-radius:8px;cursor:pointer}
+  .split button{background:#e5322d} .comp button{background:#7b3fe4}
+  label{display:block;margin:6px 0}
+</style>
+<link href="app.css" rel="stylesheet"/>
+<script>window.DPL_FORCE_LANG="bn"</script>
+<script src="lang.js"></script>
+<script src="result.js"></script>
+<script async="" crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3528972294042151"></script>
+<link as="font" crossorigin="" href="fonts/inter-latin-wght-normal.woff2" rel="preload" type="font/woff2"/>
+<link href="https://dailypdflife.com/compress-pdf" hreflang="en" rel="alternate"/>
+<link href="https://dailypdflife.com/bn-compress-pdf" hreflang="bn" rel="alternate"/>
+<link href="https://dailypdflife.com/ar-compress-pdf" hreflang="ar" rel="alternate"/>
+<link href="https://dailypdflife.com/hi-compress-pdf" hreflang="hi" rel="alternate"/>
+<link href="https://dailypdflife.com/ur-compress-pdf" hreflang="ur" rel="alternate"/>
+<link href="https://dailypdflife.com/compress-pdf" hreflang="x-default" rel="alternate"/>
+<script data-dpl="seo" type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "PDF ছোট করুন", "url": "https://dailypdflife.com/bn-compress-pdf", "description": "PDF ফাইলের সাইজ ছোট করুন।", "applicationCategory": "BusinessApplication", "operatingSystem": "Any (web browser), Android", "browserRequirements": "Requires JavaScript", "inLanguage": ["en", "bn", "ar", "hi", "ur"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "DailyPdfLife", "url": "https://dailypdflife.com/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "DailyPdfLife", "item": "https://dailypdflife.com/bn"}, {"@type": "ListItem", "position": 2, "name": "PDF টুল", "item": "https://dailypdflife.com/bn"}, {"@type": "ListItem", "position": 3, "name": "PDF ছোট করুন", "item": "https://dailypdflife.com/bn-compress-pdf"}]}]</script>
+</head>
+<body>
+<div class="box comp" id="compress">
+<h1>PDF ছোট করুন</h1>
+<input accept="application/pdf" id="compFile" type="file"/><br/>
+<select id="level">
+<option value="1.5,0.7">কম কমপ্রেশন (ভালো মান)</option>
+<option selected="" value="1.2,0.55">মাঝারি (সাজেস্টেড)</option>
+<option value="0.9,0.4">বেশি কমপ্রেশন (ছোট ফাইল)</option>
+</select><br/>
+<button onclick="compressPdf()">PDF ছোট করুন</button>
+<p id="s2"></p>
+</div>
+<script>
+const { PDFDocument } = PDFLib;
+pdfjsLib.GlobalWorkerOptions.workerSrc =
+  "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+function download(bytes, name){
+  DPLResult.file(new Blob([bytes], {type: "application/pdf"}), name);
+}
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const kb = n => (n / 1024 / 1024).toFixed(2) + " MB";
+function parseRanges(text, total){
+  const groups = [];
+  text.split(",").forEach(part => {
+    part = part.trim(); if(!part) return;
+    let [a, b] = part.split("-").map(x => parseInt(x));
+    if(isNaN(b)) b = a;
+    a = Math.max(1, a); b = Math.min(total, b);
+    if(a <= b){
+      const g = []; for(let i = a; i <= b; i++) g.push(i - 1);
+      groups.push({name: a === b ? "page-" + a : "pages-" + a + "-" + b, pages: g});
+    }
+  });
+  return groups;
+}
+async function splitPdf(){
+  const f = document.getElementById("splitFile").files[0];
+  const s = document.getElementById("s1");
+  if(!f){ alert(T("Choose a PDF first")); return; }
+  s.textContent = "Working...";
+  const src = await PDFDocument.load(await f.arrayBuffer(), {ignoreEncryption: true});
+  const total = src.getPageCount();
+  const mode = document.querySelector("input[name=mode]:checked").value;
+  let groups;
+  if(mode === "all"){
+    groups = src.getPageIndices().map(i => ({name: "page-" + (i+1), pages: [i]}));
+  }else{
+    groups = parseRanges(document.getElementById("ranges").value, total);
+    if(!groups.length){ s.textContent = "Enter valid page numbers (total pages " + total + ")"; return; }
+  }
+  const made = [];
+  for(const g of groups){
+    const out = await PDFDocument.create();
+    (await out.copyPages(src, g.pages)).forEach(p => out.addPage(p));
+    made.push({blob: new Blob([await out.save()], {type: "application/pdf"}), name: g.name + ".pdf"});
+  }
+  s.textContent = "Done! " + groups.length + " files created.";
+  DPLResult.files(made);
+}
+async function compressPdf(){
+  const f = document.getElementById("compFile").files[0];
+  const s = document.getElementById("s2");
+  if(!f){ alert(T("Choose a PDF first")); return; }
+  const [scale, quality] = document.getElementById("level").value.split(",").map(Number);
+  const src = await pdfjsLib.getDocument({data: await f.arrayBuffer()}).promise;
+  const out = await PDFDocument.create();
+  for(let i = 1; i <= src.numPages; i++){
+    s.textContent = "Page " + i + " / " + src.numPages + " ...";
+    const page = await src.getPage(i);
+    const orig = page.getViewport({scale: 1});
+    const vp = page.getViewport({scale});
+    const c = document.createElement("canvas");
+    c.width = vp.width; c.height = vp.height;
+    const ctx = c.getContext("2d");
+    ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, c.width, c.height);
+    await page.render({canvasContext: ctx, viewport: vp}).promise;
+    const jpg = await (await fetch(c.toDataURL("image/jpeg", quality))).arrayBuffer();
+    const img = await out.embedJpg(jpg);
+    const p = out.addPage([orig.width, orig.height]);
+    p.drawImage(img, {x: 0, y: 0, width: orig.width, height: orig.height});
+  }
+  const bytes = await out.save();
+  if(bytes.length >= f.size){
+    s.textContent = "This file could not be made smaller (already compressed). Try another level.";
+    return;
+  }
+  download(bytes, f.name.replace(/\.pdf$/i, "") + "-compressed.pdf");
+  s.textContent = "Done! " + kb(f.size) + " \u2192 " + kb(bytes.length);
+}
+</script>
+<section class="box seo guide" lang="bn">
+<h2>PDF ছোট করা (PDF ছোট করুন) কী</h2>
+<p><b>PDF ছোট করুন</b> টুল PDF ফাইলের সাইজ কমিয়ে দেয়, যাতে ইমেইলের সংযুক্তির সীমা আর সরকারি, ভিসা, ব্যাংক ও চাকরির পোর্টালের আপলোড সীমার মধ্যে আসে। এসব জায়গায় প্রায়ই ১ MB বা ২ MB-এর নিচের ফাইল চায়। সব কাজ আপনার ব্রাউজারে হয়, তাই পাসপোর্ট, ব্যাংক স্টেটমেন্ট বা চুক্তিপত্রের মতো ব্যক্তিগত কাগজ কখনো আপলোড হয় না।</p>
+<h2>কীভাবে PDF ছোট করবেন</h2>
+<ol><li>আপনার PDF বাছুন।</li><li>কতটা ছোট করবেন বাছুন: <b>হালকা (হালকা)</b> মান সবচেয়ে ভালো রাখে, <b>মাঝারি (মাঝারি)</b> বেশিরভাগ ফাইলের জন্য সবচেয়ে ভালো, আর <b>বেশি (Heavy)</b> ফাইলকে সবচেয়ে ছোট করে।</li><li><b>ছোট করুন (PDF ছোট করুন)</b> চাপুন। নতুন সাইজ দেখাবে, আগের সাইজের সাথে মিলিয়ে নিয়ে সেভ করুন।</li></ol>
+<h2>সবচেয়ে ছোট ফাইলের জন্য পরামর্শ</h2>
+<p>স্ক্যান বা ছবি থেকে বানানো PDF সবচেয়ে বেশি ছোট হয়, কারণ ভেতরের ছবিগুলো আরও কম জায়গায় রাখা যায়। যে PDF-এ বেশিরভাগই টাইপ করা লেখা, সেটা আগে থেকেই ছোট থাকে, তাই কম ছোট হয়। প্রথমে মাঝারি দিয়ে চেষ্টা করুন, তারপরও বড় থাকলে তবেই বেশি বাছুন। দরকার নেই এমন পাতা <a href="bn-remove-pages.html">পাতা মুছুন</a> দিয়ে সরিয়ে দিলেও সাইজ কমে। PDF না হয়ে ছবি হলে <a href="bn-compress-image.html">ছবি ছোট করুন</a> বা <a href="bn-image-to-kb.html">ছবি KB-তে ছোট করুন</a> ব্যবহার করুন।</p>
+<h2>সাধারণ প্রশ্ন</h2>
+<details><summary>PDF ছোট করলে কি মান কমে যায়?</summary><p>হালকা আর মাঝারিতে সাধারণভাবে দেখার জন্য লেখা ঝকঝকে আর ছবি পরিষ্কার থাকে। বেশি বাছলে সবচেয়ে ছোট করার জন্য ছবির মান একটু বেশি কমে।</p></details><details><summary>আমার ফাইল প্রায় ছোটই হলো না কেন?</summary><p>সম্ভবত এতে বেশিরভাগই লেখা, যা আগে থেকেই কম জায়গা নেয়। স্ক্যান করা বা ছবিভরা PDF সবচেয়ে বেশি ছোট হয়।</p></details><details><summary>PDF ১ MB-এর নিচে কীভাবে করব?</summary><p>আগে মাঝারি, তারপর বেশি দিয়ে চেষ্টা করুন। তারপরও বড় থাকলে অদরকারি পাতা মুছে দিন, অথবা ফাইলটা দুই ভাগ করুন।</p></details><details><summary>আমার ফাইল কি কোথাও আপলোড হয়?</summary><p>না। ছোট করার কাজ আপনার নিজের ডিভাইসেই হয়।</p></details>
+</section>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "bn", "mainEntity": [{"@type": "Question", "name": "PDF ছোট করলে কি মান কমে যায়?", "acceptedAnswer": {"@type": "Answer", "text": "হালকা আর মাঝারিতে সাধারণভাবে দেখার জন্য লেখা ঝকঝকে আর ছবি পরিষ্কার থাকে। বেশি বাছলে সবচেয়ে ছোট করার জন্য ছবির মান একটু বেশি কমে।"}}, {"@type": "Question", "name": "আমার ফাইল প্রায় ছোটই হলো না কেন?", "acceptedAnswer": {"@type": "Answer", "text": "সম্ভবত এতে বেশিরভাগই লেখা, যা আগে থেকেই কম জায়গা নেয়। স্ক্যান করা বা ছবিভরা PDF সবচেয়ে বেশি ছোট হয়।"}}, {"@type": "Question", "name": "PDF ১ MB-এর নিচে কীভাবে করব?", "acceptedAnswer": {"@type": "Answer", "text": "আগে মাঝারি, তারপর বেশি দিয়ে চেষ্টা করুন। তারপরও বড় থাকলে অদরকারি পাতা মুছে দিন, অথবা ফাইলটা দুই ভাগ করুন।"}}, {"@type": "Question", "name": "আমার ফাইল কি কোথাও আপলোড হয়?", "acceptedAnswer": {"@type": "Answer", "text": "না। ছোট করার কাজ আপনার নিজের ডিভাইসেই হয়।"}}]}</script>
+<script src="nav.js"></script>
+<script src="install.js"></script>
+</body>
+</html>

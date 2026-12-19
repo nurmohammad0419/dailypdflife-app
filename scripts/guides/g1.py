@@ -18,40 +18,6 @@ G["pdf-viewer.html"] = dict(
  ],
  related=[("Edit PDF","pdf-editor.html"),("Unlock PDF","unlock-pdf.html"),("OCR","ocr.html")])
 
-G["merge-and-jpg.html"] = dict(
- title="Merge PDF & JPG to PDF – Combine Files Free Online | DailyPdfLife",
- desc="Join several PDF files into one, or turn JPG and PNG images into a PDF. Free, fast and private: your files are processed in your browser and never uploaded.",
- sections=[
-  ("About Merge PDF and JPG to PDF", "<p>This page has two everyday tools. <b>Merge PDF</b> joins several PDF files into a single document, in the order you choose. <b>JPG to PDF</b> turns one or more photos or screenshots into a PDF, with each image on its own page. Both run entirely in your browser, so they are quick even on a slow connection and your documents stay private.</p>"),
-  ("How to merge PDF files", "<ol><li>Under <b>Merge PDF</b>, choose the PDF files you want to join. On a computer, hold Ctrl (or Cmd on Mac) to pick several at once.</li><li>The files are joined in the order you pick them, so select the first document first.</li><li>Tap <b>Merge PDF</b> and save the combined file.</li></ol><p>Need to change the page order afterwards or drop a page? Open the result in <a href=\"organize-pdf.html\">Organize PDF</a>.</p>"),
-  ("How to turn images into a PDF", "<ol><li>Under <b>JPG to PDF</b>, choose one or more JPG or PNG images.</li><li>Tap <b>Convert to PDF</b>. Every image becomes one page.</li><li>Save the PDF and share it by email or WhatsApp.</li></ol>"),
-  ("Common uses", "<p>Merging is ideal when an office or embassy asks for “one PDF file”: put your application form, passport copy, Iqama or ID copy and supporting letters into a single document. JPG to PDF is the quickest way to send photographed receipts, certificates or handwritten notes as a proper document. If your photos are of paper pages, <a href=\"scan-to-pdf.html\">Scan to PDF</a> also straightens and cleans them so they look like a real scan.</p>"),
- ],
- faq=[
-  ("Is there a limit on the number of files?", "There is no fixed limit. Very large files depend on the memory of your device; most phones handle dozens of normal documents easily."),
-  ("Will merging reduce the quality?", "No. Pages are copied as they are, so text stays sharp and selectable."),
-  ("Can I merge password-protected PDFs?", "Remove the password first with the Unlock PDF tool (you need to know the password), then merge."),
-  ("The merged file is too big to email. What can I do?", "Run it through Compress PDF to make it smaller before sending."),
- ],
- related=[("Organize PDF","organize-pdf.html"),("Compress PDF","split-and-compress.html#compress"),("Scan to PDF","scan-to-pdf.html")])
-
-G["split-and-compress.html"] = dict(
- title="Split PDF & Compress PDF – Free Online, No Upload | DailyPdfLife",
- desc="Split a PDF into separate pages or page ranges, and compress PDF files to a smaller size for email and upload portals. Free, private and works on any device.",
- sections=[
-  ("About Split PDF and Compress PDF", "<p><b>Split PDF</b> breaks a document apart, either into one file per page or into the page ranges you type, such as 1-3, 5, 8-10. <b>Compress PDF</b> makes a file smaller so it fits email attachment limits and the upload size limits of government, visa and job portals. Both tools work in your browser, so your documents are never uploaded.</p>"),
-  ("How to split a PDF", "<ol><li>Choose your PDF under <b>Split PDF</b>.</li><li>Pick <b>Every page as its own file</b>, or choose <b>Specific pages</b> and type the pages you want, for example <code>1-3, 5, 8-10</code>.</li><li>Tap <b>Split PDF</b> and save the new files.</li></ol>"),
-  ("How to compress a PDF", "<ol><li>Choose your PDF under <b>Compress PDF</b>.</li><li>Pick a level: <b>Light</b> keeps the best quality, <b>Medium</b> is the best balance for most files, and <b>Heavy</b> makes the smallest file.</li><li>Tap <b>Compress PDF</b>. The new size is shown so you can compare it with the original.</li></ol>"),
-  ("Tips for the smallest file", "<p>Compression works best on PDFs made from scans and photos, because the images inside can be stored more efficiently. A PDF that is mostly text is usually small already and will shrink less. If a portal asks for a file under 1 MB or 2 MB, start with Medium and only try Heavy if it is still too big. You can also remove pages you don't need with <a href=\"remove-pages.html\">Remove pages</a> before compressing.</p>"),
- ],
- faq=[
-  ("Does compressing a PDF reduce quality?", "Light and Medium keep text sharp and photos clear for normal viewing. Heavy compression lowers image quality more to reach the smallest size."),
-  ("Can I split out just one page?", "Yes. Choose Specific pages and type the page number, for example 4."),
-  ("Is my file uploaded anywhere?", "No. Splitting and compressing happen on your own device."),
-  ("Why did my file barely get smaller?", "It probably contains mostly text, which is already compact. Scanned or photo-heavy PDFs shrink the most."),
- ],
- related=[("Remove pages","remove-pages.html"),("Merge PDF","merge-and-jpg.html#merge"),("Organize PDF","organize-pdf.html")])
-
 G["pdf-editor.html"] = dict(
  title="Free PDF Editor Online – Add Text, Sign & Whiteout | DailyPdfLife",
  desc="Edit PDF files in your browser: add or change text, draw, highlight, add images and shapes, white out mistakes and sign. Works with Bangla, Arabic and English text.",
@@ -68,23 +34,6 @@ G["pdf-editor.html"] = dict(
  ],
  related=[("Fill PDF forms","fill-pdf-forms.html"),("Stamp PDF","stamp-pdf.html"),("Redact PDF","redact-pdf.html")])
 
-G["more-tools.html"] = dict(
- title="Rotate PDF, Add Page Numbers & Watermark PDF Free | DailyPdfLife",
- desc="Rotate PDF pages, add page numbers in the style you like, and stamp a text watermark across every page. Free online tools that run in your browser.",
- sections=[
-  ("About these PDF tools", "<p>This page brings together three quick fixes for PDF files. <b>Rotate PDF</b> turns pages that were scanned sideways or upside down. <b>Add page numbers</b> puts a number on every page, at the bottom or top, as plain numbers or as “Page 1 of 10”. <b>Add watermark</b> writes a word such as DRAFT, CONFIDENTIAL or your company name across every page in the colour and strength you choose.</p>"),
-  ("How to rotate a PDF", "<ol><li>Choose the PDF under <b>Rotate PDF</b>.</li><li>Pick 90° right, 180° or 90° left.</li><li>Tap <b>Rotate</b> and save. To rotate only some pages, use <a href=\"organize-pdf.html\">Organize PDF</a>.</li></ol>"),
-  ("How to add page numbers", "<ol><li>Choose the PDF under <b>Add page numbers</b>.</li><li>Pick the position, such as bottom centre or bottom right, and the style “1, 2, 3” or “Page 1 of 10”.</li><li>Tap <b>Add numbers</b> and save.</li></ol>"),
-  ("How to watermark a PDF", "<ol><li>Choose the PDF under <b>Add watermark</b> and type your text.</li><li>Choose a colour and how strong it should look: light, medium or strong.</li><li>Tap <b>Add watermark</b> and save the new file.</li></ol><p>A light watermark keeps the document easy to read while still showing that it is a draft or a copy. To add a stamp like PAID or APPROVED, or a company seal image, use <a href=\"stamp-pdf.html\">Stamp PDF</a>.</p>"),
- ],
- faq=[
-  ("Will rotating change the quality of my PDF?", "No. Only the page direction changes; the text and images stay exactly the same."),
-  ("Can I start page numbering from a different number?", "The tool numbers from the first page. Remove or split off a cover page first if you want numbering to start later."),
-  ("Can the watermark be removed later?", "The watermark is written onto every page of the saved file, so keep your original if you may need a clean copy."),
-  ("Are my files uploaded?", "No, all three tools work on your own device."),
- ],
- related=[("Organize PDF","organize-pdf.html"),("Stamp PDF","stamp-pdf.html"),("PDF editor","pdf-editor.html")])
-
 G["pdf-password.html"] = dict(
  title="Protect PDF with Password – AES-256 Encryption Free | DailyPdfLife",
  desc="Add a password to a PDF with strong AES-256 encryption and control printing, copying and editing. Free, private and nothing is uploaded.",
@@ -100,7 +49,7 @@ G["pdf-password.html"] = dict(
   ("Can I remove the password later?", "Yes, open the file with its password in the Unlock PDF tool and save an unlocked copy."),
   ("Is my document uploaded?", "No. The encryption happens in your browser."),
  ],
- related=[("Unlock PDF","unlock-pdf.html"),("Redact PDF","redact-pdf.html"),("Compress PDF","split-and-compress.html#compress")])
+ related=[("Unlock PDF","unlock-pdf.html"),("Redact PDF","redact-pdf.html"),("Compress PDF","compress-pdf.html")])
 
 G["organize-pdf.html"] = dict(
  title="Organize PDF Pages – Reorder, Rotate & Delete Free | DailyPdfLife",
@@ -116,7 +65,7 @@ G["organize-pdf.html"] = dict(
   ("How do I remove many pages at once?", "For large documents, Remove pages lets you select odd pages, even pages or ranges in one go."),
   ("Are my files uploaded?", "No, everything happens on your device."),
  ],
- related=[("Merge PDF","merge-and-jpg.html#merge"),("Remove pages","remove-pages.html"),("Rotate PDF","more-tools.html#rotate")])
+ related=[("Merge PDF","merge-pdf.html"),("Remove pages","remove-pages.html"),("Rotate PDF","rotate-pdf.html")])
 
 G["unlock-pdf.html"] = dict(
  title="Unlock PDF – Remove Password from PDF Free | DailyPdfLife",
@@ -148,4 +97,4 @@ G["fill-pdf-forms.html"] = dict(
   ("Can I sign the form too?", "Save the filled form, then open it in the PDF editor and add your signature."),
   ("Is my information uploaded?", "No. The form is filled on your device."),
  ],
- related=[("PDF editor","pdf-editor.html"),("Stamp PDF","stamp-pdf.html"),("Merge PDF","merge-and-jpg.html#merge")])
+ related=[("PDF editor","pdf-editor.html"),("Stamp PDF","stamp-pdf.html"),("Merge PDF","merge-pdf.html")])

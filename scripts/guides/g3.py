@@ -17,23 +17,6 @@ G["remove-bg.html"] = dict(
  ],
  related=[("Passport photo","passport-photo.html"),("Crop image","crop-image.html"),("Photo collage","photo-collage.html")])
 
-G["image-tools.html"] = dict(
- title="Compress, Resize & Convert Images Free – JPG PNG WEBP | DailyPdfLife",
- desc="Compress images to a smaller file size, resize by pixels or percent, and convert between JPG, PNG and WEBP. Free, fast and private in your browser.",
- sections=[
-  ("About the image tools", "<p>Three everyday image jobs on one page. <b>Compress image</b> makes a photo's file size smaller while keeping it sharp. <b>Resize image</b> changes its width and height by pixels or by percentage. <b>Convert image</b> switches between JPG, PNG and WEBP. Everything runs in your browser, so even large photos are handled privately and quickly.</p>"),
-  ("How to compress an image", "<ol><li>Choose a photo under <b>Compress image</b>.</li><li>Set the quality. 70% usually cuts the size a lot with no visible change; lower it for an even smaller file.</li><li>Tap <b>Compress</b> and compare the old and new size, then save.</li></ol>"),
-  ("How to resize or convert", "<ol><li>Under <b>Resize image</b>, choose a percentage, or exact pixels with <b>Keep aspect ratio</b> ticked so the picture isn't stretched, then tap <b>Resize</b>.</li><li>Under <b>Convert image</b>, pick PNG, JPG or WEBP and tap <b>Convert</b>.</li></ol>"),
-  ("Which size and format?", "<p>Online application portals often ask for photos under 100 KB or 200 KB and sometimes exact pixel sizes, such as 600 × 600. Resize first, then compress. JPG is best for photos, PNG for screenshots, logos and pictures with text, and WEBP gives small files for websites. For iPhone HEIC photos, use <a href=\"heic-to-jpg.html\">HEIC to JPG</a>.</p>"),
- ],
- faq=[
-  ("How can I get a photo under 100 KB?", "Resize it to a smaller width, such as 800 pixels, then compress at 60-70%."),
-  ("Will compressing reduce quality?", "At around 70% the change is hard to see. Very low settings make the picture blurry."),
-  ("Does converting to PNG make the photo better?", "No, PNG keeps the current quality but makes photos bigger. Use it for graphics and screenshots."),
-  ("Are my images uploaded?", "No, all processing happens on your device."),
- ],
- related=[("HEIC to JPG","heic-to-jpg.html"),("Crop image","crop-image.html"),("Passport photo","passport-photo.html")])
-
 G["passport-photo.html"] = dict(
  title="Passport Photo Maker – Visa & ID Photo Online Free | DailyPdfLife",
  desc="Make passport, visa and ID photos at home: 35×45 mm, 2×2 inch and more. Remove the background with AI, adjust brightness and print on a 4×6 or A4 sheet.",
@@ -48,7 +31,7 @@ G["passport-photo.html"] = dict(
   ("Is my photo uploaded?", "No, the background removal and editing run on your device."),
   ("What background colour do I need?", "White is most common; some visas ask for light blue or off-white. Check the official rules."),
  ],
- related=[("Remove background","remove-bg.html"),("Compress image","image-tools.html#compress"),("CV maker","cv-maker.html")])
+ related=[("Remove background","remove-bg.html"),("Compress image","compress-image.html"),("CV maker","cv-maker.html")])
 
 G["crop-image.html"] = dict(
  title="Crop Image Online – Crop, Rotate & Flip Photos Free | DailyPdfLife",
@@ -64,7 +47,7 @@ G["crop-image.html"] = dict(
   ("Can I rotate without cropping?", "Yes, rotate or flip and keep the crop box over the whole picture."),
   ("Is my photo uploaded?", "No, everything is done on your device."),
  ],
- related=[("Resize image","image-tools.html#resize"),("Blur image","blur-image.html"),("Text on photo","text-on-photo.html")])
+ related=[("Resize image","resize-image.html"),("Blur image","blur-image.html"),("Text on photo","text-on-photo.html")])
 
 G["photo-collage.html"] = dict(
  title="Photo Collage Maker Online Free – 2 to 9 Photos | DailyPdfLife",
@@ -88,7 +71,7 @@ G["image-watermark.html"] = dict(
  sections=[
   ("About Image watermark", "<p>A watermark shows who owns a photo and makes it harder for others to reuse it without permission. Add a text watermark, such as your name, shop name or phone number, or your logo, to one photo or a whole batch in one go. Choose its position, size, opacity and angle, or repeat it across the whole photo.</p>"),
   ("How to watermark photos", "<ol><li>Choose one or more photos.</li><li>Pick <b>Text</b> and type your watermark, or pick <b>Logo</b> and choose an image. A PNG with a clear background works best.</li><li>Choose a position on the 9-point grid, or tick <b>Repeat across the photo</b>.</li><li>Set the size, opacity and angle. Keep <b>Soft shadow</b> on so it's readable on light and dark photos.</li><li>Tap <b>Add watermark &amp; save</b>.</li></ol>"),
-  ("Who uses it", "<p>Online sellers protecting product photos, photographers sharing previews, real-estate agents posting property pictures, and anyone sending an ID copy who wants to write “For visa application only” across it. That last tip stops a copy of your document being reused for something else. For PDFs, use <a href=\"more-tools.html#watermark\">Watermark PDF</a>.</p>"),
+  ("Who uses it", "<p>Online sellers protecting product photos, photographers sharing previews, real-estate agents posting property pictures, and anyone sending an ID copy who wants to write “For visa application only” across it. That last tip stops a copy of your document being reused for something else. For PDFs, use <a href=\"watermark-pdf.html\">Watermark PDF</a>.</p>"),
  ],
  faq=[
   ("Can I watermark many photos at once?", "Yes, choose several photos and they are all watermarked with the same settings."),
@@ -96,7 +79,7 @@ G["image-watermark.html"] = dict(
   ("Will the photo quality change?", "Choose Same as original to keep the format; quality stays high."),
   ("Are my photos uploaded?", "No, the watermark is added on your device."),
  ],
- related=[("Text on photo","text-on-photo.html"),("Watermark PDF","more-tools.html#watermark"),("Blur image","blur-image.html")])
+ related=[("Text on photo","text-on-photo.html"),("Watermark PDF","watermark-pdf.html"),("Blur image","blur-image.html")])
 
 G["blur-image.html"] = dict(
  title="Blur Image Online – Hide Faces, Numbers & Text Free | DailyPdfLife",
@@ -176,7 +159,7 @@ G["cover-letter.html"] = dict(
   ("How long should a cover letter be?", "Around 250-400 words, on one page."),
   ("Is my information uploaded?", "No, it stays in your browser."),
  ],
- related=[("CV maker","cv-maker.html"),("Word to PDF","word-to-pdf.html"),("Merge PDF","merge-and-jpg.html#merge")])
+ related=[("CV maker","cv-maker.html"),("Word to PDF","word-to-pdf.html"),("Merge PDF","merge-pdf.html")])
 
 G["ocr.html"] = dict(
  title="OCR Online Free – Image & Scanned PDF to Text | DailyPdfLife",

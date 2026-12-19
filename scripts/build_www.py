@@ -28,7 +28,7 @@ LOCAL = {
     "https://cdn.jsdelivr.net/npm/adhan@4.4.3/lib/bundles/adhan.umd.min.js": "vendor/adhan.umd.min.js",
 }
 ADS = re.compile(r'\s*<script async src="https://pagead2\.googlesyndication\.com[^>]*>\s*</script>', re.S)
-SKIP = {"ads.txt", "ads.js", "robots.txt", "sitemap.xml", "_headers"}
+SKIP = {"ads.txt", "ads.js", "robots.txt", "sitemap.xml", "_headers", "_redirects"}
 
 if os.path.exists(WWW):
     shutil.rmtree(WWW)
@@ -56,7 +56,7 @@ for f in os.listdir(WWW):
         s = s.replace(k, v)
     if f.endswith(".html"):
         s = ADS.sub("", s)
-        # the website links to clean addresses (/merge-and-jpg); inside the app the files keep .html
+        # the website links to clean addresses (/merge-pdf); inside the app the files keep .html
         s = re.sub(r'href=(["\'])/(#[^"\']*)?\1', lambda m: f'href={m.group(1)}index.html{m.group(2) or ""}{m.group(1)}', s)
         s = re.sub(r'href=(["\'])([a-z0-9-]+)(#[^"\']*)?\1',
                    lambda m: f'href={m.group(1)}{m.group(2)}.html{m.group(3) or ""}{m.group(1)}' if os.path.exists(os.path.join(WWW, m.group(2) + ".html")) else m.group(0), s)

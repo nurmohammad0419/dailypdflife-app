@@ -1,5 +1,5 @@
 # Guide text for tool pages, part 8: one page per tool for the tools that used to share a page
-# (merge-and-jpg, split-and-compress, image-tools, more-tools, and Extract from remove-pages).
+# (merge-pdf, compress-pdf, compress-image, rotate-pdf, and Extract from remove-pages).
 # Each entry: title, desc, sections [(heading, html)], faq [(q, a)], related [(label, href)]
 G = {}
 

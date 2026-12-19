@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+
+<html lang="bn">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="manifest.webmanifest" rel="manifest"/>
+<meta content="#ffffff" name="theme-color"/>
+<link href="apple-touch-icon.png" rel="apple-touch-icon"/>
+<meta content="yes" name="apple-mobile-web-app-capable"/>
+<meta content="yes" name="mobile-web-app-capable"/>
+<meta content="DailyPdfLife" name="apple-mobile-web-app-title"/>
+<meta content="default" name="apple-mobile-web-app-status-bar-style"/>
+<link href="favicon.svg" rel="icon" type="image/svg+xml"/>
+<title>ওয়াটারমার্ক — ফ্রি অনলাইন, বাংলায় | DailyPdfLife</title>
+<meta content="প্রতিটা পেজে ওয়াটারমার্ক বসান। একদম ফ্রি, সাইন-আপ লাগে না, ফাইল আপলোড হয় না।" name="description"/>
+<link href="https://dailypdflife.com/bn-watermark-pdf" rel="canonical"/>
+<meta content="ওয়াটারমার্ক — ফ্রি অনলাইন, বাংলায় | DailyPdfLife" property="og:title"/>
+<meta content="প্রতিটা পেজে ওয়াটারমার্ক বসান। একদম ফ্রি, সাইন-আপ লাগে না, ফাইল আপলোড হয় না।" property="og:description"/>
+<meta content="https://dailypdflife.com/bn-watermark-pdf" property="og:url"/>
+<meta content="https://dailypdflife.com/banner.png" property="og:image"/>
+<script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+<style>
+  body{font-family:Arial,sans-serif;background:#f4f6fb;margin:0;padding:30px;text-align:center}
+  .box{background:#fff;max-width:700px;margin:0 auto 30px;padding:30px;border-radius:12px;box-shadow:0 2px 10px #0002}
+  h1{margin-top:0}
+  .rot h1{color:#f08c00} .num h1{color:#1c7ed6} .wm h1{color:#0ca678}
+  input,select{margin:8px 0;padding:8px;font-size:15px}
+  input[type=text]{width:70%}
+  button{color:#fff;border:none;padding:12px 30px;font-size:16px;border-radius:8px;cursor:pointer}
+  .rot button{background:#f08c00} .num button{background:#1c7ed6} .wm button{background:#0ca678}
+</style>
+<link href="app.css" rel="stylesheet"/>
+<script>window.DPL_FORCE_LANG="bn"</script>
+<script src="lang.js"></script>
+<script src="result.js"></script>
+<script async="" crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3528972294042151"></script>
+<link as="font" crossorigin="" href="fonts/inter-latin-wght-normal.woff2" rel="preload" type="font/woff2"/>
+<link href="https://dailypdflife.com/watermark-pdf" hreflang="en" rel="alternate"/>
+<link href="https://dailypdflife.com/bn-watermark-pdf" hreflang="bn" rel="alternate"/>
+<link href="https://dailypdflife.com/ar-watermark-pdf" hreflang="ar" rel="alternate"/>
+<link href="https://dailypdflife.com/hi-watermark-pdf" hreflang="hi" rel="alternate"/>
+<link href="https://dailypdflife.com/ur-watermark-pdf" hreflang="ur" rel="alternate"/>
+<link href="https://dailypdflife.com/watermark-pdf" hreflang="x-default" rel="alternate"/>
+<script data-dpl="seo" type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "ওয়াটারমার্ক", "url": "https://dailypdflife.com/bn-watermark-pdf", "description": "প্রতিটা পেজে ওয়াটারমার্ক বসান।", "applicationCategory": "BusinessApplication", "operatingSystem": "Any (web browser), Android", "browserRequirements": "Requires JavaScript", "inLanguage": ["en", "bn", "ar", "hi", "ur"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "DailyPdfLife", "url": "https://dailypdflife.com/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "DailyPdfLife", "item": "https://dailypdflife.com/bn"}, {"@type": "ListItem", "position": 2, "name": "PDF টুল", "item": "https://dailypdflife.com/bn"}, {"@type": "ListItem", "position": 3, "name": "ওয়াটারমার্ক", "item": "https://dailypdflife.com/bn-watermark-pdf"}]}]</script>
+</head>
+<body>
+<div class="box wm" id="watermark">
+<h1>Add ওয়াটারমার্ক</h1>
+<input accept="application/pdf" id="wmFile" type="file"/><br/>
+<input id="wmText" placeholder="ওয়াটারমার্কের লেখা (ইংরেজিতে), যেমন: CONFIDENTIAL" type="text"/><br/>
+<select id="wmColor">
+<option value="0.6,0.6,0.6">ধূসর</option>
+<option value="0.85,0.1,0.1">লাল</option>
+<option value="0.1,0.3,0.8">নীল</option>
+</select>
+<select id="wmOpacity">
+<option value="0.15">হালকা</option>
+<option selected="" value="0.3">মাঝারি</option>
+<option value="0.5">গাঢ়</option>
+</select><br/>
+<button onclick="addWatermark()">Add ওয়াটারমার্ক</button>
+<p id="s3"></p>
+</div>
+<script>
+const { PDFDocument, StandardFonts, rgb, degrees } = PDFLib;
+function download(bytes, name){
+  DPLResult.file(new Blob([bytes], {type: "application/pdf"}), name);
+}
+async function load(id){
+  const f = document.getElementById(id).files[0];
+  if(!f){ alert(T("Choose a PDF first")); return null; }
+  const doc = await PDFDocument.load(await f.arrayBuffer(), {ignoreEncryption: true});
+  return {doc, base: f.name.replace(/\.pdf$/i, "")};
+}
+function pick(text, total){
+  if(!text.trim()) return [...Array(total).keys()];
+  const set = new Set();
+  text.split(",").forEach(part => {
+    let [a, b] = part.trim().split("-").map(x => parseInt(x));
+    if(isNaN(a)) return; if(isNaN(b)) b = a;
+    for(let i = Math.max(1, a); i <= Math.min(total, b); i++) set.add(i - 1);
+  });
+  return [...set];
+}
+async function rotatePdf(){
+  const r = await load("rotFile"); if(!r) return;
+  const add = Number(document.getElementById("angle").value);
+  const pages = r.doc.getPages();
+  const list = pick(document.getElementById("rotPages").value, pages.length);
+  list.forEach(i => {
+    const cur = pages[i].getRotation().angle;
+    pages[i].setRotation(degrees((cur + add) % 360));
+  });
+  download(await r.doc.save(), r.base + "-rotated.pdf");
+  document.getElementById("s1").textContent = "Done! " + list.length + " pages rotated.";
+}
+async function addNumbers(){
+  const r = await load("numFile"); if(!r) return;
+  const font = await r.doc.embedFont(StandardFonts.Helvetica);
+  const pos = document.getElementById("pos").value;
+  const fmt = document.getElementById("fmt").value;
+  const pages = r.doc.getPages(), total = pages.length, size = 11, m = 25;
+  pages.forEach((p, i) => {
+    const label = fmt === "n" ? String(i + 1) : "Page " + (i + 1) + " of " + total;
+    const {width, height} = p.getSize();
+    const w = font.widthOfTextAtSize(label, size);
+    let x = (width - w) / 2, y = m;
+    if(pos === "br") x = width - w - m;
+    if(pos === "bl") x = m;
+    if(pos === "tc") y = height - m - size;
+    p.drawText(label, {x, y, size, font, color: rgb(0.2, 0.2, 0.2)});
+  });
+  download(await r.doc.save(), r.base + "-numbered.pdf");
+  document.getElementById("s2").textContent = "Done! " + total + " pages numbered.";
+}
+async function addWatermark(){
+  const text = document.getElementById("wmText").value.trim();
+  if(!text){ alert(T("Enter the watermark text")); return; }
+  if(/[^\x20-\x7E]/.test(text)){ alert(T("Only English characters are supported here for now")); return; }
+  const r = await load("wmFile"); if(!r) return;
+  const font = await r.doc.embedFont(StandardFonts.HelveticaBold);
+  const [cr, cg, cb] = document.getElementById("wmColor").value.split(",").map(Number);
+  const opacity = Number(document.getElementById("wmOpacity").value);
+  r.doc.getPages().forEach(p => {
+    const {width, height} = p.getSize();
+    const diag = Math.sqrt(width*width + height*height);
+    let size = 80;
+    while(font.widthOfTextAtSize(text, size) > diag * 0.7 && size > 10) size -= 2;
+    const w = font.widthOfTextAtSize(text, size);
+    const ang = Math.atan2(height, width);
+    const x = width/2 - (w/2) * Math.cos(ang) + (size/3) * Math.sin(ang);
+    const y = height/2 - (w/2) * Math.sin(ang) - (size/3) * Math.cos(ang);
+    p.drawText(text, {x, y, size, font, color: rgb(cr, cg, cb), opacity,
+                      rotate: degrees(ang * 180 / Math.PI)});
+  });
+  download(await r.doc.save(), r.base + "-watermarked.pdf");
+  document.getElementById("s3").textContent = "Done! The watermark has been added.";
+}
+</script>
+<section class="box seo guide" lang="bn">
+<h2>PDF-এ ওয়াটারমার্ক (ওয়াটারমার্ক PDF) কী</h2>
+<p><b>PDF-এ ওয়াটারমার্ক দিন</b> টুল PDF-এর প্রতিটা পাতার উপর দিয়ে একটা শব্দ লিখে দেয়, যেমন DRAFT, COPY, CONFIDENTIAL বা আপনার কোম্পানির নাম। রঙ আর কতটা গাঢ় দেখাবে তা বাছতে পারেন। ওয়াটারমার্ক থাকলে পরিষ্কার বোঝা যায় কাগজটা খসড়া না কপি। আর পাসপোর্ট বা আইডির কপিতে কী কাজের জন্য দিচ্ছেন তা লিখে দিলে, যেমন “For bank account only”, অন্য কেউ সেটা অপব্যবহার করতে পারে কম।</p>
+<h2>কীভাবে ওয়াটারমার্ক দেবেন</h2>
+<ol><li>আপনার PDF বাছুন আর ওয়াটারমার্কের লেখা টাইপ করুন।</li><li>একটা রঙ (ধূসর, লাল বা নীল) আর গাঢ়তা (হালকা, মাঝারি বা গাঢ়) বাছুন।</li><li><b>ওয়াটারমার্ক দিন (Add ওয়াটারমার্ক)</b> চাপুন আর নতুন ফাইলটা সেভ করুন।</li></ol>
+<h2>কিছু পরামর্শ</h2>
+<p>হালকা ওয়াটারমার্ক দিলে কাগজ সহজে পড়া যায়। PAID বা APPROVED-এর মতো স্ট্যাম্প, বা কোম্পানির সিলের ছবি বসাতে <a href="bn-stamp-pdf.html">PDF-এ স্ট্যাম্প</a> ব্যবহার করুন। PDF না হয়ে ছবিতে ওয়াটারমার্ক দিতে <a href="bn-image-watermark.html">ছবিতে ওয়াটারমার্ক</a> ব্যবহার করুন।</p>
+<h2>সাধারণ প্রশ্ন</h2>
+<details><summary>পরে কি ওয়াটারমার্ক মুছে ফেলা যায়?</summary><p>সেভ করা ফাইলের প্রতিটা পাতায় ওয়াটারমার্ক লেখা হয়ে যায়, তাই পরে পরিষ্কার কপি লাগতে পারে মনে হলে আসল ফাইলটা রেখে দিন।</p></details><details><summary>বাংলা বা আরবিতে ওয়াটারমার্ক লেখা যায়?</summary><p>এখন লেখার ঘরে শুধু ইংরেজি অক্ষর নেয়। অন্য ভাষার লেখা দরকার হলে PDF-এ স্ট্যাম্প টুলে ছবি হিসেবে দিন।</p></details><details><summary>আমার ফাইল কি আপলোড হয়?</summary><p>না, ওয়াটারমার্ক আপনার নিজের ডিভাইসেই বসানো হয়।</p></details>
+</section>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "bn", "mainEntity": [{"@type": "Question", "name": "পরে কি ওয়াটারমার্ক মুছে ফেলা যায়?", "acceptedAnswer": {"@type": "Answer", "text": "সেভ করা ফাইলের প্রতিটা পাতায় ওয়াটারমার্ক লেখা হয়ে যায়, তাই পরে পরিষ্কার কপি লাগতে পারে মনে হলে আসল ফাইলটা রেখে দিন।"}}, {"@type": "Question", "name": "বাংলা বা আরবিতে ওয়াটারমার্ক লেখা যায়?", "acceptedAnswer": {"@type": "Answer", "text": "এখন লেখার ঘরে শুধু ইংরেজি অক্ষর নেয়। অন্য ভাষার লেখা দরকার হলে PDF-এ স্ট্যাম্প টুলে ছবি হিসেবে দিন।"}}, {"@type": "Question", "name": "আমার ফাইল কি আপলোড হয়?", "acceptedAnswer": {"@type": "Answer", "text": "না, ওয়াটারমার্ক আপনার নিজের ডিভাইসেই বসানো হয়।"}}]}</script>
+<script src="nav.js"></script>
+<script src="install.js"></script>
+</body>
+</html>

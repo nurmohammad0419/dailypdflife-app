@@ -73,7 +73,7 @@ G["video-to-mp3.html"] = T(
  [("Is the video uploaded?", "No, the conversion happens in your browser."),
   ("Which formats work?", "MP4, MOV and WebM from phones and cameras, and most audio files such as M4A, WAV and OGG."),
   ("Can I cut a part of the audio?", "Yes, enter the start and end time in seconds.")],
- [("Compress video", "compress-video.html"), ("ZIP files", "zip-files.html"), ("Compress image", "image-tools.html#compress")])
+ [("Compress video", "compress-video.html"), ("ZIP files", "zip-files.html"), ("Compress image", "compress-image.html")])
 
 G["compress-video.html"] = T(
  "Compress Video Online – Reduce MP4 Size for WhatsApp and Email, No Upload | DailyPdfLife",
@@ -85,7 +85,7 @@ G["compress-video.html"] = T(
  [("Why does it take as long as the video?", "The browser records the video as it plays, which keeps everything on your device without uploading it."),
   ("Will the sound stay?", "Yes, unless you tick Remove sound."),
   ("Is my video uploaded?", "No, it never leaves your device.")],
- [("Video to MP3", "video-to-mp3.html"), ("Compress image", "image-tools.html#compress"), ("Compress PDF", "split-and-compress.html#compress")])
+ [("Video to MP3", "video-to-mp3.html"), ("Compress image", "compress-image.html"), ("Compress PDF", "compress-pdf.html")])
 
 G["barcode-generator.html"] = T(
  "Barcode Generator – Code 128, EAN-13, UPC Labels Free (PNG, SVG, A4 PDF) | DailyPdfLife",

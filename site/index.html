@@ -192,7 +192,7 @@
   <div class="sbox"><span>🔍</span><input id="q" placeholder="Search tools… e.g. merge, CV, passport"></div>
   <a class="scanbtn" href="scan-to-pdf"><span class="cam">📷</span><span class="st"><b>Scan to PDF</b><i>Take a photo of any paper and get a clean PDF</i></span><span class="go">→</span></a>
   <a class="copybtn" href="document-copy"><span>🪪</span><b>Iqama &amp; document copy</b><i>Sized for Absher, Qiwa, Muqeem</i><em>→</em></a>
-  <div class="pop">Popular: <a href="merge-and-jpg#merge">Merge PDF</a><a href="split-and-compress#compress">Compress PDF</a><a href="pdf-to-word">PDF to Word</a><a href="pdf-editor">Edit PDF</a><a href="remove-bg">Remove background</a><a href="passport-photo">Passport photo</a></div>
+  <div class="pop">Popular: <a href="merge-pdf">Merge PDF</a><a href="compress-pdf">Compress PDF</a><a href="pdf-to-word">PDF to Word</a><a href="pdf-editor">Edit PDF</a><a href="remove-bg">Remove background</a><a href="passport-photo">Passport photo</a></div>
   <div class="stats">
     <div><b>79</b>tools</div>
     <div><b>0</b>files uploaded</div>
@@ -218,15 +218,15 @@
           <span class="ic">✏</span>
           <span class="tx"><b>Edit PDF</b><i>Add text, shapes, images and signatures.</i></span>
         </a>
-        <a class="tcard" href="merge-and-jpg#merge" style="--c:#e5322d" data-k="merge pdf join several pdfs into one file. merge join">
+        <a class="tcard" href="merge-pdf" style="--c:#e5322d" data-k="merge pdf join several pdfs into one file. merge join">
           <span class="ic">⧉</span>
           <span class="tx"><b>Merge PDF</b><i>Join several PDFs into one file.</i></span>
         </a>
-        <a class="tcard" href="split-and-compress#split" style="--c:#f76707" data-k="split pdf split pages apart or pull out the ones you need. split pages">
+        <a class="tcard" href="split-pdf" style="--c:#f76707" data-k="split pdf split pages apart or pull out the ones you need. split pages">
           <span class="ic">✂</span>
           <span class="tx"><b>Split PDF</b><i>Split pages apart or pull out the ones you need.</i></span>
         </a>
-        <a class="tcard" href="split-and-compress#compress" style="--c:#7b3fe4" data-k="compress pdf make a pdf file smaller. compress size">
+        <a class="tcard" href="compress-pdf" style="--c:#7b3fe4" data-k="compress pdf make a pdf file smaller. compress size">
           <span class="ic">⇲</span>
           <span class="tx"><b>Compress PDF</b><i>Make a PDF file smaller.</i></span>
         </a>
@@ -242,11 +242,11 @@
           <span class="ic">🗑</span>
           <span class="tx"><b>Remove pages</b><i>Delete the pages you don't need from a PDF.</i></span>
         </a>
-        <a class="tcard" href="remove-pages#extract" style="--c:#1971c2" data-k="extract pages save only the pages you choose as a new pdf. extract select pages">
+        <a class="tcard" href="extract-pages" style="--c:#1971c2" data-k="extract pages save only the pages you choose as a new pdf. extract select pages">
           <span class="ic">📤</span>
           <span class="tx"><b>Extract pages</b><i>Save only the pages you choose as a new PDF.</i></span>
         </a>
-        <a class="tcard" href="more-tools#rotate" style="--c:#f08c00" data-k="rotate pdf turn pages right, left or upside down. rotate">
+        <a class="tcard" href="rotate-pdf" style="--c:#f08c00" data-k="rotate pdf turn pages right, left or upside down. rotate">
           <span class="ic">↻</span>
           <span class="tx"><b>Rotate PDF</b><i>Turn pages right, left or upside down.</i></span>
         </a>
@@ -254,11 +254,11 @@
           <span class="ic">⌗</span>
           <span class="tx"><b>Crop PDF</b><i>Trim the margins or cut pages to a smaller area.</i></span>
         </a>
-        <a class="tcard" href="more-tools#numbers" style="--c:#1c7ed6" data-k="page numbers put a number on every page. page number">
+        <a class="tcard" href="add-page-numbers" style="--c:#1c7ed6" data-k="page numbers put a number on every page. page number">
           <span class="ic">#</span>
           <span class="tx"><b>Page numbers</b><i>Put a number on every page.</i></span>
         </a>
-        <a class="tcard" href="more-tools#watermark" style="--c:#0ca678" data-k="watermark stamp a watermark across every page. watermark">
+        <a class="tcard" href="watermark-pdf" style="--c:#0ca678" data-k="watermark stamp a watermark across every page. watermark">
           <span class="ic">💧</span>
           <span class="tx"><b>Watermark</b><i>Stamp a watermark across every page.</i></span>
         </a>
@@ -311,7 +311,7 @@
           <span class="ic">🖼</span>
           <span class="tx"><b>PDF to JPG</b><i>Turn every page into a JPG image.</i></span>
         </a>
-        <a class="tcard" href="merge-and-jpg#jpg" style="--c:#2e9d4a" data-k="jpg to pdf turn images into a pdf. jpg image pdf">
+        <a class="tcard" href="jpg-to-pdf" style="--c:#2e9d4a" data-k="jpg to pdf turn images into a pdf. jpg image pdf">
           <span class="ic">📷</span>
           <span class="tx"><b>JPG to PDF</b><i>Turn images into a PDF.</i></span>
         </a>
@@ -364,11 +364,11 @@
           <span class="ic">KB</span>
           <span class="tx"><b>Resize image to KB</b><i>Make a photo exactly 20 KB, 50 KB, 100 KB or any size.</i></span>
         </a>
-        <a class="tcard" href="image-tools#compress" style="--c:#1c7ed6" data-k="compress image shrink an image while keeping it sharp. image compress">
+        <a class="tcard" href="compress-image" style="--c:#1c7ed6" data-k="compress image shrink an image while keeping it sharp. image compress">
           <span class="ic">🗜</span>
           <span class="tx"><b>Compress image</b><i>Shrink an image while keeping it sharp.</i></span>
         </a>
-        <a class="tcard" href="image-tools#resize" style="--c:#f08c00" data-k="resize image change an image's size in pixels or percent. image resize">
+        <a class="tcard" href="resize-image" style="--c:#f08c00" data-k="resize image change an image's size in pixels or percent. image resize">
           <span class="ic">↔</span>
           <span class="tx"><b>Resize image</b><i>Change an image's size in pixels or percent.</i></span>
         </a>
@@ -376,7 +376,7 @@
           <span class="ic">✂</span>
           <span class="tx"><b>Crop image</b><i>Cut a photo to any shape, rotate or flip it.</i></span>
         </a>
-        <a class="tcard" href="image-tools#convert" style="--c:#0ca678" data-k="convert image convert between jpg, png and webp. image convert webp">
+        <a class="tcard" href="convert-image" style="--c:#0ca678" data-k="convert image convert between jpg, png and webp. image convert webp">
           <span class="ic">⇄</span>
           <span class="tx"><b>Convert image</b><i>Convert between JPG, PNG and WEBP.</i></span>
         </a>
