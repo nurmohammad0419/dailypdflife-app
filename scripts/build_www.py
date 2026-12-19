@@ -35,7 +35,7 @@ if os.path.exists(WWW):
 os.makedirs(WWW)
 for f in os.listdir(SITE):
     src = os.path.join(SITE, f)
-    if os.path.isdir(src) or f in SKIP or f.lower().startswith("readme") or f == "bn.html" or f.startswith("bn-"):
+    if os.path.isdir(src) or f in SKIP or f.lower().startswith("readme") or re.match(r"^(bn|ar|hi|ur)(\.html$|-)", f):
         continue
     shutil.copy2(src, os.path.join(WWW, f))
 shutil.copytree(VENDOR, os.path.join(WWW, "vendor"))

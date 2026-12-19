@@ -108,10 +108,10 @@
 
   var file = (location.pathname.split("/").pop() || "index.html").toLowerCase();
   if (file.indexOf(".") < 0) file += ".html";   /* clean addresses like /merge-and-jpg */
-  /* Bangla addresses: bn.html is the home page, bn-merge-pdf.html is merge-pdf.html */
-  var BNPAGE = window.DPL_FORCE_LANG === "bn";
-  if (file === "bn.html") file = "index.html";
-  else if (file.indexOf("bn-") === 0) file = file.slice(3);
+  /* language addresses: bn.html / ar.html is the home page, bn-merge-pdf.html / ar-merge-pdf.html is merge-pdf.html */
+  var LPAGE = /^(bn|ar|hi|ur)$/.test(window.DPL_FORCE_LANG || "") ? window.DPL_FORCE_LANG : "";
+  if (LPAGE && file === LPAGE + ".html") file = "index.html";
+  else if (LPAGE && file.indexOf(LPAGE + "-") === 0) file = file.slice(LPAGE.length + 1);
   var hash = (location.hash || "").toLowerCase();
   var isHome = file === "index.html" || file === "";
 
@@ -133,6 +133,16 @@
   }
 
   var curLang = window.DPL_LANG || "en";
+  /* language menu: name in its own script, and a short form for phones */
+  var LNAMES = { en: ["English", "EN"], bn: ["বাংলা", "বাং"], ar: ["العربية", "عربي"], hi: ["हिन्दी", "हिं"], ur: ["اردو", "اردو"] };
+  if (!LNAMES[curLang]) curLang = "en";
+  var langMenu = '<span class="ptlang" data-notr>' +
+    '<button class="ptcur" id="dplLang" aria-haspopup="true" aria-expanded="false" title="Language">🌐 ' +
+      '<b class="lf">' + LNAMES[curLang][0] + '</b><b class="ls">' + LNAMES[curLang][1] + "</b> ▾</button>" +
+    '<span class="ptlist" role="menu">' + ["en", "bn", "ar", "hi", "ur"].map(function (l) {
+      return '<button role="menuitem" data-l="' + l + '" lang="' + l + '"' + (l === "ar" || l === "ur" ? ' dir="rtl"' : "") +
+             (l === curLang ? ' class="on"' : "") + ">" + LNAMES[l][0] + "</button>";
+    }).join("") + "</span></span>";
   var bar = el("div", "appbar");
   bar.innerHTML =
     '<button class="menu" id="dplMenu">☰ <span>Tools</span></button>' +
@@ -144,10 +154,7 @@
     '<a class="sos' + (file === "emergency-numbers.html" ? " on" : "") + '" href="emergency-numbers.html" title="Emergency numbers">🆘 <span>Emergency</span></a>' +
     '<button class="thm" id="dplTheme" title="' + (window.DPL_THEME === "dark" ? "Day mode" : "Night mode") + '">' +
       (window.DPL_THEME === "dark" ? "☀️" : "🌙") + "</button>" +
-    '<span class="ptlang">' +
-      '<button data-l="en"' + (curLang === "en" ? ' class="on"' : "") + ">EN</button>" +
-      '<button data-l="bn"' + (curLang === "bn" ? ' class="on"' : "") + ">বাংলা</button>" +
-    "</span>";
+    langMenu;
 
   var rail = el("nav", "rail");
   var html = '<a class="home' + (isHome ? " on" : "") + '" href="index.html">' +
@@ -185,11 +192,23 @@
 
   var style = el("style");
   style.textContent = [
-    ".ptlang{display:inline-flex;border:0;border-radius:999px;overflow:hidden;background:#f1f3f7;padding:3px;gap:2px}",
-    ".ptlang button{border:0;background:transparent;color:#5a6274;padding:6px 13px;font-size:13px;font-weight:650;",
-    "cursor:pointer;font-family:inherit;border-radius:999px !important}",
-    
-    ".ptlang button.on{background:#fff;color:#111827;box-shadow:0 1px 3px rgba(16,24,40,.12)}",
+    ".ptlang{position:relative;display:inline-flex;flex:none}",
+    ".ptlang .ptcur{border:0;background:#f1f3f7;color:#374151;padding:8px 12px;font-size:13px;font-weight:650;line-height:1;",
+    "cursor:pointer;font-family:inherit;border-radius:999px !important;white-space:nowrap;display:inline-flex;align-items:center;gap:5px}",
+    ".ptlang .ptcur b{font-weight:650}.ptlang .ptcur .ls{display:none}",
+    ".ptlist{display:none;position:absolute;top:calc(100% + 8px);inset-inline-end:0;min-width:160px;flex-direction:column;gap:2px;",
+    "background:#fff;border:1px solid rgba(17,24,39,.1);border-radius:14px;padding:6px;box-shadow:0 14px 34px rgba(16,24,40,.16);z-index:9100}",
+    ".ptlang.open .ptlist{display:flex}",
+    ".ptlist button{border:0;background:transparent;color:#374151;padding:10px 12px;font-size:15px;font-weight:600;text-align:start;",
+    "cursor:pointer;border-radius:10px !important;width:100%}",
+    ".ptlist button:hover{background:#f5f6f8}",
+    ".ptlist button.on{background:#fdecea;color:#b42318}",
+    "html[data-theme=dark] .ptlang .ptcur{background:#232733;color:var(--ink)}",
+    "html[data-theme=dark] .ptlist{background:#1b1e26;border-color:#323846}",
+    "html[data-theme=dark] .ptlist button{color:#dfe3ea;background:transparent}",
+    "html[data-theme=dark] .ptlist button:hover{background:#262a35}",
+    "html[data-theme=dark] .ptlist button.on{background:#3a2224;color:#ff8a83}",
+    "@media(max-width:640px){.ptlang .ptcur .lf{display:none}.ptlang .ptcur .ls{display:inline}}",
     ".appbar .menu{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;",
     "padding:7px 11px;font-size:16px;line-height:1;font-weight:650;cursor:pointer;font-family:inherit;",
     "align-items:center;gap:7px}",
@@ -200,10 +219,9 @@
     ".appbar .scanpill{display:inline-flex;align-items:center;gap:6px;margin-right:10px;padding:7px 14px;border-radius:999px;font-size:14px;font-weight:700;text-decoration:none;color:#fff !important;background:linear-gradient(135deg,#e5322d,#c2185b)}",
     "@media(max-width:900px){.appbar .scanpill{display:none}}",
     "@media(max-width:420px){.appbar .sos{padding:7px 10px;margin-right:6px}.appbar .sos span{display:none}}",
-    "@media(max-width:380px){.ptlang button{padding:6px 8px}.appbar .sos{margin-right:4px}.appbar .brand img{max-width:120px}}",
+    "@media(max-width:380px){.ptlang .ptcur{padding:8px 9px}.appbar .sos{margin-right:4px}.appbar .brand img{max-width:120px}}",
     "@media(max-width:520px){.appbar .menu span{display:none}}",
     ".appbar .thm{border:0 !important;background:#f1f3f7;width:36px;height:36px;padding:0 !important;border-radius:999px !important;font-size:17px;line-height:36px;margin-right:8px;flex:none}",
-    "@media(max-width:480px){.ptlang button.on{display:none}.ptlang button{padding:6px 10px}}",
     "@media(max-width:420px){.appbar .thm{width:32px;height:32px;font-size:15px;margin-right:4px}}",
     /* Phones: keep the whole top bar on screen. Buttons shrink to icons and the logo gets smaller,
        so the language button is never pushed off the right edge. */
@@ -211,7 +229,7 @@
     ".appbar .sos{margin-left:auto;margin-right:0;padding:7px 9px}.appbar .sos span{display:none}",
     ".appbar .thm{margin-right:0}.appbar .dpli-btn{padding:7px 9px}",
     ".appbar .brand{flex:0 1 auto;min-width:0}.appbar .brand img{height:auto;width:auto;max-height:26px;max-width:100%}",
-    ".ptlang{flex:none}.ptlang button.on{display:none}.ptlang button{padding:6px 10px}}"
+    ".ptlang{flex:none}.ptlang .ptcur{padding:8px 10px}}"
   ].join("");
   document.head.appendChild(style);
 
@@ -294,13 +312,13 @@
       });
     }
 
-    /* on a Bangla page, keep links to tools and home on their Bangla addresses */
-    if (BNPAGE) {
-      var hasBn = { "index.html": 1 };
-      GROUPS.forEach(function (g) { g[1].forEach(function (t) { hasBn[t[1].split("#")[0]] = 1; }); });
+    /* on a Bangla, Arabic, Hindi or Urdu page, keep links to tools and home on that language's addresses */
+    if (LPAGE) {
+      var hasL = { "index.html": 1 };
+      GROUPS.forEach(function (g) { g[1].forEach(function (t) { hasL[t[1].split("#")[0]] = 1; }); });
       [].forEach.call(document.querySelectorAll("a[href]"), function (a) {
         var h = a.getAttribute("href"), m = /^([a-z0-9-]+\.html)(#.*)?$/.exec(h);
-        if (m && hasBn[m[1]]) a.setAttribute("href", (m[1] === "index.html" ? "bn.html" : "bn-" + m[1]) + (m[2] || ""));
+        if (m && hasL[m[1]]) a.setAttribute("href", (m[1] === "index.html" ? LPAGE + ".html" : LPAGE + "-" + m[1]) + (m[2] || ""));
       });
     }
 
@@ -364,8 +382,22 @@
       dkT = setTimeout(function () { var q = dkQ; dkQ = []; q.forEach(function (n) { if (n.isConnected) autoDark(n); }); }, 80);
     }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] });
     document.addEventListener("dpl-theme", function (e) { clearDark(); if (e.detail === "dark") autoDark(document.body); });
-    [].forEach.call(bar.querySelectorAll(".ptlang button"), function (b) {
-      b.onclick = function () { if (window.DPL_setLang) window.DPL_setLang(b.dataset.l); };
+    var lw = bar.querySelector(".ptlang"), lb = document.getElementById("dplLang");
+    lb.onclick = function (e) {
+      e.stopPropagation();
+      var open = lw.classList.toggle("open");
+      lb.setAttribute("aria-expanded", open ? "true" : "false");
+    };
+    document.addEventListener("click", function (e) {
+      if (!lw.contains(e.target)) { lw.classList.remove("open"); lb.setAttribute("aria-expanded", "false"); }
+    });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") lw.classList.remove("open"); });
+    [].forEach.call(bar.querySelectorAll(".ptlist button"), function (b) {
+      b.onclick = function () {
+        lw.classList.remove("open");
+        if (b.dataset.l === curLang) return;
+        if (window.DPL_setLang) window.DPL_setLang(b.dataset.l);
+      };
     });
   }
 

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="manifest.webmanifest" rel="manifest"/>
+<meta content="#ffffff" name="theme-color"/>
+<link href="apple-touch-icon.png" rel="apple-touch-icon"/>
+<meta content="yes" name="apple-mobile-web-app-capable"/>
+<meta content="yes" name="mobile-web-app-capable"/>
+<meta content="DailyPdfLife" name="apple-mobile-web-app-title"/>
+<meta content="default" name="apple-mobile-web-app-status-bar-style"/>
+<link href="favicon.svg" rel="icon" type="image/svg+xml"/>
+<title>ضغط الصورة — مجانًا أونلاين بالعربية | DailyPdfLife</title>
+<meta content="صغّر الصورة مع الحفاظ على وضوحها. مجاني تمامًا، بدون تسجيل، وملفاتك لا تُرفع." name="description"/>
+<link href="https://dailypdflife.com/ar-image-tools" rel="canonical"/>
+<meta content="ضغط الصورة — مجانًا أونلاين بالعربية | DailyPdfLife" property="og:title"/>
+<meta content="صغّر الصورة مع الحفاظ على وضوحها. مجاني تمامًا، بدون تسجيل، وملفاتك لا تُرفع." property="og:description"/>
+<meta content="https://dailypdflife.com/ar-image-tools" property="og:url"/>
+<meta content="https://dailypdflife.com/banner.png" property="og:image"/>
+<style>
+  body{font-family:Arial,sans-serif;background:#f4f6fb;margin:0;padding:30px;text-align:center}
+  .box{background:#fff;max-width:700px;margin:0 auto 30px;padding:30px;border-radius:12px;box-shadow:0 2px 10px #0002}
+  h1{margin-top:0}
+  .c1 h1{color:#1c7ed6} .c2 h1{color:#f08c00} .c3 h1{color:#0ca678}
+  input,select{margin:8px 4px;padding:8px;font-size:15px}
+  input[type=number]{width:110px}
+  input[type=range]{width:60%}
+  button{color:#fff;border:none;padding:12px 30px;font-size:16px;border-radius:8px;cursor:pointer}
+  .c1 button{background:#1c7ed6} .c2 button{background:#f08c00} .c3 button{background:#0ca678}
+  .res{margin-top:15px}
+  .res div{display:inline-block;margin:8px;font-size:13px;vertical-align:top}
+  .res img{width:150px;height:110px;object-fit:contain;border:1px solid #ddd;background:#fafafa;display:block;margin-bottom:4px}
+  .res a{color:#1c7ed6}
+</style>
+<link href="app.css" rel="stylesheet"/>
+<script>window.DPL_FORCE_LANG="ar"</script>
+<script src="lang-ar.js"></script>
+<script src="lang.js"></script>
+<script src="result.js"></script>
+<script async="" crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3528972294042151"></script>
+<link as="font" crossorigin="" href="fonts/inter-latin-wght-normal.woff2" rel="preload" type="font/woff2"/>
+<link href="https://dailypdflife.com/image-tools" hreflang="en" rel="alternate"/>
+<link href="https://dailypdflife.com/bn-image-tools" hreflang="bn" rel="alternate"/>
+<link href="https://dailypdflife.com/ar-image-tools" hreflang="ar" rel="alternate"/>
+<link href="https://dailypdflife.com/hi-image-tools" hreflang="hi" rel="alternate"/>
+<link href="https://dailypdflife.com/ur-image-tools" hreflang="ur" rel="alternate"/>
+<link href="https://dailypdflife.com/image-tools" hreflang="x-default" rel="alternate"/>
+<script data-dpl="seo" type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "ضغط الصورة", "url": "https://dailypdflife.com/ar-image-tools", "description": "صغّر الصورة مع الحفاظ على وضوحها.", "applicationCategory": "MultimediaApplication", "operatingSystem": "Any (web browser), Android", "browserRequirements": "Requires JavaScript", "inLanguage": ["en", "bn", "ar", "hi", "ur"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "DailyPdfLife", "url": "https://dailypdflife.com/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "DailyPdfLife", "item": "https://dailypdflife.com/ar"}, {"@type": "ListItem", "position": 2, "name": "أدوات الصور", "item": "https://dailypdflife.com/ar"}, {"@type": "ListItem", "position": 3, "name": "ضغط الصورة", "item": "https://dailypdflife.com/ar-image-tools"}]}]</script>
+</head>
+<body>
+<div class="box c1" id="compress">
+<h1>Compress Image</h1>
+<p>صغّر الملف مع الحفاظ على وضوح الصورة.</p>
+<input accept="image/*" id="f1" multiple="" type="file"/><br/>
+  الجودة: <input id="q1" max="95" min="10" oninput="ql.textContent=this.value+'%'" type="range" value="70"/>
+<span id="ql">70%</span><br/>
+<button onclick="compress()">Compress</button>
+<div class="res" id="r1"></div>
+</div>
+<div class="box c2" id="resize">
+<h1>Resize Image</h1>
+<p>غيّر المقاس بالبكسل أو بالنسبة المئوية.</p>
+<input accept="image/*" id="f2" multiple="" type="file"/><br/>
+<select id="rmode" onchange="pctBox.style.display=this.value==='pct'?'inline':'none';pxBox.style.display=this.value==='px'?'inline':'none'">
+<option value="pct">بالنسبة المئوية</option>
+<option value="px">بالبكسل</option>
+</select>
+<span id="pctBox"><input id="pct" max="500" min="1" type="number" value="50"/> %</span>
+<span id="pxBox" style="display:none">
+<input id="w" placeholder="العرض" type="number"/> × <input id="h" placeholder="الارتفاع" type="number"/>
+<label><input checked="" id="keep" type="checkbox"/> الحفاظ على تناسب الأبعاد</label>
+</span><br/>
+<button onclick="resize()">Resize</button>
+<div class="res" id="r2"></div>
+</div>
+<div class="box c3" id="convert">
+<h1>تحويل Image</h1>
+<p>حوّل بين JPG وPNG وWEBP.</p>
+<input accept="image/*" id="f3" multiple="" type="file"/><br/>
+  تحويل إلى:
+  <select id="fmt">
+<option value="image/png">PNG</option>
+<option value="image/jpeg">JPG</option>
+<option value="image/webp">WEBP</option>
+</select><br/>
+<button onclick="convert()">تحويل</button>
+<div class="res" id="r3"></div>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const mb = n => n > 1048576 ? (n/1048576).toFixed(2) + " MB" : Math.round(n/1024) + " KB";
+const ext = {"image/png":"png","image/jpeg":"jpg","image/webp":"webp"};
+function loadImg(file){
+  return new Promise((ok, bad) => {
+    const img = new Image();
+    img.onload = () => ok(img); img.onerror = bad;
+    img.src = URL.createObjectURL(file);
+  });
+}
+async function process(file, w, h, type, quality){
+  const img = await loadImg(file);
+  w = Math.max(1, Math.round(w || img.naturalWidth));
+  h = Math.max(1, Math.round(h || img.naturalHeight));
+  const c = document.createElement("canvas"); c.width = w; c.height = h;
+  const ctx = c.getContext("2d");
+  if(type === "image/jpeg"){ ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, w, h); }
+  ctx.imageSmoothingQuality = "high";
+  ctx.drawImage(img, 0, 0, w, h);
+  return new Promise(ok => c.toBlob(ok, type, quality));
+}
+function show(boxId, blob, name, info){
+  const url = URL.createObjectURL(blob);
+  const d = document.createElement("div");
+  d.innerHTML = '<img src="' + url + '">' + info + '<br><a href="' + url + '" download="' + name + '">⬇ Download</a>';
+  $(boxId).appendChild(d);
+}
+const base = f => f.name.replace(/\.[^.]+$/, "");
+const files = id => { const f = [...$(id).files]; if(!f.length) alert(T("Choose an image first")); return f; };
+async function compress(){
+  $("r1").innerHTML = "";
+  const q = $("q1").value / 100;
+  for(const f of files("f1")){
+    const type = f.type === "image/png" ? "image/webp" : "image/jpeg";
+    const img = await loadImg(f);
+    let blob = await process(f, img.naturalWidth, img.naturalHeight, type, q);
+    let outName = base(f) + "-compressed." + ext[type];
+    if(blob.size >= f.size){ blob = f; outName = f.name; }
+    show("r1", blob, outName, mb(f.size) + " → " + mb(blob.size));
+  }
+}
+async function resize(){
+  $("r2").innerHTML = "";
+  for(const f of files("f2")){
+    const img = await loadImg(f);
+    const W = img.naturalWidth, H = img.naturalHeight;
+    let w, h;
+    if($("rmode").value === "pct"){
+      const p = Number($("pct").value) / 100; w = W * p; h = H * p;
+    }else{
+      w = Number($("w").value); h = Number($("h").value);
+      if($("keep").checked){
+        if(w && !h) h = H * w / W;
+        else if(h && !w) w = W * h / H;
+        else if(w && h){ const s = Math.min(w / W, h / H); w = W * s; h = H * s; }
+      }
+      if(!w || !h){ alert(T("Enter a width or a height")); return; }
+    }
+    const type = f.type === "image/png" ? "image/png" : "image/jpeg";
+    const blob = await process(f, w, h, type, 0.92);
+    show("r2", blob, base(f) + "-" + Math.round(w) + "x" + Math.round(h) + "." + ext[type],
+         W + "×" + H + " → " + Math.round(w) + "×" + Math.round(h));
+  }
+}
+async function convert(){
+  $("r3").innerHTML = "";
+  const type = $("fmt").value;
+  for(const f of files("f3")){
+    const blob = await process(f, 0, 0, type, 0.92);
+    show("r3", blob, base(f) + "." + ext[type], ext[type].toUpperCase() + " · " + mb(blob.size));
+  }
+}
+</script>
+<section class="box seo guide" data-notr="" dir="ltr" lang="en">
+<h2>About the image tools</h2>
+<p>Three everyday image jobs on one page. <b>Compress image</b> makes a photo's file size smaller while keeping it sharp. <b>Resize image</b> changes its width and height by pixels or by percentage. <b>Convert image</b> switches between JPG, PNG and WEBP. Everything runs in your browser, so even large photos are handled privately and quickly.</p>
+<h2>How to compress an image</h2>
+<ol><li>Choose a photo under <b>Compress image</b>.</li><li>Set the quality. 70% usually cuts the size a lot with no visible change; lower it for an even smaller file.</li><li>Tap <b>Compress</b> and compare the old and new size, then save.</li></ol>
+<h2>How to resize or convert</h2>
+<ol><li>Under <b>Resize image</b>, choose a percentage, or exact pixels with <b>Keep aspect ratio</b> ticked so the picture isn't stretched, then tap <b>Resize</b>.</li><li>Under <b>Convert image</b>, pick PNG, JPG or WEBP and tap <b>Convert</b>.</li></ol>
+<h2>Which size and format?</h2>
+<p>Online application portals often ask for photos under 100 KB or 200 KB and sometimes exact pixel sizes, such as 600 × 600. Resize first, then compress. JPG is best for photos, PNG for screenshots, logos and pictures with text, and WEBP gives small files for websites. For iPhone HEIC photos, use <a href="ar-heic-to-jpg">HEIC to JPG</a>.</p>
+<h2>Frequently asked questions</h2>
+<details><summary>How can I get a photo under 100 KB?</summary><p>Resize it to a smaller width, such as 800 pixels, then compress at 60-70%.</p></details><details><summary>Will compressing reduce quality?</summary><p>At around 70% the change is hard to see. Very low settings make the picture blurry.</p></details><details><summary>Does converting to PNG make the photo better?</summary><p>No, PNG keeps the current quality but makes photos bigger. Use it for graphics and screenshots.</p></details><details><summary>Are my images uploaded?</summary><p>No, all processing happens on your device.</p></details>
+<p class="links">Related tools: <a href="ar-heic-to-jpg">HEIC to JPG</a> <a href="ar-crop-image">Crop image</a> <a href="ar-passport-photo">Passport photo</a></p>
+</section>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How can I get a photo under 100 KB?", "acceptedAnswer": {"@type": "Answer", "text": "Resize it to a smaller width, such as 800 pixels, then compress at 60-70%."}}, {"@type": "Question", "name": "Will compressing reduce quality?", "acceptedAnswer": {"@type": "Answer", "text": "At around 70% the change is hard to see. Very low settings make the picture blurry."}}, {"@type": "Question", "name": "Does converting to PNG make the photo better?", "acceptedAnswer": {"@type": "Answer", "text": "No, PNG keeps the current quality but makes photos bigger. Use it for graphics and screenshots."}}, {"@type": "Question", "name": "Are my images uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No, all processing happens on your device."}}]}</script>
+<script src="nav.js"></script>
+<script src="install.js"></script>
+</body>
+</html>

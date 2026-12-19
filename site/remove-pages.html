@@ -54,8 +54,11 @@
 <link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="alternate" hreflang="en" href="https://dailypdflife.com/remove-pages">
 <link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-remove-pages">
+<link rel="alternate" hreflang="ar" href="https://dailypdflife.com/ar-remove-pages">
+<link rel="alternate" hreflang="hi" href="https://dailypdflife.com/hi-remove-pages">
+<link rel="alternate" hreflang="ur" href="https://dailypdflife.com/ur-remove-pages">
 <link rel="alternate" hreflang="x-default" href="https://dailypdflife.com/remove-pages">
-<script type="application/ld+json" data-dpl="seo">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Remove pages", "url": "https://dailypdflife.com/remove-pages", "description": "Delete the pages you don't need from a PDF.", "applicationCategory": "BusinessApplication", "operatingSystem": "Any (web browser), Android", "browserRequirements": "Requires JavaScript", "inLanguage": ["en", "bn"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "DailyPdfLife", "url": "https://dailypdflife.com/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "DailyPdfLife", "item": "https://dailypdflife.com/"}, {"@type": "ListItem", "position": 2, "name": "PDF tools", "item": "https://dailypdflife.com/"}, {"@type": "ListItem", "position": 3, "name": "Remove pages", "item": "https://dailypdflife.com/remove-pages"}]}]</script>
+<script type="application/ld+json" data-dpl="seo">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Remove pages", "url": "https://dailypdflife.com/remove-pages", "description": "Delete the pages you don't need from a PDF.", "applicationCategory": "BusinessApplication", "operatingSystem": "Any (web browser), Android", "browserRequirements": "Requires JavaScript", "inLanguage": ["en", "bn", "ar", "hi", "ur"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "DailyPdfLife", "url": "https://dailypdflife.com/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "DailyPdfLife", "item": "https://dailypdflife.com/"}, {"@type": "ListItem", "position": 2, "name": "PDF tools", "item": "https://dailypdflife.com/"}, {"@type": "ListItem", "position": 3, "name": "Remove pages", "item": "https://dailypdflife.com/remove-pages"}]}]</script>
 </head>
 <body>
 <div class="box">
@@ -101,7 +104,7 @@ const $ = id => document.getElementById(id);
 const TT = s => (window.T ? T(s) : s);
 /* small words translated here only, so they never change text elsewhere */
 const BNW = {"of": "এর মধ্যে", "left": "বাকি থাকবে"};
-const W = s => (window.DPL_LANG === "bn" && BNW[s] != null) ? BNW[s] : s;
+const W = s => (window.DPL_LANG === "bn" && BNW[s] != null) ? BNW[s] : (window.DPL_LANG !== "bn" && window.T ? window.T(s) : s);
 let bytes = null, n = 0, sel = new Set(), mode = location.hash === "#extract" ? "ex" : "rm", fileName = "document";
 
 function parseRange(s){
@@ -131,6 +134,12 @@ function sync(fromInput){
   $("sum").textContent = !k ? (mode === "rm" ? TT("Click the pages you want to remove.") : TT("Click the pages you want to keep."))
     : window.DPL_LANG === "bn"
       ? (mode === "rm" ? n + "টি পেজের মধ্যে " + k + "টি মুছে যাবে · " + (n - k) + "টি থাকবে" : n + "টি পেজের মধ্যে " + k + "টি আলাদা করা হবে")
+      : window.DPL_LANG === "ar"
+      ? (mode === "rm" ? "سيتم حذف " + k + " من " + n + " صفحة · يتبقى " + (n - k) : "سيتم استخراج " + k + " من " + n + " صفحة")
+      : window.DPL_LANG === "hi"
+      ? (mode === "rm" ? n + " में से " + k + " पेज हटेंगे · " + (n - k) + " बचेंगे" : n + " में से " + k + " पेज अलग किए जाएँगे")
+      : window.DPL_LANG === "ur"
+      ? (mode === "rm" ? n + " میں سے " + k + " صفحے ہٹ جائیں گے · " + (n - k) + " باقی رہیں گے" : n + " میں سے " + k + " صفحے الگ کیے جائیں گے")
       : mode === "rm" ? k + " of " + n + " pages will be removed · " + (n - k) + " left" : k + " of " + n + " pages will be extracted";
 }
 function setMode(m){

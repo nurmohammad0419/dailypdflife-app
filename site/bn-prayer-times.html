@@ -48,8 +48,11 @@
 <link as="font" crossorigin="" href="fonts/inter-latin-wght-normal.woff2" rel="preload" type="font/woff2"/>
 <link href="https://dailypdflife.com/prayer-times" hreflang="en" rel="alternate"/>
 <link href="https://dailypdflife.com/bn-prayer-times" hreflang="bn" rel="alternate"/>
+<link href="https://dailypdflife.com/ar-prayer-times" hreflang="ar" rel="alternate"/>
+<link href="https://dailypdflife.com/hi-prayer-times" hreflang="hi" rel="alternate"/>
+<link href="https://dailypdflife.com/ur-prayer-times" hreflang="ur" rel="alternate"/>
 <link href="https://dailypdflife.com/prayer-times" hreflang="x-default" rel="alternate"/>
-<script data-dpl="seo" type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "নামাজের সময়", "url": "https://dailypdflife.com/bn-prayer-times", "description": "আপনার শহরের আজকের নামাজের সময়, কাউন্টডাউনসহ।", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (web browser), Android", "browserRequirements": "Requires JavaScript", "inLanguage": ["en", "bn"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "DailyPdfLife", "url": "https://dailypdflife.com/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "DailyPdfLife", "item": "https://dailypdflife.com/bn"}, {"@type": "ListItem", "position": 2, "name": "দৈনন্দিন টুল", "item": "https://dailypdflife.com/bn"}, {"@type": "ListItem", "position": 3, "name": "নামাজের সময়", "item": "https://dailypdflife.com/bn-prayer-times"}]}]</script>
+<script data-dpl="seo" type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "নামাজের সময়", "url": "https://dailypdflife.com/bn-prayer-times", "description": "আপনার শহরের আজকের নামাজের সময়, কাউন্টডাউনসহ।", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (web browser), Android", "browserRequirements": "Requires JavaScript", "inLanguage": ["en", "bn", "ar", "hi", "ur"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "DailyPdfLife", "url": "https://dailypdflife.com/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "DailyPdfLife", "item": "https://dailypdflife.com/bn"}, {"@type": "ListItem", "position": 2, "name": "দৈনন্দিন টুল", "item": "https://dailypdflife.com/bn"}, {"@type": "ListItem", "position": 3, "name": "নামাজের সময়", "item": "https://dailypdflife.com/bn-prayer-times"}]}]</script>
 </head>
 <body>
 <div class="box">
@@ -97,7 +100,7 @@ CITIES.forEach((c, i) => { const o = document.createElement("option"); o.value =
 const geoOpt = document.createElement("option"); geoOpt.value = "geo"; geoOpt.textContent = TT("My location"); geoOpt.hidden = true; $("city").appendChild(geoOpt);
 try{ const s = JSON.parse(localStorage.getItem("dpl_pt") || "null"); if(s){ if(s.city != null && CITIES[s.city]) $("city").value = s.city; if(s.m) $("method").value = s.m; if(s.h) $("madhab").value = s.h; } }catch(e){}
 function setCity(){ const c = CITIES[$("city").value]; if(c){ place = {name: c[0], lat: c[1], lng: c[2], tz: c[3]}; } }
-const tm = (d, tz) => d.toLocaleTimeString(window.DPL_LANG === "bn" ? "bn-BD" : "en-US", {hour: "numeric", minute: "2-digit", timeZone: tz});
+const tm = (d, tz) => d.toLocaleTimeString(window.DPL_LANG && window.DPL_LANG !== "en" ? window.DPL_LOCALE : "en-US", {hour: "numeric", minute: "2-digit", timeZone: tz});
 function times(day){
   const p = adhan.CalculationMethod[$("method").value](); p.madhab = $("madhab").value === "hanafi" ? adhan.Madhab.Hanafi : adhan.Madhab.Shafi;
   if(Math.abs(place.lat) > 48) p.highLatitudeRule = adhan.HighLatitudeRule.recommended(new adhan.Coordinates(place.lat, place.lng));
@@ -116,7 +119,7 @@ function render(){
     + TT("Times are calculated for") + " " + place.name + " (" + place.lat.toFixed(2) + ", " + place.lng.toFixed(2) + "). " + TT("Your local mosque may differ by a few minutes.");
   let html = "<tr><th>" + TT("Date") + "</th>" + NAMES.map(n => "<th>" + TT(n[1]) + "</th>").join("") + "</tr>";
   for(let i = 0; i < 7; i++){ const d = new Date(day.getTime() + i * 864e5), t = times(d);
-    html += `<tr class="${i === 0 ? "today" : ""}"><td>${d.toLocaleDateString(window.DPL_LANG === "bn" ? "bn-BD" : "en-GB", {weekday: "short", day: "numeric", month: "short"})}</td>` + NAMES.map(n => "<td>" + tm(t[n[0]], place.tz) + "</td>").join("") + "</tr>"; }
+    html += `<tr class="${i === 0 ? "today" : ""}"><td>${d.toLocaleDateString(window.DPL_LANG && window.DPL_LANG !== "en" ? window.DPL_LOCALE : "en-GB", {weekday: "short", day: "numeric", month: "short"})}</td>` + NAMES.map(n => "<td>" + tm(t[n[0]], place.tz) + "</td>").join("") + "</tr>"; }
   $("week").innerHTML = html;
   try{ localStorage.setItem("dpl_pt", JSON.stringify({city: $("city").value === "geo" ? null : $("city").value, m: $("method").value, h: $("madhab").value})); }catch(e){}
 }

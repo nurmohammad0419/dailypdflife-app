@@ -42,8 +42,11 @@
 <link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="alternate" hreflang="en" href="https://dailypdflife.com/date-calculator">
 <link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-date-calculator">
+<link rel="alternate" hreflang="ar" href="https://dailypdflife.com/ar-date-calculator">
+<link rel="alternate" hreflang="hi" href="https://dailypdflife.com/hi-date-calculator">
+<link rel="alternate" hreflang="ur" href="https://dailypdflife.com/ur-date-calculator">
 <link rel="alternate" hreflang="x-default" href="https://dailypdflife.com/date-calculator">
-<script type="application/ld+json" data-dpl="seo">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Date calculator", "url": "https://dailypdflife.com/date-calculator", "description": "Days between two dates, or add days to a date.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (web browser), Android", "browserRequirements": "Requires JavaScript", "inLanguage": ["en", "bn"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "DailyPdfLife", "url": "https://dailypdflife.com/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "DailyPdfLife", "item": "https://dailypdflife.com/"}, {"@type": "ListItem", "position": 2, "name": "Calculators", "item": "https://dailypdflife.com/"}, {"@type": "ListItem", "position": 3, "name": "Date calculator", "item": "https://dailypdflife.com/date-calculator"}]}]</script>
+<script type="application/ld+json" data-dpl="seo">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Date calculator", "url": "https://dailypdflife.com/date-calculator", "description": "Days between two dates, or add days to a date.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (web browser), Android", "browserRequirements": "Requires JavaScript", "inLanguage": ["en", "bn", "ar", "hi", "ur"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "DailyPdfLife", "url": "https://dailypdflife.com/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "DailyPdfLife", "item": "https://dailypdflife.com/"}, {"@type": "ListItem", "position": 2, "name": "Calculators", "item": "https://dailypdflife.com/"}, {"@type": "ListItem", "position": 3, "name": "Date calculator", "item": "https://dailypdflife.com/date-calculator"}]}]</script>
 </head>
 <body>
 <div class="box">
@@ -76,7 +79,7 @@ const TT = s => (window.T ? T(s) : s);
 let mode = "diff";
 const iso = d => d.toISOString().slice(0, 10);
 const parse = s => { const [y, m, d] = s.split("-").map(Number); return new Date(Date.UTC(y, m - 1, d)); };
-const long = d => d.toLocaleDateString(window.DPL_LANG === "bn" ? "bn-BD" : "en-GB", {weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC"});
+const long = d => d.toLocaleDateString(window.DPL_LANG && window.DPL_LANG !== "en" ? window.DPL_LOCALE : "en-GB", {weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC"});
 const card = (l, v, main) => `<div class="card${main ? " main" : ""}"><small>${TT(l)}</small><b>${v}</b></div>`;
 function ymd(a, b){ let y = b.getUTCFullYear() - a.getUTCFullYear(), m = b.getUTCMonth() - a.getUTCMonth(), d = b.getUTCDate() - a.getUTCDate();
   if(d < 0){ m--; d += new Date(Date.UTC(b.getUTCFullYear(), b.getUTCMonth(), 0)).getUTCDate(); } if(m < 0){ y--; m += 12; } return [y, m, d]; }

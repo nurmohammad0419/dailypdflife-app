@@ -1,9 +1,11 @@
 """Search-engine work that runs after every rebuild.
 
-1. Bangla addresses: for the home page and every tool page, write a Bangla copy
-   (bn.html, bn-<tool>.html) whose words are already Bangla in the HTML, so Google
-   can find the site from Bangla searches. lang.js keeps those pages in Bangla.
-2. hreflang links between each English page and its Bangla copy.
+1. Language addresses: for the home page and every tool page, write a Bangla, Arabic,
+   Hindi and Urdu copy (bn.html, bn-<tool>.html, ar.html, ar-<tool>.html, hi-..., ur-...)
+   whose words are already in that language in the HTML, so Google can find the site from
+   searches in that language. lang.js keeps those pages in their language.
+   Bangla words come from lang.js; Arabic, Hindi and Urdu from scripts/i18n/<lang>.json.
+2. hreflang links between each English page and its language copies.
 3. Structured data on tool pages (WebApplication + breadcrumbs).
 4. sitemap.xml listing both languages.
 
@@ -41,6 +43,53 @@ def tr(s):
 def bn_name(x):
     return BNX.get(x) or BN.get(x) or tr(x)
 
+# ---- Arabic, Hindi, Urdu: same English texts, translations in scripts/i18n/<lang>.json ----
+LANGS = ["bn", "ar", "hi", "ur"]
+RTL = {"ar", "ur"}
+DICTS = {}
+for L in ["ar", "hi", "ur"]:
+    t = json.load(open(os.path.join(os.path.dirname(__file__), "i18n", L + ".json"), encoding="utf-8"))
+    d = {k: t[k] for k in BN if k in t}
+    x = {k: t[k] for k in BNX if k in t}
+    DICTS[L] = (d, x, re.compile("|".join(re.escape(k) for k in sorted(d, key=len, reverse=True))))
+LAT = re.compile(r"[A-Za-z]"); NB = re.compile(r"[A-Za-z/]")
+
+def tr_l(s, L):
+    """translate one text into language L (the same rules as lang.js)"""
+    if L == "bn": return tr(s)
+    if not s: return s
+    d, x, rx = DICTS[L]
+    k = s.strip()
+    if k in x: return s.replace(k, x[k])
+    def sub(m):
+        a, b, w = m.start(), m.end(), m.group(0)
+        if LAT.match(w[0]) and a > 0 and NB.match(s[a - 1]): return w
+        if LAT.match(w[-1]) and b < len(s) and NB.match(s[b]): return w
+        return d[w]
+    return rx.sub(sub, s)
+
+def name_l(x, L):
+    if L == "bn": return bn_name(x)
+    d, xx, _ = DICTS[L]
+    return xx.get(x) or d.get(x) or tr_l(x, L)
+
+HOME_META = {
+    "bn": ("DailyPdfLife — ফ্রি PDF, ছবি ও ডকুমেন্ট টুল বাংলায়",
+           "বাংলায় ৭৯টি ফ্রি টুল: PDF জোড়া, ছোট করা, PDF থেকে Word, পাসপোর্ট ছবি, ছবি KB-তে রিসাইজ, সিভি, ইকামা কপি, বিজয় কনভার্টার। সাইন-আপ লাগে না, ফাইল আপলোড হয় না।"),
+    "ar": ("DailyPdfLife — أدوات PDF والصور والمستندات مجانًا بالعربية",
+           "79 أداة مجانية بالعربية: دمج ملفات PDF وضغطها، تحويل PDF إلى Word، صورة جواز السفر، تصغير الصورة بالكيلوبايت، السيرة الذاتية، نسخة الإقامة. بدون تسجيل، وملفاتك لا تُرفع إلى أي خادم."),
+    "hi": ("DailyPdfLife — मुफ़्त PDF, फ़ोटो और डॉक्यूमेंट टूल हिन्दी में",
+           "हिन्दी में 79 मुफ़्त टूल: PDF जोड़ें, छोटा करें, PDF से Word, पासपोर्ट फ़ोटो, फ़ोटो को KB में छोटा करें, CV, इक़ामा कॉपी। साइन-अप नहीं, फ़ाइल अपलोड नहीं होती।"),
+    "ur": ("DailyPdfLife — مفت PDF، فوٹو اور ڈاکیومنٹ ٹولز اردو میں",
+           "اردو میں 79 مفت ٹولز: PDF جوڑیں، چھوٹی کریں، PDF سے Word، پاسپورٹ فوٹو، فوٹو کو KB میں چھوٹا کریں، CV، اقامہ کاپی۔ سائن اپ کی ضرورت نہیں، فائل اپ لوڈ نہیں ہوتی۔"),
+}
+TOOL_META = {   # title ending, description ending
+    "bn": (" — ফ্রি অনলাইন, বাংলায় | DailyPdfLife", " একদম ফ্রি, সাইন-আপ লাগে না, ফাইল আপলোড হয় না।"),
+    "ar": (" — مجانًا أونلاين بالعربية | DailyPdfLife", " مجاني تمامًا، بدون تسجيل، وملفاتك لا تُرفع."),
+    "hi": (" — मुफ़्त ऑनलाइन, हिन्दी में | DailyPdfLife", " पूरी तरह मुफ़्त, साइन-अप नहीं, फ़ाइल अपलोड नहीं होती।"),
+    "ur": (" — مفت آن لائن، اردو میں | DailyPdfLife", " بالکل مفت، سائن اپ کی ضرورت نہیں، فائل اپ لوڈ نہیں ہوتی۔"),
+}
+
 TOOLS = {}   # file -> (name, group, desc)
 for g, ts in GROUPS:
     for t in ts:
@@ -48,7 +97,7 @@ for g, ts in GROUPS:
         TOOLS.setdefault(f, (t[0], g, t[4]))
 BNFILES = set(TOOLS) | {"index.html"}
 
-def bn_file(f): return "bn.html" if f == "index.html" else "bn-" + f
+def bn_file(f, L="bn"): return L + ".html" if f == "index.html" else L + "-" + f
 def clean(f): return "" if f == "index.html" else f[:-5]
 def url(f): return BASE + clean(f)
 
@@ -56,15 +105,15 @@ CATS = {"PDF tools": "BusinessApplication", "Convert": "BusinessApplication", "P
         "Document makers": "BusinessApplication", "Daily tools": "UtilitiesApplication", "Calculators": "UtilitiesApplication"}
 
 def app_ld(f, name, group, desc, lang):
-    u = url(bn_file(f)) if lang == "bn" else url(f)
-    home = BASE + ("bn" if lang == "bn" else "")
+    u = url(bn_file(f, lang)) if lang != "en" else url(f)
+    home = BASE + (lang if lang != "en" else "")
     return [{
         "@context": "https://schema.org", "@type": "WebApplication",
         "name": name, "url": u, "description": desc,
         "applicationCategory": CATS.get(group, "UtilitiesApplication"),
         "operatingSystem": "Any (web browser), Android",
         "browserRequirements": "Requires JavaScript",
-        "inLanguage": ["en", "bn"],
+        "inLanguage": ["en", "bn", "ar", "hi", "ur"],
         "isAccessibleForFree": True,
         "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
         "publisher": {"@type": "Organization", "name": "DailyPdfLife", "url": BASE}
@@ -72,13 +121,13 @@ def app_ld(f, name, group, desc, lang):
         "@context": "https://schema.org", "@type": "BreadcrumbList",
         "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "DailyPdfLife", "item": home},
-            {"@type": "ListItem", "position": 2, "name": bn_name(group) if lang == "bn" else group, "item": home},
+            {"@type": "ListItem", "position": 2, "name": name_l(group, lang) if lang != "en" else group, "item": home},
             {"@type": "ListItem", "position": 3, "name": name, "item": u}]
     }]
 
 HOME_LD = [{
     "@context": "https://schema.org", "@type": "WebSite", "name": "DailyPdfLife", "alternateName": "Daily PDF Life",
-    "url": BASE, "inLanguage": ["en", "bn"]
+    "url": BASE, "inLanguage": ["en", "bn", "ar", "hi", "ur"]
 }, {
     "@context": "https://schema.org", "@type": "Organization", "name": "DailyPdfLife", "url": BASE,
     "logo": BASE + "icon-512.png", "email": "contact@dailypdflife.com"
@@ -88,8 +137,9 @@ def ld_tag(objs):
     return '<script type="application/ld+json" data-dpl="seo">' + json.dumps(objs, ensure_ascii=False) + "</script>"
 
 def head_links(f):
-    return ('<link rel="alternate" hreflang="en" href="%s">\n<link rel="alternate" hreflang="bn" href="%s">\n'
-            '<link rel="alternate" hreflang="x-default" href="%s">\n') % (url(f), url(bn_file(f)), url(f))
+    return ('<link rel="alternate" hreflang="en" href="%s">\n' % url(f) +
+            "".join('<link rel="alternate" hreflang="%s" href="%s">\n' % (L, url(bn_file(f, L))) for L in LANGS) +
+            '<link rel="alternate" hreflang="x-default" href="%s">\n' % url(f))
 
 def strip_seo(t):
     t = re.sub(r'<link rel="alternate" hreflang="[^"]*" href="[^"]*">\n', "", t)
@@ -112,45 +162,45 @@ for f in sorted(BNFILES):
 # ---- 2. Bangla copies ----
 SKIP_TAGS = {"script", "style", "textarea", "code", "pre"}
 ATTRS = ["placeholder", "title", "alt", "aria-label"]
-def translate(soup):
+def translate(soup, L="bn"):
     for s in list(soup.find_all(string=True)):
         if isinstance(s, Comment): continue
         par = s.parent
         if par is None or par.name in SKIP_TAGS: continue
         if par.find_parent(attrs={"data-notr": True}) or par.has_attr("data-notr"): continue
-        new = tr(str(s))
+        new = tr_l(str(s), L)
         if new != str(s): s.replace_with(NavigableString(new))
     for el in soup.find_all(True):
         if el.find_parent(attrs={"data-notr": True}): continue
         for a in ATTRS:
-            if el.has_attr(a): el[a] = tr(el[a])
+            if el.has_attr(a): el[a] = tr_l(el[a], L)
 
 made = []
-for f in sorted(BNFILES):
+for L, f in [(L, f) for L in LANGS for f in sorted(BNFILES)]:
     p = os.path.join(SITE, f)
     if not os.path.exists(p): continue
     t = open(p, encoding="utf-8").read()
-    t = t.replace('<html lang="en">', '<html lang="bn">', 1)
-    t = t.replace('<script src="lang.js"></script>', '<script>window.DPL_FORCE_LANG="bn"</script>\n<script src="lang.js"></script>', 1)
+    t = t.replace('<html lang="en">', '<html lang="%s"%s>' % (L, ' dir="rtl"' if L in RTL else ""), 1)
+    t = t.replace('<script src="lang.js"></script>', '<script>window.DPL_FORCE_LANG="%s"</script>\n%s<script src="lang.js"></script>'
+                  % (L, "" if L == "bn" else '<script src="lang-%s.js"></script>\n' % L), 1)
     if f == "index.html":
-        title = "DailyPdfLife — ফ্রি PDF, ছবি ও ডকুমেন্ট টুল বাংলায়"
-        desc = "বাংলায় ৭৯টি ফ্রি টুল: PDF জোড়া, ছোট করা, PDF থেকে Word, পাসপোর্ট ছবি, ছবি KB-তে রিসাইজ, সিভি, ইকামা কপি, বিজয় কনভার্টার। সাইন-আপ লাগে না, ফাইল আপলোড হয় না।"
+        title, desc = HOME_META[L]
     else:
         n, g, d = TOOLS[f]
-        title = bn_name(n) + " — ফ্রি অনলাইন, বাংলায় | DailyPdfLife"
-        desc = tr(d) + " একদম ফ্রি, সাইন-আপ লাগে না, ফাইল আপলোড হয় না।"
+        title = name_l(n, L) + TOOL_META[L][0]
+        desc = tr_l(d, L) + TOOL_META[L][1]
     et, ed = H.escape(title, quote=False), H.escape(desc)
-    t = re.sub(r"<title>.*?</title>", "<title>" + et + "</title>", t, count=1, flags=re.S)
-    t = re.sub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="' + ed + '">', t, count=1)
-    t = re.sub(r'<meta property="og:title" content="[^"]*">', '<meta property="og:title" content="' + et + '">', t, count=1)
-    t = re.sub(r'<meta property="og:description" content="[^"]*">', '<meta property="og:description" content="' + ed + '">', t, count=1)
-    t = re.sub(r'<link rel="canonical" href="[^"]*">', '<link rel="canonical" href="' + url(bn_file(f)) + '">', t, count=1)
-    t = re.sub(r'<meta property="og:url" content="[^"]*">', '<meta property="og:url" content="' + url(bn_file(f)) + '">', t, count=1)
+    t = re.sub(r"<title>.*?</title>", lambda m: "<title>" + et + "</title>", t, count=1, flags=re.S)
+    t = re.sub(r'<meta name="description" content="[^"]*">', lambda m: '<meta name="description" content="' + ed + '">', t, count=1)
+    t = re.sub(r'<meta property="og:title" content="[^"]*">', lambda m: '<meta property="og:title" content="' + et + '">', t, count=1)
+    t = re.sub(r'<meta property="og:description" content="[^"]*">', lambda m: '<meta property="og:description" content="' + ed + '">', t, count=1)
+    t = re.sub(r'<link rel="canonical" href="[^"]*">', lambda m: '<link rel="canonical" href="' + url(bn_file(f, L)) + '">', t, count=1)
+    t = re.sub(r'<meta property="og:url" content="[^"]*">', lambda m: '<meta property="og:url" content="' + url(bn_file(f, L)) + '">', t, count=1)
     if '<link rel="canonical"' not in t:
-        t = t.replace("</head>", '<link rel="canonical" href="' + url(bn_file(f)) + '">\n</head>', 1)
+        t = t.replace("</head>", '<link rel="canonical" href="' + url(bn_file(f, L)) + '">\n</head>', 1)
     t = re.sub(r'<script type="application/ld\+json" data-dpl="seo">.*?</script>',
-               lambda m: ld_tag(HOME_LD) if f == "index.html" else ld_tag(app_ld(f, bn_name(TOOLS[f][0]), TOOLS[f][1], tr(TOOLS[f][2]), "bn")), t, count=1, flags=re.S)
-    if f in BG:   # a real Bangla guide replaces the English one
+               lambda m: ld_tag(HOME_LD) if f == "index.html" else ld_tag(app_ld(f, name_l(TOOLS[f][0], L), TOOLS[f][1], tr_l(TOOLS[f][2], L), L)), t, count=1, flags=re.S)
+    if L == "bn" and f in BG:   # a real Bangla guide replaces the English one
         g = BG[f]
         sec = ['<section class="box seo guide">']
         for h, body in g["sections"]: sec.append("  <h2>" + h + "</h2>\n  " + body)
@@ -165,19 +215,21 @@ for f in sorted(BNFILES):
         if t2 == t: t2 = t.replace('<script src="nav.js"></script>', block + '<script src="nav.js"></script>', 1)
         t = t2
     soup = BeautifulSoup(t, "html.parser")
-    translate(soup)
-    # links to tools and home stay on their Bangla addresses
+    translate(soup, L)
+    # links to tools and home stay on this language's addresses
     for a in soup.find_all("a", href=True):
         h = a["href"]; m = re.match(r"^([a-z0-9-]+)(\.html)?(#.*)?$", h)
         if not m: continue
         tf = m.group(1) + ".html"
-        if tf in BNFILES: a["href"] = clean(bn_file(tf)) + (m.group(3) or "") if m.group(2) is None else bn_file(tf) + (m.group(3) or "")
+        if tf in BNFILES: a["href"] = clean(bn_file(tf, L)) + (m.group(3) or "") if m.group(2) is None else bn_file(tf, L) + (m.group(3) or "")
     # the English guide keeps its language label
-    for sec in soup.select("section.guide"): sec["lang"] = "en"
+    for sec in soup.select("section.guide"):
+        if sec.get("lang") != "bn": sec["lang"] = "en"
+        if L in RTL and sec.get("lang") == "en": sec["dir"] = "ltr"
     out = str(soup)
     if not out.lstrip().lower().startswith("<!doctype"): out = "<!DOCTYPE html>\n" + out
-    open(os.path.join(SITE, bn_file(f)), "w", encoding="utf-8").write(out)
-    made.append(bn_file(f))
+    open(os.path.join(SITE, bn_file(f, L)), "w", encoding="utf-8").write(out)
+    made.append(bn_file(f, L))
 
 # ---- 3. sitemap ----
 sm = open(os.path.join(SITE, "sitemap.xml"), encoding="utf-8").read()
@@ -185,17 +237,18 @@ locs = re.findall(r"<loc>(.*?)</loc><lastmod>(.*?)</lastmod>", sm)
 byurl = dict(locs)
 rows = []
 def alt(f):
-    return ('\n    <xhtml:link rel="alternate" hreflang="en" href="%s"/>\n    <xhtml:link rel="alternate" hreflang="bn" href="%s"/>'
-            % (url(f), url(bn_file(f))))
+    return ('\n    <xhtml:link rel="alternate" hreflang="en" href="%s"/>' % url(f) +
+            "".join('\n    <xhtml:link rel="alternate" hreflang="%s" href="%s"/>' % (L, url(bn_file(f, L))) for L in LANGS))
 en_of = {url(f): f for f in BNFILES}
 for u, d in locs:
-    if "/bn" in u.replace(BASE, "/")[:3]: continue
+    if re.match(r"^/(bn|ar|hi|ur)(-|$)", u.replace(BASE, "/")): continue
     f = en_of.get(u)
     rows.append("  <url><loc>%s</loc><lastmod>%s</lastmod>%s</url>" % (u, d, alt(f) + "\n  " if f else ""))
-for f in sorted(BNFILES):
-    if not os.path.exists(os.path.join(SITE, f)): continue
-    rows.append("  <url><loc>%s</loc><lastmod>%s</lastmod>%s\n  </url>" % (url(bn_file(f)), TODAY, alt(f)))
+for L in LANGS:
+    for f in sorted(BNFILES):
+        if not os.path.exists(os.path.join(SITE, f)): continue
+        rows.append("  <url><loc>%s</loc><lastmod>%s</lastmod>%s\n  </url>" % (url(bn_file(f, L)), TODAY, alt(f)))
 open(os.path.join(SITE, "sitemap.xml"), "w", encoding="utf-8").write(
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
     + "\n".join(rows) + "\n</urlset>\n")
-print(len(made), "Bangla pages;", len(rows), "sitemap entries")
+print(len(made), "language pages (bn, ar, hi, ur);", len(rows), "sitemap entries")

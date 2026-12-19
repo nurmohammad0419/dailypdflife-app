@@ -382,9 +382,7 @@ html[data-theme=dark]{
 }
 html[data-theme=dark] body{background:var(--bg) !important;color:var(--ink)}
 html[data-theme=dark] .appbar{background:rgba(18,20,26,.82);border-bottom-color:rgba(255,255,255,.06)}
-html[data-theme=dark] .appbar .menu,html[data-theme=dark] .appbar .thm,html[data-theme=dark] .ptlang{background:#232733 !important;color:var(--ink)}
-html[data-theme=dark] .ptlang button{color:#9aa1ae}
-html[data-theme=dark] .ptlang button.on{background:#373c4a;color:#fff}
+html[data-theme=dark] .appbar .menu,html[data-theme=dark] .appbar .thm,html[data-theme=dark] .ptlang .ptcur{background:#232733 !important;color:var(--ink)}
 html[data-theme=dark] .rail{background:#14161c;border-right-color:rgba(255,255,255,.06)}
 html[data-theme=dark] .rail a{color:#c3c8d2}
 html[data-theme=dark] .rail a:hover{background:#1f232c}
@@ -438,3 +436,43 @@ html[data-theme=dark] .seo summary,html[data-theme=dark] .seo b,html[data-theme=
 
 html[lang=en] .ptlang button[data-l="bn"]{font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif !important}
 .ic,.tcard .ic,.hub .ic{font-family:system-ui,-apple-system,"Segoe UI Emoji","Noto Color Emoji","Noto Sans Bengali",sans-serif !important}
+
+/* =====================================================================
+   Arabic and Urdu: right to left (html[dir=rtl], set by lang.js).
+   Hindi and the RTL languages: no tight letter spacing (it breaks the joined letters).
+   ===================================================================== */
+html[lang=ar] body,html[lang=ur] body{font-family:system-ui,-apple-system,"Segoe UI","Noto Sans Arabic","Noto Naskh Arabic",Tahoma,"Inter",sans-serif !important}
+html[lang=hi] body{font-family:"Inter",system-ui,-apple-system,"Noto Sans Devanagari","Nirmala UI","Segoe UI",sans-serif !important}
+html[lang=ar] *,html[lang=ur] *,html[lang=hi] *{letter-spacing:0 !important}
+html[lang=ur] body{line-height:1.75}
+html[dir=rtl] body,html[dir=rtl] .box,html[dir=rtl] .panel,html[dir=rtl] .form{text-align:right !important}
+html[dir=rtl] .seo table.gt th,html[dir=rtl] .seo table.gt td{text-align:right}
+html[dir=rtl] .rail{left:auto;right:0;border-right:0;border-left:1px solid rgba(17,24,39,.06)}
+html[dir=rtl] .rail a.on{box-shadow:inset -3px 0 0 var(--brand)}
+html[dir=rtl] .shell{padding-left:24px;padding-right:calc(var(--rail) + 24px)}
+html[dir=rtl] .paper>*{transform-origin:top right}
+html[dir=rtl] .appbar .sos,html[dir=rtl] .appbar .scanpill{margin-right:0;margin-left:10px}
+html[dir=rtl] .appbar .thm{margin-right:0;margin-left:8px}
+html[dir=rtl] .legal ul,html[dir=rtl] .seo ol,html[dir=rtl] .seo ul{padding-left:0;padding-right:22px}
+html[dir=rtl] .seo .links a{margin:4px 0 0 6px}
+html[dir=rtl] input[type=file]::file-selector-button{margin-right:0;margin-left:14px}
+html[dir=rtl] input[type=file]::-webkit-file-upload-button{margin-right:0;margin-left:14px}
+html[dir=rtl][data-theme=dark] .rail{border-left-color:rgba(255,255,255,.06)}
+@media (max-width:1040px){
+  html[dir=rtl] .rail{transform:translateX(100%)}
+  html[dir=rtl] .rail.open{transform:none}
+  html[dir=rtl] .shell{padding-left:20px;padding-right:20px}
+}
+@media (max-width:620px){
+  html[dir=rtl] .shell{padding-left:14px;padding-right:14px}
+}
+@media (max-width:420px){
+  html[dir=rtl] .appbar .sos{margin-left:6px}
+  html[dir=rtl] .appbar .thm{margin-left:4px}
+}
+@media (max-width:560px){
+  html[dir=rtl] .appbar .sos{margin-left:auto;margin-right:0}
+  html[dir=rtl] .appbar .thm{margin-left:0}
+}
+/* language names in the switch use their own script */
+.ptlist button{font-family:system-ui,-apple-system,"Segoe UI","Noto Sans Bengali","Noto Sans Arabic","Noto Sans Devanagari",sans-serif !important}

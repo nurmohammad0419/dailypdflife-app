@@ -19,7 +19,7 @@
   };
 })();
 /* DailyPdfLife - language switch.
-   The pages are written in English; Bangla is applied on the fly when chosen. */
+   The pages are written in English; Bangla, Arabic, Hindi or Urdu is applied on the fly when chosen. */
 (function () {
   var BN = {
 "Police, ambulance and fire for your country and city. Tap to call.": "আপনার দেশ ও শহরের পুলিশ, অ্যাম্বুলেন্স আর ফায়ার সার্ভিস। চাপলেই কল।",
@@ -1497,15 +1497,23 @@
 
   var saved = null;
   try { saved = localStorage.getItem("dpl_lang"); } catch (e) {}
-  /* A Bangla address (bn-*.html) always shows Bangla; elsewhere English is the default */
-  var lang = window.DPL_FORCE_LANG || ((saved === "bn") ? "bn" : "en");
+  /* English, Bangla, Arabic, Hindi, Urdu. A language address (bn-*.html, ar-*.html ...) always shows
+     its language; elsewhere the saved choice is used, and English is the default */
+  var LANGS = ["en", "bn", "ar", "hi", "ur"];
+  var lang = window.DPL_FORCE_LANG || ((LANGS.indexOf(saved) > 0) ? saved : "en");
+  var RTL = lang === "ar" || lang === "ur";
   window.DPL_LANG = lang;
+  window.DPL_LANGS = LANGS;
+  window.DPL_RTL = RTL;
+  /* for dates and times shown by the tools (Gregorian calendar, 0-9 digits) */
+  window.DPL_LOCALE = { en: "en-GB", bn: "bn-BD", ar: "ar-SA-u-ca-gregory-nu-latn", hi: "hi-IN", ur: "ur-PK-u-nu-latn" }[lang];
   document.documentElement.setAttribute("data-lang", lang);
   document.documentElement.lang = lang;
+  document.documentElement.dir = RTL ? "rtl" : "ltr";
 
   window.DPL_setLang = function (l) {
     try { localStorage.setItem("dpl_lang", l); } catch (e) {}
-    /* on the website, go to the page's own English or Bangla address when it has one */
+    /* on the website, go to the page's own address in that language when it has one */
     var alt = document.querySelector('link[rel="alternate"][hreflang="' + l + '"]');
     if (alt && /(^|\.)dailypdflife\.com$/.test(location.hostname) && alt.href.split("#")[0] !== location.href.split("#")[0]) {
       location.href = alt.href + location.hash; return;
@@ -1515,27 +1523,50 @@
 
   function identity(s) { return s; }
 
-  if (lang !== "bn") { window.T = identity; return; }   /* English: nothing to do */
+  if (lang === "en") { window.T = identity; return; }   /* English: nothing to do */
 
-  var keys = Object.keys(BN).sort(function (a, b) { return b.length - a.length; });
-  var rx = new RegExp(keys.map(function (k) {
-    return k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  }).join("|"), "g");
+  /* Arabic, Hindi and Urdu words live in lang-ar.js, lang-hi.js, lang-ur.js (loaded only when needed) */
+  var DICT = null, X = null, rx = null;
+  if (lang === "bn") { DICT = BN; X = BNX; }
+  else if (!(window.DPL_DICTS && window.DPL_DICTS[lang])) {
+    if (document.readyState === "loading") document.write('<script src="lang-' + lang + '.js"><\/script>');
+    else { var sc = document.createElement("script"); sc.src = "lang-" + lang + ".js"; sc.onload = function () { if (document.body) sweep(document.body); }; document.head.appendChild(sc); }
+  }
+  function ready() {
+    if (rx) return true;
+    if (!DICT) { var D = window.DPL_DICTS && window.DPL_DICTS[lang]; if (!D) return false; DICT = D.d; X = D.x; }
+    var keys = Object.keys(DICT).sort(function (a, b) { return b.length - a.length; });
+    rx = new RegExp(keys.map(function (k) {
+      return k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    }).join("|"), "g");
+    return true;
+  }
 
   function tr(s) {
-    if (!s) return s;
+    if (!s || !ready()) return s;
     var k = s.trim();
-    if (BNX.hasOwnProperty(k)) return s.replace(k, BNX[k]);
-    return s.replace(rx, function (m) { return BN[m]; });
+    if (X.hasOwnProperty(k)) return s.replace(k, X[k]);
+    if (lang === "bn") return s.replace(rx, function (m) { return DICT[m]; });
+    /* Arabic, Hindi, Urdu: an English word inside a longer word is left alone (iPhone is not i + Phone) */
+    return s.replace(rx, function (m, at, all) {
+      if (LAT.test(m.charAt(0)) && NB.test(all.charAt(at - 1))) return m;
+      if (LAT.test(m.charAt(m.length - 1)) && NB.test(all.charAt(at + m.length))) return m;
+      return DICT[m];
+    });
   }
+  var LAT = /[A-Za-z]/, NB = /[A-Za-z\/]/;   /* NB: a folder name like Download/DailyPdfLife stays */
   window.T = tr;
 
   var ATTRS = ["placeholder", "title", "alt", "aria-label"];
+  /* text this script already translated is not translated a second time (Arabic, Hindi, Urdu) */
+  var DONE = (lang !== "bn" && typeof WeakMap === "function") ? new WeakMap() : null;
 
   function node(n) {
     if (n.nodeType === 3) {
+      if (DONE && DONE.get(n) === n.nodeValue) return;   /* already in the chosen language */
       var v = tr(n.nodeValue);
       if (v !== n.nodeValue) n.nodeValue = v;
+      if (DONE) DONE.set(n, n.nodeValue);
       return;
     }
     if (n.nodeType !== 1) return;
