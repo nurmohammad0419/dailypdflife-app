@@ -37,6 +37,7 @@
       ["PowerPoint to PDF", "ppt-to-pdf.html", "P", "#c43e1c", "Turn a .pptx presentation into a PDF."],
       ["PDF to PowerPoint", "pdf-to-powerpoint.html", "📊", "#d9480f", "Turn each PDF page into a slide in a .pptx file, with the page text in the notes."],
       ["PDF to text", "pdf-to-text.html", "📝", "#495057", "Pull all the text out of a PDF into a .txt file."],
+      ["Translate Arabic PDF", "translate-arabic-pdf.html", "🌐", "#0b7285", "Translate an Arabic letter or contract into English or Bangla."],
       ["HTML to PDF", "html-to-pdf.html", "‹›", "#e8590c", "Turn an HTML file or pasted content into a PDF."]
     ]],
     ["Photo tools", [

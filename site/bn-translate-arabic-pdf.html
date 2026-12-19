@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+
+<html lang="bn">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="manifest.webmanifest" rel="manifest"/>
+<meta content="#ffffff" name="theme-color"/>
+<link href="apple-touch-icon.png" rel="apple-touch-icon"/>
+<meta content="yes" name="apple-mobile-web-app-capable"/>
+<meta content="yes" name="mobile-web-app-capable"/>
+<meta content="DailyPdfLife" name="apple-mobile-web-app-title"/>
+<meta content="default" name="apple-mobile-web-app-status-bar-style"/>
+<link href="favicon.svg" rel="icon" type="image/svg+xml"/>
+<title>আরবি PDF অনুবাদ — ফ্রি অনলাইন, বাংলায় | DailyPdfLife</title>
+<meta content="আরবি চিঠি বা চুক্তি ইংরেজি বা বাংলায় অনুবাদ করুন। একদম ফ্রি, সাইন-আপ লাগে না, ফাইল আপলোড হয় না।" name="description"/>
+<link href="https://dailypdflife.com/bn-translate-arabic-pdf" rel="canonical"/>
+<meta content="আরবি PDF অনুবাদ — ফ্রি অনলাইন, বাংলায় | DailyPdfLife" property="og:title"/>
+<meta content="আরবি চিঠি বা চুক্তি ইংরেজি বা বাংলায় অনুবাদ করুন। একদম ফ্রি, সাইন-আপ লাগে না, ফাইল আপলোড হয় না।" property="og:description"/>
+<meta content="https://dailypdflife.com/bn-translate-arabic-pdf" property="og:url"/>
+<meta content="https://dailypdflife.com/banner.png" property="og:image"/>
+<link href="app.css" rel="stylesheet"/>
+<script>window.DPL_FORCE_LANG="bn"</script>
+<script src="lang-bn.js"></script>
+<script src="lang.js"></script>
+<script src="result.js"></script>
+<script async="" crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3528972294042151"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";</script>
+<style>
+  .tr-box .drop{display:block;margin:14px 0 6px;text-align:center;cursor:pointer}
+  .tr-opts{display:flex;gap:10px 22px;flex-wrap:wrap;align-items:center;margin:14px 0 4px;font-size:14.5px}
+  .tr-opts b{font-weight:700}
+  .tr-opts label{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+  .tr-seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  .tr-seg label{padding:8px 16px;gap:0;border-right:1px solid var(--line);background:var(--surface)}
+  .tr-seg label:last-child{border-right:0}
+  .tr-seg input{position:absolute;opacity:0;pointer-events:none}
+  .tr-seg label:has(input:checked){background:#0b7285;color:#fff}
+  .tr-range input{width:64px;padding:6px 8px !important}
+  .tr-go{background:#0b7285 !important;color:#fff !important;border:0;padding:13px 26px !important;font-size:15.5px !important;margin-top:14px}
+  .tr-go:disabled{opacity:.6}
+  .tr-warn{background:#fff8e6;border:1px solid #f2d38a;color:#6b4e00;border-radius:12px;padding:11px 14px;font-size:13.8px;margin:14px 0 0;line-height:1.5}
+  .tr-priv{font-size:12.8px;color:var(--ink-3);margin:10px 0 0}
+  .tr-bar{height:6px;background:var(--line-2);border-radius:6px;overflow:hidden;margin-top:12px;display:none}
+  .tr-bar i{display:block;height:100%;width:0;background:#0b7285;transition:width .25s}
+  #status{margin-top:8px;font-size:14px;color:var(--ink-2);min-height:20px}
+  .tr-acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+  .tr-acts button{margin:0 !important}
+  .tr-acts .dl{background:#0b7285 !important;color:#fff !important;border:0}
+  .tr-acts select{padding:8px !important;font-size:13.5px !important;max-width:100%}
+  .tr-acts label{font-size:13.5px;display:inline-flex;gap:5px;align-items:center}
+  .tr-head{display:grid;grid-template-columns:1fr 1fr;gap:14px;font-size:12px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--ink-3);padding:0 4px 6px}
+  .tr-page{font-size:13px;font-weight:700;color:var(--ink-2);margin:16px 0 6px;display:flex;gap:8px;align-items:center}
+  .tr-page:first-child{margin-top:0}
+  .tr-page small{font-weight:600;background:var(--line-2);border-radius:6px;padding:1px 7px}
+  .tr-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:10px}
+  .tr-src,.tr-dst{border:1px solid var(--line);border-radius:10px;padding:10px 12px;white-space:pre-wrap;word-wrap:break-word;font-size:15px;line-height:1.75;min-width:0}
+  .tr-src{background:var(--line-2);font-family:"Noto Naskh Arabic","Geeza Pro","Segoe UI",Tahoma,sans-serif;font-size:16px;text-align:right}
+  .tr-dst{background:var(--surface);outline:none}
+  .tr-dst:focus{border-color:#0b7285;box-shadow:0 0 0 3px rgba(11,114,133,.15)}
+  .tr-dst[lang=bn]{font-family:"Hind Siliguri",system-ui,sans-serif;font-size:16px}
+  .tr-dst.wait{color:var(--ink-3);font-style:italic}
+  .tr-dst.err{color:#c92a2a;font-style:italic}
+  .hide-src .tr-src,.hide-src .tr-head{display:none}
+  .hide-src .tr-row{grid-template-columns:1fr}
+  .tr-tip{font-size:12.8px;color:var(--ink-3);margin:12px 0 0}
+  @media(max-width:700px){
+    .tr-row{grid-template-columns:1fr;gap:4px;margin-bottom:16px}
+    .tr-head{display:none}
+    .tr-src{font-size:15px;padding:8px 10px}
+    .tr-acts > *{flex:1 1 auto}
+  }
+</style>
+<link as="font" crossorigin="" href="fonts/inter-latin-wght-normal.woff2" rel="preload" type="font/woff2"/>
+<link href="https://dailypdflife.com/translate-arabic-pdf" hreflang="en" rel="alternate"/>
+<link href="https://dailypdflife.com/bn-translate-arabic-pdf" hreflang="bn" rel="alternate"/>
+<link href="https://dailypdflife.com/ar-translate-arabic-pdf" hreflang="ar" rel="alternate"/>
+<link href="https://dailypdflife.com/hi-translate-arabic-pdf" hreflang="hi" rel="alternate"/>
+<link href="https://dailypdflife.com/ur-translate-arabic-pdf" hreflang="ur" rel="alternate"/>
+<link href="https://dailypdflife.com/translate-arabic-pdf" hreflang="x-default" rel="alternate"/>
+<script data-dpl="seo" type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "আরবি PDF অনুবাদ", "url": "https://dailypdflife.com/bn-translate-arabic-pdf", "description": "আরবি চিঠি বা চুক্তি ইংরেজি বা বাংলায় অনুবাদ করুন।", "applicationCategory": "BusinessApplication", "operatingSystem": "Any (web browser), Android", "browserRequirements": "Requires JavaScript", "inLanguage": ["en", "bn", "ar", "hi", "ur"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "DailyPdfLife", "url": "https://dailypdflife.com/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "DailyPdfLife", "item": "https://dailypdflife.com/bn"}, {"@type": "ListItem", "position": 2, "name": "কনভার্ট", "item": "https://dailypdflife.com/bn"}, {"@type": "ListItem", "position": 3, "name": "আরবি PDF অনুবাদ", "item": "https://dailypdflife.com/bn-translate-arabic-pdf"}]}]</script>
+</head>
+<body>
+<div class="phead" data-static=""><div class="crumb">কনভার্ট</div><h1>আরবি PDF অনুবাদ</h1><p>আরবি চিঠি বা চুক্তি ইংরেজি বা বাংলায় অনুবাদ করুন।</p></div>
+<div class="box tr-box">
+<p>সরকারি চিঠি, চুক্তি, নোটিশ আর ব্যাংকের কাগজের জন্য। স্ক্যান করা পেজ আর ছবিও পড়া যায়। অনুবাদ আরবির পাশেই লাইন ধরে দেখায়।</p>
+<label class="drop" id="drop">
+    📁 আরবি PDF বা পেজের ছবি বাছুন, অথবা এখানে টেনে আনুন
+    <input accept="application/pdf,image/*" hidden="" id="file" type="file"/>
+</label>
+<p class="note" id="finfo"></p>
+<div class="tr-opts">
+<b>কোন ভাষায় অনুবাদ:</b>
+<span class="tr-seg">
+<label><input name="tgt" type="radio" value="en"/> English</label>
+<label><input name="tgt" type="radio" value="bn"/> বাংলা</label>
+</span>
+</div>
+<div class="tr-opts tr-range" hidden="" id="range">
+<b>পেজ:</b>
+<label>থেকে <input id="pfrom" min="1" type="number" value="1"/></label>
+<label>to <input id="pto" min="1" type="number" value="1"/></label>
+<span class="note" id="pmax"></span>
+</div>
+<div class="tr-opts">
+<label><input id="forceocr" type="checkbox"/> সব পেজ স্ক্যান হিসেবে পড়ুন (আরবি লেখা ভুল দেখালে এটা চালু করুন)</label>
+</div>
+<button class="tr-go" id="go">🌐 অনুবাদ করুন</button>
+<div class="tr-bar" id="bar"><i id="barIn"></i></div>
+<div id="status"></div>
+<p class="tr-warn">⚠️ এটা মেশিনের অনুবাদ। নাম, সংখ্যা আর আইনি শব্দে ভুল হতে পারে। চুক্তি, আদালত বা পুলিশের কাগজ, বা যেটায় সই করবেন, এমন জরুরি কাগজের অনুবাদ আরবি জানা কাউকে দিয়ে মিলিয়ে নিন।</p>
+<p class="tr-priv">🔒 আপনার ফাইল আপনার ডিভাইসেই থাকে। শুধু ফাইল থেকে পড়া লেখাটুকু অনুবাদের জন্য Cloudflare-এ আমাদের অনুবাদ সার্ভিসে যায়, সেটা জমা রাখা হয় না।</p>
+</div>
+<div class="box" hidden="" id="res">
+<div class="tr-acts">
+<button class="dl" id="dlpdf">⬇ PDF ডাউনলোড</button>
+<button class="dl" id="dltxt">⬇ লেখা ডাউনলোড</button>
+<button id="copy">📋 অনুবাদ কপি</button>
+<select aria-label="What to put in the download" id="what">
+<option value="t">শুধু অনুবাদ</option>
+<option value="b">আরবি আর অনুবাদ</option>
+</select>
+<label><input checked="" id="showsrc" type="checkbox"/> আরবি দেখান</label>
+</div>
+<div id="sheet">
+<div class="tr-head"><span>আরবি (মূল)</span><span id="hdst">অনুবাদ</span></div>
+<div data-notr="" id="rows"></div>
+</div>
+<p class="tr-tip">✏️ ডাউনলোডের আগে অনুবাদে ট্যাপ করে ঠিক করে নিতে পারেন। নাম, তারিখ আর সংখ্যা সবসময় মূল কাগজের সাথে মিলিয়ে নিন।</p>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const TT = s => (window.T ? T(s) : s);
+const MAX_PAGES = 10, CHUNK = 1200;
+const API = (/^https?:$/.test(location.protocol) && location.hostname !== "localhost") ? "/api/translate" : "https://dailypdflife.com/api/translate";
+const LANGNAME = {en: "English", bn: "বাংলা"};
+let file = null, pdfDoc = null, base = "document", job = 0, rows = [];
+
+document.querySelector('input[name=tgt][value="' + (window.DPL_LANG === "bn" ? "bn" : "en") + '"]').checked = true;
+const target = () => document.querySelector("input[name=tgt]:checked").value;
+
+/* ---------- choosing a file ---------- */
+const drop = $("drop");
+drop.addEventListener("dragover", e => { e.preventDefault(); drop.style.borderColor = "#0b7285"; });
+drop.addEventListener("dragleave", () => drop.style.borderColor = "");
+drop.addEventListener("drop", e => { e.preventDefault(); drop.style.borderColor = ""; if(e.dataTransfer.files[0]) pick(e.dataTransfer.files[0]); });
+$("file").onchange = () => { if($("file").files[0]) pick($("file").files[0]); };
+
+async function pick(f){
+  file = f; pdfDoc = null; base = f.name.replace(/\.[^.]+$/, "") || "document";
+  $("range").hidden = true; $("finfo").textContent = f.name;
+  if(f.type === "application/pdf" || /\.pdf$/i.test(f.name)){
+    try { pdfDoc = await pdfjsLib.getDocument({data: new Uint8Array(await f.arrayBuffer())}).promise; }
+    catch(e){ file = null; $("finfo").textContent = ""; return alert(TT("This PDF could not be opened. If it has a password, unlock it first.")); }
+    const n = pdfDoc.numPages;
+    $("finfo").textContent = f.name + " · " + n + " " + TT(n === 1 ? "page" : "pages");
+    $("pfrom").max = $("pto").max = n; $("pfrom").value = 1; $("pto").value = Math.min(n, MAX_PAGES);
+    $("pmax").textContent = n > MAX_PAGES ? TT("Up to 10 pages at a time.") : "";
+    $("range").hidden = n < 2;
+  } else if(!/^image\//.test(f.type)){
+    file = null; $("finfo").textContent = ""; alert(TT("Choose a PDF or a photo (JPG or PNG)."));
+  }
+}
+
+/* ---------- reading the text ---------- */
+const AR = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]/g;
+const isAr = s => (s.match(AR) || []).length > (s.match(/[A-Za-z]/g) || []).length;
+const MIRROR = {"(": ")", ")": "(", "[": "]", "]": "[", "{": "}", "}": "{", "<": ">", ">": "<"};
+/* Some PDF makers store Arabic backwards (in screen order). Spot it by the shape of words. */
+function fixOrder(line){
+  let fwd = 0, back = 0;
+  for(const w of line.split(/\s+/)){
+    if(w.length < 3) continue;
+    if(/^(ال|لل|وال|بال)/.test(w)) fwd++;
+    if(/ة$/.test(w)) fwd++;
+    if(/(لا|لل|لاو|لاب)$/.test(w)) back++;
+    if(/^ة/.test(w)) back += 2;
+  }
+  if(back <= fwd + 1) return line;
+  return [...line].reverse().join("").replace(/[()\[\]{}<>]/g, c => MIRROR[c])
+    .replace(/[0-9][0-9\/.:,-]*[0-9]/g, n => [...n].reverse().join(""));
+}
+function tidy(s, rtl){
+  s = s.normalize("NFKC").replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069]/g, "")
+    .replace(/([\u0600-\u06FF])[a-zA-Z](?=[\s\u060C.,]|$)/g, "$1")
+    .replace(/([\u0600-\u06FF])[a-zA-Z](?=[\u0600-\u06FF])/g, "$1 ")
+    .replace(/[ \t]+/g, " ").trim();
+  return rtl ? fixOrder(s) : s;
+}
+async function pageText(page){
+  const tc = await page.getTextContent();
+  const lines = [];
+  for(const it of tc.items){
+    if(!it.str || !it.str.trim()) continue;
+    const y = it.transform[5], h = Math.abs(it.transform[3]) || it.height || 10;
+    let L = lines.find(l => Math.abs(l.y - y) < Math.max(h, l.h) * 0.5);
+    if(!L){ L = {y, h, items: []}; lines.push(L); }
+    L.items.push(it);
+  }
+  lines.sort((a, b) => b.y - a.y);
+  const out = []; let prev = null;
+  for(const L of lines){
+    const rtl = isAr(L.items.map(i => i.str).join(""));
+    L.items.sort((a, b) => rtl ? b.transform[4] - a.transform[4] : a.transform[4] - b.transform[4]);
+    let s = "", last = null;
+    for(const it of L.items){
+      const x0 = it.transform[4], x1 = x0 + (it.width || 0);
+      if(last){
+        const gap = rtl ? last.x0 - x1 : x0 - last.x1;
+        if(gap > L.h * 0.25 && !/\s$/.test(s) && !/^\s/.test(it.str)) s += gap > L.h * 3 ? "   " : " ";
+      }
+      s += it.str; last = {x0, x1};
+    }
+    if(prev && prev.y - L.y > Math.max(prev.h, L.h) * 1.9) out.push("");
+    out.push(tidy(s, rtl)); prev = L;
+  }
+  return out.join("\n").replace(/\n{3,}/g, "\n\n").trim();
+}
+/* How broken does the text taken from a PDF look? Some PDFs carry letters that
+   don't match what you see; those pages are read from the picture instead. */
+function garble(s){
+  const letters = (s.match(/[\u0600-\u06FF]/g) || []).length;
+  if(letters < 20) return 0;
+  const ctrl = (s.match(/[\u0000-\u0008\u000b-\u001f\ufffd]/g) || []).length;
+  s = s.replace(/[\u0000-\u0008\u000b-\u001f\ufffd]/g, "");
+  const toks = s.split(/\s+/).filter(t => /[\u0600-\u06FF]/.test(t));
+  let bad = 0;
+  for(const t of toks){
+    const c = t.replace(/[،؛.,:;!?()\[\]"'«»\/-]/g, "");
+    if(/^[\u0600-\u06FF]$/.test(c) && c !== "و") bad++;
+    else if(/[\u0600-\u06FF][A-Za-z"'|]|[A-Za-z"'|][\u0600-\u06FF]/.test(c)) bad++;
+    else if(/^[ةىءؤئ]/.test(c)) bad++;
+  }
+  return Math.min(1, bad / Math.max(1, toks.length) + ctrl / letters * 5);
+}
+
+/* ---------- reading scanned pages (OCR) ---------- */
+let ocrA = null, ocrE = null;
+function loadScript(src){ return new Promise((ok, bad) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = bad; document.head.appendChild(s); }); }
+async function ocrWorkers(){
+  if(!window.Tesseract) await loadScript("https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js");
+  if(!ocrA){
+    status(TT("Loading the Arabic reader... (takes a moment the first time)"));
+    /* Arabic only: with English mixed in, many Arabic words come out as Latin letters */
+    ocrA = await Tesseract.createWorker("ara", 1);
+    await ocrA.setParameters({preserve_interword_spaces: "1"});
+    /* a second English pass reads long numbers that the Arabic reader cuts short, and English words */
+    ocrE = await Tesseract.createWorker("eng", 1);
+    await ocrE.setParameters({tessedit_pageseg_mode: "11"});
+  }
+}
+async function pageCanvas(page){
+  const v1 = page.getViewport({scale: 1});
+  const k = Math.min(3.5, Math.max(1.5, 2200 / v1.width));
+  const vp = page.getViewport({scale: k});
+  const c = document.createElement("canvas"); c.width = Math.round(vp.width); c.height = Math.round(vp.height);
+  const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height);
+  await page.render({canvasContext: g, viewport: vp}).promise;
+  return c;
+}
+async function imageCanvas(f){
+  const im = await new Promise((ok, bad) => { const i = new Image(); i.onload = () => ok(i); i.onerror = bad; i.src = URL.createObjectURL(f); });
+  const w0 = im.naturalWidth, h0 = im.naturalHeight, k = Math.min(3, Math.max(1, 2200 / w0), 4200 / Math.max(w0, h0));
+  const c = document.createElement("canvas"); c.width = Math.round(w0 * k); c.height = Math.round(h0 * k);
+  const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.imageSmoothingQuality = "high"; g.drawImage(im, 0, 0, c.width, c.height);
+  return c;
+}
+/* grey and a little more contrast: Arabic dots and marks are easily lost */
+function prep(c){
+  const g = c.getContext("2d", {willReadFrequently: true}), im = g.getImageData(0, 0, c.width, c.height), d = im.data, hist = new Uint32Array(256), n = d.length / 4;
+  for(let i = 0; i < d.length; i += 4){ const v = (d[i] * 0.299 + d[i + 1] * 0.587 + d[i + 2] * 0.114) | 0; d[i] = v; hist[v]++; }
+  const at = p => { let s = 0; for(let i = 0; i < 256; i++){ s += hist[i]; if(s >= n * p) return i; } return 255; };
+  const lo = at(0.005), hi = Math.max(lo + 1, at(0.97));
+  for(let i = 0; i < d.length; i += 4){ const v = Math.max(0, Math.min(255, (d[i] - lo) * 255 / (hi - lo))); d[i] = d[i + 1] = d[i + 2] = v; }
+  g.putImageData(im, 0, 0);
+  return c;
+}
+const words = data => { const w = []; for(const b of data.blocks || []) for(const p of b.paragraphs) for(const l of p.lines) w.push(l); return w; };
+async function ocrPage(canvas){
+  await ocrWorkers();
+  const c = prep(canvas);
+  const A = (await ocrA.recognize(c, {}, {blocks: true, text: true})).data;
+  const E = (await ocrE.recognize(c, {}, {blocks: true})).data;
+  const nums = [], latin = [];
+  for(const l of words(E)) for(const x of l.words){
+    const m = x.text.match(/[0-9][0-9\/.,:\-]*[0-9]|[0-9]/);
+    if(m && m[0].replace(/\D/g, "").length >= 2) nums.push({t: m[0], b: x.bbox});
+    else if(/^[A-Za-z][A-Za-z.,@'\-]{2,}$/.test(x.text) && x.confidence >= 85) latin.push({t: x.text, b: x.bbox});
+  }
+  const over = (a, b) => Math.min(a.x1, b.x1) - Math.max(a.x0, b.x0) > 0.3 * Math.min(a.x1 - a.x0, b.x1 - b.x0) &&
+                         Math.min(a.y1, b.y1) - Math.max(a.y0, b.y0) > 0.4 * Math.min(a.y1 - a.y0, b.y1 - b.y0);
+  const out = []; let prevB = null;
+  for(const l of words(A)){
+    const ws = [];
+    const rtl = isAr(l.text);
+    for(const w of l.words){
+      let t = w.text.replace(/[\u200e\u200f]/g, "");
+      if(rtl && /^[A-Za-z.,;:'"|()\-]+$/.test(t) && w.confidence < 75) continue;   /* stray Latin guesses inside Arabic lines */
+      const d = (t.match(/[0-9\u0660-\u0669][0-9\u0660-\u0669\/.,:\-]*/) || [""])[0];
+      if(d){
+        const m = nums.find(x => over(x.b, w.bbox));
+        if(m && m.used) continue;   /* the rest of a number already filled in from the English pass */
+        if(m && m.t.replace(/\D/g, "").length > d.replace(/\D/g, "").length){
+          m.used = true;
+          const date = m.t.match(/^\d+?(\d{4}\/\d{1,2}\/\d{1,2})$/);   /* a stroke next to a date is sometimes read as an extra digit */
+          const full = date ? date[1] : m.t;
+          /* a word that is mostly a broken number is replaced whole, keeping a ه or م (Hijri or Gregorian) at its end */
+          t = (t.match(/[\u0600-\u06FF]/g) || []).length <= 2 ? full + ((t.match(/[هم]$/) || [""])[0]) : t.replace(d, full);
+        }
+      }
+      else if(w.confidence < 60){
+        const m = latin.find(x => over(x.b, w.bbox));
+        if(m) t = m.t;
+      }
+      ws.push(t);
+    }
+    const s = ws.join(" ")
+      .replace(/(^|[^\d\/])\d((?:1[34]|20)\d\d\/\d{1,2}\/\d{1,2})(?!\d)/g, "$1$2")   /* no year has five digits */
+      .replace(/(^|\s)[|¦]+(?=\s|$)/g, " ")                                             /* table lines read as | */
+      .replace(/(^|\s)9[06](\d{1,2})(?=\s+من(\s|$))/g, "$1$2%")                                /* "25% من" is often read as "9625 من" */
+      .replace(/\s+/g, " ").trim();
+    if(!s || !/[\p{L}\d]/u.test(s)) continue;
+    if(prevB && l.bbox.y0 - prevB.y1 > (prevB.y1 - prevB.y0) * 0.9) out.push("");
+    out.push(s); prevB = l.bbox;
+  }
+  return out.join("\n").replace(/\n{3,}/g, "\n\n").trim();
+}
+
+/* ---------- translating ---------- */
+function chunks(text){
+  const parts = []; let cur = "";
+  const push = () => { if(cur.trim()) parts.push(cur.trim()); cur = ""; };
+  for(const para of text.split(/\n\s*\n/)){
+    let p = para.trim(); if(!p) continue;
+    while(p.length > CHUNK){   /* a very long paragraph: cut at a line end or a full stop */
+      let i = p.lastIndexOf("\n", CHUNK); if(i < CHUNK / 3) i = Math.max(p.lastIndexOf(".", CHUNK), p.lastIndexOf("،", CHUNK)); if(i < CHUNK / 3) i = p.lastIndexOf(" ", CHUNK); if(i < 1) i = CHUNK;
+      push(); parts.push(p.slice(0, i + 1).trim()); p = p.slice(i + 1).trim();
+    }
+    if(cur && cur.length + p.length + 2 > CHUNK) push();
+    cur += (cur ? "\n\n" : "") + p;
+  }
+  push();
+  return parts;
+}
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+async function translate(text, tgt, my){
+  for(let tries = 0; tries < 4; tries++){
+    if(my !== job) throw new Error("stopped");
+    let r;
+    try { r = await fetch(API, {method: "POST", headers: {"content-type": "application/json"}, body: JSON.stringify({text, target: tgt})}); }
+    catch(e){ await sleep(1500 * (tries + 1)); continue; }
+    let j = {}; try { j = await r.json(); } catch(e) {}
+    if(r.ok && j.translation) return j.translation;
+    if(j.error === "quota") { const e = new Error("quota"); e.quota = true; throw e; }
+    await sleep((j.error === "busy" ? 6000 : 1500) * (tries + 1));
+  }
+  throw new Error("failed");
+}
+
+function status(s){ $("status").textContent = s; }
+function progress(p){ $("bar").style.display = p === null ? "none" : "block"; if(p !== null) $("barIn").style.width = Math.round(p * 100) + "%"; }
+function addPage(no, scanned){
+  const h = document.createElement("div"); h.className = "tr-page";
+  h.textContent = TT("Page") + " " + no;
+  if(scanned){ const s = document.createElement("small"); s.textContent = TT("read from a scan"); h.appendChild(s); }
+  $("rows").appendChild(h);
+}
+function addRow(src, tgt){
+  const r = document.createElement("div"); r.className = "tr-row";
+  const a = document.createElement("div"); a.className = "tr-src"; a.dir = "auto"; a.lang = "ar"; a.textContent = src;
+  const b = document.createElement("div"); b.className = "tr-dst wait"; b.lang = tgt; b.dir = "ltr"; b.textContent = TT("Translating...");
+  r.append(a, b); $("rows").appendChild(r);
+  const row = {src, el: b, page: null, done: false}; rows.push(row); return row;
+}
+
+$("go").onclick = async () => {
+  if(!file) return alert(TT("Choose an Arabic PDF or photo first"));
+  const my = ++job, tgt = target();
+  rows = []; $("rows").innerHTML = ""; $("hdst").textContent = TT("Translation") + " (" + LANGNAME[tgt] + ")";
+  $("go").disabled = true; progress(0);
+  const jobs = [];
+  let firstShown = false, noText = true, quotaHit = false;
+  try {
+    let pages = [1];
+    if(pdfDoc){
+      const n = pdfDoc.numPages;
+      let a = Math.max(1, Math.min(n, parseInt($("pfrom").value) || 1)), b = Math.max(a, Math.min(n, parseInt($("pto").value) || a));
+      if(b - a + 1 > MAX_PAGES){ b = a + MAX_PAGES - 1; $("pto").value = b; }
+      pages = []; for(let p = a; p <= b; p++) pages.push(p);
+    }
+    /* translation runs while the next page is being read; two pieces at a time */
+    const queue = []; let running = 0, total = 0, finished = 0;
+    const pump = () => {
+      while(running < 2 && queue.length && !quotaHit){
+        const row = queue.shift(); running++;
+        translate(row.src, tgt, my).then(t => { row.el.textContent = t; row.el.className = "tr-dst"; row.el.contentEditable = "true"; row.done = true; })
+          .catch(e => { if(e.quota) quotaHit = true; row.el.textContent = e.quota ? TT("Not translated: today's free translations are used up.") : TT("Not translated. Check your internet and try again."); row.el.className = "tr-dst err"; })
+          .finally(() => { running--; finished++; if(my === job) progress(0.5 + 0.5 * finished / Math.max(1, total)); pump(); });
+      }
+    };
+    for(let i = 0; i < pages.length; i++){
+      if(my !== job) return;
+      const no = pages[i];
+      status(TT("Reading page") + " " + no + (pages.length > 1 ? " (" + (i + 1) + "/" + pages.length + ")" : "") + "...");
+      let text = "", scanned = false;
+      if(pdfDoc){
+        const page = await pdfDoc.getPage(no);
+        if(!$("forceocr").checked){
+          text = await pageText(page);
+          if(text.replace(/\s/g, "").length < 25 || garble(text) > 0.15) text = "";
+        }
+        if(!text){ scanned = true; status(TT("Reading scanned page") + " " + no + "..."); text = await ocrPage(await pageCanvas(page)); }
+      } else { scanned = true; text = await ocrPage(await imageCanvas(file)); }
+      progress(0.5 * (i + 1) / pages.length);
+      if(!text.trim()) continue;
+      noText = false;
+      addPage(no, scanned);
+      for(const c of chunks(text)){ const row = addRow(c, tgt); row.page = no; queue.push(row); total++; }
+      if(!firstShown){ $("res").hidden = false; firstShown = true; }
+      pump();
+    }
+    if(noText){ status(TT("No text was found in this file.")); progress(null); return; }
+    status(TT("Translating..."));
+    while((running || queue.length) && !quotaHit && my === job) await sleep(300);
+    if(my !== job) return;
+    if(quotaHit) status("⚠️ " + TT("Today's free translations are used up. Please try again tomorrow."));
+    else if(rows.some(r => !r.done)) status("⚠️ " + TT("Some parts could not be translated. Tap Translate to try again."));
+    else status("✅ " + TT("Done. Check names, dates and numbers against the original."));
+  } catch(e){
+    status("❌ " + TT("Something went wrong. Check your internet and try again."));
+  } finally {
+    if(my === job){ $("go").disabled = false; progress(null); }
+    if(ocrA){ ocrA.terminate(); ocrE.terminate(); ocrA = ocrE = null; }
+  }
+};
+
+/* ---------- results ---------- */
+$("showsrc").onchange = () => $("sheet").classList.toggle("hide-src", !$("showsrc").checked);
+const tgtOf = () => (rows[0] && rows[0].el.lang) || target();
+function asText(both){
+  const tgt = tgtOf(), lines = [TT("Machine translation from Arabic to") + " " + LANGNAME[tgt] + " – DailyPdfLife.com", TT("Check important documents with a person who knows Arabic."), ""];
+  let page = null;
+  for(const r of rows){
+    if(r.page !== page){ page = r.page; lines.push("——— " + TT("Page") + " " + page + " ———", ""); }
+    if(both) lines.push(r.src, "");
+    lines.push(r.el.innerText.trim(), "");
+  }
+  return lines.join("\n").trim() + "\n";
+}
+$("dltxt").onclick = () => DPLResult.file(new Blob(["\ufeff" + asText($("what").value === "b")], {type: "text/plain;charset=utf-8"}), base + "-" + tgtOf() + ".txt");
+$("copy").onclick = () => {
+  const t = rows.map(r => r.el.innerText.trim()).join("\n\n");
+  navigator.clipboard.writeText(t).then(() => { $("copy").textContent = "✓ " + TT("Copied"); setTimeout(() => $("copy").textContent = "📋 " + TT("Copy translation"), 1500); });
+};
+
+/* PDF: each page is drawn by the browser (which shapes Bangla and Arabic letters
+   correctly) and saved as a picture inside the PDF. */
+$("dlpdf").onclick = async () => {
+  if(!rows.length) return;
+  const btn = $("dlpdf"), old = btn.textContent; btn.disabled = true; btn.textContent = "⏳ " + TT("Making PDF...");
+  try {
+    if(!window.PDFLib) await loadScript("https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js");
+    const tgt = tgtOf(), both = $("what").value === "b";
+    const fDst = tgt === "bn" ? "'Hind Siliguri','Noto Sans Bengali','Nirmala UI',sans-serif" : "Inter,system-ui,'Segoe UI',Arial,sans-serif";
+    const fSrc = "'Noto Naskh Arabic','Geeza Pro','Segoe UI',Tahoma,Arial,sans-serif";
+    try { await document.fonts.load("23px " + fDst, tgt === "bn" ? "অনুবাদ" : "Abc"); } catch(e) {}
+    const S = 2, W = 595 * S, H = 842 * S, BOTTOM = H - 46 * S; let M = 48 * S;
+    const doc = await PDFLib.PDFDocument.create();
+    let c, g, y, pageNo = 0;
+    const flush = async () => {
+      g.fillStyle = "#8a8f9c"; g.font = (8.5 * S) + "px Inter,system-ui,Arial,sans-serif"; g.direction = "ltr"; g.textAlign = "left";
+      g.fillText(TT("Machine translation by DailyPdfLife.com. Check important documents with a person who knows Arabic."), M, H - 24 * S);
+      g.textAlign = "right"; g.fillText(String(pageNo), W - M, H - 24 * S);
+      const jpg = await doc.embedJpg(await (await fetch(c.toDataURL("image/jpeg", 0.85))).arrayBuffer());
+      doc.addPage([595, 842]).drawImage(jpg, {x: 0, y: 0, width: 595, height: 842});
+    };
+    const newPage = () => { c = document.createElement("canvas"); c.width = W; c.height = H; g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, W, H); y = M; pageNo++; };
+    const wrap = (text, font, maxW) => {
+      g.font = font; const out = [];
+      for(const para of text.split("\n")){
+        if(!para.trim()){ out.push(""); continue; }
+        let line = "";
+        for(const w of para.split(/(\s+)/)){
+          const t = line + w;
+          if(g.measureText(t).width <= maxW || !line.trim()){
+            if(g.measureText(t).width > maxW && !line.trim()){   /* one very long word */
+              let cut = ""; for(const ch of w){ if(g.measureText(cut + ch).width > maxW){ out.push(cut); cut = ""; } cut += ch; } line = cut;
+            } else line = t;
+          } else { out.push(line.trim()); line = w.trimStart(); }
+        }
+        if(line.trim()) out.push(line.trim());
+      }
+      return out;
+    };
+    const block = async (text, size, color, font, rtl, lh) => {
+      const bold = /^bold /.test(font), f = (bold ? "bold " : "") + size * S + "px " + font.replace(/^bold /, ""), step = size * S * lh;
+      for(const ln of wrap(text, f, W - 2 * M)){
+        if(y + step > BOTTOM){ await flush(); newPage(); }
+        g.font = f; g.fillStyle = color; g.direction = rtl ? "rtl" : "ltr"; g.textAlign = rtl ? "right" : "left";
+        if(ln) g.fillText(ln, rtl ? W - M : M, y + size * S);
+        y += ln ? step : step * 0.5;
+      }
+    };
+    newPage();
+    await block(file ? file.name : base, 13, "#1b2030", "bold " + fDst, false, 1.4);
+    await block(TT("Translation from Arabic to") + " " + LANGNAME[tgt], 10.5, "#4b5467", fDst, false, 1.5);
+    const warn = "⚠ " + TT("Machine translation. It can get names, numbers and legal words wrong. For important papers, have it checked by a person who knows Arabic.");
+    const wl = wrap(warn, 9 * S + "px " + fDst, W - 2 * M - 20 * S).length;
+    y += 8 * S; g.fillStyle = "#fff8e6"; g.fillRect(M, y, W - 2 * M, wl * 9 * S * 1.45 + 14 * S); y += 5 * S;
+    const M0 = M; M = M0 + 10 * S; await block(warn, 9, "#6b4e00", fDst, false, 1.45); M = M0;
+    y += 22 * S;
+    let page = null;
+    for(const r of rows){
+      if(r.page !== page){ page = r.page; if(y + 60 * S > BOTTOM){ await flush(); newPage(); } y += 4 * S; await block(TT("Page") + " " + page, 9.5, "#0b7285", "bold Inter,system-ui,Arial,sans-serif", false, 1.6); }
+      if(both){ await block(r.src, 11, "#5b6172", fSrc, true, 1.7); y += 3 * S; }
+      await block(r.el.innerText.trim(), 11.5, "#1b2030", fDst, false, 1.6);
+      y += 9 * S;
+    }
+    await flush();
+    DPLResult.file(new Blob([await doc.save()], {type: "application/pdf"}), base + "-" + tgt + ".pdf");
+  } catch(e){ alert(TT("The PDF could not be made. Try Download text instead.")); }
+  btn.disabled = false; btn.textContent = old;
+};
+</script>
+<section class="box seo guide" data-notr="" lang="en">
+<h2>About the Arabic PDF translator</h2>
+<p>Workers in Saudi Arabia and the Gulf often receive papers only in Arabic: a salary certificate, a work contract, a notice from Jawazat or the labour office, a bank letter or a fine. This tool reads the Arabic in your PDF, or in a photo of the page, and translates it into English or Bangla. The Arabic and the translation are shown side by side, paragraph by paragraph, so you can see which line says what. Scanned pages are read with OCR first. You can correct the translation by tapping on it, then download it as a PDF or a text file.</p>
+<h2>How to translate an Arabic PDF</h2>
+<ol><li>Choose your Arabic PDF, or a clear photo of the page.</li><li>Pick <b>English</b> or <b>বাংলা</b>.</li><li>For a long PDF, choose which pages to translate (up to 10 at a time).</li><li>Tap <b>Translate</b>. Text pages take a few seconds; scanned pages take a little longer.</li><li>Check the result, then tap <b>Download PDF</b> or <b>Download text</b>. Choose <b>Arabic and translation</b> to keep both in the file.</li></ol>
+<h2>Check before you rely on it</h2>
+<p>This is a machine translation. It is good for understanding what a letter is about, but it can get names, numbers and legal words wrong. Always compare dates, amounts, Iqama numbers and names with the original. For a contract, a court or police paper, or anything you will sign, have the translation checked by a person who knows Arabic, or use a certified translator when an office asks for an official translation. If the Arabic on the left looks broken, turn on <b>Read every page as a scan</b> and translate again. Your file stays on your device; only the text read from it is sent to our translation service on Cloudflare to be translated, and it is not saved.</p>
+<h2>Frequently asked questions</h2>
+<details><summary>Is it free?</summary><p>Yes. There is a daily limit for the whole site; if it is reached, try again the next day.</p></details><details><summary>Can it read a scanned PDF or a photo?</summary><p>Yes, scanned pages and photos are read with OCR (text recognition) before they are translated. A sharp, straight photo gives the best result.</p></details><details><summary>Is the translation official?</summary><p>No. It helps you understand the document. Government offices and courts usually need a translation from a certified translator.</p></details><details><summary>Is my document uploaded?</summary><p>The file itself stays on your device. Only the text read from it is sent to be translated, and it is not stored.</p></details><details><summary>Which languages can it translate into?</summary><p>English and Bangla. It works best on Arabic, but pages that mix Arabic and English are fine too.</p></details>
+<p class="links">Related tools: <a href="bn-ocr">OCR</a> <a href="bn-pdf-to-text">PDF to text</a> <a href="bn-scan-to-pdf">Scan to PDF</a></p>
+</section>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is it free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. There is a daily limit for the whole site; if it is reached, try again the next day."}}, {"@type": "Question", "name": "Can it read a scanned PDF or a photo?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, scanned pages and photos are read with OCR (text recognition) before they are translated. A sharp, straight photo gives the best result."}}, {"@type": "Question", "name": "Is the translation official?", "acceptedAnswer": {"@type": "Answer", "text": "No. It helps you understand the document. Government offices and courts usually need a translation from a certified translator."}}, {"@type": "Question", "name": "Is my document uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "The file itself stays on your device. Only the text read from it is sent to be translated, and it is not stored."}}, {"@type": "Question", "name": "Which languages can it translate into?", "acceptedAnswer": {"@type": "Answer", "text": "English and Bangla. It works best on Arabic, but pages that mix Arabic and English are fine too."}}]}</script>
+<script src="nav.js"></script>
+<script src="install.js"></script>
+</body>
+</html>
