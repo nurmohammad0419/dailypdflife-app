@@ -476,3 +476,5 @@ html[dir=rtl][data-theme=dark] .rail{border-left-color:rgba(255,255,255,.06)}
 }
 /* language names in the switch use their own script */
 .ptlist button{font-family:system-ui,-apple-system,"Segoe UI","Noto Sans Bengali","Noto Sans Arabic","Noto Sans Devanagari",sans-serif !important}
+html[dir=rtl] .scanbtn .go,html[dir=rtl] .copybtn em,html[dir=rtl] .sosbar .go{display:inline-block;transform:scaleX(-1)}
+html[dir=rtl] .tcard:after{content:"←";right:auto;left:16px;transform:translateX(4px)}

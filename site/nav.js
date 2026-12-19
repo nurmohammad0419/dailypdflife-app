@@ -140,7 +140,7 @@
     '<button class="ptcur" id="dplLang" aria-haspopup="true" aria-expanded="false" title="Language">🌐 ' +
       '<b class="lf">' + LNAMES[curLang][0] + '</b><b class="ls">' + LNAMES[curLang][1] + "</b> ▾</button>" +
     '<span class="ptlist" role="menu">' + ["en", "bn", "ar", "hi", "ur"].map(function (l) {
-      return '<button role="menuitem" data-l="' + l + '" lang="' + l + '"' + (l === "ar" || l === "ur" ? ' dir="rtl"' : "") +
+      return '<button role="menuitem" data-l="' + l + '" lang="' + l + '"' +
              (l === curLang ? ' class="on"' : "") + ">" + LNAMES[l][0] + "</button>";
     }).join("") + "</span></span>";
   var bar = el("div", "appbar");
@@ -306,9 +306,12 @@
 
     if (current) {
       var want = current.t[0].toLowerCase().replace(/[^a-z0-9]/g, "");
+      /* Arabic, Hindi, Urdu: the box heading is already translated, so compare with the translated name */
+      var wantL = (/^(ar|hi|ur)$/.test(curLang) && window.T) ? window.T(current.t[0]).replace(/\s+/g, "") : "";
       [].forEach.call(shell.querySelectorAll(".box h1,.panel h1,.panel h2,.form h2"), function (h) {
         var got = h.textContent.toLowerCase().replace(/[^a-z0-9]/g, "");
         if (got && (got === want || want.indexOf(got) === 0 || got.indexOf(want) === 0)) h.style.display = "none";
+        else if (wantL && h.textContent.replace(/\s+/g, "") === wantL) h.style.display = "none";
       });
     }
 
