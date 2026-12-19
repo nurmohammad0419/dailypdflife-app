@@ -274,9 +274,19 @@ async function ocrPage(canvas){
         const m = latin.find(x => over(x.b, w.bbox));
         if(m) t = m.t;
       }
-      ws.push(t);
+      ws.push({t, c: w.confidence});
     }
-    const s = ws.join(" ")
+    /* drop OCR noise: lone marks, stray letters and symbols that a stamp, a line or a smudge turns into */
+    const kept = ws.filter(({t, c}) => {
+      const base = (t.match(/[\u0621-\u064A\u066E-\u06D3\u06FA-\u06FF]/g) || []).length;
+      if((t.replace(/[\/.,:\-]/g, "").match(/[0-9\u0660-\u0669]{2,}/))) return true;
+      if(base >= 2 || t === "\u0648") return true;
+      if(/[A-Za-z]{2,}/.test(t)) return true;
+      if(/^[0-9\u0660-\u0669]%?$/.test(t)) return c >= 80;
+      return false;
+    }).map(x => x.t);
+    if(!kept.some(t => (t.match(/[\u0621-\u064A\u066E-\u06D3]/g) || []).length >= 3 || /[0-9]{3,}/.test(t.replace(/\D/g, "")))) continue;
+    const s = kept.join(" ")
       .replace(/(^|[^\d\/])\d((?:1[34]|20)\d\d\/\d{1,2}\/\d{1,2})(?!\d)/g, "$1$2")   /* no year has five digits */
       .replace(/(^|\s)[|¦]+(?=\s|$)/g, " ")                                             /* table lines read as | */
       .replace(/(^|\s)9[06](\d{1,2})(?=\s+من(\s|$))/g, "$1$2%")                                /* "25% من" is often read as "9625 من" */
