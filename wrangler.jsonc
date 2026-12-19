@@ -22,5 +22,11 @@
       "simple": { "limit": 30, "period": 60 }
     }
   ],
+  "previews": {
+    "ai": { "binding": "AI" },
+    "ratelimits": [
+      { "name": "LIMIT", "namespace_id": "4102", "simple": { "limit": 30, "period": 60 } }
+    ]
+  },
   "observability": { "enabled": true }
 }
