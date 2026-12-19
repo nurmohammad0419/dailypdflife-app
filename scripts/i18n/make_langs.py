@@ -19,7 +19,10 @@ process.stdout.write(JSON.stringify({BN:Object.keys(eval('('+pick('BN')+')')),BN
 k = json.loads(subprocess.check_output(["node", "-e", js, os.path.join(SITE, "lang.js")]))
 for L in LANGS:
     tr = json.load(open(os.path.join(HERE, L + ".json"), encoding="utf-8"))
+    extra_p = os.path.join(HERE, L + "-extra.json")   # texts with no Bangla copy in lang.js
+    extra = json.load(open(extra_p, encoding="utf-8")) if os.path.exists(extra_p) else {}
     d = {e: tr[e] for e in k["BN"] if e in tr}
+    d.update({e: v for e, v in extra.items() if e not in d})
     x = {e: tr[e] for e in k["BNX"] if e in tr}
     missing = [e for e in k["BN"] + k["BNX"] if e not in tr]
     body = json.dumps({"d": d, "x": x}, ensure_ascii=False, separators=(",", ":"))
