@@ -1,9 +1,25 @@
 {
-  // Cloudflare: publish the website in site/ as static files
+  // Cloudflare: publish the website in site/ as static files.
+  // worker/index.js only runs for addresses that are not a file (the /api/translate service).
   "name": "dailypdflife-site",
   "compatibility_date": "2026-11-01",
   "workers_dev": false,
+  "main": "worker/index.js",
   "assets": {
-    "directory": "./site"
-  }
+    "directory": "./site",
+    "binding": "ASSETS"
+  },
+  // Workers AI, used by the Arabic PDF translator (free daily allowance)
+  "ai": {
+    "binding": "AI"
+  },
+  // At most 30 translation requests a minute from one visitor
+  "ratelimits": [
+    {
+      "name": "LIMIT",
+      "namespace_id": "4101",
+      "simple": { "limit": 30, "period": 60 }
+    }
+  ],
+  "observability": { "enabled": true }
 }
