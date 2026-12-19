@@ -327,6 +327,8 @@
         if (got && (got === want || want.indexOf(got) === 0 || got.indexOf(want) === 0)) h.style.display = "none";
         else if (wantL && h.textContent.replace(/\s+/g, "") === wantL) h.style.display = "none";
       });
+      /* a box heading that scripts/static_h1.py marked as repeating the page heading: hide it in every language */
+      [].forEach.call(shell.querySelectorAll(".box h2.boxh"), function (h) { h.style.display = "none"; });
     }
 
     /* on a Bangla, Arabic, Hindi or Urdu page, keep links to tools and home on that language's addresses */

@@ -92,15 +92,15 @@ $("go").onclick = async () => {
 $("dl").onclick = () => DPLResult.file(new Blob(["﻿" + $("out").value], {type: "text/plain;charset=utf-8"}), base + ".txt");
 $("copy").onclick = () => { navigator.clipboard.writeText($("out").value).then(() => { $("copy").textContent = "✓ " + TT("Copied"); setTimeout(() => $("copy").textContent = "📋 " + TT("Copy all"), 1500); }); };
 </script>
-<section class="box seo guide" lang="bn">
+<section class="box seo guide" data-notr="" lang="bn">
 <h2>PDF থেকে টেক্সট কী</h2>
-<p>অনেক সময় শুধু লেখাটুকু দরকার হয়: কোনো অনুচ্ছেদ ইমেইলে পেস্ট করতে, ডকুমেন্ট অনুবাদ করতে, কিছু খুঁজতে, বা অন্য কোনো প্রোগ্রামে দিতে। PDF থেকে লেখা পেজ ধরে ধরে PDF-এর সব শব্দ বের করে সাধারণ লেখায় দেয়, যা কপি করতে পারেন বা .txt ফাইল হিসেবে সেভ করতে পারেন। PDF-এ আসল লেখা থাকলে বাংলা, আরবি আর ইংরেজি সব চলে।</p>
+<p>অনেক সময় শুধু লেখাটুকু দরকার হয়: কোনো অনুচ্ছেদ ইমেইলে পেস্ট করতে, ডকুমেন্ট অনুবাদ করতে, কিছু খুঁজতে, বা অন্য কোনো প্রোগ্রামে দিতে। PDF to text পেজ ধরে ধরে PDF-এর সব শব্দ বের করে সাধারণ লেখায় দেয়, যা কপি করতে পারেন বা .txt ফাইল হিসেবে সেভ করতে পারেন। PDF-এ আসল লেখা থাকলে বাংলা, আরবি আর ইংরেজি সব চলে।</p>
 <h2>কীভাবে PDF থেকে লেখা বের করবেন</h2>
-<ol><li>আপনার PDF বাছুন।</li><li>লেখার মধ্যে পেজ নম্বর চাইলে <b>প্রতিটা পেজের শুরু চিহ্নিত করুন (প্রতিটা পাতা কোথায় শুরু দেখান)</b> চালু রাখুন।</li><li>PDF-এর ছোট ছোট ভাঙা লাইন জোড়া লাগিয়ে আবার পুরো অনুচ্ছেদ বানাতে <b>ভাঙা লাইন জোড়া দিন (Join broken lines)</b> চালু করুন।</li><li><b>লেখা বের করুন (Extract text)</b> চাপুন, তারপর কপি করুন বা .txt ফাইল সেভ করুন।</li></ol>
+<ol><li>আপনার PDF বাছুন।</li><li>লেখার মধ্যে পেজ নম্বর চাইলে <b>প্রতিটা পেজের শুরু চিহ্নিত করুন (Mark where each page starts)</b> চালু রাখুন।</li><li>PDF-এর ছোট ছোট ভাঙা লাইন জোড়া লাগিয়ে আবার পুরো অনুচ্ছেদ বানাতে <b>ভাঙা লাইন জোড়া দিন (Join broken lines)</b> চালু করুন।</li><li><b>লেখা বের করুন (Extract text)</b> চাপুন, তারপর কপি করুন বা .txt ফাইল সেভ করুন।</li></ol>
 <h2>যদি কোনো লেখা না আসে</h2>
 <p>স্ক্যান করা PDF বা পেজের ছবিতে লেখাটা ছবি হিসেবে থাকে, আসল লেখা থাকে না, তাই বের করার কিছু থাকে না। সেক্ষেত্রে <a href="bn-ocr.html">OCR</a> ব্যবহার করুন, এটা ছবি থেকে লেখা পড়ে। কপি করা বাংলা লেখা ভেঙে গেলে আমাদের গাইড <a href="guide-bangla-pdf-text-copy-broken.html">বাংলা PDF-এর লেখা কেন ভেঙে যায়</a> পড়ুন।</p>
 <h2>সাধারণ প্রশ্ন</h2>
-<details><summary>ফরম্যাটিং কি ঠিক থাকে?</summary><p>না, এটা সাধারণ লেখা দেয়। ডকুমেন্টে অনুচ্ছেদ ঠিক রাখতে PDF থেকে Word ব্যবহার করুন।</p></details><details><summary>স্ক্যান করা PDF পড়তে পারে?</summary><p>না, সেগুলোর জন্য OCR ব্যবহার করুন।</p></details><details><summary>.txt ফাইলটা কোন এনকোডিংয়ে হয়?</summary><p>UTF-8, যা Notepad, Word আর ফোনে ঠিকঠাক খোলে।</p></details><details><summary>আমার PDF কি আপলোড হয়?</summary><p>না।</p></details>
+<details><summary>ফরম্যাটিং কি ঠিক থাকে?</summary><p>না, এটা সাধারণ লেখা দেয়। ডকুমেন্টে অনুচ্ছেদ ঠিক রাখতে PDF to Word ব্যবহার করুন।</p></details><details><summary>স্ক্যান করা PDF পড়তে পারে?</summary><p>না, সেগুলোর জন্য OCR ব্যবহার করুন।</p></details><details><summary>.txt ফাইলটা কোন এনকোডিংয়ে হয়?</summary><p>UTF-8, যা Notepad, Word আর ফোনে ঠিকঠাক খোলে।</p></details><details><summary>আমার PDF কি আপলোড হয়?</summary><p>না।</p></details>
 </section>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "bn", "mainEntity": [{"@type": "Question", "name": "ফরম্যাটিং কি ঠিক থাকে?", "acceptedAnswer": {"@type": "Answer", "text": "না, এটা সাধারণ লেখা দেয়। ডকুমেন্টে অনুচ্ছেদ ঠিক রাখতে PDF to Word ব্যবহার করুন।"}}, {"@type": "Question", "name": "স্ক্যান করা PDF পড়তে পারে?", "acceptedAnswer": {"@type": "Answer", "text": "না, সেগুলোর জন্য OCR ব্যবহার করুন।"}}, {"@type": "Question", "name": ".txt ফাইলটা কোন এনকোডিংয়ে হয়?", "acceptedAnswer": {"@type": "Answer", "text": "UTF-8, যা Notepad, Word আর ফোনে ঠিকঠাক খোলে।"}}, {"@type": "Question", "name": "আমার PDF কি আপলোড হয়?", "acceptedAnswer": {"@type": "Answer", "text": "না।"}}]}</script>
 <script src="nav.js"></script>

@@ -204,7 +204,7 @@ for L, f in [(L, f) for L in LANGS for f in sorted(BNFILES)]:
                lambda m: ld_tag(HOME_LD) if f == "index.html" else ld_tag(app_ld(f, name_l(TOOLS[f][0], L), TOOLS[f][1], tr_l(TOOLS[f][2], L), L)), t, count=1, flags=re.S)
     if L == "bn" and f in BG:   # a real Bangla guide replaces the English one
         g = BG[f]
-        sec = ['<section class="box seo guide" lang="bn">']   # Bangla text: tell Google it is Bangla
+        sec = ['<section class="box seo guide" lang="bn" data-notr>']   # already Bangla: no word-by-word translating   # Bangla text: tell Google it is Bangla
         for h, body in g["sections"]: sec.append("  <h2>" + h + "</h2>\n  " + body)
         sec.append("  <h2>সাধারণ প্রশ্ন</h2>")
         sec.append("  " + "".join("<details><summary>" + q + "</summary><p>" + a + "</p></details>" for q, a in g["faq"]))

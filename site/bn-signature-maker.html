@@ -141,7 +141,7 @@ $("jpg").onclick = () => { if(!outCanvas) return alert(TT("Make your signature f
   const c = document.createElement("canvas"); c.width = outCanvas.width; c.height = outCanvas.height; const x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.drawImage(outCanvas, 0, 0);
   c.toBlob(b => DPLResult.file(b, "signature.jpg"), "image/jpeg", 0.95); };
 </script>
-<section class="box seo guide" lang="bn">
+<section class="box seo guide" data-notr="" lang="bn">
 <h2>সিগনেচার মেকার কী</h2>
 <p>একটা পরিষ্কার ডিজিটাল সই থাকলে PDF-এ সই করা, Word-এর চিঠি আর ইনভয়েসে বসানো, আর চাকরি বা পরীক্ষার ফর্মে আপলোড করা সহজ হয়। আঙুল বা মাউস দিয়ে সই আঁকুন, পাঁচটা হাতের লেখার স্টাইলের একটায় নিজের নাম টাইপ করুন, অথবা কাগজে করা আসল সইয়ের ছবি তুলে দিন — টুল পেছনের অংশ সরিয়ে দেবে। কালির রং বাছুন আর পেছন ছাড়া (ট্রান্সপারেন্ট) PNG বা সাদা পেছনের JPG ডাউনলোড করুন।</p>
 <h2>কীভাবে সই বানাবেন</h2>
