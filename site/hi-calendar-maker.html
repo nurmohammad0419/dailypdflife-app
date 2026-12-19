@@ -66,18 +66,18 @@
 <div class="two"><div><label class="l">साल</label><input id="year" type="number"/></div><div><label class="l">महीना</label><select id="month"></select></div></div>
 <h3>2. डिज़ाइन</h3>
 <div class="seg" id="tpl"><button class="on" data-t="photo">ऊपर फ़ोटो</button><button data-t="minimal">सादा</button><button data-t="bold">बोल्ड</button></div>
-<div class="two"><div><label class="l">काग़ज़</label><select id="paper"><option value="A4p">A4 portrait</option><option value="A4l">A4 landscape</option><option value="Letterp">Letter portrait</option></select></div>
+<div class="two"><div><label class="l">काग़ज़</label><select id="paper"><option value="A4p">A4 खड़ा</option><option value="A4l">A4 आड़ा</option><option value="Letterp">Letter खड़ा</option></select></div>
 <div><label class="l">भाषा</label><select id="lang"><option value="en">English</option><option value="bn">বাংলা</option><option value="ar">العربية</option></select></div></div>
 <label class="l">रंग</label><div class="colors" id="colors"></div>
-<label class="l">कैलेंडर पर शीर्षक</label><input id="title" placeholder="e.g. Rahim family, or your company name"/>
+<label class="l">कैलेंडर पर शीर्षक</label><input id="title" placeholder="जैसे रहीम परिवार, या आपकी कंपनी का नाम"/>
 <label class="l">फ़ोटो (सभी महीनों के लिए एक)</label><input accept="image/*" id="photo" type="file"/>
 <label class="l">इस महीने के लिए अलग फ़ोटो (वैकल्पिक)</label><input accept="image/*" id="mphoto" type="file"/>
 <label class="l">लोगो (वैकल्पिक)</label><input accept="image/*" id="logo" type="file"/>
 <h3>3. तारीख़ें</h3>
 <div class="two"><div><label class="l">हफ़्ता शुरू होता है</label><select id="wstart"><option value="6">शनिवार</option><option value="0">रविवार</option><option value="1">सोमवार</option></select></div>
 <div><label class="l">वीकेंड</label><select id="wkend"><option value="5,6">शुक्रवार + शनिवार</option><option value="5">शुक्रवार</option><option value="6,0">शनिवार + रविवार</option><option value="0">रविवार</option></select></div></div>
-<label class="l">हर बॉक्स में दूसरी तारीख़</label><select id="second"><option value="hijri">हिजरी (Umm al-Qura)</option><option value="bangla">बांग्ला (বঙ্গাব্দ)</option><option value="none">None</option></select>
-<label class="l">सरकारी छुट्टियां</label><select id="hol"><option value="sa">सऊदी अरब</option><option value="bd">बांग्लादेश</option><option value="ae">UAE</option><option value="none">None</option></select>
+<label class="l">हर बॉक्स में दूसरी तारीख़</label><select id="second"><option value="hijri">हिजरी (Umm al-Qura)</option><option value="bangla">बांग्ला (বঙ্গাব্দ)</option><option value="none">कोई नहीं</option></select>
+<label class="l">सरकारी छुट्टियां</label><select id="hol"><option value="sa">सऊदी अरब</option><option value="bd">बांग्लादेश</option><option value="ae">UAE</option><option value="none">कोई नहीं</option></select>
 <p class="note">ईद की तारीख़ें Umm al-Qura कैलेंडर के अनुसार हैं और चाँद दिखने के बाद एक दिन आगे-पीछे हो सकती हैं।</p>
 <label class="l">आपकी अपनी तारीख़ें (जन्मदिन, इवेंट)</label>
 <div id="events"></div>
@@ -87,7 +87,7 @@
 <div class="nav"><button id="prev">◀</button><span id="pg"></span><button id="next">▶</button></div>
 <canvas id="cv"></canvas>
 <div class="acts"><button class="pri" id="pdf">⬇ PDF डाउनलोड करें</button><button id="png">⬇ यह पेज PNG में</button></div>
-<p class="note">Print the PDF at 100% (“Actual size”) on A4 paper. For a wall calendar, a print shop can print the 12-page PDF on thick paper and bind it.</p>
+<p class="note">PDF को A4 कागज़ पर 100% (“Actual size”) पर प्रिंट करें। दीवार कैलेंडर के लिए प्रिंट की दुकान 12 पेज की PDF को मोटे कागज़ पर प्रिंट करके बाइंड कर सकती है।</p>
 </div>
 </div>
 <script>

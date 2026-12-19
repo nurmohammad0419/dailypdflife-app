@@ -113,43 +113,43 @@
 <div class="row">
 <div class="grp"><input accept="application/pdf" id="fileIn" type="file"/></div>
 <div class="grp">
-<button class="tool on" data-t="select">✋ Select</button>
+<button class="tool on" data-t="select">✋ चुनें</button>
 <button class="tool" data-t="edittext">🔤 टेक्स्ट एडिट करें</button>
 <button class="tool" data-t="text">✏️ टेक्स्ट</button>
-<button class="tool" data-t="draw">🖊 Draw</button>
-<button class="tool" data-t="highlight">🖍 Highlight</button>
-<button class="tool" data-t="rect">▭ Box</button>
-<button class="tool" data-t="ellipse">◯ Circle</button>
-<button class="tool" data-t="arrow">➜ Arrow</button>
-<button class="tool" data-t="white">⬜ Whiteout</button>
-<button class="act" id="imgBtn">🖼 Image</button>
+<button class="tool" data-t="draw">🖊 ड्रॉ करें</button>
+<button class="tool" data-t="highlight">🖍 हाइलाइट</button>
+<button class="tool" data-t="rect">▭ बॉक्स</button>
+<button class="tool" data-t="ellipse">◯ गोला</button>
+<button class="tool" data-t="arrow">➜ तीर</button>
+<button class="tool" data-t="white">⬜ सफ़ेद करें</button>
+<button class="act" id="imgBtn">🖼 इमेज</button>
 <button class="act" id="sigBtn">✍️ हस्ताक्षर</button>
 <input accept="image/*" hidden="" id="imgIn" type="file"/>
 </div>
 <div class="grp">
-<button class="act" id="undo" title="Undo">↶</button>
-<button class="act" id="redo" title="Redo">↷</button>
-<button class="act" id="del" title="Delete selected">🗑</button>
+<button class="act" id="undo" title="पहले जैसा करें">↶</button>
+<button class="act" id="redo" title="फिर से करें">↷</button>
+<button class="act" id="del" title="चुना हुआ हटाएँ">🗑</button>
 </div>
 <div class="grp">
 <button class="act" id="zout">−</button>
 <span id="zlabel" style="font-size:13px;color:#6b7283;min-width:44px;text-align:center">100%</span>
 <button class="act" id="zin">+</button>
-<button class="act" id="zfit">Fit</button>
+<button class="act" id="zfit">फ़िट</button>
 </div>
-<div class="grp"><button class="act pri" id="save">💾 Save PDF</button></div>
+<div class="grp"><button class="act pri" id="save">💾 PDF सेव करें</button></div>
 </div>
 <div class="row">
 <label class="f">रंग <input id="pColor" type="color" value="#e5322d"/></label>
-<label class="f">Fill <select id="pFill"><option value="none">None</option><option value="solid">Solid</option></select></label>
+<label class="f">भरें <select id="pFill"><option value="none">कोई नहीं</option><option value="solid">ठोस</option></select></label>
 <label class="f">मोटाई <input id="pWidth" max="12" min="1" type="range" value="2"/></label>
 <label class="f">पारदर्शिता <input id="pOpacity" max="100" min="10" type="range" value="100"/></label>
 <div class="grp" style="border-left:1px solid #e9ecf4;padding-left:10px;border-right:0">
-<label class="f">Font
+<label class="f">फ़ॉन्ट
         <select id="pFont">
-<option value="Helvetica, Arial, sans-serif">Sans</option>
-<option value="Georgia, 'Times New Roman', serif">Serif</option>
-<option value="'Courier New', monospace">Mono</option>
+<option value="Helvetica, Arial, sans-serif">सैंस</option>
+<option value="Georgia, 'Times New Roman', serif">सेरिफ़</option>
+<option value="'Courier New', monospace">मोनो</option>
 </select>
 </label>
 <label class="f">साइज़ <input id="pSize" max="96" min="6" style="width:68px" type="number" value="16"/></label>
@@ -162,14 +162,14 @@
 <div class="ewrap">
 <div class="thumbs" id="thumbs"><h5>पेज</h5></div>
 <div class="sheet" id="sheet">
-<div class="empty" id="empty"><b>No PDF open yet</b>Choose a file above to begin editing.</div>
+<div class="empty" id="empty"><b>अभी कोई PDF खुली नहीं है</b>एडिट शुरू करने के लिए ऊपर से फ़ाइल चुनें।</div>
 </div>
 </div>
 <div class="modal" id="pad">
 <div class="in">
-<h4>Draw your signature</h4>
+<h4>अपने हस्ताक्षर बनाएँ</h4>
 <canvas height="160" id="padC" width="400"></canvas>
-<p style="font-size:13px;color:#6b7283;margin:10px 0 14px">Sign with the mouse, then place it on the page.</p>
+<p style="font-size:13px;color:#6b7283;margin:10px 0 14px">माउस से साइन करें, फिर उसे पेज पर लगाएँ।</p>
 <button class="act" id="padClear">मिटाएँ</button>
 <button class="act pri" id="padUse">इस्तेमाल करें</button>
 <button class="act" id="padCancel">रद्द करें</button>

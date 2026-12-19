@@ -58,17 +58,17 @@
 <body>
 <div class="phead" data-static=""><div class="crumb">फ़ोटो टूल</div><h1>BD फ़ॉर्म के लिए फ़ोटो और हस्ताक्षर</h1><p>Teletalk नौकरी और एडमिशन फ़ॉर्म के लिए फ़ोटो 300×300, 100 KB से कम और हस्ताक्षर 300×80, 60 KB से कम।</p></div>
 <div class="box">
-<p class="note">बांग्लादेश की ज़्यादातर सरकारी नौकरी और एडमिशन फ़ॉर्म (कई teletalk.com.bd पर) 300 × 300 पिक्सेल की रंगीन फ़ोटो 100 KB तक और 300 × 80 पिक्सेल का हस्ताक्षर 60 KB तक माँगते हैं। अगर आपके सर्कुलर में कुछ और लिखा है, तो उसके नंबर नीचे टाइप करें।</p>
+<p class="note">बांग्लादेश की ज़्यादातर सरकारी नौकरी और एडमिशन फ़ॉर्म (कई teletalk.com.bd पर) 300 × 300 पिक्सल की रंगीन फ़ोटो, 100 KB तक, और 300 × 80 पिक्सल के हस्ताक्षर, 60 KB तक, माँगते हैं। अगर आपके सर्कुलर में कुछ और लिखा है, तो उसके नंबर नीचे लिखें।</p>
 <div class="presets" id="presets">
 <button class="on" data-p="job">सरकारी नौकरी (Teletalk)</button>
 <button data-p="adm">यूनिवर्सिटी एडमिशन</button>
-<button data-p="custom">Custom</button>
+<button data-p="custom">अपनी पसंद का</button>
 </div>
 </div>
 <div class="two">
 <div class="part" id="photoPart">
-<h3>📷 Photo</h3>
-<div class="spec"><label>चौड़ाई (px)<input id="pw" type="number" value="300"/></label><label>ऊंचाई (px)<input id="ph" type="number" value="300"/></label><label>अधिकतम KB<input id="pk" type="number" value="100"/></label></div>
+<h3>📷 फ़ोटो</h3>
+<div class="spec"><label>चौड़ाई (px)<input id="pw" type="number" value="300"/></label><label>ऊँचाई (px)<input id="ph" type="number" value="300"/></label><label>अधिकतम KB<input id="pk" type="number" value="100"/></label></div>
 <label class="pick">फ़ोटो चुनें<input accept="image/*" hidden="" id="pf" type="file"/></label>
 <div class="frame" id="pframe"><canvas id="pc"></canvas><div class="empty">अपने चेहरे की साफ़ फ़ोटो चुनें</div></div>
 <div class="ctrl">ज़ूम <input id="pz" max="4" min="1" step="0.01" type="range" value="1"/></div>
@@ -78,7 +78,7 @@
 </div>
 <div class="part" id="signPart">
 <h3>✍️ हस्ताक्षर</h3>
-<div class="spec"><label>चौड़ाई (px)<input id="sw" type="number" value="300"/></label><label>ऊंचाई (px)<input id="sh" type="number" value="80"/></label><label>अधिकतम KB<input id="sk" type="number" value="60"/></label></div>
+<div class="spec"><label>चौड़ाई (px)<input id="sw" type="number" value="300"/></label><label>ऊँचाई (px)<input id="sh" type="number" value="80"/></label><label>अधिकतम KB<input id="sk" type="number" value="60"/></label></div>
 <label class="pick">हस्ताक्षर की फ़ोटो चुनें<input accept="image/*" hidden="" id="sf" type="file"/></label>
 <div class="frame" id="sframe"><canvas id="sc"></canvas><div class="empty">सफ़ेद कागज़ पर काले या नीले पेन से साइन करें और फ़ोटो लें</div></div>
 <div class="ctrl">ज़ूम <input id="sz" max="6" min="1" step="0.01" type="range" value="1"/></div>

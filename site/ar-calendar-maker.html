@@ -66,18 +66,18 @@
 <div class="two"><div><label class="l">السنة</label><input id="year" type="number"/></div><div><label class="l">الشهر</label><select id="month"></select></div></div>
 <h3>2. التصميم</h3>
 <div class="seg" id="tpl"><button class="on" data-t="photo">الصورة في الأعلى</button><button data-t="minimal">بسيط</button><button data-t="bold">عريض</button></div>
-<div class="two"><div><label class="l">الورق</label><select id="paper"><option value="A4p">A4 portrait</option><option value="A4l">A4 landscape</option><option value="Letterp">Letter portrait</option></select></div>
+<div class="two"><div><label class="l">الورق</label><select id="paper"><option value="A4p">A4 عمودي</option><option value="A4l">A4 أفقي</option><option value="Letterp">Letter عمودي</option></select></div>
 <div><label class="l">اللغة</label><select id="lang"><option value="en">English</option><option value="bn">বাংলা</option><option value="ar">العربية</option></select></div></div>
 <label class="l">اللون</label><div class="colors" id="colors"></div>
-<label class="l">العنوان على التقويم</label><input id="title" placeholder="e.g. Rahim family, or your company name"/>
+<label class="l">العنوان على التقويم</label><input id="title" placeholder="مثل: عائلة رحيم، أو اسم شركتك"/>
 <label class="l">صورة (واحدة لكل الأشهر)</label><input accept="image/*" id="photo" type="file"/>
 <label class="l">صورة مختلفة لهذا الشهر (اختياري)</label><input accept="image/*" id="mphoto" type="file"/>
 <label class="l">الشعار (اختياري)</label><input accept="image/*" id="logo" type="file"/>
 <h3>3. التواريخ</h3>
 <div class="two"><div><label class="l">يبدأ الأسبوع يوم</label><select id="wstart"><option value="6">السبت</option><option value="0">الأحد</option><option value="1">الاثنين</option></select></div>
 <div><label class="l">عطلة نهاية الأسبوع</label><select id="wkend"><option value="5,6">الجمعة + السبت</option><option value="5">الجمعة</option><option value="6,0">السبت + الأحد</option><option value="0">الأحد</option></select></div></div>
-<label class="l">تاريخ ثانٍ في كل مربع</label><select id="second"><option value="hijri">هجري (أم القرى)</option><option value="bangla">البنغالية (বঙ্গাব্দ)</option><option value="none">None</option></select>
-<label class="l">العطلات الرسمية</label><select id="hol"><option value="sa">السعودية</option><option value="bd">بنغلاديش</option><option value="ae">UAE</option><option value="none">None</option></select>
+<label class="l">تاريخ ثانٍ في كل مربع</label><select id="second"><option value="hijri">هجري (أم القرى)</option><option value="bangla">البنغالية (বঙ্গাব্দ)</option><option value="none">بدون</option></select>
+<label class="l">العطلات الرسمية</label><select id="hol"><option value="sa">السعودية</option><option value="bd">بنغلاديش</option><option value="ae">UAE</option><option value="none">بدون</option></select>
 <p class="note">تتبع مواعيد العيد تقويم أم القرى، وقد تتغير بيوم واحد بعد رؤية الهلال.</p>
 <label class="l">تواريخك الخاصة (أعياد ميلاد، مناسبات)</label>
 <div id="events"></div>
@@ -87,7 +87,7 @@
 <div class="nav"><button id="prev">◀</button><span id="pg"></span><button id="next">▶</button></div>
 <canvas id="cv"></canvas>
 <div class="acts"><button class="pri" id="pdf">⬇ نزّل PDF</button><button id="png">⬇ هذه الصفحة كـ PNG</button></div>
-<p class="note">Print the PDF at 100% (“Actual size”) on A4 paper. For a wall calendar, a print shop can print the 12-page PDF on thick paper and bind it.</p>
+<p class="note">اطبع ملف PDF بحجم 100% (“الحجم الفعلي”) على ورق A4. للتقويم الجداري، يمكن لمحل الطباعة طباعة ملف PDF ذي 12 صفحة على ورق سميك وتجليده.</p>
 </div>
 </div>
 <script>

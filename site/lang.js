@@ -70,8 +70,11 @@
     return true;
   }
 
+  /* Arabic, Hindi, Urdu: text already written in that script is left as it is (never translated twice) */
+  var OWN = lang === "hi" ? /[\u0900-\u097F]/ : (lang === "ar" || lang === "ur") ? /[\u0600-\u06FF]/ : null;
   function tr(s) {
     if (!s || !ready()) return s;
+    if (OWN && OWN.test(s)) return s;
     var k = s.trim();
     if (X.hasOwnProperty(k)) return s.replace(k, X[k]);
     if (lang === "bn") return s.replace(rx, function (m) { return DICT[m]; });

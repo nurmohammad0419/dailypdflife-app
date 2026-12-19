@@ -49,18 +49,18 @@
 <div class="phead" data-static=""><div class="crumb">أدوات الصور</div><h1>فيديو إلى MP3</h1><p>استخرج الصوت من أي فيديو واحفظه بصيغة MP3، مع اختيار الجودة والقص.</p></div>
 <div class="box">
 <div class="drop" id="drop">
-<p><b>Choose a video</b> (MP4, MOV, WebM) or an audio file</p>
+<p><b>اختر فيديو</b> (MP4, MOV, WebM) أو ملف صوتي</p>
 <input accept="video/*,audio/*" id="file" type="file"/>
 </div>
 <video controls="" hidden="" id="vid" playsinline=""></video>
 <p class="info" id="meta"></p>
 <div class="opts">
-<label>الجودة <select id="br"><option value="96">96 kbps (smallest)</option><option selected="" value="128">128 kbps (good)</option><option value="192">192 kbps (high)</option><option value="256">256 kbps</option><option value="320">320 kbps (best)</option></select></label>
-<label>القنوات <select id="ch"><option value="2">Stereo</option><option value="1">Mono (half the size)</option></select></label>
+<label>الجودة <select id="br"><option value="96">96 kbps (الأصغر)</option><option selected="" value="128">128 kbps (جيد)</option><option value="192">192 kbps (عالٍ)</option><option value="256">256 kbps</option><option value="320">320 kbps (الأفضل)</option></select></label>
+<label>القنوات <select id="ch"><option value="2">ستيريو</option><option value="1">أحادي (نصف الحجم)</option></select></label>
 <label>البداية (بالثواني) <input id="from" min="0" step="0.1" type="number" value="0"/></label>
-<label>النهاية (بالثواني) <input id="to" min="0" placeholder="end" step="0.1" type="number"/></label>
+<label>النهاية (بالثواني) <input id="to" min="0" placeholder="النهاية" step="0.1" type="number"/></label>
 </div>
-<button class="pri" id="go">🎵 اصنع MP3</button>
+<button class="pri" id="go">🎵 إنشاء MP3</button>
 <div class="prog" id="prog"><i id="bar"></i></div>
 <p class="info" id="status"></p>
 <audio controls="" hidden="" id="aud"></audio>
