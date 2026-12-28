@@ -9,3 +9,5 @@ python3 scripts/static_h1.py site
 python3 scripts/cleanlinks.py site
 python3 scripts/i18n/make_langs.py site
 python3 scripts/make_bn.py site
+# make_bn.py writes .html links of its own, so clean once more at the end
+python3 scripts/cleanlinks.py site
