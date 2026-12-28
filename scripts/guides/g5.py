@@ -2,7 +2,7 @@
 from g4 import T
 G = {}
 G["id-card-maker.html"] = T(
- "ID Card Maker Online Free – Employee, Student & Event Cards | DailyPdfLife",
+ "ID Card Maker Online Free – Employee, Student & Event Cards",
  "Design ID cards for employees, students, events and visitors with photo, logo, QR code and signature. Front and back, standard CR80 size, print-ready PDF.",
  ("About the ID card maker", "<p>Make professional ID cards without design software. Choose Employee, Student, Event or Visitor, pick one of four designs in portrait or landscape, add the organisation logo, the person's photo and details, and the back of the card with address, emergency contact, a QR code and an authorised signature. Cards are made at the standard 85.6 × 54 mm (CR80) size at 300 dpi, so they print sharp.</p>"),
  ("How to make an ID card", "<ol><li>Choose the card type, design, shape and colour.</li><li>Type the organisation name and add the logo.</li><li>Add the photo, name, role, ID number and other details.</li><li>Fill in the back: address, emergency contact and a note. The QR code is made from the name and ID unless you type your own text or link.</li><li>Download a card-size PDF, an A4 sheet with 8 cards for printing, or PNG images.</li></ol>"),
@@ -14,7 +14,7 @@ G["id-card-maker.html"] = T(
   ("Is the information uploaded?", "No, cards are made on your device.")],
  [("Passport photo", "passport-photo.html"), ("QR code", "qr-code.html"), ("Remove background", "remove-bg.html")])
 G["calendar-maker.html"] = T(
- "Calendar Maker – Custom Photo Calendar 2027 with Hijri & Bangla Dates | DailyPdfLife",
+ "Calendar Maker 2027 – Photo Calendar with Hijri & Bangla",
  "Make a printable month or year calendar with your own photos, colours and events, Saudi, UAE or Bangladesh holidays, and Hijri or Bangla dates. English, বাংলা or العربية.",
  ("About the Calendar maker", "<p>Create a calendar that is truly yours: a single month, a 12-page wall calendar, or a whole year on one page. Add a family photo or a different photo for every month, your company logo and name, and your own dates such as birthdays and anniversaries. Each day can also show the Hijri (Umm al-Qura) or Bangla (বঙ্গাব্দ) date, and public holidays for Saudi Arabia, the UAE or Bangladesh are marked for you, including the Eids.</p>"),
  ("How to make a calendar", "<ol><li>Choose one month, 12 pages, or the year on one page, then the year and month.</li><li>Pick a design: Photo top, Minimal or Bold, the paper size and the language.</li><li>Add your photo, a title and a logo, and choose a colour.</li><li>Set the first day of the week and the weekend, the second date and the holidays.</li><li>Add your own dates, then download the PDF or a PNG of the page.</li></ol>"),
@@ -26,7 +26,7 @@ G["calendar-maker.html"] = T(
   ("Are my photos uploaded?", "No, the calendar is made on your device.")],
  [("Hijri converter", "hijri-converter.html"), ("Photo collage", "photo-collage.html"), ("Date calculator", "date-calculator.html")])
 G["emergency-numbers.html"] = T(
- "Emergency Numbers – Saudi, UAE, Bangladesh, Gulf & More | DailyPdfLife",
+ "Emergency Numbers – Saudi, UAE, Bangladesh, Gulf & More",
  "Police, ambulance, fire and helpline numbers for Saudi Arabia, the UAE, Gulf countries, Bangladesh, India, Pakistan and more, with tap-to-call and nearest hospital on the map.",
  ("About Emergency numbers", "<p>In an emergency there is no time to search. Choose your country and city to see the main emergency number in large print and every other important line: police, ambulance, fire, traffic accidents, health advice and helplines for women and children. Tap any number to call it. The page also finds the nearest hospital, police station, pharmacy or embassy on the map and can send your exact location to family on WhatsApp.</p>"),
  ("How to use it", "<ol><li>Choose your country and city. Your choice is remembered on this phone.</li><li>Tap the big red number for the main emergency service, or any other line below it.</li><li>Under <b>Find the nearest</b>, tap a place to open it on the map near you.</li><li>Tap <b>Send my location on WhatsApp</b> to share your exact position.</li></ol>"),

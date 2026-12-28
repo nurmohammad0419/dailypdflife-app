@@ -113,7 +113,7 @@ async function addFiles(files){
   for(const f of files){
     try{
       const bytes = await f.arrayBuffer();
-      const js = await pdfjsLib.getDocument({data: bytes.slice(0)}).promise;
+      const js = await pdfjsLib.getDocument({isEvalSupported: false, data: bytes.slice(0)}).promise;
       const d = docs.length;
       docs.push({name: f.name, bytes: bytes, js: js});
       for(let i = 1; i <= js.numPages; i++){

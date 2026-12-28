@@ -27,7 +27,7 @@ const $ = id => document.getElementById(id);
 const TT = s => (window.T ? T(s) : s);
 document.querySelectorAll("input[name=m]").forEach(r => r.onchange = () => $("qBox").hidden = r.value !== "image" || !r.checked);
 async function flattenImages(bytes, scale, msg){
-  const pdf = await pdfjsLib.getDocument({data: bytes.slice()}).promise, out = await PDFLib.PDFDocument.create();
+  const pdf = await pdfjsLib.getDocument({isEvalSupported: false, data: bytes.slice()}).promise, out = await PDFLib.PDFDocument.create();
   for(let i = 1; i <= pdf.numPages; i++){
     msg(TT("Page") + " " + i + " / " + pdf.numPages);
     const page = await pdf.getPage(i), v1 = page.getViewport({scale: 1}), vp = page.getViewport({scale});

@@ -3,7 +3,7 @@ from g4 import T
 G = {}
 
 G["translate-arabic-pdf.html"] = T(
- "Translate Arabic PDF to English or Bangla Free – Letters, Contracts, Notices | DailyPdfLife",
+ "Translate Arabic PDF to English or Bangla Free | DailyPdfLife",
  "Translate an Arabic PDF or a photo of an Arabic letter into English or Bangla, side by side with the original. Reads scanned pages too. Download the translation as PDF or text.",
  ("About the Arabic PDF translator", "<p>Workers in Saudi Arabia and the Gulf often receive papers only in Arabic: a salary certificate, a work contract, a notice from Jawazat or the labour office, a bank letter or a fine. This tool reads the Arabic in your PDF, or in a photo of the page, and translates it into English or Bangla. The Arabic and the translation are shown side by side, paragraph by paragraph, so you can see which line says what. Scanned pages are read with OCR first. You can correct the translation by tapping on it, then download it as a PDF or a text file.</p>"),
  ("How to translate an Arabic PDF", "<ol><li>Choose your Arabic PDF, or a clear photo of the page.</li><li>Pick <b>English</b> or <b>বাংলা</b>.</li><li>For a long PDF, choose which pages to translate (up to 10 at a time).</li><li>Tap <b>Translate</b>. Text pages take a few seconds; scanned pages take a little longer.</li><li>Check the result, then tap <b>Download PDF</b> or <b>Download text</b>. Choose <b>Arabic and translation</b> to keep both in the file.</li></ol>"),

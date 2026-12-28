@@ -79,7 +79,7 @@
 const $ = id => document.getElementById(id);
 const TT = s => (window.T ? T(s) : s);
 async function lines(file){
-  const pdf = await pdfjsLib.getDocument({data: new Uint8Array(await file.arrayBuffer())}).promise, out = [];
+  const pdf = await pdfjsLib.getDocument({isEvalSupported: false, data: new Uint8Array(await file.arrayBuffer())}).promise, out = [];
   for(let p = 1; p <= pdf.numPages; p++){
     const tc = await (await pdf.getPage(p)).getTextContent(); let cur = "", lastY = null;
     out.push({page: p, head: true});

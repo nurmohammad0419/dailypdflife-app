@@ -11,10 +11,10 @@
 <meta name="apple-mobile-web-app-title" content="DailyPdfLife">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<title>PDF to JPG Converter – Turn PDF Pages into Images Free | DailyPdfLife</title>
+<title>PDF to JPG Converter – Turn PDF Pages into Images Free</title>
 <meta name="description" content="Convert every page of a PDF into a high-quality JPG image. Free, fast and private: works in your browser on phone or computer, nothing uploaded.">
 <link rel="canonical" href="https://dailypdflife.com/pdf-to-jpg">
-<meta property="og:title" content="PDF to JPG Converter – Turn PDF Pages into Images Free | DailyPdfLife">
+<meta property="og:title" content="PDF to JPG Converter – Turn PDF Pages into Images Free">
 <meta property="og:description" content="Convert every page of a PDF into a high-quality JPG image. Free, fast and private: works in your browser on phone or computer, nothing uploaded.">
 <meta property="og:url" content="https://dailypdflife.com/pdf-to-jpg">
 <meta property="og:image" content="https://dailypdflife.com/banner.png">
@@ -62,7 +62,7 @@ async function convert(){
   if(!f){ alert(T("Choose a PDF first")); return; }
   out.innerHTML = "";
   status.textContent = "Working...";
-  const pdf = await pdfjsLib.getDocument({data: await f.arrayBuffer()}).promise;
+  const pdf = await pdfjsLib.getDocument({isEvalSupported: false, data: await f.arrayBuffer()}).promise;
   for(let i = 1; i <= pdf.numPages; i++){
     const page = await pdf.getPage(i);
     const vp = page.getViewport({scale: 2});

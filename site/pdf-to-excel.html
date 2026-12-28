@@ -11,10 +11,10 @@
 <meta name="apple-mobile-web-app-title" content="DailyPdfLife">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<title>PDF to Excel Converter – Extract Tables to XLSX Free | DailyPdfLife</title>
+<title>PDF to Excel Converter – Extract Tables to XLSX Free</title>
 <meta name="description" content="Pull tables out of a PDF into an Excel (.xlsx) or CSV file. One sheet per page or everything in one sheet, with numbers turned into real numbers. Free and private.">
 <link rel="canonical" href="https://dailypdflife.com/pdf-to-excel">
-<meta property="og:title" content="PDF to Excel Converter – Extract Tables to XLSX Free | DailyPdfLife">
+<meta property="og:title" content="PDF to Excel Converter – Extract Tables to XLSX Free">
 <meta property="og:description" content="Pull tables out of a PDF into an Excel (.xlsx) or CSV file. One sheet per page or everything in one sheet, with numbers turned into real numbers. Free and private.">
 <meta property="og:url" content="https://dailypdflife.com/pdf-to-excel">
 <meta property="og:image" content="https://dailypdflife.com/banner.png">
@@ -173,7 +173,7 @@ async function read(f){
   fileName = f.name.replace(/\.pdf$/i, "");
   $("out").style.display = ""; $("stat").textContent = TT("Reading the PDF..."); $("tabs").innerHTML = ""; $("tbl").innerHTML = "";
   let pdf;
-  try{ pdf = await pdfjsLib.getDocument({data: await f.arrayBuffer()}).promise; }
+  try{ pdf = await pdfjsLib.getDocument({isEvalSupported: false, data: await f.arrayBuffer()}).promise; }
   catch(err){
     pages = [];
     $("stat").textContent = err && err.name === "PasswordException"

@@ -11,10 +11,10 @@
 <meta name="apple-mobile-web-app-title" content="DailyPdfLife">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<title>Grayscale PDF – Convert Colour PDF to Black &amp; White Free | DailyPdfLife</title>
+<title>Grayscale PDF – Convert Colour PDF to Black &amp; White Free</title>
 <meta name="description" content="Turn a colour PDF into grayscale or crisp black and white to save printer ink and meet upload rules. Free, private and works on phones.">
 <link rel="canonical" href="https://dailypdflife.com/grayscale-pdf">
-<meta property="og:title" content="Grayscale PDF – Convert Colour PDF to Black &amp; White Free | DailyPdfLife">
+<meta property="og:title" content="Grayscale PDF – Convert Colour PDF to Black &amp; White Free">
 <meta property="og:description" content="Turn a colour PDF into grayscale or crisp black and white to save printer ink and meet upload rules. Free, private and works on phones.">
 <meta property="og:url" content="https://dailypdflife.com/grayscale-pdf">
 <meta property="og:image" content="https://dailypdflife.com/banner.png">
@@ -35,10 +35,14 @@
 <link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="alternate" hreflang="en" href="https://dailypdflife.com/grayscale-pdf">
 <link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-grayscale-pdf">
+<link rel="alternate" hreflang="ar" href="https://dailypdflife.com/ar-grayscale-pdf">
+<link rel="alternate" hreflang="hi" href="https://dailypdflife.com/hi-grayscale-pdf">
+<link rel="alternate" hreflang="ur" href="https://dailypdflife.com/ur-grayscale-pdf">
 <link rel="alternate" hreflang="x-default" href="https://dailypdflife.com/grayscale-pdf">
-<script type="application/ld+json" data-dpl="seo">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Grayscale PDF", "url": "https://dailypdflife.com/grayscale-pdf", "description": "Turn a colour PDF into grayscale or black and white.", "applicationCategory": "BusinessApplication", "operatingSystem": "Any (web browser), Android", "browserRequirements": "Requires JavaScript", "inLanguage": ["en", "bn"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "DailyPdfLife", "url": "https://dailypdflife.com/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "DailyPdfLife", "item": "https://dailypdflife.com/"}, {"@type": "ListItem", "position": 2, "name": "PDF tools", "item": "https://dailypdflife.com/"}, {"@type": "ListItem", "position": 3, "name": "Grayscale PDF", "item": "https://dailypdflife.com/grayscale-pdf"}]}]</script>
+<script type="application/ld+json" data-dpl="seo">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Grayscale PDF", "url": "https://dailypdflife.com/grayscale-pdf", "description": "Turn a colour PDF into grayscale or black and white.", "applicationCategory": "BusinessApplication", "operatingSystem": "Any (web browser), Android", "browserRequirements": "Requires JavaScript", "inLanguage": ["en", "bn", "ar", "hi", "ur"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "DailyPdfLife", "url": "https://dailypdflife.com/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "DailyPdfLife", "item": "https://dailypdflife.com/"}, {"@type": "ListItem", "position": 2, "name": "PDF tools", "item": "https://dailypdflife.com/"}, {"@type": "ListItem", "position": 3, "name": "Grayscale PDF", "item": "https://dailypdflife.com/grayscale-pdf"}]}]</script>
 </head>
 <body>
+<div class="phead" data-static><div class="crumb">PDF tools</div><h1>Grayscale PDF</h1><p>Turn a colour PDF into grayscale or black and white.</p></div>
 <div class="box">
   <h3>1. Choose a PDF</h3>
   <input type="file" id="file" accept="application/pdf">
@@ -58,7 +62,7 @@ const TT = s => (window.T ? T(s) : s);
 $("go").onclick = async () => {
   const f = $("file").files[0]; if(!f) return alert(TT("Choose a PDF first"));
   const scale = Number($("q").value), bw = $("look").value === "bw"; $("prev").innerHTML = "";
-  let pdf; try{ pdf = await pdfjsLib.getDocument({data: new Uint8Array(await f.arrayBuffer())}).promise; }
+  let pdf; try{ pdf = await pdfjsLib.getDocument({isEvalSupported: false, data: new Uint8Array(await f.arrayBuffer())}).promise; }
   catch(e){ return alert(TT("This PDF could not be opened. If it has a password, unlock it first.")); }
   const out = await PDFLib.PDFDocument.create();
   for(let i = 1; i <= pdf.numPages; i++){
@@ -89,10 +93,10 @@ $("go").onclick = async () => {
   <h2>How to make a PDF grayscale</h2>
   <ol><li>Choose your PDF.</li><li>Pick <b>Grayscale</b> for photos and charts, or <b>Black &amp; white</b> for text documents.</li><li>Choose the quality: Normal for email, Print for paper.</li><li>Tap <b>Make it grayscale</b> and save.</li></ol>
   <h2>Good to know</h2>
-  <p>Pages are redrawn as images, so text in the new file can't be selected or searched. If you need that, keep the colour original for searching and use the grayscale copy for printing. To reduce the size further, run the result through <a href="split-and-compress.html#compress">Compress PDF</a>.</p>
+  <p>Pages are redrawn as images, so text in the new file can't be selected or searched. If you need that, keep the colour original for searching and use the grayscale copy for printing. To reduce the size further, run the result through <a href="compress-pdf.html">Compress PDF</a>.</p>
   <h2>Frequently asked questions</h2>
   <details><summary>Will this save printer ink?</summary><p>Yes, printers use only black ink for grayscale pages when set to print in black and white.</p></details><details><summary>Which option is best for scanned letters?</summary><p>Black &amp; white usually gives the cleanest, most readable result.</p></details><details><summary>Is the text still selectable?</summary><p>No, pages become images.</p></details><details><summary>Is my file uploaded?</summary><p>No.</p></details>
-  <p class="links">Related tools: <a href="split-and-compress.html#compress">Compress PDF</a> <a href="scan-to-pdf.html">Scan to PDF</a> <a href="pdf-to-png.html">PDF to PNG</a></p>
+  <p class="links">Related tools: <a href="compress-pdf.html">Compress PDF</a> <a href="scan-to-pdf.html">Scan to PDF</a> <a href="pdf-to-png.html">PDF to PNG</a></p>
 </section>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Will this save printer ink?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, printers use only black ink for grayscale pages when set to print in black and white."}}, {"@type": "Question", "name": "Which option is best for scanned letters?", "acceptedAnswer": {"@type": "Answer", "text": "Black & white usually gives the cleanest, most readable result."}}, {"@type": "Question", "name": "Is the text still selectable?", "acceptedAnswer": {"@type": "Answer", "text": "No, pages become images."}}, {"@type": "Question", "name": "Is my file uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No."}}]}</script>
 <script src="nav.js"></script>

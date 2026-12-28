@@ -75,7 +75,7 @@ $("go").onclick = async () => {
   const f = $("file").files[0]; if(!f) return alert(TT("Choose a PDF first"));
   const fmt = $("fmt").value, mime = {png: "image/png", webp: "image/webp", jpg: "image/jpeg"}[fmt], scale = Number($("dpi").value);
   const base = f.name.replace(/\.pdf$/i, ""), list = []; $("thumbs").innerHTML = "";
-  let pdf; try{ pdf = await pdfjsLib.getDocument({data: new Uint8Array(await f.arrayBuffer())}).promise; }
+  let pdf; try{ pdf = await pdfjsLib.getDocument({isEvalSupported: false, data: new Uint8Array(await f.arrayBuffer())}).promise; }
   catch(e){ return alert(TT("This PDF could not be opened. If it has a password, unlock it first.")); }
   const nums = pick($("range").value, pdf.numPages); if(!nums.length) return alert(TT("No pages match that range."));
   for(const i of nums){

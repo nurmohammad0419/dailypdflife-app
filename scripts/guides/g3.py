@@ -34,7 +34,7 @@ G["passport-photo.html"] = dict(
  related=[("Remove background","remove-bg.html"),("Compress image","compress-image.html"),("CV maker","cv-maker.html")])
 
 G["crop-image.html"] = dict(
- title="Crop Image Online – Crop, Rotate & Flip Photos Free | DailyPdfLife",
+ title="Crop Image Online – Crop, Rotate & Flip Photos Free",
  desc="Crop photos to any shape or to 1:1, 4:3, 16:9, 3:4 or 9:16. Rotate and flip, then save as JPG, PNG or WEBP. Free and private, works on phones.",
  sections=[
   ("About Crop image", "<p>Crop image cuts a photo down to just the part you want. Use free shape cropping, or lock it to a common ratio such as 1:1 for profile pictures and Instagram, 16:9 for YouTube thumbnails and presentations, or 9:16 for WhatsApp status and stories. You can also rotate the photo left or right and flip it like a mirror.</p>"),
@@ -82,7 +82,7 @@ G["image-watermark.html"] = dict(
  related=[("Text on photo","text-on-photo.html"),("Watermark PDF","watermark-pdf.html"),("Blur image","blur-image.html")])
 
 G["blur-image.html"] = dict(
- title="Blur Image Online – Hide Faces, Numbers & Text Free | DailyPdfLife",
+ title="Blur Image Online – Hide Faces, Numbers & Text Free",
  desc="Blur, pixelate or black out faces, number plates, names and ID numbers in photos and screenshots. Free, private and works on phones. Nothing is uploaded.",
  sections=[
   ("About Blur &amp; hide", "<p>Before you share a screenshot or photo, you may want to hide someone's face, a car number plate, a phone number, a bank balance or an ID number. Blur &amp; hide lets you drag over those areas and cover them with blur, pixels, a black box or a white box.</p>"),
@@ -98,7 +98,7 @@ G["blur-image.html"] = dict(
  related=[("Redact PDF","redact-pdf.html"),("Crop image","crop-image.html"),("Image watermark","image-watermark.html")])
 
 G["text-on-photo.html"] = dict(
- title="Add Text to Photo Online – Captions, Quotes & Memes | DailyPdfLife",
+ title="Add Text to Photo Online – Captions, Quotes & Memes",
  desc="Write text on a picture: captions, quotes, prices or meme text. Several text boxes, outline, shadow or label style, any colour, size and angle. Bangla and Arabic work too.",
  sections=[
   ("About Text on photo", "<p>Text on photo lets you write on any picture: a caption, a quote, a price on a product photo, a greeting on a family photo or classic top-and-bottom meme text. Add as many text boxes as you like, then drag each one into place. Bangla, Arabic and English text all work.</p>"),
@@ -179,7 +179,7 @@ G["ocr.html"] = dict(
  related=[("Scan to PDF","scan-to-pdf.html"),("PDF to Word","pdf-to-word.html"),("PDF to Excel","pdf-to-excel.html")])
 
 G["qr-code.html"] = dict(
- title="Free QR Code Generator – Link, WhatsApp, WiFi & Contact | DailyPdfLife",
+ title="Free QR Code Generator – Link, WhatsApp, WiFi & Contact",
  desc="Create QR codes for websites, text, WhatsApp chats, WiFi passwords, contact cards and email. Add colours, rounded dots and a logo. Download PNG up to 2048 px.",
  sections=[
   ("About the QR code generator", "<p>Make a QR code that people can scan with their phone camera. Link to a website or menu, open a WhatsApp chat with you, connect guests to your WiFi without typing the password, save your phone number as a contact, or start an email. Customise colours and dot style, add your logo in the middle and download a high-resolution PNG for printing. The codes never expire.</p>"),
@@ -195,7 +195,7 @@ G["qr-code.html"] = dict(
  related=[("Invoice maker","invoice-maker.html"),("Text on photo","text-on-photo.html"),("Image watermark","image-watermark.html")])
 
 G["loan-calculator.html"] = dict(
- title="Loan & EMI Calculator – Car, Home & Personal Finance | DailyPdfLife",
+ title="Loan & EMI Calculator – Car, Home & Personal Finance",
  desc="Calculate the monthly payment, total profit or interest and total cost of any loan. Flat rate or reducing balance, down payment, and a full payment plan by year or month.",
  sections=[
   ("About the Loan &amp; EMI calculator", "<p>Before you sign for a car loan, personal finance or home finance, it helps to know exactly what you will pay. Enter the amount, the yearly rate and the period, and this calculator shows the monthly payment (EMI), the total profit or interest, and the total you will pay. It supports both flat-rate and reducing-balance methods, which banks in the Gulf and South Asia commonly use, and works in SAR, AED, BDT, USD and more.</p>"),
@@ -211,7 +211,7 @@ G["loan-calculator.html"] = dict(
  related=[("Percentage calculator","percentage-calculator.html"),("VAT calculator","vat-calculator.html"),("Zakat calculator","zakat-calculator.html")])
 
 G["percentage-calculator.html"] = dict(
- title="Percentage Calculator – Percent Of, Increase, Discount | DailyPdfLife",
+ title="Percentage Calculator – Percent Of, Increase, Discount",
  desc="Free percentage calculator: find X% of a number, what percent one number is of another, percentage increase or decrease, discounts, markups and the original value.",
  sections=[
   ("About the Percentage calculator", "<p>Six common percentage questions in one place, each with its own box so you never need to remember a formula. Results update as you type.</p><ul><li><b>Percent of a number</b>: 15% of 2,000.</li><li><b>What percent is it</b>: 45 out of 60.</li><li><b>Increase or decrease</b>: a salary going from 1,500 to 1,800.</li><li><b>Discount</b>: price after 20% off.</li><li><b>Add a percent</b>: a 10% raise or markup.</li><li><b>Find the original</b>: 80 is 40% of what?</li></ul>"),
@@ -243,7 +243,7 @@ G["age-calculator.html"] = dict(
  related=[("Hijri converter","hijri-converter.html"),("Percentage calculator","percentage-calculator.html"),("Zakat calculator","zakat-calculator.html")])
 
 G["unit-converter.html"] = dict(
- title="Unit Converter – Length, Area, Weight, Pressure & Flow | DailyPdfLife",
+ title="Unit Converter – Length, Area, Weight, Pressure & Flow",
  desc="Convert length, area, volume, weight (including tola), temperature, pressure (bar, PSI), flow (L/s, GPM), speed and pipe sizes. See all units at once and tap to copy.",
  sections=[
   ("About the Unit converter", "<p>A fast unit converter for daily life and site work. Pick a category, type a value and see it in every other unit at once, so you don't have to pick “from” and “to” each time. Tap any result to copy it. Categories include length, area, volume, weight (with tola and carat for gold), temperature, pressure, flow, speed and a pipe size table.</p>"),

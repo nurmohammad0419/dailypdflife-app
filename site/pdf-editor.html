@@ -282,7 +282,7 @@ $("fileIn").onchange = async e => {
   const f = e.target.files[0]; if(!f) return;
   fileName = f.name.replace(/\.pdf$/i, "");
   srcBytes = await f.arrayBuffer();
-  try{ pdf = await pdfjsLib.getDocument({data: srcBytes.slice(0)}).promise; }
+  try{ pdf = await pdfjsLib.getDocument({isEvalSupported: false, data: srcBytes.slice(0)}).promise; }
   catch(err){ alert(TT("This PDF could not be opened. It may be password-protected.")); return; }
   items = []; undoStack = []; redoStack = []; sel = null; pages = []; uid = 1;
   for(let i = 1; i <= pdf.numPages; i++){

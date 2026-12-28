@@ -4,7 +4,7 @@ ARTICLES = []
 ARTICLES.append(dict(
  slug="guide-unlock-bank-statement-pdf",
  h1="How to remove the password from a bank statement PDF",
- title="How to Remove the Password from a Bank Statement PDF | DailyPdfLife",
+ title="How to Remove the Password from a Bank Statement PDF",
  desc="Step-by-step: find the password for your bank or salary statement PDF, remove it safely in your browser, and keep a password-free copy for visa and loan applications.",
  date="2026-11-27",
  tools=[("Unlock PDF","unlock-pdf.html"),("PDF to Excel","pdf-to-excel.html"),("Merge PDF","merge-pdf.html")],
@@ -48,7 +48,7 @@ ARTICLES.append(dict(
 ARTICLES.append(dict(
  slug="guide-passport-photo-size",
  h1="Passport and visa photo sizes by country, and how to make one at home",
- title="Passport & Visa Photo Size by Country – Make One at Home | DailyPdfLife",
+ title="Passport & Visa Photo Size by Country – Make One at Home",
  desc="Official passport and visa photo sizes for Saudi Arabia, UAE, Bangladesh, India, Pakistan, UK, USA and more, with tips for taking a photo that gets accepted.",
  date="2026-11-27",
  tools=[("Passport photo maker","passport-photo.html"),("Remove background","remove-bg.html"),("Compress image","compress-image.html")],
@@ -104,7 +104,7 @@ ARTICLES.append(dict(
 ARTICLES.append(dict(
  slug="guide-reduce-pdf-size",
  h1="How to reduce PDF file size for email and online portals",
- title="How to Reduce PDF File Size Under 1 MB, 500 KB or 200 KB | DailyPdfLife",
+ title="How to Reduce PDF File Size Under 1 MB, 500 KB or 200 KB",
  desc="Practical ways to make a PDF smaller for email and upload limits: compress, remove pages, scan at the right settings and avoid giant phone photos.",
  date="2026-11-27",
  tools=[("Compress PDF","compress-pdf.html"),("Remove pages","remove-pages.html"),("Scan to PDF","scan-to-pdf.html")],
@@ -147,7 +147,7 @@ ARTICLES.append(dict(
 ARTICLES.append(dict(
  slug="guide-saudi-vat-15-percent",
  h1="Saudi VAT at 15%: how to add and remove VAT, with examples",
- title="Saudi VAT 15% – How to Add & Remove VAT with Examples | DailyPdfLife",
+ title="Saudi VAT 15% – How to Add & Remove VAT with Examples",
  desc="Simple formulas and worked examples for adding 15% VAT to a price, removing VAT from a VAT-inclusive total, and checking invoices in Saudi Arabia.",
  date="2026-11-27",
  tools=[("Saudi VAT calculator","saudi-vat-calculator.html"),("Invoice maker","invoice-maker.html"),("Percentage calculator","percentage-calculator.html")],
@@ -239,7 +239,7 @@ ARTICLES.append(dict(
 ARTICLES.append(dict(
  slug="guide-flat-vs-reducing-rate",
  h1="Flat rate vs reducing balance: what your car or personal loan really costs",
- title="Flat Rate vs Reducing Balance Loan – Real Cost Explained | DailyPdfLife",
+ title="Flat Rate vs Reducing Balance Loan – Real Cost Explained",
  desc="Why a 4% flat rate costs almost twice as much as a 4% reducing rate, with worked examples, and how to compare car and personal finance offers properly.",
  date="2026-11-27",
  tools=[("Loan & EMI calculator","loan-calculator.html"),("Percentage calculator","percentage-calculator.html"),("Zakat calculator","zakat-calculator.html")],
@@ -323,7 +323,7 @@ ARTICLES.append(dict(
 ARTICLES.append(dict(
  slug="guide-zakat-on-gold-and-savings",
  h1="How to calculate zakat on gold, cash and savings: a worked example",
- title="How to Calculate Zakat on Gold, Cash & Savings – Worked Example | DailyPdfLife",
+ title="How to Calculate Zakat on Gold, Cash & Savings – Worked Example",
  desc="A simple step-by-step method to work out zakat at 2.5%: nisab by gold or silver, 21K and 22K gold, savings, debts, with a full worked example in riyals.",
  date="2026-11-27",
  tools=[("Zakat calculator","zakat-calculator.html"),("Hijri date converter","hijri-converter.html"),("Unit converter","unit-converter.html")],
@@ -377,7 +377,7 @@ ARTICLES.append(dict(
 ARTICLES.append(dict(
  slug="guide-cv-for-gulf-jobs",
  h1="How to write a CV for jobs in Saudi Arabia, UAE and the Gulf",
- title="CV Format for Saudi Arabia, UAE & Gulf Jobs – Tips & Example | DailyPdfLife",
+ title="CV Format for Saudi Arabia, UAE & Gulf Jobs – Tips & Example",
  desc="What Gulf employers expect on a CV: personal details, visa status, photo, experience written as results, skills, languages and certificates, with a section-by-section layout.",
  date="2026-11-27",
  tools=[("CV maker","cv-maker.html"),("Cover letter","cover-letter.html"),("Passport photo","passport-photo.html")],
@@ -426,7 +426,7 @@ ARTICLES.append(dict(
 ARTICLES.append(dict(
  slug="guide-documents-for-visa-iqama-applications",
  h1="How to prepare documents as PDF for visa, Iqama and online applications",
- title="Prepare Documents as PDF for Visa, Iqama & Online Applications | DailyPdfLife",
+ title="Prepare Documents as PDF for Visa, Iqama & Online Applications",
  desc="A checklist for getting passport copies, photos, certificates and statements ready for online portals: scanning, file size, naming, merging and keeping copies safe.",
  date="2026-11-28",
  tools=[("Scan to PDF","scan-to-pdf.html"),("Merge PDF","merge-pdf.html"),("Compress PDF","compress-pdf.html")],
@@ -479,7 +479,7 @@ ARTICLES.append(dict(
 ARTICLES.append(dict(
  slug="guide-heic-photos-not-opening",
  h1="iPhone HEIC photos won't open? Here's why, and how to fix it",
- title="iPhone HEIC Photos Won't Open on Windows or Portals – How to Fix | DailyPdfLife",
+ title="iPhone HEIC Photos Won't Open on Windows or Portals – How to Fix",
  desc="Why iPhone photos are saved as HEIC, why Windows PCs and upload portals reject them, and three easy fixes: convert to JPG, change your camera setting or transfer settings.",
  date="2026-11-28",
  tools=[("HEIC to JPG","heic-to-jpg.html"),("Compress image","compress-image.html"),("JPG to PDF","jpg-to-pdf.html")],
@@ -519,7 +519,7 @@ ARTICLES.append(dict(
 ARTICLES.append(dict(
  slug="guide-bangla-pdf-text-copy-broken",
  h1="Why Bangla text breaks when you copy it from a PDF, and how to fix it",
- title="Bangla PDF Text Copies as Broken Letters? Causes & Fixes | DailyPdfLife",
+ title="Bangla PDF Text Copies as Broken Letters? Causes & Fixes",
  desc="Copied Bangla text from a PDF turns into wrong letters or English gibberish? Learn why it happens with Bijoy (SutonnyMJ) and Unicode fonts, and how to get clean text with OCR.",
  date="2026-11-28",
  tools=[("OCR","ocr.html"),("PDF to Word","pdf-to-word.html"),("PDF editor","pdf-editor.html")],

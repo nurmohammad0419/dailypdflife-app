@@ -107,7 +107,7 @@ $("file").onchange = async e => {
   const f = e.target.files[0]; if(!f) return;
   fileName = f.name.replace(/\.pdf$/i, "");
   bytes = await f.arrayBuffer();
-  try{ js = await pdfjsLib.getDocument({data: bytes.slice(0)}).promise; }
+  try{ js = await pdfjsLib.getDocument({isEvalSupported: false, data: bytes.slice(0)}).promise; }
   catch(err){ alert(TT("This PDF could not be opened. It may be password-protected.")); return; }
   shared = null; per = {}; cur = 0;
   $("lay").style.display = "";

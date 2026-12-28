@@ -1017,7 +1017,7 @@
 "Decrease of": "কমেছে",
 "You save": "আপনার সাশ্রয়",
 "Added": "যোগ হয়েছে",
-"80 free tools that run inside your browser. Nothing is uploaded, nothing is stored, no sign-up needed.": "৮০টি ফ্রি টুল, সব চলে আপনার ব্রাউজারেই। কিছু আপলোড হয় না, কিছু জমা থাকে না, সাইন-আপও লাগে না।",
+"80 free tools that work in your browser. Your files are never uploaded or stored, no sign-up needed.": "৮০টি ফ্রি টুল, কাজ হয় আপনার ব্রাউজারেই। আপনার ফাইল কোথাও আপলোড বা জমা হয় না, সাইন-আপও লাগে না।",
 "PDF viewer": "PDF ভিউয়ার",
 "Open and read a PDF: zoom, search and night mode.": "PDF খুলে পড়ুন: জুম, সার্চ আর নাইট মোড।",
 "📖 Open a PDF to read, or drag it here": "📖 পড়ার জন্য একটা PDF খুলুন, অথবা এখানে টেনে আনুন",

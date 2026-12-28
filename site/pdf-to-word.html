@@ -61,7 +61,7 @@ async function convert(){
   const preview = document.getElementById("preview");
   if(!f){ alert(T("Choose a PDF first")); return; }
   status.textContent = "Working...";
-  const pdf = await pdfjsLib.getDocument({data: await f.arrayBuffer()}).promise;
+  const pdf = await pdfjsLib.getDocument({isEvalSupported: false, data: await f.arrayBuffer()}).promise;
   let html = "", plain = "";
   for(let i = 1; i <= pdf.numPages; i++){
     const page = await pdf.getPage(i);

@@ -3,7 +3,7 @@ from g4 import T
 G = {}
 
 G["zatca-qr.html"] = T(
- "ZATCA QR Code Generator for Saudi E-Invoices (Fatoora) – Free | DailyPdfLife",
+ "ZATCA QR Code Generator for Saudi E-Invoices (Fatoora) – Free",
  "Make the ZATCA e-invoice QR code for a simplified tax invoice: seller name, VAT number, date and time, total with VAT and VAT amount, encoded as TLV Base64. Download it as PNG or copy the text.",
  ("About the ZATCA QR code", "<p>In Saudi Arabia every simplified tax invoice, the kind a shop, café or workshop gives to a customer, must carry a QR code. When the customer scans it with the ZATCA VAT app, it shows five details: the seller's name, the seller's VAT registration number, the date and time of the invoice, the invoice total including VAT and the VAT amount. Inside the code these five values are stored in a format called TLV (tag, length, value) and then written as Base64 text. This tool builds that text exactly to the format and draws the QR code, so you can print it on an invoice or add it to a template.</p>"),
  ("How to make the QR code", "<ol><li>Type the seller name as it is registered with ZATCA. Arabic and English both work.</li><li>Enter the 15-digit VAT number. It starts and ends with 3.</li><li>Check the invoice date and time.</li><li>Enter the total including VAT. Tap <b>15% of total</b> to work out the VAT part automatically, or type it yourself.</li><li>Download the QR code as a PNG, or copy the Base64 text into your own system. The table under the code shows what a scanner will read.</li></ol>"),
@@ -16,7 +16,7 @@ G["zatca-qr.html"] = T(
  [("Invoice & quotation", "invoice-maker.html"), ("VAT calculator", "vat-calculator.html"), ("QR code", "qr-code.html")])
 
 G["unicode-bijoy.html"] = T(
- "Unicode to Bijoy Converter (SutonnyMJ) and Bijoy to Unicode – Free | DailyPdfLife",
+ "Unicode to Bijoy Converter (SutonnyMJ), Bijoy to Unicode",
  "Convert Bangla text from Unicode (Avro, Google, Facebook) to Bijoy SutonnyMJ for Word, InDesign and Photoshop, or turn old Bijoy text back into Unicode. Joined letters like ক্ষ and ন্দ্র are handled.",
  ("About Unicode and Bijoy", "<p>Bangla text on phones, websites and Facebook is written in Unicode. Many offices, printing presses and designers still use Bijoy with fonts such as SutonnyMJ, which store Bangla letters as English keyboard characters. When the two meet, Unicode text turns into boxes in a Bijoy font, and Bijoy text looks like random English letters on a phone. This converter changes one into the other, including the vowel signs that sit before a letter and the joined letters that make Bangla tricky.</p>"),
  ("How to convert", "<ol><li>Choose the direction: <b>Unicode → Bijoy</b> or <b>Bijoy → Unicode</b>.</li><li>Paste your text into the left box. The result appears straight away on the right.</li><li>Tap <b>Copy result</b> and paste it where you need it. For Bijoy, select the text and choose the SutonnyMJ font.</li><li>Use <b>Swap</b> to check a conversion by turning it back.</li></ol>"),
@@ -28,7 +28,7 @@ G["unicode-bijoy.html"] = T(
  [("Bangla typing", "bangla-typing.html"), ("Word counter", "word-counter.html"), ("OCR", "ocr.html")])
 
 G["bangla-typing.html"] = T(
- "Bangla Typing Online – English to Bangla Phonetic Keyboard (Avro Style) | DailyPdfLife",
+ "Bangla Typing Online – English to Bangla Phonetic (Avro)",
  "Type Bangla with English letters: ami becomes আমি when you press space. Works on phones and computers with no keyboard to install, and copies as Unicode or Bijoy.",
  ("About Bangla typing", "<p>Phonetic typing lets you write Bangla the way you would write it in English letters in a text message, and turns each word into proper Bangla script. It uses the well-known Avro phonetic rules, so <b>ami tomake bhalobashi</b> becomes আমি তোমাকে ভালোবাসি. It is handy on a borrowed computer, on a phone without a Bangla keyboard, or when you need Bijoy text for an office document.</p>"),
  ("How to type", "<ol><li>Make sure <b>বাংলা</b> is selected and start typing in English letters.</li><li>Press space after each word; it changes into Bangla.</li><li>Switch to <b>English</b> to type an English word without it changing.</li><li>Tap <b>Copy</b> for Unicode, or <b>Copy as Bijoy</b> for SutonnyMJ.</li></ol>"),
@@ -40,7 +40,7 @@ G["bangla-typing.html"] = T(
  [("Unicode to Bijoy", "unicode-bijoy.html"), ("Word counter", "word-counter.html"), ("CV maker", "cv-maker.html")])
 
 G["photo-signature-resizer.html"] = T(
- "Photo 300×300 & Signature 300×80 Resizer for Teletalk Job Forms (100 KB / 60 KB) | DailyPdfLife",
+ "Photo 300×300 & Signature 300×80 Resizer for Teletalk",
  "Resize your photo to 300×300 pixels under 100 KB and your signature to 300×80 pixels under 60 KB for Bangladesh government job and admission forms. Crop, clean and download as JPG.",
  ("About photo and signature sizes", "<p>Most Bangladesh government job applications are filled in on Teletalk sites, and they reject photos and signatures that are the wrong size. The usual rule is a colour photo of 300 × 300 pixels no larger than 100 KB and a signature of 300 × 80 pixels no larger than 60 KB. This tool cuts your pictures to exactly those sizes and keeps the file under the limit, and you can change the numbers if your circular asks for something different.</p>"),
  ("How to prepare them", "<ol><li>Choose a preset, or type the width, height and KB limit from your circular.</li><li>Choose your photo. Drag it and use Zoom so your face is in the middle with a little space above the head.</li><li>Sign on plain white paper with a dark pen, take a photo and choose it under Signature. Leave <b>Clean paper</b> on to make the background white and the ink dark.</li><li>Download each one and upload it to the form.</li></ol>"),
@@ -52,7 +52,7 @@ G["photo-signature-resizer.html"] = T(
  [("Passport photo", "passport-photo.html"), ("Resize image to KB", "image-to-kb.html"), ("Signature maker", "signature-maker.html")])
 
 G["word-counter.html"] = T(
- "Word Counter – Count Words, Characters and Reading Time (Bangla, Arabic, English) | DailyPdfLife",
+ "Word Counter – Words, Characters & Reading Time | DailyPdfLife",
  "Count words, characters with and without spaces, sentences and paragraphs, see reading and speaking time and most used words, and change case or tidy spaces. Works with Bangla and Arabic.",
  ("About the word counter", "<p>Essays, job applications, social media posts and forms often have a word or character limit. Paste or type your text and every count updates as you write: words, characters with and without spaces, sentences, paragraphs, and how long it takes to read or say aloud. Words are counted properly in Bangla and Arabic as well as English.</p>"),
  ("How to use it", "<ol><li>Type or paste your text.</li><li>Read the counts at the top.</li><li>Use the buttons to change to UPPER, lower, Title or Sentence case, or to remove extra spaces and empty lines.</li><li>Tap Copy when you are done.</li></ol>"),
@@ -64,7 +64,7 @@ G["word-counter.html"] = T(
  [("Bangla typing", "bangla-typing.html"), ("Cover letter", "cover-letter.html"), ("OCR", "ocr.html")])
 
 G["video-to-mp3.html"] = T(
- "Video to MP3 Converter – Extract Audio from MP4 Free, No Upload | DailyPdfLife",
+ "Video to MP3 Converter – Extract Audio from MP4 Free, No Upload",
  "Take the sound out of an MP4, MOV or WebM video and save it as an MP3 from 96 to 320 kbps, in stereo or mono, with optional start and end times. Runs on your phone, nothing is uploaded.",
  ("About Video to MP3", "<p>Keep the audio of a lecture, a waz, a song you recorded or a voice message from a video, without the large video file. The video is read on your own device, its sound is decoded and then saved as an MP3 that plays everywhere. You can cut it to just the part you need by typing a start and end time.</p>"),
  ("How to convert", "<ol><li>Choose a video or audio file.</li><li>Pick the quality: 128 kbps is good for speech and most music; 192 or 320 for the best sound.</li><li>Optionally type a start and end time in seconds.</li><li>Tap <b>Make MP3</b>, listen to it, and save it.</li></ol>"),
@@ -76,7 +76,7 @@ G["video-to-mp3.html"] = T(
  [("Compress video", "compress-video.html"), ("ZIP files", "zip-files.html"), ("Compress image", "compress-image.html")])
 
 G["compress-video.html"] = T(
- "Compress Video Online – Reduce MP4 Size for WhatsApp and Email, No Upload | DailyPdfLife",
+ "Compress Video Online – Reduce MP4 Size for WhatsApp",
  "Make a video smaller by lowering it to 1080p, 720p, 480p or 360p with a lighter bitrate, so it fits WhatsApp, email or a form. Runs on your device; the original stays untouched.",
  ("About Compress video", "<p>Phone videos are often hundreds of megabytes, too big to send or upload. This tool plays your video through once and records a lighter copy at the size you choose, keeping the sound. 720p is sharp on a phone screen and usually several times smaller than the original.</p>"),
  ("How to compress", "<ol><li>Choose a video.</li><li>Pick a size: 720p for WhatsApp and most uses, 480p or 360p for the smallest file.</li><li>Choose the quality, and tick <b>Remove sound</b> if you don't need it.</li><li>Tap <b>Compress video</b> and keep the page open until it finishes.</li></ol>"),
@@ -88,7 +88,7 @@ G["compress-video.html"] = T(
  [("Video to MP3", "video-to-mp3.html"), ("Compress image", "compress-image.html"), ("Compress PDF", "compress-pdf.html")])
 
 G["barcode-generator.html"] = T(
- "Barcode Generator – Code 128, EAN-13, UPC Labels Free (PNG, SVG, A4 PDF) | DailyPdfLife",
+ "Barcode Generator Free – Code 128, EAN-13, UPC Labels",
  "Make barcodes in Code 128, EAN-13, EAN-8, UPC-A, Code 39, ITF-14 and Codabar. Download as PNG or SVG, or turn a list of codes into a printable A4 sheet of labels.",
  ("About the barcode generator", "<p>Shops, warehouses and small businesses use barcodes for products, shelves and stock. EAN-13 is the usual code printed on retail products, Code 128 holds any letters and numbers and suits internal stock codes, and ITF-14 is used on outer cartons. This tool draws a sharp barcode you can print at any size and checks that the number fits the chosen type, including the check digit.</p>"),
  ("How to make barcodes", "<ol><li>Choose the barcode type.</li><li>Type the text or number.</li><li>Adjust bar width, height and colour, and choose whether to show the text below.</li><li>Download PNG for documents or SVG for printing and design.</li><li>For many labels, type one code per line and tap <b>Labels PDF</b>.</li></ol>"),
@@ -100,7 +100,7 @@ G["barcode-generator.html"] = T(
  [("QR code", "qr-code.html"), ("Invoice & quotation", "invoice-maker.html"), ("ZATCA QR code", "zatca-qr.html")])
 
 G["pdf-to-powerpoint.html"] = T(
- "PDF to PowerPoint Converter – PDF to PPTX Slides Free, No Upload | DailyPdfLife",
+ "PDF to PowerPoint Converter – PDF to PPTX Slides Free, No Upload",
  "Turn a PDF into a PowerPoint file: each page becomes a slide that looks exactly like the PDF, and the page text is copied into the speaker notes. Works on phone and computer.",
  ("About PDF to PowerPoint", "<p>When you need to present a PDF, such as a report, a brochure or slides that were saved as PDF, PowerPoint is easier: you can add slides, reorder them and present with notes. This tool makes a .pptx file with one slide for each PDF page, sized to match the page, so nothing shifts. The text of each page is copied into the speaker notes, so you can reuse it.</p>"),
  ("How to convert", "<ol><li>Choose your PDF.</li><li>Pick the picture quality.</li><li>Choose whether to copy page text into the notes.</li><li>Tap <b>Make PowerPoint</b> and open the file in PowerPoint, Google Slides or Keynote.</li></ol>"),

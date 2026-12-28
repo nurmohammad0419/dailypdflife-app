@@ -11,10 +11,10 @@
 <meta name="apple-mobile-web-app-title" content="DailyPdfLife">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<title>Flatten PDF Online – Lock Form Fields &amp; Annotations | DailyPdfLife</title>
+<title>Flatten PDF Online – Lock Form Fields &amp; Annotations</title>
 <meta name="description" content="Flatten a PDF so filled-in form fields, comments and stamps become part of the page and can&#x27;t be edited. Keep text sharp or flatten everything into images.">
 <link rel="canonical" href="https://dailypdflife.com/flatten-pdf">
-<meta property="og:title" content="Flatten PDF Online – Lock Form Fields &amp; Annotations | DailyPdfLife">
+<meta property="og:title" content="Flatten PDF Online – Lock Form Fields &amp; Annotations">
 <meta property="og:description" content="Flatten a PDF so filled-in form fields, comments and stamps become part of the page and can&#x27;t be edited. Keep text sharp or flatten everything into images.">
 <meta property="og:url" content="https://dailypdflife.com/flatten-pdf">
 <meta property="og:image" content="https://dailypdflife.com/banner.png">
@@ -39,10 +39,14 @@
 <link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="alternate" hreflang="en" href="https://dailypdflife.com/flatten-pdf">
 <link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-flatten-pdf">
+<link rel="alternate" hreflang="ar" href="https://dailypdflife.com/ar-flatten-pdf">
+<link rel="alternate" hreflang="hi" href="https://dailypdflife.com/hi-flatten-pdf">
+<link rel="alternate" hreflang="ur" href="https://dailypdflife.com/ur-flatten-pdf">
 <link rel="alternate" hreflang="x-default" href="https://dailypdflife.com/flatten-pdf">
-<script type="application/ld+json" data-dpl="seo">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Flatten PDF", "url": "https://dailypdflife.com/flatten-pdf", "description": "Lock form fields and comments so they can't be changed.", "applicationCategory": "BusinessApplication", "operatingSystem": "Any (web browser), Android", "browserRequirements": "Requires JavaScript", "inLanguage": ["en", "bn"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "DailyPdfLife", "url": "https://dailypdflife.com/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "DailyPdfLife", "item": "https://dailypdflife.com/"}, {"@type": "ListItem", "position": 2, "name": "PDF tools", "item": "https://dailypdflife.com/"}, {"@type": "ListItem", "position": 3, "name": "Flatten PDF", "item": "https://dailypdflife.com/flatten-pdf"}]}]</script>
+<script type="application/ld+json" data-dpl="seo">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Flatten PDF", "url": "https://dailypdflife.com/flatten-pdf", "description": "Lock form fields and comments so they can't be changed.", "applicationCategory": "BusinessApplication", "operatingSystem": "Any (web browser), Android", "browserRequirements": "Requires JavaScript", "inLanguage": ["en", "bn", "ar", "hi", "ur"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "DailyPdfLife", "url": "https://dailypdflife.com/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "DailyPdfLife", "item": "https://dailypdflife.com/"}, {"@type": "ListItem", "position": 2, "name": "PDF tools", "item": "https://dailypdflife.com/"}, {"@type": "ListItem", "position": 3, "name": "Flatten PDF", "item": "https://dailypdflife.com/flatten-pdf"}]}]</script>
 </head>
 <body>
+<div class="phead" data-static><div class="crumb">PDF tools</div><h1>Flatten PDF</h1><p>Lock form fields and comments so they can't be changed.</p></div>
 <div class="box">
   <h3>1. Choose a PDF</h3>
   <input type="file" id="file" accept="application/pdf">
@@ -61,7 +65,7 @@ const $ = id => document.getElementById(id);
 const TT = s => (window.T ? T(s) : s);
 document.querySelectorAll("input[name=m]").forEach(r => r.onchange = () => $("qBox").hidden = r.value !== "image" || !r.checked);
 async function flattenImages(bytes, scale, msg){
-  const pdf = await pdfjsLib.getDocument({data: bytes.slice()}).promise, out = await PDFLib.PDFDocument.create();
+  const pdf = await pdfjsLib.getDocument({isEvalSupported: false, data: bytes.slice()}).promise, out = await PDFLib.PDFDocument.create();
   for(let i = 1; i <= pdf.numPages; i++){
     msg(TT("Page") + " " + i + " / " + pdf.numPages);
     const page = await pdf.getPage(i), v1 = page.getViewport({scale: 1}), vp = page.getViewport({scale});

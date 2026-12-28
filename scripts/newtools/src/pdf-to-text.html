@@ -28,7 +28,7 @@ let base = "document";
 $("go").onclick = async () => {
   const f = $("file").files[0]; if(!f) return alert(TT("Choose a PDF first"));
   base = f.name.replace(/\.pdf$/i, "");
-  let pdf; try{ pdf = await pdfjsLib.getDocument({data: new Uint8Array(await f.arrayBuffer())}).promise; }
+  let pdf; try{ pdf = await pdfjsLib.getDocument({isEvalSupported: false, data: new Uint8Array(await f.arrayBuffer())}).promise; }
   catch(e){ return alert(TT("This PDF could not be opened. If it has a password, unlock it first.")); }
   const parts = [];
   for(let p = 1; p <= pdf.numPages; p++){

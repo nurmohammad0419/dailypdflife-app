@@ -40,7 +40,7 @@ $("go").onclick = async () => {
   if(!file) return alert(TT("Choose a PDF first."));
   const btn = $("go"); btn.disabled = true; $("prog").style.display = "block"; $("bar").style.width = "0"; $("thumbs").innerHTML = "";
   try{
-    const pdf = await pdfjsLib.getDocument({data: await file.arrayBuffer()}).promise;
+    const pdf = await pdfjsLib.getDocument({isEvalSupported: false, data: await file.arrayBuffer()}).promise;
     const first = (await pdf.getPage(1)).getViewport({scale: 1});
     const SW = 10, SH = +(10 * first.height / first.width).toFixed(3);
     const ppt = new PptxGenJS();

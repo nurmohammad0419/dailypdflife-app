@@ -157,7 +157,7 @@ async function load(f){
   fileName = f.name.replace(/\.pdf$/i, "");
   const buf = new Uint8Array(await f.arrayBuffer());
   let pdf;
-  try{ pdf = await pdfjsLib.getDocument({data: buf.slice()}).promise; }
+  try{ pdf = await pdfjsLib.getDocument({isEvalSupported: false, data: buf.slice()}).promise; }
   catch(err){
     alert(err && err.name === "PasswordException" ? TT("This PDF is locked with a password. Unlock it first with Unlock PDF.") : TT("This PDF could not be opened. It may be damaged."));
     return;

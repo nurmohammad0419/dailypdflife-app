@@ -192,6 +192,7 @@ for L, f in [(L, f) for L in LANGS for f in sorted(BNFILES)]:
     else:
         n, g, d = TOOLS[f]
         title = name_l(n, L) + TOOL_META[L][0]
+        if len(title) > 65: title = title.replace(" | DailyPdfLife", "")   # long names: keep the words people search for
         desc = tr_l(d, L) + TOOL_META[L][1]
     et, ed = H.escape(title, quote=False), H.escape(desc)
     t = re.sub(r"<title>.*?</title>", lambda m: "<title>" + et + "</title>", t, count=1, flags=re.S)

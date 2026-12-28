@@ -11,10 +11,10 @@
 <meta name="apple-mobile-web-app-title" content="DailyPdfLife">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<title>PDF to PowerPoint Converter – PDF to PPTX Slides Free, No Upload | DailyPdfLife</title>
+<title>PDF to PowerPoint Converter – PDF to PPTX Slides Free, No Upload</title>
 <meta name="description" content="Turn a PDF into a PowerPoint file: each page becomes a slide that looks exactly like the PDF, and the page text is copied into the speaker notes. Works on phone and computer.">
 <link rel="canonical" href="https://dailypdflife.com/pdf-to-powerpoint">
-<meta property="og:title" content="PDF to PowerPoint Converter – PDF to PPTX Slides Free, No Upload | DailyPdfLife">
+<meta property="og:title" content="PDF to PowerPoint Converter – PDF to PPTX Slides Free, No Upload">
 <meta property="og:description" content="Turn a PDF into a PowerPoint file: each page becomes a slide that looks exactly like the PDF, and the page text is copied into the speaker notes. Works on phone and computer.">
 <meta property="og:url" content="https://dailypdflife.com/pdf-to-powerpoint">
 <meta property="og:image" content="https://dailypdflife.com/banner.png">
@@ -79,7 +79,7 @@ $("go").onclick = async () => {
   if(!file) return alert(TT("Choose a PDF first."));
   const btn = $("go"); btn.disabled = true; $("prog").style.display = "block"; $("bar").style.width = "0"; $("thumbs").innerHTML = "";
   try{
-    const pdf = await pdfjsLib.getDocument({data: await file.arrayBuffer()}).promise;
+    const pdf = await pdfjsLib.getDocument({isEvalSupported: false, data: await file.arrayBuffer()}).promise;
     const first = (await pdf.getPage(1)).getViewport({scale: 1});
     const SW = 10, SH = +(10 * first.height / first.width).toFixed(3);
     const ppt = new PptxGenJS();

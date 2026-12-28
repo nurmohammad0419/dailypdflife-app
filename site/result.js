@@ -98,7 +98,7 @@
     box.appendChild(wrap);
     ensurePdfJs().then(function (lib) {
       return blob.arrayBuffer().then(function (buf) {
-        return lib.getDocument({ data: buf }).promise;
+        return lib.getDocument({isEvalSupported: false, data: buf }).promise;
       }).then(function (pdf) {
         var max = Math.min(pdf.numPages, 12), chain = Promise.resolve();
         for (var i = 1; i <= max; i++) {

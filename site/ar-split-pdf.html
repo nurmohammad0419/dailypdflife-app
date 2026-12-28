@@ -54,7 +54,7 @@
 <input accept="application/pdf" id="splitFile" type="file"/><br/>
 <label><input checked="" name="mode" type="radio" value="all"/> كل صفحة في ملف مستقل</label>
 <label><input name="mode" type="radio" value="range"/> صفحات محددة (مثل: 1-3، 5، 8-10)</label>
-<input id="ranges" placeholder="1-3, 5, 8-10" type="text"/><br/>
+<input id="ranges" oninput="if(this.value.trim())document.querySelector('input[name=mode][value=range]').checked=true" placeholder="1-3, 5, 8-10" type="text"/><br/>
 <button onclick="splitPdf()">تقسيم PDF</button>
 <p id="s1"></p>
 </div>
@@ -110,7 +110,7 @@ async function compressPdf(){
   const s = document.getElementById("s2");
   if(!f){ alert(T("Choose a PDF first")); return; }
   const [scale, quality] = document.getElementById("level").value.split(",").map(Number);
-  const src = await pdfjsLib.getDocument({data: await f.arrayBuffer()}).promise;
+  const src = await pdfjsLib.getDocument({isEvalSupported: false, data: await f.arrayBuffer()}).promise;
   const out = await PDFDocument.create();
   for(let i = 1; i <= src.numPages; i++){
     s.textContent = "Page " + i + " / " + src.numPages + " ...";

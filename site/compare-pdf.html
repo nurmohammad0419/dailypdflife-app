@@ -11,10 +11,10 @@
 <meta name="apple-mobile-web-app-title" content="DailyPdfLife">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<title>Compare PDF Files – Find Differences Between Two PDFs | DailyPdfLife</title>
+<title>Compare PDF Files – Find Differences Between Two PDFs</title>
 <meta name="description" content="Compare two PDF versions and see every added, removed and changed line highlighted. Ideal for contracts, offers and reports. Free and private, nothing uploaded.">
 <link rel="canonical" href="https://dailypdflife.com/compare-pdf">
-<meta property="og:title" content="Compare PDF Files – Find Differences Between Two PDFs | DailyPdfLife">
+<meta property="og:title" content="Compare PDF Files – Find Differences Between Two PDFs">
 <meta property="og:description" content="Compare two PDF versions and see every added, removed and changed line highlighted. Ideal for contracts, offers and reports. Free and private, nothing uploaded.">
 <meta property="og:url" content="https://dailypdflife.com/compare-pdf">
 <meta property="og:image" content="https://dailypdflife.com/banner.png">
@@ -78,7 +78,7 @@
 const $ = id => document.getElementById(id);
 const TT = s => (window.T ? T(s) : s);
 async function lines(file){
-  const pdf = await pdfjsLib.getDocument({data: new Uint8Array(await file.arrayBuffer())}).promise, out = [];
+  const pdf = await pdfjsLib.getDocument({isEvalSupported: false, data: new Uint8Array(await file.arrayBuffer())}).promise, out = [];
   for(let p = 1; p <= pdf.numPages; p++){
     const tc = await (await pdf.getPage(p)).getTextContent(); let cur = "", lastY = null;
     out.push({page: p, head: true});

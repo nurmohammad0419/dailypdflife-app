@@ -5,7 +5,7 @@ def T(title, desc, about, steps, tips_h, tips, faq, related):
     return dict(title=title, desc=desc, sections=[(about[0], about[1]), (steps[0], steps[1]), (tips_h, tips)], faq=faq, related=related)
 
 G["sign-pdf.html"] = T(
- "Sign PDF Online Free – Draw, Type or Upload Signature | DailyPdfLife",
+ "Sign PDF Online Free – Draw, Type or Upload Signature",
  "Sign a PDF in your browser: draw your signature with your finger, type it in a handwriting font or upload a photo of it, then place it on any page and add the date.",
  ("About Sign PDF", "<p>Sign PDF lets you sign contracts, offer letters, tenancy agreements and school forms without printing them. Make your signature once by drawing it with your finger or mouse, typing your name in a handwriting style, or uploading a photo of your real signature on paper. Then tap anywhere on a page to place it, drag it into position, resize it and add today's date or your initials. The signed PDF keeps all the original text sharp.</p>"),
  ("How to sign a PDF", "<ol><li>Choose your PDF. Every page appears on the right.</li><li>Make your signature: <b>Draw</b>, <b>Type</b> or <b>Upload</b>, and pick black, blue or green ink.</li><li>Tap the page where you want to sign. Drag the signature to move it and use the red dot to resize it.</li><li>Add the date or extra text such as your initials if needed.</li><li>Tap <b>Sign &amp; save PDF</b>.</li></ol>"),
@@ -18,7 +18,7 @@ G["sign-pdf.html"] = T(
  [("Signature maker", "signature-maker.html"), ("Fill PDF forms", "fill-pdf-forms.html"), ("Stamp PDF", "stamp-pdf.html")])
 
 G["compare-pdf.html"] = T(
- "Compare PDF Files – Find Differences Between Two PDFs | DailyPdfLife",
+ "Compare PDF Files – Find Differences Between Two PDFs",
  "Compare two PDF versions and see every added, removed and changed line highlighted. Ideal for contracts, offers and reports. Free and private, nothing uploaded.",
  ("About Compare PDF", "<p>When someone sends you “the updated contract”, it is hard to see what actually changed. Compare PDF reads the text of the old and the new version and lists every line that was added, removed or changed, with the exact words highlighted: deleted words in red and new words in green. You can choose to see only the changes or the whole document.</p>"),
  ("How to compare two PDFs", "<ol><li>Choose the original (old) PDF and the new (changed) PDF.</li><li>Keep <b>Ignore extra spaces</b> on so layout changes don't show as differences.</li><li>Tap <b>Compare PDFs</b>.</li><li>Read the summary, then check each highlighted line.</li></ol>"),
@@ -31,7 +31,7 @@ G["compare-pdf.html"] = T(
  [("PDF to text", "pdf-to-text.html"), ("OCR", "ocr.html"), ("PDF to Word", "pdf-to-word.html")])
 
 G["flatten-pdf.html"] = T(
- "Flatten PDF Online – Lock Form Fields & Annotations | DailyPdfLife",
+ "Flatten PDF Online – Lock Form Fields & Annotations",
  "Flatten a PDF so filled-in form fields, comments and stamps become part of the page and can't be edited. Keep text sharp or flatten everything into images.",
  ("About Flatten PDF", "<p>A filled PDF form can still be edited by anyone who opens it, and some programs show the answers differently or even lose them. Flattening turns the answers, ticks and dropdown choices into normal page content, so the document looks the same everywhere and can no longer be changed. Choose <b>Lock form fields</b> to keep text sharp and searchable, or <b>Flatten everything</b> to turn each page into a single picture, including comments, highlights and stamps.</p>"),
  ("How to flatten a PDF", "<ol><li>Choose your PDF.</li><li>Pick <b>Lock form fields</b> or <b>Flatten everything</b>.</li><li>For “Flatten everything”, choose the quality.</li><li>Tap <b>Flatten PDF</b> and save the new file.</li></ol>"),
@@ -44,7 +44,7 @@ G["flatten-pdf.html"] = T(
  [("Fill PDF forms", "fill-pdf-forms.html"), ("Sign PDF", "sign-pdf.html"), ("Protect PDF", "pdf-password.html")])
 
 G["grayscale-pdf.html"] = T(
- "Grayscale PDF – Convert Colour PDF to Black & White Free | DailyPdfLife",
+ "Grayscale PDF – Convert Colour PDF to Black & White Free",
  "Turn a colour PDF into grayscale or crisp black and white to save printer ink and meet upload rules. Free, private and works on phones.",
  ("About Grayscale PDF", "<p>Printing colour pages on a colour printer uses expensive ink, and some offices and portals ask for black-and-white copies. Grayscale PDF turns every page into shades of grey, or into crisp black and white that makes scanned text easier to read. It also often makes scanned documents smaller.</p>"),
  ("How to make a PDF grayscale", "<ol><li>Choose your PDF.</li><li>Pick <b>Grayscale</b> for photos and charts, or <b>Black &amp; white</b> for text documents.</li><li>Choose the quality: Normal for email, Print for paper.</li><li>Tap <b>Make it grayscale</b> and save.</li></ol>"),
@@ -57,7 +57,7 @@ G["grayscale-pdf.html"] = T(
  [("Compress PDF", "compress-pdf.html"), ("Scan to PDF", "scan-to-pdf.html"), ("PDF to PNG", "pdf-to-png.html")])
 
 G["pdf-to-png.html"] = T(
- "PDF to PNG Converter – High Quality, Transparent Option | DailyPdfLife",
+ "PDF to PNG Converter – High Quality, Transparent Option",
  "Convert PDF pages to sharp PNG, WEBP or JPG images at screen or 300 dpi print quality. Pick the pages you need. Free and private.",
  ("About PDF to PNG", "<p>PNG keeps text and lines perfectly sharp, which makes it the best image format for documents, diagrams, certificates and slides. This tool turns the pages you choose into PNG images at screen, high or 300 dpi print resolution. It can also make WEBP images for websites or JPG for smaller files, and PNG pages can have a transparent background.</p>"),
  ("How to convert PDF to PNG", "<ol><li>Choose your PDF.</li><li>Pick the format and resolution. 144 dpi is ideal for screens; 300 dpi for printing.</li><li>Type page numbers such as <code>1-3, 5</code>, or leave empty for all pages.</li><li>Tap <b>Convert to images</b> and save the pictures.</li></ol>"),
@@ -70,7 +70,7 @@ G["pdf-to-png.html"] = T(
  [("PDF to JPG", "pdf-to-jpg.html"), ("JPG to PDF", "jpg-to-pdf.html"), ("Compress image", "compress-image.html")])
 
 G["ppt-to-pdf.html"] = T(
- "PowerPoint to PDF – Convert PPTX to PDF Free Online | DailyPdfLife",
+ "PowerPoint to PDF – Convert PPTX to PDF Free Online",
  "Convert PowerPoint .pptx slides to a PDF in your browser, no Office needed. Keeps text, pictures, shapes, tables and backgrounds. Free and private.",
  ("About PowerPoint to PDF", "<p>A PDF is the safest way to send a presentation: it opens on any phone or computer, looks the same everywhere and can't be changed by accident. This tool reads your .pptx file and draws each slide, with its text, pictures, coloured shapes, tables and background, into a PDF page with the same size as your slides. You don't need PowerPoint installed.</p>"),
  ("How to convert PowerPoint to PDF", "<ol><li>Choose your .pptx file.</li><li>Choose the quality and whether to add slide numbers.</li><li>Tap <b>Convert to PDF</b>. A preview of every slide appears.</li><li>Save the PDF.</li></ol>"),
@@ -83,7 +83,7 @@ G["ppt-to-pdf.html"] = T(
  [("Word to PDF", "word-to-pdf.html"), ("Excel to PDF", "excel-to-pdf.html"), ("Compress PDF", "compress-pdf.html")])
 
 G["pdf-to-text.html"] = T(
- "PDF to Text – Extract All Text from a PDF to TXT Free | DailyPdfLife",
+ "PDF to Text – Extract All Text from a PDF to TXT Free",
  "Pull all the text out of a PDF into a plain .txt file or copy it in one tap. Keeps line breaks, marks page starts and can join broken lines.",
  ("About PDF to text", "<p>Sometimes you just need the words: to paste a paragraph into an email, to translate a document, to search it, or to feed it into another program. PDF to text pulls every word out of a PDF, page by page, into plain text you can copy or save as a .txt file. Bangla, Arabic and English text all work when the PDF contains real text.</p>"),
  ("How to extract text from a PDF", "<ol><li>Choose your PDF.</li><li>Keep <b>Mark where each page starts</b> on if you want page numbers in the text.</li><li>Turn on <b>Join broken lines</b> to turn short PDF lines back into flowing paragraphs.</li><li>Tap <b>Extract text</b>, then copy it or save the .txt file.</li></ol>"),
@@ -96,7 +96,7 @@ G["pdf-to-text.html"] = T(
  [("PDF to Word", "pdf-to-word.html"), ("OCR", "ocr.html"), ("Compare PDF", "compare-pdf.html")])
 
 G["html-to-pdf.html"] = T(
- "HTML to PDF Converter – Turn HTML Files or Text into PDF | DailyPdfLife",
+ "HTML to PDF Converter – Turn HTML Files or Text into PDF",
  "Convert an .html file, pasted HTML code or plain text into a clean PDF. Choose A4, Letter or Legal and margins. Free and safe: scripts are never run.",
  ("About HTML to PDF", "<p>Email templates, saved web pages, reports exported from systems and simple notes are often HTML files. HTML to PDF shows a preview of your file or pasted content and saves it as a PDF with the page size and margins you choose. Styles inside the HTML are kept, so headings, colours and tables look right.</p>"),
  ("How to convert HTML to PDF", "<ol><li>Upload an .html file, or paste HTML code or plain text.</li><li>Check the preview.</li><li>Choose the page size and margins.</li><li>Tap <b>Save as PDF</b>. In the print window, choose <b>Save as PDF</b> and tick <b>Background graphics</b>.</li></ol>"),
@@ -122,7 +122,7 @@ G["zip-files.html"] = T(
  [("Compress PDF", "compress-pdf.html"), ("Merge PDF", "merge-pdf.html"), ("Compress image", "compress-image.html")])
 
 G["image-to-kb.html"] = T(
- "Resize Image to KB – Reduce Photo to 20KB, 50KB, 100KB | DailyPdfLife",
+ "Resize Image to KB – Reduce Photo to 20KB, 50KB, 100KB",
  "Make a photo exactly the file size an online form needs: 20 KB, 50 KB, 100 KB, 200 KB or any size, with optional exact pixels. Free, private and fast.",
  ("About Resize image to KB", "<p>Job portals, visa and Iqama services, university admissions and exam forms often say “photo must be under 50 KB” or “signature under 20 KB”. This tool finds the best quality that fits the size you choose, and makes the picture smaller only if it has to. If the form also asks for exact pixels, such as 300 × 300, type them in and the photo is cropped neatly to fit.</p>"),
  ("How to reduce a photo to a size in KB", "<ol><li>Choose your photo.</li><li>Tap a target size such as <b>50 KB</b>, or type your own.</li><li>Fill in width and height only if the form asks for exact pixels.</li><li>Tap <b>Make it this size</b> and compare before and after.</li><li>Save the photo and upload it.</li></ol>"),
@@ -135,7 +135,7 @@ G["image-to-kb.html"] = T(
  [("Passport photo", "passport-photo.html"), ("Compress image", "compress-image.html"), ("Signature maker", "signature-maker.html")])
 
 G["signature-maker.html"] = T(
- "Signature Maker – Create Transparent PNG Signature Free | DailyPdfLife",
+ "Signature Maker – Create Transparent PNG Signature Free",
  "Draw or type your signature, or clean up a photo of it, and download a transparent PNG to use on PDFs, Word documents and forms. Free and private.",
  ("About the Signature maker", "<p>A clean digital signature is handy for signing PDFs, adding to Word letters and invoices, and uploading to job or exam forms. Draw your signature with your finger or mouse, type your name in one of five handwriting styles, or photograph your real signature on paper and let the tool remove the background. Choose the ink colour and download a transparent PNG or a JPG on white.</p>"),
  ("How to make your signature", "<ol><li>Choose <b>Draw</b>, <b>Type</b> or <b>From photo</b>.</li><li>Draw slowly, or type your name and pick a style, or upload your photo and adjust the clean-up strength.</li><li>Pick black, blue, green or dark red ink.</li><li>Download the PNG (transparent) or JPG.</li></ol>"),
@@ -148,7 +148,7 @@ G["signature-maker.html"] = T(
  [("Sign PDF", "sign-pdf.html"), ("Resize image to KB", "image-to-kb.html"), ("PDF editor", "pdf-editor.html")])
 
 G["photo-enhancer.html"] = T(
- "Photo Enhancer Online – Brighten, Sharpen & Fix Colours | DailyPdfLife",
+ "Photo Enhancer Online – Brighten, Sharpen & Fix Colours",
  "Improve dark, dull or blurry photos in one tap with Auto enhance, or adjust brightness, contrast, colour, warmth, shadows and sharpness. Free, private, no upload.",
  ("About the Photo enhancer", "<p>Phone photos taken indoors or in the evening often come out dark, grey or slightly soft. The Photo enhancer fixes that: <b>Auto enhance</b> balances the light and colours and sharpens the details in one tap, and the sliders let you fine-tune brightness, contrast, colour, warmth, shadows, sharpness and vignette. Presets give quick looks for documents, vivid colours, warm tones or black and white.</p>"),
  ("How to enhance a photo", "<ol><li>Choose a photo.</li><li>Tap <b>Auto enhance</b>, or a preset such as <b>Document</b> for photographed papers.</li><li>Adjust the sliders if you like. Hold <b>See original</b> to compare.</li><li>Choose JPG, PNG or WEBP and save. The full-resolution photo is processed.</li></ol>"),
@@ -174,7 +174,7 @@ G["meme-maker.html"] = T(
  [("Text on photo", "text-on-photo.html"), ("Photo collage", "photo-collage.html"), ("Crop image", "crop-image.html")])
 
 G["gratuity-calculator.html"] = T(
- "End of Service Calculator Saudi & UAE – Gratuity (EOSB) | DailyPdfLife",
+ "End of Service Calculator Saudi & UAE – Gratuity (EOSB)",
  "Calculate your end-of-service benefit (gratuity) under Saudi and UAE labour law: years of service, wage, resignation or termination, with a full breakdown.",
  ("About the End of service calculator", "<p>When a job ends in Saudi Arabia or the UAE, the employer usually owes an end-of-service benefit, also called gratuity or EOSB. The amount depends on how long you worked, your wage and, in Saudi Arabia, how the job ended. Enter your dates and wage to see the amount and how it was worked out.</p>"),
  ("How it is calculated", "<ul><li><b>Saudi Arabia</b> (Labour Law Articles 84 and 85): half a month's wage for each of the first five years and one month's wage for each year after, based on the last wage, with part-years counted. If you resign, you get nothing under 2 years, one third for 2 to 5 years, two thirds for 5 to 10 years and the full amount after 10 years.</li><li><b>UAE</b> (Decree-Law 33 of 2021, Article 51): 21 days of basic wage per year for the first five years and 30 days per year after, for at least one year of full-time service, up to a maximum of two years' wage. Under the current law, resigning does not reduce it.</li></ul>"),
@@ -187,7 +187,7 @@ G["gratuity-calculator.html"] = T(
  [("Loan & EMI", "loan-calculator.html"), ("Date calculator", "date-calculator.html"), ("Currency converter", "currency-converter.html")])
 
 G["currency-converter.html"] = T(
- "Currency Converter – SAR to BDT, AED, USD Today's Rate | DailyPdfLife",
+ "Currency Converter – SAR to BDT, AED, USD Today's Rate",
  "Convert Saudi riyal, taka, dirham, dollar, rupee and 20+ more currencies at today's mid-market rate, with a quick table of 1 SAR in every currency.",
  ("About the Currency converter", "<p>Whether you're sending money home, paying a supplier abroad or comparing prices, this converter shows how much your money is worth in another currency. It includes the Gulf currencies, taka, Indian and Pakistani rupee, and the world's main currencies, and shows a table of your currency against all the others. Rates update daily and the last update time is shown.</p>"),
  ("How to convert", "<ol><li>Type the amount.</li><li>Choose the currency you have and the one you want. Tap ⇄ to swap them.</li><li>Read the result and the rate in both directions.</li></ol>"),
@@ -200,7 +200,7 @@ G["currency-converter.html"] = T(
  [("VAT calculator", "vat-calculator.html"), ("Percentage", "percentage-calculator.html"), ("Zakat calculator", "zakat-calculator.html")])
 
 G["bmi-calculator.html"] = T(
- "BMI Calculator – Body Mass Index with Asian Cut-offs | DailyPdfLife",
+ "BMI Calculator – Body Mass Index with Asian Cut-offs",
  "Calculate your BMI in kg/cm or lb/ft, see your category and the healthy weight range for your height, with the WHO Asian scale for South Asian and Gulf users.",
  ("About the BMI calculator", "<p>Body mass index (BMI) compares your weight with your height. It is a quick way to see whether your weight is in a healthy range. Enter your height and weight in metric or imperial units to see your BMI, your category and the healthy weight range for your height.</p>"),
  ("How BMI is worked out", "<p>BMI = weight in kg ÷ (height in metres)². For example, 70 kg and 1.70 m gives 70 ÷ 2.89 = 24.2. The international WHO categories are: under 18.5 underweight, 18.5 to 24.9 healthy, 25 to 29.9 overweight and 30 or more obesity. The WHO also suggests lower cut-offs for Asian populations, because health risks such as diabetes start at lower BMI: 23 for overweight and 27.5 for obesity. Choose “WHO Asian” if that applies to you.</p>"),

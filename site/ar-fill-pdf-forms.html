@@ -163,7 +163,7 @@ $("file").onchange = async e => {
 
 async function preview(doc){
   const prev = $("prev"); prev.innerHTML = "";
-  const js = await pdfjsLib.getDocument({data: bytes.slice(0)}).promise;
+  const js = await pdfjsLib.getDocument({isEvalSupported: false, data: bytes.slice(0)}).promise;
   const width = Math.min(760, prev.clientWidth - 28 || 600);
   for(let i = 1; i <= js.numPages; i++){
     const page = await js.getPage(i);

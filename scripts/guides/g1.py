@@ -35,7 +35,7 @@ G["pdf-editor.html"] = dict(
  related=[("Fill PDF forms","fill-pdf-forms.html"),("Stamp PDF","stamp-pdf.html"),("Redact PDF","redact-pdf.html")])
 
 G["pdf-password.html"] = dict(
- title="Protect PDF with Password – AES-256 Encryption Free | DailyPdfLife",
+ title="Protect PDF with Password – AES-256 Encryption Free",
  desc="Add a password to a PDF with strong AES-256 encryption and control printing, copying and editing. Free, private and nothing is uploaded.",
  sections=[
   ("About Protect PDF", "<p>Protect PDF locks a document with a password so that nobody can open it without that password. It uses AES-256 encryption, the same strong standard used by Adobe Acrobat, and keeps your text, links and quality exactly as they were. You can also choose whether people who open the file may print it, copy its text or edit it.</p>"),
@@ -84,7 +84,7 @@ G["unlock-pdf.html"] = dict(
  related=[("Protect PDF","pdf-password.html"),("PDF viewer","pdf-viewer.html"),("PDF to Excel","pdf-to-excel.html")])
 
 G["fill-pdf-forms.html"] = dict(
- title="Fill PDF Forms Online Free – Type Into Fillable PDFs | DailyPdfLife",
+ title="Fill PDF Forms Online Free – Type Into Fillable PDFs",
  desc="Fill in fillable PDF forms in your browser: type into text boxes, tick checkboxes and pick options, then save or lock the answers. Free and nothing is uploaded.",
  sections=[
   ("About Fill PDF forms", "<p>Many application forms from embassies, banks, schools and government offices are fillable PDFs with boxes you can type into. This tool lists every field in the form so you can fill it neatly on a phone or computer, then save a completed copy. You can also lock (flatten) the answers so they can no longer be changed.</p>"),

@@ -151,7 +151,7 @@ async function pick(f){
   file = f; pdfDoc = null; base = f.name.replace(/\.[^.]+$/, "") || "document";
   $("range").hidden = true; $("finfo").textContent = f.name;
   if(f.type === "application/pdf" || /\.pdf$/i.test(f.name)){
-    try { pdfDoc = await pdfjsLib.getDocument({data: new Uint8Array(await f.arrayBuffer())}).promise; }
+    try { pdfDoc = await pdfjsLib.getDocument({isEvalSupported: false, data: new Uint8Array(await f.arrayBuffer())}).promise; }
     catch(e){ file = null; $("finfo").textContent = ""; return alert(TT("This PDF could not be opened. If it has a password, unlock it first.")); }
     const n = pdfDoc.numPages;
     $("finfo").textContent = f.name + " · " + n + " " + TT(n === 1 ? "page" : "pages");

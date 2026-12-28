@@ -101,7 +101,7 @@ d.ondragover = e => { e.preventDefault(); d.style.background = "#fff6ef"; };
 d.ondragleave = () => d.style.background = "";
 d.ondrop = e => { e.preventDefault(); d.style.background = ""; pick(e.dataTransfer.files[0]); };
 async function pdfToCanvases(f){
-  const pdf = await pdfjsLib.getDocument({data: await f.arrayBuffer()}).promise;
+  const pdf = await pdfjsLib.getDocument({isEvalSupported: false, data: await f.arrayBuffer()}).promise;
   const list = [];
   for(let i = 1; i <= pdf.numPages; i++){
     const page = await pdf.getPage(i);

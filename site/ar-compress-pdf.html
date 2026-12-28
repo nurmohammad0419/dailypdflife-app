@@ -112,7 +112,7 @@ async function compressPdf(){
   const s = document.getElementById("s2");
   if(!f){ alert(T("Choose a PDF first")); return; }
   const [scale, quality] = document.getElementById("level").value.split(",").map(Number);
-  const src = await pdfjsLib.getDocument({data: await f.arrayBuffer()}).promise;
+  const src = await pdfjsLib.getDocument({isEvalSupported: false, data: await f.arrayBuffer()}).promise;
   const out = await PDFDocument.create();
   for(let i = 1; i <= src.numPages; i++){
     s.textContent = "Page " + i + " / " + src.numPages + " ...";

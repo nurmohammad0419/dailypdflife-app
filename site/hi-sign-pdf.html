@@ -194,7 +194,7 @@ $("file").onchange = async e => {
   const f = e.target.files[0]; if(!f) return;
   fileName = f.name.replace(/\.pdf$/i, ""); pdfBytes = new Uint8Array(await f.arrayBuffer());
   const box = $("pages"); box.innerHTML = ""; pages.length = 0; $("status").textContent = TT("Loading…");
-  let pdf; try{ pdf = await pdfjsLib.getDocument({data: pdfBytes.slice()}).promise; }
+  let pdf; try{ pdf = await pdfjsLib.getDocument({isEvalSupported: false, data: pdfBytes.slice()}).promise; }
   catch(err){ $("status").textContent = ""; alert(TT("This PDF could not be opened. If it has a password, unlock it first.")); return; }
   const W = Math.min(760, box.clientWidth - 36);
   for(let i = 1; i <= pdf.numPages; i++){

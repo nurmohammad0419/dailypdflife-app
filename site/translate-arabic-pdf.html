@@ -11,10 +11,10 @@
 <meta name="apple-mobile-web-app-title" content="DailyPdfLife">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<title>Translate Arabic PDF to English or Bangla Free – Letters, Contracts, Notices | DailyPdfLife</title>
+<title>Translate Arabic PDF to English or Bangla Free | DailyPdfLife</title>
 <meta name="description" content="Translate an Arabic PDF or a photo of an Arabic letter into English or Bangla, side by side with the original. Reads scanned pages too. Download the translation as PDF or text.">
 <link rel="canonical" href="https://dailypdflife.com/translate-arabic-pdf">
-<meta property="og:title" content="Translate Arabic PDF to English or Bangla Free – Letters, Contracts, Notices | DailyPdfLife">
+<meta property="og:title" content="Translate Arabic PDF to English or Bangla Free | DailyPdfLife">
 <meta property="og:description" content="Translate an Arabic PDF or a photo of an Arabic letter into English or Bangla, side by side with the original. Reads scanned pages too. Download the translation as PDF or text.">
 <meta property="og:url" content="https://dailypdflife.com/translate-arabic-pdf">
 <meta property="og:image" content="https://dailypdflife.com/banner.png">
@@ -150,7 +150,7 @@ async function pick(f){
   file = f; pdfDoc = null; base = f.name.replace(/\.[^.]+$/, "") || "document";
   $("range").hidden = true; $("finfo").textContent = f.name;
   if(f.type === "application/pdf" || /\.pdf$/i.test(f.name)){
-    try { pdfDoc = await pdfjsLib.getDocument({data: new Uint8Array(await f.arrayBuffer())}).promise; }
+    try { pdfDoc = await pdfjsLib.getDocument({isEvalSupported: false, data: new Uint8Array(await f.arrayBuffer())}).promise; }
     catch(e){ file = null; $("finfo").textContent = ""; return alert(TT("This PDF could not be opened. If it has a password, unlock it first.")); }
     const n = pdfDoc.numPages;
     $("finfo").textContent = f.name + " · " + n + " " + TT(n === 1 ? "page" : "pages");

@@ -11,10 +11,10 @@
 <meta name="apple-mobile-web-app-title" content="DailyPdfLife">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<title>Grayscale PDF – Convert Colour PDF to Black &amp; White Free | DailyPdfLife</title>
+<title>Grayscale PDF – Convert Colour PDF to Black &amp; White Free</title>
 <meta name="description" content="Turn a colour PDF into grayscale or crisp black and white to save printer ink and meet upload rules. Free, private and works on phones.">
 <link rel="canonical" href="https://dailypdflife.com/grayscale-pdf">
-<meta property="og:title" content="Grayscale PDF – Convert Colour PDF to Black &amp; White Free | DailyPdfLife">
+<meta property="og:title" content="Grayscale PDF – Convert Colour PDF to Black &amp; White Free">
 <meta property="og:description" content="Turn a colour PDF into grayscale or crisp black and white to save printer ink and meet upload rules. Free, private and works on phones.">
 <meta property="og:url" content="https://dailypdflife.com/grayscale-pdf">
 <meta property="og:image" content="https://dailypdflife.com/banner.png">
@@ -63,7 +63,7 @@ const TT = s => (window.T ? T(s) : s);
 $("go").onclick = async () => {
   const f = $("file").files[0]; if(!f) return alert(TT("Choose a PDF first"));
   const scale = Number($("q").value), bw = $("look").value === "bw"; $("prev").innerHTML = "";
-  let pdf; try{ pdf = await pdfjsLib.getDocument({data: new Uint8Array(await f.arrayBuffer())}).promise; }
+  let pdf; try{ pdf = await pdfjsLib.getDocument({isEvalSupported: false, data: new Uint8Array(await f.arrayBuffer())}).promise; }
   catch(e){ return alert(TT("This PDF could not be opened. If it has a password, unlock it first.")); }
   const out = await PDFLib.PDFDocument.create();
   for(let i = 1; i <= pdf.numPages; i++){

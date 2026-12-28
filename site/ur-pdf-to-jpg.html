@@ -64,7 +64,7 @@ async function convert(){
   if(!f){ alert(T("Choose a PDF first")); return; }
   out.innerHTML = "";
   status.textContent = "Working...";
-  const pdf = await pdfjsLib.getDocument({data: await f.arrayBuffer()}).promise;
+  const pdf = await pdfjsLib.getDocument({isEvalSupported: false, data: await f.arrayBuffer()}).promise;
   for(let i = 1; i <= pdf.numPages; i++){
     const page = await pdf.getPage(i);
     const vp = page.getViewport({scale: 2});

@@ -5,17 +5,17 @@
     ["PDF tools", [
       ["PDF viewer", "pdf-viewer.html", "📖", "#e5322d", "Open and read a PDF: zoom, search and night mode."],
       ["Edit PDF", "pdf-editor.html", "✏", "#c2255c", "Add text, shapes, images and signatures to a PDF."],
-      ["Merge PDF", "merge-and-jpg.html#merge", "⧉", "#e5322d", "Join several PDFs into one file."],
-      ["Split PDF", "split-and-compress.html#split", "✂", "#f76707", "Split pages apart or pull out the ones you need."],
-      ["Compress PDF", "split-and-compress.html#compress", "⇲", "#7b3fe4", "Make a PDF file smaller."],
+      ["Merge PDF", "merge-pdf.html", "⧉", "#e5322d", "Join several PDFs into one file."],
+      ["Split PDF", "split-pdf.html", "✂", "#f76707", "Split pages apart or pull out the ones you need."],
+      ["Compress PDF", "compress-pdf.html", "⇲", "#7b3fe4", "Make a PDF file smaller."],
       ["Sign PDF", "sign-pdf.html", "✍", "#1a3fb0", "Draw, type or upload your signature and place it on a PDF."],
       ["Organize PDF", "organize-pdf.html", "▦", "#1971c2", "Reorder, rotate, remove and combine pages."],
       ["Remove pages", "remove-pages.html", "🗑", "#e03131", "Delete the pages you don't need from a PDF."],
-      ["Extract pages", "remove-pages.html#extract", "📤", "#1971c2", "Save only the pages you choose as a new PDF."],
-      ["Rotate PDF", "more-tools.html#rotate", "↻", "#f08c00", "Turn pages right, left or upside down."],
+      ["Extract pages", "extract-pages.html", "📤", "#1971c2", "Save only the pages you choose as a new PDF."],
+      ["Rotate PDF", "rotate-pdf.html", "↻", "#f08c00", "Turn pages right, left or upside down."],
       ["Crop PDF", "crop-pdf.html", "⌗", "#e8590c", "Trim the margins or cut pages to a smaller area."],
-      ["Page numbers", "more-tools.html#numbers", "#", "#1c7ed6", "Put a number on every page."],
-      ["Watermark", "more-tools.html#watermark", "💧", "#0ca678", "Stamp a watermark across every page."],
+      ["Page numbers", "add-page-numbers.html", "#", "#1c7ed6", "Put a number on every page."],
+      ["Watermark", "watermark-pdf.html", "💧", "#0ca678", "Stamp a watermark across every page."],
       ["Stamp PDF", "stamp-pdf.html", "🔖", "#c92a2a", "Add a PAID or APPROVED stamp, or your company seal."],
       ["Fill PDF forms", "fill-pdf-forms.html", "☑", "#5f3dc4", "Type into the boxes of a fillable PDF form."],
       ["Protect PDF", "pdf-password.html", "🔒", "#c92a2a", "Lock a PDF with strong AES-256 encryption."],
@@ -29,7 +29,7 @@
       ["PDF to Word", "pdf-to-word.html", "W", "#2b579a", "Pull the text out of a PDF into a Word file."],
       ["Word to PDF", "word-to-pdf.html", "W", "#1864ab", "Turn a Word (.docx) document into a PDF."],
       ["PDF to JPG", "pdf-to-jpg.html", "🖼", "#f59f00", "Turn every page into a JPG image."],
-      ["JPG to PDF", "merge-and-jpg.html#jpg", "📷", "#2e9d4a", "Turn images into a PDF."],
+      ["JPG to PDF", "jpg-to-pdf.html", "📷", "#2e9d4a", "Turn images into a PDF."],
       ["Scan to PDF", "scan-to-pdf.html", "📄", "#2b8a3e", "Photograph paper pages and turn them into a clean PDF."],
       ["PDF to Excel", "pdf-to-excel.html", "📊", "#2f9e44", "Pull tables out of a PDF into an Excel sheet."],
       ["Excel to PDF", "excel-to-pdf.html", "X", "#1d6f42", "Turn an Excel or CSV sheet into a neat PDF."],
@@ -37,16 +37,17 @@
       ["PowerPoint to PDF", "ppt-to-pdf.html", "P", "#c43e1c", "Turn a .pptx presentation into a PDF."],
       ["PDF to PowerPoint", "pdf-to-powerpoint.html", "📊", "#d9480f", "Turn each PDF page into a slide in a .pptx file, with the page text in the notes."],
       ["PDF to text", "pdf-to-text.html", "📝", "#495057", "Pull all the text out of a PDF into a .txt file."],
+      ["Translate Arabic PDF", "translate-arabic-pdf.html", "🌐", "#0b7285", "Translate an Arabic letter or contract into English or Bangla."],
       ["HTML to PDF", "html-to-pdf.html", "‹›", "#e8590c", "Turn an HTML file or pasted content into a PDF."]
     ]],
     ["Photo tools", [
       ["Passport photo", "passport-photo.html", "🪪", "#1971c2", "Make passport and visa photos ready to print."],
       ["Remove background", "remove-bg.html", "🪄", "#7b3fe4", "Cut the background out of a photo with AI."],
       ["Resize image to KB", "image-to-kb.html", "KB", "#1c7ed6", "Make a photo exactly 20 KB, 50 KB, 100 KB or any size."],
-      ["Compress image", "image-tools.html#compress", "🗜", "#1c7ed6", "Shrink an image while keeping it sharp."],
-      ["Resize image", "image-tools.html#resize", "↔", "#f08c00", "Change an image's size in pixels or percent."],
+      ["Compress image", "compress-image.html", "🗜", "#1c7ed6", "Shrink an image while keeping it sharp."],
+      ["Resize image", "resize-image.html", "↔", "#f08c00", "Change an image's size in pixels or percent."],
       ["Crop image", "crop-image.html", "✂", "#c2255c", "Cut a photo to any shape, rotate or flip it."],
-      ["Convert image", "image-tools.html#convert", "⇄", "#0ca678", "Convert between JPG, PNG and WEBP."],
+      ["Convert image", "convert-image.html", "⇄", "#0ca678", "Convert between JPG, PNG and WEBP."],
       ["Photo & signature for BD forms", "photo-signature-resizer.html", "✍️", "#1971c2", "Photo 300×300 under 100 KB and signature 300×80 under 60 KB for Teletalk job and admission forms."],
       ["HEIC to JPG", "heic-to-jpg.html", "📱", "#f59f00", "Convert iPhone photos to JPG or PNG."],
       ["Photo enhancer", "photo-enhancer.html", "✨", "#7b3fe4", "Brighten, sharpen and fix the colours of a photo."],
@@ -107,12 +108,22 @@
   }
 
   var file = (location.pathname.split("/").pop() || "index.html").toLowerCase();
-  if (file.indexOf(".") < 0) file += ".html";   /* clean addresses like /merge-and-jpg */
-  /* Bangla addresses: bn.html is the home page, bn-merge-pdf.html is merge-pdf.html */
-  var BNPAGE = window.DPL_FORCE_LANG === "bn";
-  if (file === "bn.html") file = "index.html";
-  else if (file.indexOf("bn-") === 0) file = file.slice(3);
+  if (file.indexOf(".") < 0) file += ".html";   /* clean addresses like /merge-pdf */
+  /* language addresses: bn.html / ar.html is the home page, bn-merge-pdf.html / ar-merge-pdf.html is merge-pdf.html */
+  var LPAGE = /^(bn|ar|hi|ur)$/.test(window.DPL_FORCE_LANG || "") ? window.DPL_FORCE_LANG : "";
+  if (LPAGE && file === LPAGE + ".html") file = "index.html";
+  else if (LPAGE && file.indexOf(LPAGE + "-") === 0) file = file.slice(LPAGE.length + 1);
   var hash = (location.hash || "").toLowerCase();
+  /* old shared pages (merge-and-jpg#jpg and the like) now have one page per tool: open the right one */
+  var OLDPART = { "merge-pdf.html": { "#jpg": "jpg-to-pdf" }, "compress-pdf.html": { "#split": "split-pdf" },
+    "compress-image.html": { "#resize": "resize-image", "#convert": "convert-image" },
+    "rotate-pdf.html": { "#numbers": "add-page-numbers", "#watermark": "watermark-pdf" },
+    "remove-pages.html": { "#extract": "extract-pages" } };
+  if (OLDPART[file] && OLDPART[file][hash]) {
+    var lastPart = location.pathname.split("/").pop();
+    var lpre = (lastPart.match(/^(bn|ar|hi|ur)-/) || [""])[0];
+    location.replace(lpre + OLDPART[file][hash] + (/\.html$/.test(lastPart) ? ".html" : ""));
+  }
   var isHome = file === "index.html" || file === "";
 
   var current = null;
@@ -133,6 +144,16 @@
   }
 
   var curLang = window.DPL_LANG || "en";
+  /* language menu: name in its own script, and a short form for phones */
+  var LNAMES = { en: ["English", "EN"], bn: ["বাংলা", "বাং"], ar: ["العربية", "عربي"], hi: ["हिन्दी", "हिं"], ur: ["اردو", "اردو"] };
+  if (!LNAMES[curLang]) curLang = "en";
+  var langMenu = '<span class="ptlang" data-notr>' +
+    '<button class="ptcur" id="dplLang" aria-haspopup="true" aria-expanded="false" title="Language">🌐 ' +
+      '<b class="lf">' + LNAMES[curLang][0] + '</b><b class="ls">' + LNAMES[curLang][1] + "</b> ▾</button>" +
+    '<span class="ptlist" role="menu">' + ["en", "bn", "ar", "hi", "ur"].map(function (l) {
+      return '<button role="menuitem" data-l="' + l + '" lang="' + l + '"' +
+             (l === curLang ? ' class="on"' : "") + ">" + LNAMES[l][0] + "</button>";
+    }).join("") + "</span></span>";
   var bar = el("div", "appbar");
   bar.innerHTML =
     '<button class="menu" id="dplMenu">☰ <span>Tools</span></button>' +
@@ -144,10 +165,7 @@
     '<a class="sos' + (file === "emergency-numbers.html" ? " on" : "") + '" href="emergency-numbers.html" title="Emergency numbers">🆘 <span>Emergency</span></a>' +
     '<button class="thm" id="dplTheme" title="' + (window.DPL_THEME === "dark" ? "Day mode" : "Night mode") + '">' +
       (window.DPL_THEME === "dark" ? "☀️" : "🌙") + "</button>" +
-    '<span class="ptlang">' +
-      '<button data-l="en"' + (curLang === "en" ? ' class="on"' : "") + ">EN</button>" +
-      '<button data-l="bn"' + (curLang === "bn" ? ' class="on"' : "") + ">বাংলা</button>" +
-    "</span>";
+    langMenu;
 
   var rail = el("nav", "rail");
   var html = '<a class="home' + (isHome ? " on" : "") + '" href="index.html">' +
@@ -185,11 +203,23 @@
 
   var style = el("style");
   style.textContent = [
-    ".ptlang{display:inline-flex;border:0;border-radius:999px;overflow:hidden;background:#f1f3f7;padding:3px;gap:2px}",
-    ".ptlang button{border:0;background:transparent;color:#5a6274;padding:6px 13px;font-size:13px;font-weight:650;",
-    "cursor:pointer;font-family:inherit;border-radius:999px !important}",
-    
-    ".ptlang button.on{background:#fff;color:#111827;box-shadow:0 1px 3px rgba(16,24,40,.12)}",
+    ".ptlang{position:relative;display:inline-flex;flex:none}",
+    ".ptlang .ptcur{border:0;background:#f1f3f7;color:#374151;padding:8px 12px;font-size:13px;font-weight:650;line-height:1;",
+    "cursor:pointer;font-family:inherit;border-radius:999px !important;white-space:nowrap;display:inline-flex;align-items:center;gap:5px}",
+    ".ptlang .ptcur b{font-weight:650}.ptlang .ptcur .ls{display:none}",
+    ".ptlist{display:none;position:absolute;top:calc(100% + 8px);inset-inline-end:0;min-width:160px;flex-direction:column;gap:2px;",
+    "background:#fff;border:1px solid rgba(17,24,39,.1);border-radius:14px;padding:6px;box-shadow:0 14px 34px rgba(16,24,40,.16);z-index:9100}",
+    ".ptlang.open .ptlist{display:flex}",
+    ".ptlist button{border:0;background:transparent;color:#374151;padding:10px 12px;font-size:15px;font-weight:600;text-align:start;",
+    "cursor:pointer;border-radius:10px !important;width:100%}",
+    ".ptlist button:hover{background:#f5f6f8}",
+    ".ptlist button.on{background:#fdecea;color:#b42318}",
+    "html[data-theme=dark] .ptlang .ptcur{background:#232733;color:var(--ink)}",
+    "html[data-theme=dark] .ptlist{background:#1b1e26;border-color:#323846}",
+    "html[data-theme=dark] .ptlist button{color:#dfe3ea;background:transparent}",
+    "html[data-theme=dark] .ptlist button:hover{background:#262a35}",
+    "html[data-theme=dark] .ptlist button.on{background:#3a2224;color:#ff8a83}",
+    "@media(max-width:640px){.ptlang .ptcur .lf{display:none}.ptlang .ptcur .ls{display:inline}}",
     ".appbar .menu{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;",
     "padding:7px 11px;font-size:16px;line-height:1;font-weight:650;cursor:pointer;font-family:inherit;",
     "align-items:center;gap:7px}",
@@ -200,11 +230,17 @@
     ".appbar .scanpill{display:inline-flex;align-items:center;gap:6px;margin-right:10px;padding:7px 14px;border-radius:999px;font-size:14px;font-weight:700;text-decoration:none;color:#fff !important;background:linear-gradient(135deg,#e5322d,#c2185b)}",
     "@media(max-width:900px){.appbar .scanpill{display:none}}",
     "@media(max-width:420px){.appbar .sos{padding:7px 10px;margin-right:6px}.appbar .sos span{display:none}}",
-    "@media(max-width:380px){.ptlang button{padding:6px 8px}.appbar .sos{margin-right:4px}.appbar .brand img{max-width:120px}}",
+    "@media(max-width:380px){.ptlang .ptcur{padding:8px 9px}.appbar .sos{margin-right:4px}.appbar .brand img{max-width:120px}}",
     "@media(max-width:520px){.appbar .menu span{display:none}}",
     ".appbar .thm{border:0 !important;background:#f1f3f7;width:36px;height:36px;padding:0 !important;border-radius:999px !important;font-size:17px;line-height:36px;margin-right:8px;flex:none}",
-    "@media(max-width:480px){.ptlang button.on{display:none}.ptlang button{padding:6px 10px}}",
-    "@media(max-width:420px){.appbar .thm{width:32px;height:32px;font-size:15px;margin-right:4px}}"
+    "@media(max-width:420px){.appbar .thm{width:32px;height:32px;font-size:15px;margin-right:4px}}",
+    /* Phones: keep the whole top bar on screen. Buttons shrink to icons and the logo gets smaller,
+       so the language button is never pushed off the right edge. */
+    "@media(max-width:560px){.appbar{gap:6px;padding:0 10px}.appbar .sp{display:none}",
+    ".appbar .sos{margin-left:auto;margin-right:0;padding:7px 9px}.appbar .sos span{display:none}",
+    ".appbar .thm{margin-right:0}.appbar .dpli-btn{padding:7px 9px}",
+    ".appbar .brand{flex:0 1 auto;min-width:0}.appbar .brand img{height:auto;width:auto;max-height:26px;max-width:100%}",
+    ".ptlang{flex:none}.ptlang .ptcur{padding:8px 10px}}"
   ].join("");
   document.head.appendChild(style);
 
@@ -267,7 +303,11 @@
     var dm = document.querySelector('meta[name="description"]');
     var cm = document.querySelector('meta[name="dpl-crumb"]');
     if (!current && h1m) current = { t: [h1m.content, "", "", "", dm ? dm.content : ""], g: cm ? cm.content : "Calculators" };
-    if (current) {
+    /* the heading may already be in the HTML (scripts/static_h1.py): then it simply moves into place */
+    var sph = null;
+    kids = kids.filter(function (k) { if (!sph && k.nodeType === 1 && k.classList.contains("phead")) { sph = k; return false; } return true; });
+    if (sph) shell.appendChild(sph);
+    else if (current) {
       shell.appendChild(el("div", "phead",
         '<div class="crumb">' + current.g + "</div>" +
         "<h1>" + (h1m ? h1m.content : current.t[0]) + "</h1>" +
@@ -281,23 +321,28 @@
 
     if (current) {
       var want = current.t[0].toLowerCase().replace(/[^a-z0-9]/g, "");
-      [].forEach.call(shell.querySelectorAll(".box h1,.panel h1,.panel h2,.form h2"), function (h) {
+      /* Arabic, Hindi, Urdu: the box heading is already translated, so compare with the translated name */
+      var wantL = (/^(ar|hi|ur)$/.test(curLang) && window.T) ? window.T(current.t[0]).replace(/\s+/g, "") : "";
+      [].forEach.call(shell.querySelectorAll(".box h1,.box h2.boxh,.panel h1,.panel h2,.form h2"), function (h) {
         var got = h.textContent.toLowerCase().replace(/[^a-z0-9]/g, "");
         if (got && (got === want || want.indexOf(got) === 0 || got.indexOf(want) === 0)) h.style.display = "none";
+        else if (wantL && h.textContent.replace(/\s+/g, "") === wantL) h.style.display = "none";
       });
+      /* a box heading that scripts/static_h1.py marked as repeating the page heading: hide it in every language */
+      [].forEach.call(shell.querySelectorAll(".box h2.boxh"), function (h) { h.style.display = "none"; });
     }
 
-    /* on a Bangla page, keep links to tools and home on their Bangla addresses */
-    if (BNPAGE) {
-      var hasBn = { "index.html": 1 };
-      GROUPS.forEach(function (g) { g[1].forEach(function (t) { hasBn[t[1].split("#")[0]] = 1; }); });
+    /* on a Bangla, Arabic, Hindi or Urdu page, keep links to tools and home on that language's addresses */
+    if (LPAGE) {
+      var hasL = { "index.html": 1 };
+      GROUPS.forEach(function (g) { g[1].forEach(function (t) { hasL[t[1].split("#")[0]] = 1; }); });
       [].forEach.call(document.querySelectorAll("a[href]"), function (a) {
         var h = a.getAttribute("href"), m = /^([a-z0-9-]+\.html)(#.*)?$/.exec(h);
-        if (m && hasBn[m[1]]) a.setAttribute("href", (m[1] === "index.html" ? "bn.html" : "bn-" + m[1]) + (m[2] || ""));
+        if (m && hasL[m[1]]) a.setAttribute("href", (m[1] === "index.html" ? LPAGE + ".html" : LPAGE + "-" + m[1]) + (m[2] || ""));
       });
     }
 
-    /* on the live site, link to clean addresses (/merge-and-jpg) so search engines see no redirects */
+    /* on the live site, link to clean addresses (/merge-pdf) so search engines see no redirects */
     if (/(^|\.)dailypdflife\.com$/.test(location.hostname)) {
       [].forEach.call(document.querySelectorAll("a[href]"), function (a) {
         var h = a.getAttribute("href"), m = /^([a-z0-9-]+)\.html(#.*)?$/.exec(h);
@@ -357,8 +402,22 @@
       dkT = setTimeout(function () { var q = dkQ; dkQ = []; q.forEach(function (n) { if (n.isConnected) autoDark(n); }); }, 80);
     }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] });
     document.addEventListener("dpl-theme", function (e) { clearDark(); if (e.detail === "dark") autoDark(document.body); });
-    [].forEach.call(bar.querySelectorAll(".ptlang button"), function (b) {
-      b.onclick = function () { if (window.DPL_setLang) window.DPL_setLang(b.dataset.l); };
+    var lw = bar.querySelector(".ptlang"), lb = document.getElementById("dplLang");
+    lb.onclick = function (e) {
+      e.stopPropagation();
+      var open = lw.classList.toggle("open");
+      lb.setAttribute("aria-expanded", open ? "true" : "false");
+    };
+    document.addEventListener("click", function (e) {
+      if (!lw.contains(e.target)) { lw.classList.remove("open"); lb.setAttribute("aria-expanded", "false"); }
+    });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") lw.classList.remove("open"); });
+    [].forEach.call(bar.querySelectorAll(".ptlist button"), function (b) {
+      b.onclick = function () {
+        lw.classList.remove("open");
+        if (b.dataset.l === curLang) return;
+        if (window.DPL_setLang) window.DPL_setLang(b.dataset.l);
+      };
     });
   }
 

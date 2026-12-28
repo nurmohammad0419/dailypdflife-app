@@ -2,7 +2,7 @@
 from g4 import T
 G = {}
 G["document-copy.html"] = T(
- "Iqama Copy & Document PDF for Absher, Qiwa, Muqeem – Under Any KB Limit | DailyPdfLife",
+ "Iqama Copy & Document PDF for Absher, Qiwa, Muqeem | DailyPdfLife",
  "Make a clean copy of your Iqama or ID (front and back on one page), passport or certificate, sized to the portal's limit: 100 KB, 200 KB, 500 KB, 1 MB or any size. Works on your phone, nothing is uploaded.",
  ("About Iqama & document copy", "<p>Government and company portals in Saudi Arabia, such as Absher, Qiwa, Muqeem, GOSI and visa platforms, often ask for a scanned copy of your Iqama, passport or certificates, and many reject files that are too big or hard to read. This tool turns phone photos into a neat, photocopy-style file: the card is cut out from the table, straightened, cleaned, and placed on an A4 page, with the front and back of an ID together. Then the file is made just small enough to fit the limit the portal shows.</p>"),
  ("How to make a portal-ready copy", "<ol><li>Choose what you are preparing: <b>Iqama or ID card</b>, <b>Passport copy</b> or <b>Document</b>.</li><li>Take a photo with the camera or choose one from your gallery. For an ID, add the front and then the back.</li><li>Check each picture. Use <b>Crop</b> if the edges are not right and <b>Rotate</b> if it is sideways.</li><li>Pick the size limit the portal shows, such as 500 KB or 2 MB, and PDF or JPG.</li><li>Tap <b>Make my file</b>, check that the text is easy to read, then save or share it.</li></ol>"),

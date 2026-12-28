@@ -11,10 +11,10 @@
 <meta name="apple-mobile-web-app-title" content="DailyPdfLife">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<title>PDF to PowerPoint Converter – PDF to PPTX Slides Free, No Upload | DailyPdfLife</title>
+<title>PDF to PowerPoint Converter – PDF to PPTX Slides Free, No Upload</title>
 <meta name="description" content="Turn a PDF into a PowerPoint file: each page becomes a slide that looks exactly like the PDF, and the page text is copied into the speaker notes. Works on phone and computer.">
 <link rel="canonical" href="https://dailypdflife.com/pdf-to-powerpoint">
-<meta property="og:title" content="PDF to PowerPoint Converter – PDF to PPTX Slides Free, No Upload | DailyPdfLife">
+<meta property="og:title" content="PDF to PowerPoint Converter – PDF to PPTX Slides Free, No Upload">
 <meta property="og:description" content="Turn a PDF into a PowerPoint file: each page becomes a slide that looks exactly like the PDF, and the page text is copied into the speaker notes. Works on phone and computer.">
 <meta property="og:url" content="https://dailypdflife.com/pdf-to-powerpoint">
 <meta property="og:image" content="https://dailypdflife.com/banner.png">
@@ -38,10 +38,14 @@
 <link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="alternate" hreflang="en" href="https://dailypdflife.com/pdf-to-powerpoint">
 <link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-pdf-to-powerpoint">
+<link rel="alternate" hreflang="ar" href="https://dailypdflife.com/ar-pdf-to-powerpoint">
+<link rel="alternate" hreflang="hi" href="https://dailypdflife.com/hi-pdf-to-powerpoint">
+<link rel="alternate" hreflang="ur" href="https://dailypdflife.com/ur-pdf-to-powerpoint">
 <link rel="alternate" hreflang="x-default" href="https://dailypdflife.com/pdf-to-powerpoint">
-<script type="application/ld+json" data-dpl="seo">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "PDF to PowerPoint", "url": "https://dailypdflife.com/pdf-to-powerpoint", "description": "Turn each PDF page into a slide in a .pptx file, with the page text in the notes.", "applicationCategory": "BusinessApplication", "operatingSystem": "Any (web browser), Android", "browserRequirements": "Requires JavaScript", "inLanguage": ["en", "bn"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "DailyPdfLife", "url": "https://dailypdflife.com/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "DailyPdfLife", "item": "https://dailypdflife.com/"}, {"@type": "ListItem", "position": 2, "name": "Convert", "item": "https://dailypdflife.com/"}, {"@type": "ListItem", "position": 3, "name": "PDF to PowerPoint", "item": "https://dailypdflife.com/pdf-to-powerpoint"}]}]</script>
+<script type="application/ld+json" data-dpl="seo">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "PDF to PowerPoint", "url": "https://dailypdflife.com/pdf-to-powerpoint", "description": "Turn each PDF page into a slide in a .pptx file, with the page text in the notes.", "applicationCategory": "BusinessApplication", "operatingSystem": "Any (web browser), Android", "browserRequirements": "Requires JavaScript", "inLanguage": ["en", "bn", "ar", "hi", "ur"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "DailyPdfLife", "url": "https://dailypdflife.com/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "DailyPdfLife", "item": "https://dailypdflife.com/"}, {"@type": "ListItem", "position": 2, "name": "Convert", "item": "https://dailypdflife.com/"}, {"@type": "ListItem", "position": 3, "name": "PDF to PowerPoint", "item": "https://dailypdflife.com/pdf-to-powerpoint"}]}]</script>
 </head>
 <body>
+<div class="phead" data-static><div class="crumb">Convert</div><h1>PDF to PowerPoint</h1><p>Turn each PDF page into a slide in a .pptx file, with the page text in the notes.</p></div>
 <div class="box">
   <div class="drop" id="drop">
     <p><b>Choose a PDF</b> or drop it here</p>
@@ -74,7 +78,7 @@ $("go").onclick = async () => {
   if(!file) return alert(TT("Choose a PDF first."));
   const btn = $("go"); btn.disabled = true; $("prog").style.display = "block"; $("bar").style.width = "0"; $("thumbs").innerHTML = "";
   try{
-    const pdf = await pdfjsLib.getDocument({data: await file.arrayBuffer()}).promise;
+    const pdf = await pdfjsLib.getDocument({isEvalSupported: false, data: await file.arrayBuffer()}).promise;
     const first = (await pdf.getPage(1)).getViewport({scale: 1});
     const SW = 10, SH = +(10 * first.height / first.width).toFixed(3);
     const ppt = new PptxGenJS();

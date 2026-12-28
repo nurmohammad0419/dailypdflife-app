@@ -50,7 +50,7 @@ G["remove-pages.html"] = dict(
  related=[("Organize PDF","organize-pdf.html"),("Split PDF","split-pdf.html"),("Merge PDF","merge-pdf.html")])
 
 G["stamp-pdf.html"] = dict(
- title="Stamp PDF – Add PAID, APPROVED or Company Seal Free | DailyPdfLife",
+ title="Stamp PDF – Add PAID, APPROVED or Company Seal Free",
  desc="Add a ready stamp like PAID, APPROVED, RECEIVED or CONFIDENTIAL to a PDF, or place your company seal or signature image. Choose pages, size, angle and opacity.",
  sections=[
   ("About Stamp PDF", "<p>Stamp PDF puts an official-looking stamp on your documents without printing and scanning. Choose a ready stamp such as PAID, APPROVED, RECEIVED, COPY, ORIGINAL or CONFIDENTIAL, optionally with today's date, or upload a photo of your company seal, signature or logo. The white background of your seal image can be made see-through so it looks natural on the page.</p>"),
@@ -82,7 +82,7 @@ G["pdf-to-word.html"] = dict(
  related=[("OCR","ocr.html"),("PDF to Excel","pdf-to-excel.html"),("Word to PDF","word-to-pdf.html")])
 
 G["pdf-to-jpg.html"] = dict(
- title="PDF to JPG Converter – Turn PDF Pages into Images Free | DailyPdfLife",
+ title="PDF to JPG Converter – Turn PDF Pages into Images Free",
  desc="Convert every page of a PDF into a high-quality JPG image. Free, fast and private: works in your browser on phone or computer, nothing uploaded.",
  sections=[
   ("About PDF to JPG", "<p>PDF to JPG turns each page of a PDF into a separate JPG image. Images are easier to post on social media, add to a WhatsApp status, insert into a presentation or upload to a website form that only accepts pictures.</p>"),
@@ -162,7 +162,7 @@ G["excel-to-pdf.html"] = dict(
  related=[("PDF to Excel","pdf-to-excel.html"),("Word to PDF","word-to-pdf.html"),("Invoice maker","invoice-maker.html")])
 
 G["pdf-to-excel.html"] = dict(
- title="PDF to Excel Converter – Extract Tables to XLSX Free | DailyPdfLife",
+ title="PDF to Excel Converter – Extract Tables to XLSX Free",
  desc="Pull tables out of a PDF into an Excel (.xlsx) or CSV file. One sheet per page or everything in one sheet, with numbers turned into real numbers. Free and private.",
  sections=[
   ("About PDF to Excel", "<p>Copying a table out of a PDF usually turns into a mess of text in one column. PDF to Excel reads the positions of the words on each page and rebuilds the rows and columns in a real spreadsheet. Numbers like 1,250.00 are turned into real numbers, so you can add them up, sort and filter straight away.</p>"),

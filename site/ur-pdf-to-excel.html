@@ -174,7 +174,7 @@ async function read(f){
   fileName = f.name.replace(/\.pdf$/i, "");
   $("out").style.display = ""; $("stat").textContent = TT("Reading the PDF..."); $("tabs").innerHTML = ""; $("tbl").innerHTML = "";
   let pdf;
-  try{ pdf = await pdfjsLib.getDocument({data: await f.arrayBuffer()}).promise; }
+  try{ pdf = await pdfjsLib.getDocument({isEvalSupported: false, data: await f.arrayBuffer()}).promise; }
   catch(err){
     pages = [];
     $("stat").textContent = err && err.name === "PasswordException"

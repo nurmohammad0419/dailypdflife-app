@@ -11,10 +11,10 @@
 <meta name="apple-mobile-web-app-title" content="DailyPdfLife">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<title>Split PDF Free – Separate Pages or Page Ranges Online | DailyPdfLife</title>
+<title>Split PDF Free – Separate Pages or Page Ranges Online</title>
 <meta name="description" content="Split a PDF into one file per page, or pull out the page ranges you type, such as 1-3, 5, 8-10. Free, private, nothing uploaded.">
 <link rel="canonical" href="https://dailypdflife.com/split-pdf">
-<meta property="og:title" content="Split PDF Free – Separate Pages or Page Ranges Online | DailyPdfLife">
+<meta property="og:title" content="Split PDF Free – Separate Pages or Page Ranges Online">
 <meta property="og:description" content="Split a PDF into one file per page, or pull out the page ranges you type, such as 1-3, 5, 8-10. Free, private, nothing uploaded.">
 <meta property="og:url" content="https://dailypdflife.com/split-pdf">
 <meta property="og:image" content="https://dailypdflife.com/banner.png">
@@ -52,7 +52,7 @@
   <input type="file" id="splitFile" accept="application/pdf"><br>
   <label><input type="radio" name="mode" value="all" checked> Every page as its own file</label>
   <label><input type="radio" name="mode" value="range"> Specific pages (e.g. 1-3, 5, 8-10)</label>
-  <input type="text" id="ranges" placeholder="1-3, 5, 8-10"><br>
+  <input type="text" id="ranges" placeholder="1-3, 5, 8-10" oninput="if(this.value.trim())document.querySelector('input[name=mode][value=range]').checked=true"><br>
   <button onclick="splitPdf()">Split PDF</button>
   <p id="s1"></p>
 </div>
@@ -109,7 +109,7 @@ async function compressPdf(){
   const s = document.getElementById("s2");
   if(!f){ alert(T("Choose a PDF first")); return; }
   const [scale, quality] = document.getElementById("level").value.split(",").map(Number);
-  const src = await pdfjsLib.getDocument({data: await f.arrayBuffer()}).promise;
+  const src = await pdfjsLib.getDocument({isEvalSupported: false, data: await f.arrayBuffer()}).promise;
   const out = await PDFDocument.create();
   for(let i = 1; i <= src.numPages; i++){
     s.textContent = "Page " + i + " / " + src.numPages + " ...";

@@ -4,7 +4,7 @@
 G = {}
 
 G["merge-pdf.html"] = dict(
- title="Merge PDF Free – Combine PDF Files Online, No Upload | DailyPdfLife",
+ title="Merge PDF Free – Combine PDF Files Online, No Upload",
  desc="Join several PDF files into one document in the order you choose. Free, no sign-up, and your files never leave your phone or computer.",
  sections=[
   ("About Merge PDF", "<p><b>Merge PDF</b> joins several PDF files into a single document. It is the quickest answer when an office, embassy, employer or online portal asks you to send “one PDF file”: put your application form, passport copy, Iqama or ID copy, certificates and letters together and send them as one. The pages are copied exactly as they are, so text stays sharp and can still be selected and searched. Everything happens in your browser, so even private documents stay on your own device.</p>"),
@@ -36,7 +36,7 @@ G["jpg-to-pdf.html"] = dict(
  related=[("Scan to PDF", "scan-to-pdf.html"), ("Merge PDF", "merge-pdf.html"), ("Compress image", "compress-image.html")])
 
 G["split-pdf.html"] = dict(
- title="Split PDF Free – Separate Pages or Page Ranges Online | DailyPdfLife",
+ title="Split PDF Free – Separate Pages or Page Ranges Online",
  desc="Split a PDF into one file per page, or pull out the page ranges you type, such as 1-3, 5, 8-10. Free, private, nothing uploaded.",
  sections=[
   ("About Split PDF", "<p><b>Split PDF</b> breaks a document apart. You can save every page as its own file, or type the pages you want, such as <code>1-3, 5, 8-10</code>, and get just those. It is handy when a long scan holds several separate documents, or when a form asks for each document as its own file. The original file is not changed, and nothing is uploaded.</p>"),
@@ -82,7 +82,7 @@ G["compress-image.html"] = dict(
  related=[("Resize image to KB", "image-to-kb.html"), ("Resize image", "resize-image.html"), ("Convert image", "convert-image.html")])
 
 G["resize-image.html"] = dict(
- title="Resize Image Free – Change Photo Size in Pixels or % | DailyPdfLife",
+ title="Resize Image Free – Change Photo Size in Pixels or %",
  desc="Resize photos by percentage or to exact pixels, keeping the shape so nothing is stretched. Free, fast and private in your browser.",
  sections=[
   ("About Resize image", "<p><b>Resize image</b> changes a photo's width and height, either by a percentage such as 50% or to exact pixels such as 600 × 600. Many online application portals ask for pictures of a certain pixel size, and smaller pictures also make much smaller files. You can resize several images at once, and nothing is uploaded.</p>"),

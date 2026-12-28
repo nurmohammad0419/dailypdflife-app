@@ -11,10 +11,10 @@
 <meta name="apple-mobile-web-app-title" content="DailyPdfLife">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<title>PDF to PNG Converter – High Quality, Transparent Option | DailyPdfLife</title>
+<title>PDF to PNG Converter – High Quality, Transparent Option</title>
 <meta name="description" content="Convert PDF pages to sharp PNG, WEBP or JPG images at screen or 300 dpi print quality. Pick the pages you need. Free and private.">
 <link rel="canonical" href="https://dailypdflife.com/pdf-to-png">
-<meta property="og:title" content="PDF to PNG Converter – High Quality, Transparent Option | DailyPdfLife">
+<meta property="og:title" content="PDF to PNG Converter – High Quality, Transparent Option">
 <meta property="og:description" content="Convert PDF pages to sharp PNG, WEBP or JPG images at screen or 300 dpi print quality. Pick the pages you need. Free and private.">
 <meta property="og:url" content="https://dailypdflife.com/pdf-to-png">
 <meta property="og:image" content="https://dailypdflife.com/banner.png">
@@ -36,10 +36,14 @@
 <link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="alternate" hreflang="en" href="https://dailypdflife.com/pdf-to-png">
 <link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-pdf-to-png">
+<link rel="alternate" hreflang="ar" href="https://dailypdflife.com/ar-pdf-to-png">
+<link rel="alternate" hreflang="hi" href="https://dailypdflife.com/hi-pdf-to-png">
+<link rel="alternate" hreflang="ur" href="https://dailypdflife.com/ur-pdf-to-png">
 <link rel="alternate" hreflang="x-default" href="https://dailypdflife.com/pdf-to-png">
-<script type="application/ld+json" data-dpl="seo">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "PDF to PNG", "url": "https://dailypdflife.com/pdf-to-png", "description": "Turn PDF pages into sharp PNG or WEBP images.", "applicationCategory": "BusinessApplication", "operatingSystem": "Any (web browser), Android", "browserRequirements": "Requires JavaScript", "inLanguage": ["en", "bn"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "DailyPdfLife", "url": "https://dailypdflife.com/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "DailyPdfLife", "item": "https://dailypdflife.com/"}, {"@type": "ListItem", "position": 2, "name": "Convert", "item": "https://dailypdflife.com/"}, {"@type": "ListItem", "position": 3, "name": "PDF to PNG", "item": "https://dailypdflife.com/pdf-to-png"}]}]</script>
+<script type="application/ld+json" data-dpl="seo">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "PDF to PNG", "url": "https://dailypdflife.com/pdf-to-png", "description": "Turn PDF pages into sharp PNG or WEBP images.", "applicationCategory": "BusinessApplication", "operatingSystem": "Any (web browser), Android", "browserRequirements": "Requires JavaScript", "inLanguage": ["en", "bn", "ar", "hi", "ur"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "DailyPdfLife", "url": "https://dailypdflife.com/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "DailyPdfLife", "item": "https://dailypdflife.com/"}, {"@type": "ListItem", "position": 2, "name": "Convert", "item": "https://dailypdflife.com/"}, {"@type": "ListItem", "position": 3, "name": "PDF to PNG", "item": "https://dailypdflife.com/pdf-to-png"}]}]</script>
 </head>
 <body>
+<div class="phead" data-static><div class="crumb">Convert</div><h1>PDF to PNG</h1><p>Turn PDF pages into sharp PNG or WEBP images.</p></div>
 <div class="box">
   <h3>1. Choose a PDF</h3>
   <input type="file" id="file" accept="application/pdf">
@@ -69,7 +73,7 @@ $("go").onclick = async () => {
   const f = $("file").files[0]; if(!f) return alert(TT("Choose a PDF first"));
   const fmt = $("fmt").value, mime = {png: "image/png", webp: "image/webp", jpg: "image/jpeg"}[fmt], scale = Number($("dpi").value);
   const base = f.name.replace(/\.pdf$/i, ""), list = []; $("thumbs").innerHTML = "";
-  let pdf; try{ pdf = await pdfjsLib.getDocument({data: new Uint8Array(await f.arrayBuffer())}).promise; }
+  let pdf; try{ pdf = await pdfjsLib.getDocument({isEvalSupported: false, data: new Uint8Array(await f.arrayBuffer())}).promise; }
   catch(e){ return alert(TT("This PDF could not be opened. If it has a password, unlock it first.")); }
   const nums = pick($("range").value, pdf.numPages); if(!nums.length) return alert(TT("No pages match that range."));
   for(const i of nums){
@@ -97,7 +101,7 @@ $("go").onclick = async () => {
   <p>Choose PNG for documents and anything with text; it never adds blurry edges. JPG files are smaller and fine for photos. WEBP gives the smallest files with good quality and works in all modern browsers. A transparent background is useful for logos and signatures exported from a PDF.</p>
   <h2>Frequently asked questions</h2>
   <details><summary>What resolution should I choose?</summary><p>High (144 dpi) for screens and sharing, Print (300 dpi) for paper.</p></details><details><summary>Can I convert only one page?</summary><p>Yes, type its number in the Pages box.</p></details><details><summary>Why are 300 dpi PNG files large?</summary><p>PNG is lossless. Choose WEBP or JPG for smaller files.</p></details><details><summary>Is my PDF uploaded?</summary><p>No.</p></details>
-  <p class="links">Related tools: <a href="pdf-to-jpg.html">PDF to JPG</a> <a href="merge-and-jpg.html#jpg">JPG to PDF</a> <a href="image-tools.html#compress">Compress image</a></p>
+  <p class="links">Related tools: <a href="pdf-to-jpg.html">PDF to JPG</a> <a href="jpg-to-pdf.html">JPG to PDF</a> <a href="compress-image.html">Compress image</a></p>
 </section>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What resolution should I choose?", "acceptedAnswer": {"@type": "Answer", "text": "High (144 dpi) for screens and sharing, Print (300 dpi) for paper."}}, {"@type": "Question", "name": "Can I convert only one page?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, type its number in the Pages box."}}, {"@type": "Question", "name": "Why are 300 dpi PNG files large?", "acceptedAnswer": {"@type": "Answer", "text": "PNG is lossless. Choose WEBP or JPG for smaller files."}}, {"@type": "Question", "name": "Is my PDF uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No."}}]}</script>
 <script src="nav.js"></script>

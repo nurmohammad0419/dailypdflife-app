@@ -131,7 +131,7 @@ async function openBytes(b, n){
   $("pick").style.display = "none"; $("viewer").style.display = "";
   $("nm").textContent = name; document.title = name;
   $("inner").innerHTML = ""; $("pwbox").classList.remove("open");
-  const task = pdfjsLib.getDocument({data: b.slice()});
+  const task = pdfjsLib.getDocument({isEvalSupported: false, data: b.slice()});
   task.onPassword = (update, reason) => {
     $("pwbox").classList.add("open");
     $("pwmsg").textContent = reason === 2 ? TT("Wrong password. Try again.") : TT("Type the password to open it.");

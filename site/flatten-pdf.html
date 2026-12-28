@@ -11,10 +11,10 @@
 <meta name="apple-mobile-web-app-title" content="DailyPdfLife">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<title>Flatten PDF Online – Lock Form Fields &amp; Annotations | DailyPdfLife</title>
+<title>Flatten PDF Online – Lock Form Fields &amp; Annotations</title>
 <meta name="description" content="Flatten a PDF so filled-in form fields, comments and stamps become part of the page and can&#x27;t be edited. Keep text sharp or flatten everything into images.">
 <link rel="canonical" href="https://dailypdflife.com/flatten-pdf">
-<meta property="og:title" content="Flatten PDF Online – Lock Form Fields &amp; Annotations | DailyPdfLife">
+<meta property="og:title" content="Flatten PDF Online – Lock Form Fields &amp; Annotations">
 <meta property="og:description" content="Flatten a PDF so filled-in form fields, comments and stamps become part of the page and can&#x27;t be edited. Keep text sharp or flatten everything into images.">
 <meta property="og:url" content="https://dailypdflife.com/flatten-pdf">
 <meta property="og:image" content="https://dailypdflife.com/banner.png">
@@ -66,7 +66,7 @@ const $ = id => document.getElementById(id);
 const TT = s => (window.T ? T(s) : s);
 document.querySelectorAll("input[name=m]").forEach(r => r.onchange = () => $("qBox").hidden = r.value !== "image" || !r.checked);
 async function flattenImages(bytes, scale, msg){
-  const pdf = await pdfjsLib.getDocument({data: bytes.slice()}).promise, out = await PDFLib.PDFDocument.create();
+  const pdf = await pdfjsLib.getDocument({isEvalSupported: false, data: bytes.slice()}).promise, out = await PDFLib.PDFDocument.create();
   for(let i = 1; i <= pdf.numPages; i++){
     msg(TT("Page") + " " + i + " / " + pdf.numPages);
     const page = await pdf.getPage(i), v1 = page.getViewport({scale: 1}), vp = page.getViewport({scale});

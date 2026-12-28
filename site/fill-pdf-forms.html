@@ -11,10 +11,10 @@
 <meta name="apple-mobile-web-app-title" content="DailyPdfLife">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<title>Fill PDF Forms Online Free – Type Into Fillable PDFs | DailyPdfLife</title>
+<title>Fill PDF Forms Online Free – Type Into Fillable PDFs</title>
 <meta name="description" content="Fill in fillable PDF forms in your browser: type into text boxes, tick checkboxes and pick options, then save or lock the answers. Free and nothing is uploaded.">
 <link rel="canonical" href="https://dailypdflife.com/fill-pdf-forms">
-<meta property="og:title" content="Fill PDF Forms Online Free – Type Into Fillable PDFs | DailyPdfLife">
+<meta property="og:title" content="Fill PDF Forms Online Free – Type Into Fillable PDFs">
 <meta property="og:description" content="Fill in fillable PDF forms in your browser: type into text boxes, tick checkboxes and pick options, then save or lock the answers. Free and nothing is uploaded.">
 <meta property="og:url" content="https://dailypdflife.com/fill-pdf-forms">
 <meta property="og:image" content="https://dailypdflife.com/banner.png">
@@ -163,7 +163,7 @@ $("file").onchange = async e => {
 
 async function preview(doc){
   const prev = $("prev"); prev.innerHTML = "";
-  const js = await pdfjsLib.getDocument({data: bytes.slice(0)}).promise;
+  const js = await pdfjsLib.getDocument({isEvalSupported: false, data: bytes.slice(0)}).promise;
   const width = Math.min(760, prev.clientWidth - 28 || 600);
   for(let i = 1; i <= js.numPages; i++){
     const page = await js.getPage(i);
