@@ -66,8 +66,8 @@ G["stamp-pdf.html"] = dict(
  related=[("Invoice maker","invoice-maker.html"),("PDF editor","pdf-editor.html"),("Watermark PDF","watermark-pdf.html")])
 
 G["pdf-to-word.html"] = dict(
- title="PDF to Word Converter Free – PDF to DOCX Online | DailyPdfLife",
- desc="Convert PDF to an editable Word (.docx) file for free. Pulls the text out of your PDF so you can edit it in Microsoft Word or Google Docs. No sign-up, no upload.",
+ title="PDF to Word Converter Free – Online, No Sign-Up | DailyPdfLife",
+ desc="Convert PDF to an editable Word file for free. Pulls the text out of your PDF so you can edit it in Microsoft Word or Google Docs. No sign-up, no upload.",
  sections=[
   ("About PDF to Word", "<p>PDF files are great for sharing but hard to change. PDF to Word takes the text from your PDF and puts it into a Word document that you can edit in Microsoft Word, Google Docs, WPS Office or LibreOffice. It is the quickest way to reuse the wording of a letter, a CV, a report or a contract without retyping it.</p>"),
   ("How to convert PDF to Word", "<ol><li>Choose your PDF.</li><li>Tap <b>Convert to Word</b>.</li><li>Save the Word file and open it in your word processor.</li></ol>"),

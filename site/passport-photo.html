@@ -141,7 +141,7 @@ function guides(){
   g.setLineDash([lw * 5, lw * 4]); g.lineWidth = lw; g.strokeStyle = "rgba(229,50,45,.9)";
   g.beginPath(); g.ellipse(W / 2, (top + chin) / 2 + (chin - top) * 0.04, (chin - top) * 0.36, (chin - top) * 0.47, 0, 0, Math.PI * 2); g.stroke();
   g.strokeStyle = "rgba(25,113,194,.9)"; [[top, "Top of head"], [chin, "Chin"]].forEach(([y, t]) => { g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke();
-    g.setLineDash([]); g.fillStyle = "rgba(25,113,194,.9)"; g.font = `600 ${W / 24}px Inter, Arial, sans-serif`; g.fillText(TT(t), W * 0.03, y - W * 0.015); g.setLineDash([lw * 5, lw * 4]); });
+    g.setLineDash([]); g.fillStyle = "rgba(25,113,194,.9)"; g.font = `600 ${W / 24}px Inter, Arial, sans-serif`; const rtl = document.documentElement.dir === "rtl"; g.textAlign = rtl ? "right" : "left"; g.fillText(TT(t), rtl ? W * 0.97 : W * 0.03, y - W * 0.015); g.setLineDash([lw * 5, lw * 4]); });
   g.strokeStyle = "rgba(0,0,0,.18)"; g.beginPath(); g.moveTo(W / 2, 0); g.lineTo(W / 2, H); g.stroke();
 }
 function checks(){

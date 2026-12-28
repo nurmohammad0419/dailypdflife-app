@@ -70,13 +70,13 @@
 <div class="box ctl">
 <label class="l" style="margin-top:0">ছবির সাইজ / দেশ</label>
 <select id="size">
-<option value="35,45,0.75,0.09">35 × 45 mm · Saudi visa, UAE, বাংলাদেশ, India, UK, EU</option>
-<option value="40,60,0.6,0.1">40 × 60 mm (4 × 6 cm) · Saudi passport &amp; Iqama</option>
-<option value="45,55,0.67,0.09">45 × 55 mm · বাংলাদেশ e-passport printout</option>
-<option value="51,51,0.59,0.12">2 × 2 inch (51 × 51 mm) · USA, India visa/OCI</option>
-<option value="50,70,0.48,0.15">50 × 70 mm · Canada</option>
-<option value="33,48,0.72,0.1">33 × 48 mm · Malaysia</option>
-<option value="30,40,0.72,0.1">30 × 40 mm · ID forms</option>
+<option value="35,45,0.75,0.09">৩৫ × ৪৫ মিমি · সৌদি ভিসা, আমিরাত, বাংলাদেশ, ভারত, যুক্তরাজ্য, ইউরোপ</option>
+<option value="40,60,0.6,0.1">৪০ × ৬০ মিমি (৪ × ৬ সেমি) · সৌদি পাসপোর্ট ও ইকামা</option>
+<option value="45,55,0.67,0.09">৪৫ × ৫৫ মিমি · বাংলাদেশি ই-পাসপোর্টের প্রিন্ট ছবি</option>
+<option value="51,51,0.59,0.12">২ × ২ ইঞ্চি (৫১ × ৫১ মিমি) · আমেরিকা, ভারতের ভিসা/OCI</option>
+<option value="50,70,0.48,0.15">৫০ × ৭০ মিমি · কানাডা</option>
+<option value="33,48,0.72,0.1">৩৩ × ৪৮ মিমি · মালয়েশিয়া</option>
+<option value="30,40,0.72,0.1">৩০ × ৪০ মিমি · আইডি ফর্ম</option>
 <option value="custom">নিজের মাপ</option>
 </select>
 <div class="two" hidden="" id="customBox"><input id="cw" placeholder="চওড়া mm" type="number" value="35"/><input id="ch" placeholder="উচ্চতা mm" type="number" value="45"/></div>
@@ -93,7 +93,7 @@
 <div class="colors" id="colors"></div>
 <label style="display:flex;gap:8px;align-items:center;font-size:13.5px;margin-top:10px"><input checked="" id="guides" type="checkbox"/> গাইড দেখান (মুখের ডিম্বাকার, মাথা ও থুতনির দাগ)</label>
 <label class="l">অনলাইন ফর্মের জন্য (ঐচ্ছিক)</label>
-<div class="two"><input id="px" placeholder="Pixels, e.g. 600" type="number"/><input id="kb" placeholder="Max KB, e.g. 240" type="number"/></div>
+<div class="two"><input id="px" placeholder="পিক্সেল, যেমন 600" type="number"/><input id="kb" placeholder="সর্বোচ্চ KB, যেমন 240" type="number"/></div>
 <button class="dl" id="single">⬇ ছবি ডাউনলোড (JPG)</button>
 <button class="g" id="s46">🖨 ৪×৬ ইঞ্চি প্রিন্ট শিট</button>
 <button class="g" id="sa4">🖨 A4 প্রিন্ট শিট</button>
@@ -102,7 +102,7 @@
 <div class="box stagebox">
 <div class="stage" id="stage"><canvas id="cv"></canvas><canvas id="ov"></canvas></div>
 <div class="check" id="check"></div>
-<p class="hint">টেনে সরান · দুই আঙুলে বা স্ক্রল করে জুম · মাথা দুই দাগের মাঝে থাকবে।<br/>Rules differ by country and embassy, so check the official requirements before you apply.</p>
+<p class="hint">টেনে সরান · দুই আঙুলে বা স্ক্রল করে জুম · মাথা দুই দাগের মাঝে থাকবে।<br/>দেশ আর দূতাবাস অনুযায়ী নিয়ম আলাদা, তাই জমা দেওয়ার আগে সরকারি নিয়ম দেখে নিন।</p>
 </div>
 </div>
 <script>
@@ -144,7 +144,7 @@ function guides(){
   g.setLineDash([lw * 5, lw * 4]); g.lineWidth = lw; g.strokeStyle = "rgba(229,50,45,.9)";
   g.beginPath(); g.ellipse(W / 2, (top + chin) / 2 + (chin - top) * 0.04, (chin - top) * 0.36, (chin - top) * 0.47, 0, 0, Math.PI * 2); g.stroke();
   g.strokeStyle = "rgba(25,113,194,.9)"; [[top, "Top of head"], [chin, "Chin"]].forEach(([y, t]) => { g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke();
-    g.setLineDash([]); g.fillStyle = "rgba(25,113,194,.9)"; g.font = `600 ${W / 24}px Inter, Arial, sans-serif`; g.fillText(TT(t), W * 0.03, y - W * 0.015); g.setLineDash([lw * 5, lw * 4]); });
+    g.setLineDash([]); g.fillStyle = "rgba(25,113,194,.9)"; g.font = `600 ${W / 24}px Inter, Arial, sans-serif`; const rtl = document.documentElement.dir === "rtl"; g.textAlign = rtl ? "right" : "left"; g.fillText(TT(t), rtl ? W * 0.97 : W * 0.03, y - W * 0.015); g.setLineDash([lw * 5, lw * 4]); });
   g.strokeStyle = "rgba(0,0,0,.18)"; g.beginPath(); g.moveTo(W / 2, 0); g.lineTo(W / 2, H); g.stroke();
 }
 function checks(){
@@ -276,9 +276,8 @@ document.getElementById("rmBtn").onclick = async () => {
   }catch(e){ pp.status(TT("Something went wrong, please try again.")); }
 };
 </script>
-<p class="lic">পেছনে removal is powered by
-  <a href="https://github.com/imgly/background-removal-js" rel="noopener" target="_blank">IMG.LY background-removal</a>,
-  licensed under AGPL-3.0. The code of this page is offered under the same licence — use your browser's "View page source" to get it.</p>
+<p class="lic">ব্যাকগ্রাউন্ড সরানোর কাজটি করে
+  <a href="https://github.com/imgly/background-removal-js" rel="noopener" target="_blank">IMG.LY background-removal</a>, লাইসেন্স AGPL-3.0। এই পেজের কোডও একই লাইসেন্সে দেওয়া। কোড পেতে ব্রাউজারের "View page source" ব্যবহার করুন।</p>
 <section class="box seo guide" data-notr="" lang="bn">
 <h2>পাসপোর্ট ও ভিসার ছবি ঘরে বসেই</h2>
 <p>বাংলাদেশি পাসপোর্ট, সৌদি ভিসা, ইকামা, আমেরিকা-যুক্তরাজ্যের ভিসা — প্রতিটার ছবির মাপ আলাদা। এই টুল মুখ খুঁজে নিজে থেকে সঠিক মাপে কেটে দেয়, মাথা আর চোখের অবস্থান নিয়ম অনুযায়ী বসায়, আর চাইলে পেছন সাদা করে। প্রিন্টের জন্য ৪×৬ শিটে একাধিক কপিও বানানো যায়।</p>
