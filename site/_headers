@@ -1,3 +1,9 @@
+# Safety, on every page: always https, no guessing of file types, no other site may put this site inside its own page.
+/*
+  Strict-Transport-Security: max-age=15552000
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+
 # Cloudflare: how long browsers may keep each kind of file.
 # Pages are not listed: Cloudflare checks them every time with a fast "not changed" answer.
 
