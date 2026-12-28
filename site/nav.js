@@ -332,6 +332,9 @@
       [].forEach.call(shell.querySelectorAll(".box h2.boxh"), function (h) { h.style.display = "none"; });
     }
 
+    /* in Bangla the guides have their own pages */
+    if (curLang === "bn") [].forEach.call(document.querySelectorAll('a[href="guides.html"]'), function (a) { a.setAttribute("href", "bn-guides.html"); });
+
     /* on a Bangla, Arabic, Hindi or Urdu page, keep links to tools and home on that language's addresses */
     if (LPAGE) {
       var hasL = { "index.html": 1 };
@@ -416,6 +419,16 @@
       b.onclick = function () {
         lw.classList.remove("open");
         if (b.dataset.l === curLang) return;
+        /* guides: go to the same guide in that language (or the English one) */
+        if (file.indexOf("guide") === 0) {
+          var alt = document.querySelector('link[rel="alternate"][hreflang="' + b.dataset.l + '"]') ||
+                    (LPAGE && document.querySelector('link[rel="alternate"][hreflang="en"]'));
+          if (alt) {
+            try { localStorage.setItem("dpl_lang", b.dataset.l); } catch (e) {}
+            location.href = new URL(alt.href).pathname;
+            return;
+          }
+        }
         if (window.DPL_setLang) window.DPL_setLang(b.dataset.l);
       };
     });

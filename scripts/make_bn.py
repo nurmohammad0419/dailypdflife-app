@@ -253,6 +253,9 @@ for L in LANGS:
     for f in sorted(BNFILES):
         if not os.path.exists(os.path.join(SITE, f)): continue
         rows.append("  <url><loc>%s</loc><lastmod>%s</lastmod>%s\n  </url>" % (url(bn_file(f, L)), TODAY, alt(f)))
+from bn_articles import BN_ARTICLES   # Bangla how-to guides (made by scripts/guides/build_articles.py)
+for g, d in [("guides", max(a["date"] for a in BN_ARTICLES))] + [(a["slug"], a["date"]) for a in BN_ARTICLES]:
+    rows.append("  <url><loc>%sbn-%s</loc><lastmod>%s</lastmod></url>" % (BASE, g, d))
 open(os.path.join(SITE, "sitemap.xml"), "w", encoding="utf-8").write(
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
     + "\n".join(rows) + "\n</urlset>\n")
