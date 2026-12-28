@@ -15,6 +15,7 @@ import json, os, re, subprocess, sys, html as H
 from bs4 import BeautifulSoup, NavigableString, Comment
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "guides"))
 from bn_guides import G as BG
+from ar_guides import G as AG   # Arabic guides, for the tools that have one so far
 
 SITE = sys.argv[1]
 BASE = "https://dailypdflife.com/"
@@ -205,15 +206,16 @@ for L, f in [(L, f) for L in LANGS for f in sorted(BNFILES)]:
         t = t.replace("</head>", '<link rel="canonical" href="' + url(bn_file(f, L)) + '">\n</head>', 1)
     t = re.sub(r'<script type="application/ld\+json" data-dpl="seo">.*?</script>',
                lambda m: ld_tag(HOME_LD) if f == "index.html" else ld_tag(app_ld(f, name_l(TOOLS[f][0], L), TOOLS[f][1], tr_l(TOOLS[f][2], L), L)), t, count=1, flags=re.S)
-    if L == "bn" and f in BG:   # a real Bangla guide replaces the English one
-        g = BG[f]
-        sec = ['<section class="box seo guide" lang="bn" data-notr>']   # already Bangla: no word-by-word translating   # Bangla text: tell Google it is Bangla
+    OWN = {"bn": BG, "ar": AG}.get(L, {})
+    if f in OWN:   # a real Bangla or Arabic guide replaces the English one
+        g = OWN[f]
+        sec = ['<section class="box seo guide" lang="%s" data-notr>' % L]   # already Bangla: no word-by-word translating   # Bangla text: tell Google it is Bangla
         for h, body in g["sections"]: sec.append("  <h2>" + h + "</h2>\n  " + body)
-        sec.append("  <h2>সাধারণ প্রশ্ন</h2>")
+        sec.append("  <h2>%s</h2>" % {"bn": "সাধারণ প্রশ্ন", "ar": "أسئلة شائعة"}[L])
         sec.append("  " + "".join("<details><summary>" + q + "</summary><p>" + a + "</p></details>" for q, a in g["faq"]))
         sec.append("</section>")
         strip = lambda s: H.unescape(re.sub(r"<[^>]+>", "", s))
-        faq = {"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "bn", "mainEntity": [
+        faq = {"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": L, "mainEntity": [
             {"@type": "Question", "name": strip(q), "acceptedAnswer": {"@type": "Answer", "text": strip(a)}} for q, a in g["faq"]]}
         block = "\n".join(sec) + '\n<script type="application/ld+json">' + json.dumps(faq, ensure_ascii=False) + "</script>\n"
         t2 = re.sub(r'<section class="box seo guide" data-notr>.*?</section>\n<script type="application/ld\+json">.*?</script>\n', lambda m: block, t, count=1, flags=re.S)
@@ -229,7 +231,7 @@ for L, f in [(L, f) for L in LANGS for f in sorted(BNFILES)]:
         if tf in BNFILES: a["href"] = clean(bn_file(tf, L)) + (m.group(3) or "") if m.group(2) is None else bn_file(tf, L) + (m.group(3) or "")
     # the English guide keeps its language label
     for sec in soup.select("section.guide"):
-        if sec.get("lang") != "bn": sec["lang"] = "en"
+        if sec.get("lang") not in ("bn", "ar"): sec["lang"] = "en"
         if L in RTL and sec.get("lang") == "en": sec["dir"] = "ltr"
     out = str(soup)
     if not out.lstrip().lower().startswith("<!doctype"): out = "<!DOCTYPE html>\n" + out

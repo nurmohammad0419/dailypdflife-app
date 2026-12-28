@@ -69,8 +69,8 @@ G["pdf-to-word.html"] = dict(
  title="PDF to Word Converter Free – PDF to DOCX Online | DailyPdfLife",
  desc="Convert PDF to an editable Word (.docx) file for free. Pulls the text out of your PDF so you can edit it in Microsoft Word or Google Docs. No sign-up, no upload.",
  sections=[
-  ("About PDF to Word", "<p>PDF files are great for sharing but hard to change. PDF to Word takes the text from your PDF and puts it into a Word document (.docx) that you can edit in Microsoft Word, Google Docs, WPS Office or LibreOffice. It is the quickest way to reuse the wording of a letter, a CV, a report or a contract without retyping it.</p>"),
-  ("How to convert PDF to Word", "<ol><li>Choose your PDF.</li><li>Tap <b>Convert to Word</b>.</li><li>Save the .docx file and open it in your word processor.</li></ol>"),
+  ("About PDF to Word", "<p>PDF files are great for sharing but hard to change. PDF to Word takes the text from your PDF and puts it into a Word document that you can edit in Microsoft Word, Google Docs, WPS Office or LibreOffice. It is the quickest way to reuse the wording of a letter, a CV, a report or a contract without retyping it.</p>"),
+  ("How to convert PDF to Word", "<ol><li>Choose your PDF.</li><li>Tap <b>Convert to Word</b>.</li><li>Save the Word file and open it in your word processor.</li></ol>"),
   ("What to expect", "<p>The converter focuses on the text: paragraphs and lines come across so you can edit and reformat them. Complex layouts with many columns, tables, text boxes and images may need some tidying afterwards. For tables of numbers, <a href=\"pdf-to-excel.html\">PDF to Excel</a> gives better results. If your PDF is a scan or a photo of paper, it contains pictures rather than text; use <a href=\"ocr.html\">OCR</a> first, which can also save straight to Word.</p>"),
  ],
  faq=[
