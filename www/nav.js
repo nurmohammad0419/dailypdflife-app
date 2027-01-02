@@ -71,7 +71,6 @@
     ]],
     ["Daily tools", [
       ["Phone to computer", "receive-files.html", "📲", "#1971c2", "Scan a QR code and send photos and PDFs from a phone to this computer. No app or cable."],
-      ["Emergency numbers", "emergency-numbers.html", "🆘", "#e03131", "Police, ambulance and fire numbers for your country and city."],
       ["Iqama & document copy", "document-copy.html", "🪪", "#0b7285", "Iqama, ID, passport or certificate copy cropped, cleaned and sized for Absher, Qiwa and Muqeem."],
       ["Prayer times", "prayer-times.html", "🕌", "#0b7285", "Today's salah times for your city, with a countdown."],
       ["Hijri date converter", "hijri-converter.html", "☪", "#0ca678", "Convert between Hijri (Umm al-Qura) and Gregorian dates."],
@@ -81,7 +80,8 @@
       ["Bangla typing", "bangla-typing.html", "অ", "#e8590c", "Type Bangla with English letters: ami turns into আমি. Copy as Unicode or Bijoy."],
       ["Unicode to Bijoy", "unicode-bijoy.html", "🔤", "#7048e8", "Convert Bangla text between Unicode (Avro, Facebook) and Bijoy SutonnyMJ for Word and Photoshop."],
       ["Word counter", "word-counter.html", "🔢", "#495057", "Count words, characters, sentences and reading time. Change case and tidy spaces."],
-      ["ZIP files", "zip-files.html", "🗜", "#5f3dc4", "Make a ZIP from many files, or open a ZIP."]
+      ["ZIP files", "zip-files.html", "🗜", "#5f3dc4", "Make a ZIP from many files, or open a ZIP."],
+      ["Emergency numbers", "emergency-numbers.html", "🆘", "#e03131", "Police, ambulance and fire numbers for your country and city."]
     ]],
     ["Calculators", [
       ["VAT calculator", "vat-calculator.html", "%", "#0b7285", "Add or remove VAT for Saudi Arabia, UAE and more."],
@@ -164,7 +164,6 @@
       current.g + " · " + current.t[0] + "</span>" : "") +
     '<span class="sp"></span>' +
     '<a class="scanpill' + (file === "scan-to-pdf.html" ? " on" : "") + '" href="scan-to-pdf.html">📷 <span>Scan to PDF</span></a>' +
-    '<a class="sos' + (file === "emergency-numbers.html" ? " on" : "") + '" href="emergency-numbers.html" title="Emergency numbers">🆘 <span>Emergency</span></a>' +
     '<button class="thm" id="dplTheme" title="' + (window.DPL_THEME === "dark" ? "Day mode" : "Night mode") + '">' +
       (window.DPL_THEME === "dark" ? "☀️" : "🌙") + "</button>" +
     langMenu;
@@ -172,8 +171,6 @@
   var rail = el("nav", "rail");
   var html = '<a class="home' + (isHome ? " on" : "") + '" href="index.html">' +
              '<span class="ic" style="--c:#1b2030">⌂</span>All tools</a>' +
-             '<a class="' + (file === "emergency-numbers.html" ? "on" : "") + '" href="emergency-numbers.html" style="color:#c92a2a;font-weight:650">' +
-             '<span class="ic" style="--c:#e03131">🆘</span>Emergency numbers</a>' +
              '<a class="' + (file.indexOf("guide") === 0 ? "on" : "") + '" href="guides.html">' +
              '<span class="ic" style="--c:#495057">📘</span>Guides</a>';
   GROUPS.forEach(function (g) {
@@ -239,8 +236,7 @@
     /* Phones: keep the whole top bar on screen. Buttons shrink to icons and the logo gets smaller,
        so the language button is never pushed off the right edge. */
     "@media(max-width:560px){.appbar{gap:6px;padding:0 10px}.appbar .sp{display:none}",
-    ".appbar .sos{margin-left:auto;margin-right:0;padding:7px 9px}.appbar .sos span{display:none}",
-    ".appbar .thm{margin-right:0}.appbar .dpli-btn{padding:7px 9px}",
+    ".appbar .thm{margin-left:auto;margin-right:0}.appbar .dpli-btn{padding:7px 9px}",
     ".appbar .brand{flex:0 1 auto;min-width:0}.appbar .brand img{height:auto;width:auto;max-height:26px;max-width:100%}",
     ".ptlang{flex:none}.ptlang .ptcur{padding:8px 10px}}"
   ].join("");

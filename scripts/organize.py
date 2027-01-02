@@ -63,7 +63,7 @@ ORDER = [
    "Photo & signature for BD forms","HEIC to JPG","Photo enhancer","Photo collage","Text on photo","Image watermark","Blur & hide","Meme maker","Signature maker",
    "Video to MP3","Compress video"]),
  ("Document makers", ["CV maker","Invoice & quotation","Cover letter","ID card maker","Calendar maker","ZATCA QR code"]),
- ("Daily tools", ["Phone to computer","Emergency numbers","Iqama & document copy","Prayer times","Hijri date converter","QR code","Barcode generator","OCR","Bangla typing","Unicode to Bijoy","Word counter","ZIP files"]),
+ ("Daily tools", ["Phone to computer","Iqama & document copy","Prayer times","Hijri date converter","QR code","Barcode generator","OCR","Bangla typing","Unicode to Bijoy","Word counter","ZIP files","Emergency numbers"]),
  ("Calculators", ["VAT calculator","Currency converter","End of service (gratuity)","Zakat calculator","Loan & EMI","Percentage",
    "Age calculator","Date calculator","Unit converter","Construction","BMI calculator"]),
 ]
@@ -112,8 +112,8 @@ chips = '<div class="chips" id="chips"><button class="on" data-tab="all">All</bu
     f'<button data-tab="{i}">{ic} <span>{n}</span></button>' for i, n, ic, c, gs, b in TABS) + "</div>"
 cathead = '<div class="cathead" id="cathead"><a href="index.html" class="back">← All tools</a><h2 id="catname"></h2><p id="catblurb"></p></div>'
 
-a = idx.index('<a class="sosbar"'); a = idx.index("</a>", a) + 4
+a = idx.index('<div class="hubs" id="hubs">')
 b = idx.index('<p class="none" id="none">')
-idx = idx[:a] + "\n\n" + hubs + "\n\n" + cathead + "\n" + chips + "\n\n" + secs + "\n" + idx[b:]
+idx = idx[:a].rstrip() + "\n\n" + hubs + "\n\n" + cathead + "\n" + chips + "\n\n" + secs + "\n" + idx[b:]
 open(f"{S}/index.html", "w", encoding="utf-8").write(idx)
 print("groups:", [(g, len(t)) for g, t in G], "total", sum(len(t) for _, t in G))
