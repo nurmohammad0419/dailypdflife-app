@@ -1,6 +1,7 @@
 {
   // Cloudflare: publish the website in site/ as static files.
-  // worker/index.js runs only for /api/* (the Arabic PDF translator's /api/translate service).
+  // worker/index.js runs only for /api/*: the Arabic PDF translator (/api/translate),
+  // the AI picture maker (/api/image) and phone-to-computer file sending (/api/relay/<room>).
   "name": "dailypdflife-site",
   "compatibility_date": "2026-11-01",
   "workers_dev": false,
@@ -16,13 +17,25 @@
   "ai": {
     "binding": "AI"
   },
-  // At most 30 translation requests a minute from one visitor
+  // At most 30 translation requests a minute from one visitor, and 3 AI pictures a minute
   "ratelimits": [
     {
       "name": "LIMIT",
       "namespace_id": "4101",
       "simple": { "limit": 30, "period": 60 }
+    },
+    {
+      "name": "IMGLIMIT",
+      "namespace_id": "4102",
+      "simple": { "limit": 3, "period": 60 }
     }
+  ],
+  // Phone to computer: one small room per QR code that passes encrypted bytes between the two
+  "durable_objects": {
+    "bindings": [{ "name": "RELAY", "class_name": "Relay" }]
+  },
+  "migrations": [
+    { "tag": "v1", "new_sqlite_classes": ["Relay"] }
   ],
   "observability": { "enabled": true }
 }

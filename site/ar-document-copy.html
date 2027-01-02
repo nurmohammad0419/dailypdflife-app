@@ -28,7 +28,7 @@
 <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
 <script src="cropbox.js"></script>
 <style>
-  .kinds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+  .kinds{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
   .kinds>*{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;padding:14px !important;border-radius:16px !important;
     border:1.5px solid var(--line) !important;background:#fff;text-decoration:none;color:var(--ink);cursor:pointer;min-height:118px}
   .kinds>* span{font-size:26px;line-height:1}
@@ -84,6 +84,7 @@
 <h3>1. ماذا تجهّز؟</h3>
 <div class="kinds" id="kinds">
 <button class="on" data-k="id"><span>🪪</span><b>الإقامة أو بطاقة الهوية</b><i>الوجه والظهر معًا في صفحة واحدة</i></button>
+<button data-k="nid"><span>🇧🇩</span><b>البطاقة الوطنية</b><i>وجه وظهر البطاقة الوطنية البنغلاديشية في صفحة واحدة</i></button>
 <button data-k="passport"><span>🛂</span><b>نسخة الجواز</b><i>صفحة الصورة على A4</i></button>
 <button data-k="doc"><span>📄</span><b>مستند</b><i>شهادة أو عقد أو خطاب، صفحة أو أكثر</i></button>
 <a href="ar-passport-photo"><span>🧑</span><b>صورة للتأشيرة أو Absher</b><i>يفتح أداة صورة الجواز</i></a>
@@ -135,6 +136,8 @@ const MAX = 2400;
 const KINDS = {
   id: {slots: ["Front", "Back"], name: "iqama-copy", look: "enh",
        tip: "Put the card on a dark table, hold the phone straight above it and fill the screen. Take the front, then the back. Both go on one A4 page, like a photocopy."},
+  nid: {slots: ["Front", "Back"], name: "nid-copy", look: "enh",
+       tip: "Put the NID on a dark table, hold the phone straight above it and fill the screen. Take the front, then the back. Both go on one A4 page, like a photocopy. Choose Actual size to print it at the real card size."},
   passport: {slots: ["Photo page"], name: "passport-copy", look: "enh",
        tip: "Open the passport at the page with your photo, lay it flat in good light and take the photo from straight above. Avoid shine on the plastic."},
   doc: {slots: ["Page 1"], name: "document", look: "doc", more: true,
@@ -318,7 +321,7 @@ function place(g, img, cx, top, maxW, maxH, frame){
 }
 function compose(){
   const look = $("look").value, filled = slots.filter(s => s.page);
-  if(kind === "id"){
+  if(kind === "id" || kind === "nid"){
     const c = a4(), g = c.getContext("2d"), large = $("cardSize").value === "large";
     const W = (large ? 150 : 85.6) * MM, H = (large ? 95 : 54) * MM;
     let y = 28 * MM;
@@ -363,7 +366,7 @@ const kbText = n => n < 1024 * 1024 ? Math.round(n / 1024) + " KB" : (n / 104857
 $("make").onclick = async () => {
   const need = kind === "doc" ? 1 : slots.length;
   const filled = slots.filter(s => s.page).length;
-  if(filled < need || !filled){ alert(TT(kind === "id" ? "Add the front and the back first." : "Add a photo first.")); return; }
+  if(filled < need || !filled){ alert(TT(kind === "id" || kind === "nid" ? "Add the front and the back first." : "Add a photo first.")); return; }
   const btn = $("make"), old = btn.textContent; btn.disabled = true; btn.textContent = TT("Working...");
   try{
     const pages = compose();
@@ -391,7 +394,7 @@ $("make").onclick = async () => {
   }catch(err){ console.error(err); alert(TT("Something went wrong, please try again.")); }
   btn.disabled = false; btn.textContent = old;
 };
-setKind("id");
+{ const q = (new URLSearchParams(location.search).get("k") || location.hash.slice(1)).toLowerCase(); setKind(KINDS[q] ? q : "id"); }
 </script>
 <section class="box seo guide" data-notr="" lang="ar">
 <h2>نسخة واضحة من الإقامة أو الجواز</h2>

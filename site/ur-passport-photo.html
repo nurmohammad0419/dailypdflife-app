@@ -22,7 +22,7 @@
 <style>
   .pp{display:grid;grid-template-columns:minmax(310px,380px) minmax(0,1fr);gap:18px;align-items:start}
   .ctl label.l{display:block;font-size:12.5px;font-weight:650;color:var(--ink);margin:10px 0 4px}
-  .ctl select,.ctl input[type=number]{width:100%}
+  .ctl select,.ctl input[type=number],.ctl input[type=text]{width:100%}
   .two{display:grid;grid-template-columns:1fr 1fr;gap:6px}
   .zrow{display:grid;grid-template-columns:40px 1fr 40px;gap:8px;align-items:center}
   .zrow button{padding:6px 0 !important;font-size:18px;font-weight:700}
@@ -36,6 +36,14 @@
   .colors input[type=color]{width:34px;height:34px;padding:0 !important;border:0 !important;background:none}
   .dl{width:100%;background:#e5322d;color:#fff;border:0;padding:13px !important;font-size:15px;margin-top:10px}
   .g{width:100%;background:#2b8a3e;color:#fff;border:0;padding:11px !important;margin-top:6px}
+  .addp{width:100%;margin-top:6px;padding:10px !important;font-size:14px;background:#fff;border:1.5px dashed #2b8a3e !important;color:#1f6f31;font-weight:700}
+  .people{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+  .people:empty{display:none}
+  .person{display:flex;align-items:center;gap:8px;padding:6px;border:1px solid var(--line);border-radius:10px;background:#fff}
+  .person canvas{width:34px;height:auto;border-radius:3px;box-shadow:0 1px 3px rgba(0,0,0,.2);flex:none}
+  .person b{flex:1;min-width:0;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .person select{width:auto;padding:4px 6px !important;font-size:12.5px}
+  .person button{padding:4px 9px !important;font-size:13px}
   .stagebox{background:#e9ecf3 !important;text-align:center}
   .stage{position:relative;display:inline-block;touch-action:none;cursor:grab;user-select:none;max-width:100%}
   .stage:active{cursor:grabbing}
@@ -95,6 +103,11 @@
 <label class="l">آن لائن فارمز کے لیے (اختیاری)</label>
 <div class="two"><input id="px" placeholder="پکسل، مثلاً 600" type="number"/><input id="kb" placeholder="زیادہ سے زیادہ KB، مثلاً 240" type="number"/></div>
 <button class="dl" id="single">⬇ فوٹو ڈاؤن لوڈ کریں (JPG)</button>
+<label class="l">پرنٹ شیٹ</label>
+<input id="tag" maxlength="40" placeholder="ہر تصویر کے نیچے نام یا سیریل (اختیاری)" type="text"/>
+<div class="people" id="people"></div>
+<button class="addp" id="addP">➕ اس شخص کو شیٹ میں شامل کریں</button>
+<p class="hint">ایک شخص: سیدھا پرنٹ شیٹ کا بٹن دبائیں۔ خاندان یا کئی گاہک: ہر شخص کو یہاں شامل کریں، پھر ایک شیٹ بنائیں۔</p>
 <button class="g" id="s46">🖨 4×6 انچ پرنٹ شیٹ</button>
 <button class="g" id="sa4">🖨 A4 پرنٹ شیٹ</button>
 <button id="reset" style="width:100%;margin-top:8px;font-size:13px">↺ پوزیشن ری سیٹ کریں</button>
@@ -246,19 +259,68 @@ $("single").onclick = async () => {
     b = best || await blobOf(c, 0.3); }
   DPLResult.file(b, "passport-photo-" + (px ? c.width + "x" + c.height + "px" : S.w + "x" + S.h + "mm") + ".jpg");
 };
-function sheet(kind){
+/* ---------- print sheets: one person, or several people on one sheet ---------- */
+const people = [];
+function tagged(one, tag){
+  if(!tag) return one;
+  const strip = mm2px(4.5), c = document.createElement("canvas"); c.width = one.width; c.height = one.height + strip;
+  const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.drawImage(one, 0, 0);
+  let fs = Math.round(strip * 0.62); g.fillStyle = "#111"; g.textAlign = "center"; g.textBaseline = "middle";
+  do { g.font = "700 " + fs + "px Arial, 'Hind Siliguri', 'Noto Sans Bengali', sans-serif"; } while(g.measureText(tag).width > c.width * 0.94 && --fs > 8);
+  g.fillText(tag, c.width / 2, one.height + strip / 2 + 1); return c;
+}
+function renderPeople(){
+  const host = $("people"); host.innerHTML = "";
+  people.forEach((p, i) => {
+    const row = document.createElement("div"); row.className = "person";
+    const th = document.createElement("canvas"); th.width = 60; th.height = Math.round(60 * p.c.height / p.c.width); th.getContext("2d").drawImage(p.c, 0, 0, th.width, th.height);
+    const nm = document.createElement("b"); nm.textContent = p.tag || (TT("Person") + " " + (i + 1));
+    const sel = document.createElement("select");
+    sel.innerHTML = '<option value="0">' + TT("Auto") + "</option>" + [1, 2, 3, 4, 5, 6, 8, 10, 12, 16, 20, 24].map(n => '<option value="' + n + '">' + n + " " + TT("copies") + "</option>").join("");
+    sel.value = p.n; sel.onchange = () => p.n = +sel.value;
+    const x = document.createElement("button"); x.textContent = "✕"; x.title = TT("Remove"); x.onclick = () => { people.splice(i, 1); renderPeople(); };
+    row.append(th, nm, sel, x); host.appendChild(row);
+  });
+  $("addP").textContent = "➕ " + TT(people.length ? "Add another person" : "Add this person to the sheet");
+}
+$("addP").onclick = () => {
   if(!img) return alert(TT("Choose a photo first"));
-  const one = photoCanvas(), margin = mm2px(kind === "a4" ? 6 : 2), gap = mm2px(2);
+  const S = spec();
+  if(people.length && (people[0].w !== S.w || people[0].h !== S.h)) return alert(TT("Everyone on one sheet needs the same photo size. Change the size back, or make this person's sheet on its own."));
+  people.push({c: photoCanvas(), tag: $("tag").value.trim(), n: 0, w: S.w, h: S.h});
+  $("tag").value = ""; renderPeople();
+  $("faceMsg").textContent = TT("Added. Now choose the next person's photo at the top, or make the sheet.");
+};
+function sheet(kind){
+  const list = people.length ? people.map(p => ({c: tagged(p.c, p.tag), n: p.n})) : (img ? [{c: tagged(photoCanvas(), $("tag").value.trim()), n: 0}] : null);
+  if(!list) return alert(TT("Choose a photo first"));
+  const cw = Math.max(...list.map(p => p.c.width)), ch = Math.max(...list.map(p => p.c.height));
+  const margin = mm2px(kind === "a4" ? 6 : 2), gap = mm2px(2);
   let [pw, ph] = kind === "a4" ? [210, 297] : [101.6, 152.4];
-  const fit = (w, h) => Math.floor((mm2px(w) - 2 * margin + gap) / (one.width + gap)) * Math.floor((mm2px(h) - 2 * margin + gap) / (one.height + gap));
+  const fit = (w, h) => Math.floor((mm2px(w) - 2 * margin + gap) / (cw + gap)) * Math.floor((mm2px(h) - 2 * margin + gap) / (ch + gap));
   if(fit(ph, pw) > fit(pw, ph)) [pw, ph] = [ph, pw];          /* turn the sheet if more photos fit */
-  const Sh = document.createElement("canvas"); Sh.width = mm2px(pw); Sh.height = mm2px(ph);
-  const g = Sh.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, Sh.width, Sh.height);
-  const cols = Math.floor((Sh.width - 2 * margin + gap) / (one.width + gap)), rows = Math.floor((Sh.height - 2 * margin + gap) / (one.height + gap));
-  const sx = (Sh.width - (cols * one.width + (cols - 1) * gap)) / 2, sy = (Sh.height - (rows * one.height + (rows - 1) * gap)) / 2;
-  g.strokeStyle = "#c8ccd4"; g.lineWidth = 2;
-  for(let r = 0; r < rows; r++) for(let c = 0; c < cols; c++){ const x = sx + c * (one.width + gap), y = sy + r * (one.height + gap); g.drawImage(one, x, y); g.strokeRect(x, y, one.width, one.height); }
-  Sh.toBlob(b => DPLResult.file(b, "passport-sheet-" + kind + "-" + rows * cols + "-copies.jpg"), "image/jpeg", 0.95);
+  const W = mm2px(pw), H = mm2px(ph);
+  const cols = Math.floor((W - 2 * margin + gap) / (cw + gap)), rows = Math.floor((H - 2 * margin + gap) / (ch + gap)), cap = cols * rows;
+  if(cap < 1) return alert(TT("This photo size is too big for the sheet."));
+  /* how many copies of each person: fixed numbers first, "Auto" shares what is left of the sheet */
+  const fixed = list.reduce((s, p) => s + p.n, 0), autos = list.filter(p => !p.n).length;
+  const left = Math.max(0, cap - fixed);
+  const per = autos ? Math.max(1, Math.floor(left / autos)) : 0;
+  const cells = []; list.forEach(p => { for(let k = 0; k < (p.n || per); k++) cells.push(p.c); });
+  const pages = [];
+  for(let s = 0; s < cells.length; s += cap){
+    const Sh = document.createElement("canvas"); Sh.width = W; Sh.height = H;
+    const g = Sh.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, W, H);
+    const sx = (W - (cols * cw + (cols - 1) * gap)) / 2, sy = (H - (rows * ch + (rows - 1) * gap)) / 2;
+    g.strokeStyle = "#c8ccd4"; g.lineWidth = 2;
+    cells.slice(s, s + cap).forEach((c, i) => { const x = sx + (i % cols) * (cw + gap), y = sy + Math.floor(i / cols) * (ch + gap); g.drawImage(c, x, y); g.strokeRect(x, y, c.width, c.height); });
+    pages.push(Sh);
+  }
+  Promise.all(pages.map(p => new Promise(r => p.toBlob(r, "image/jpeg", 0.95)))).then(bs => {
+    const base = "passport-sheet-" + kind + "-" + cells.length + "-photos";
+    if(bs.length === 1) DPLResult.file(bs[0], base + ".jpg");
+    else DPLResult.files(bs.map((b, i) => ({blob: b, name: base + "-" + (i + 1) + ".jpg"})));
+  });
 }
 $("s46").onclick = () => sheet("4x6"); $("sa4").onclick = () => sheet("a4");
 window.__pp = {set: i => { img = i; draw(); }, get file(){ return file; }, status: t => $("rmStatus").textContent = t};

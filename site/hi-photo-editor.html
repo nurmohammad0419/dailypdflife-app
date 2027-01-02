@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+
+<html lang="hi">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="manifest.webmanifest" rel="manifest"/>
+<meta content="#ffffff" name="theme-color"/>
+<link href="apple-touch-icon.png" rel="apple-touch-icon"/>
+<meta content="yes" name="apple-mobile-web-app-capable"/>
+<meta content="yes" name="mobile-web-app-capable"/>
+<meta content="DailyPdfLife" name="apple-mobile-web-app-title"/>
+<meta content="default" name="apple-mobile-web-app-status-bar-style"/>
+<link href="favicon.svg" rel="icon" type="image/svg+xml"/>
+<title>फ़ोटो एडिटर — मुफ़्त ऑनलाइन, हिन्दी में | DailyPdfLife</title>
+<meta content="फ़ोटो की चमक, रंग, फ़िल्टर, क्रॉप, घुमाना और टेक्स्ट, ऑटो फ़िक्स के साथ। कुछ भी अपलोड नहीं होता। पूरी तरह मुफ़्त, साइन-अप नहीं, फ़ाइल अपलोड नहीं होती।" name="description"/>
+<link href="https://dailypdflife.com/hi-photo-editor" rel="canonical"/>
+<meta content="फ़ोटो एडिटर — मुफ़्त ऑनलाइन, हिन्दी में | DailyPdfLife" property="og:title"/>
+<meta content="फ़ोटो की चमक, रंग, फ़िल्टर, क्रॉप, घुमाना और टेक्स्ट, ऑटो फ़िक्स के साथ। कुछ भी अपलोड नहीं होता। पूरी तरह मुफ़्त, साइन-अप नहीं, फ़ाइल अपलोड नहीं होती।" property="og:description"/>
+<meta content="https://dailypdflife.com/hi-photo-editor" property="og:url"/>
+<meta content="https://dailypdflife.com/banner.png" property="og:image"/>
+<link href="app.css" rel="stylesheet"/>
+<script>window.DPL_FORCE_LANG="hi"</script>
+<script src="lang-hi.js"></script>
+<script src="lang.js"></script>
+<script src="result.js"></script>
+<script async="" crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3528972294042151"></script>
+<script src="cropbox.js"></script>
+<style>
+  .ped{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:18px;align-items:start}
+  .stage{background:#e9ecf3;border-radius:16px;min-height:360px;display:flex;align-items:center;justify-content:center;padding:14px;position:relative;overflow:hidden}
+  .stage .wrap{position:relative;touch-action:none;line-height:0;flex:none}
+  .stage canvas{display:block;box-shadow:0 6px 24px rgba(20,25,40,.2);background:#fff}
+  .stage .empty{line-height:1.5;text-align:center;color:var(--ink-3)}
+  .stage .empty label{display:inline-flex;flex-direction:column;align-items:center;gap:6px;padding:26px 34px;border-radius:16px;background:#fff;border:1.5px dashed #c9ced8;cursor:pointer;font-weight:700;color:var(--ink)}
+  .stage .empty label span{font-size:34px}
+  .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+  .tabs button{flex:1;padding:9px 6px !important;font-size:13.5px !important;border-radius:10px !important}
+  .tabs button.on{background:#111827;color:#fff;border-color:#111827}
+  .pane{display:none}.pane.on{display:block}
+  .rng{display:grid;grid-template-columns:96px 1fr 40px;gap:8px;align-items:center;font-size:13px;margin:6px 0}
+  .rng output{text-align:right;color:var(--ink-3);font-variant-numeric:tabular-nums}
+  .fl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .fl button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px !important;font-size:12px !important;border-radius:10px !important}
+  .fl button canvas{width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px;background:#eee}
+  .fl button.on{border-color:#e5322d !important;box-shadow:0 0 0 2px rgba(229,50,45,.25)}
+  .row{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+  .row button{flex:1;min-width:64px;padding:9px 6px !important;font-size:13px !important}
+  .row button.on{background:#111827;color:#fff;border-color:#111827}
+  .pane label.l{display:block;font-size:12.5px;font-weight:650;margin:10px 0 4px}
+  .pane input[type=text],.pane select,.pane input[type=number]{width:100%}
+  .txl{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+  .txl div{display:flex;gap:6px;align-items:center;padding:6px 8px;border:1px solid var(--line);border-radius:10px;font-size:13px;cursor:pointer;background:#fff}
+  .txl div.on{border-color:#e5322d}
+  .txl div span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .txl div button{padding:2px 8px !important}
+  .top{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+  .top button,.top label{padding:9px 14px !important;font-size:13.5px !important;border-radius:10px !important}
+  .top label{display:inline-flex;align-items:center;border:1px solid var(--line);background:#fff;cursor:pointer;font-weight:600}
+  .save{width:100%;background:#e5322d;color:#fff;border:0;padding:13px !important;font-size:15px;margin-top:12px}
+  .cropbar{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);display:flex;gap:8px;z-index:5;line-height:1.2}
+  .cropbar button{box-shadow:0 4px 14px rgba(0,0,0,.25)}
+  html[data-theme=dark] .stage{background:#11151f}
+  html[data-theme=dark] .txl div,html[data-theme=dark] .top label{background:var(--card,#1b2130)}
+  @media(max-width:900px){.ped{grid-template-columns:1fr}}
+</style>
+<link as="font" crossorigin="" href="fonts/inter-latin-wght-normal.woff2" rel="preload" type="font/woff2"/>
+<link href="https://dailypdflife.com/photo-editor" hreflang="en" rel="alternate"/>
+<link href="https://dailypdflife.com/bn-photo-editor" hreflang="bn" rel="alternate"/>
+<link href="https://dailypdflife.com/ar-photo-editor" hreflang="ar" rel="alternate"/>
+<link href="https://dailypdflife.com/hi-photo-editor" hreflang="hi" rel="alternate"/>
+<link href="https://dailypdflife.com/ur-photo-editor" hreflang="ur" rel="alternate"/>
+<link href="https://dailypdflife.com/photo-editor" hreflang="x-default" rel="alternate"/>
+<script data-dpl="seo" type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "फ़ोटो एडिटर", "url": "https://dailypdflife.com/hi-photo-editor", "description": "फ़ोटो की चमक, रंग, फ़िल्टर, क्रॉप, घुमाना और टेक्स्ट, ऑटो फ़िक्स के साथ। कुछ भी अपलोड नहीं होता।", "applicationCategory": "MultimediaApplication", "operatingSystem": "Any (web browser), Android", "browserRequirements": "Requires JavaScript", "inLanguage": ["en", "bn", "ar", "hi", "ur"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "DailyPdfLife", "url": "https://dailypdflife.com/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "DailyPdfLife", "item": "https://dailypdflife.com/hi"}, {"@type": "ListItem", "position": 2, "name": "फ़ोटो टूल", "item": "https://dailypdflife.com/hi"}, {"@type": "ListItem", "position": 3, "name": "फ़ोटो एडिटर", "item": "https://dailypdflife.com/hi-photo-editor"}]}]</script>
+</head>
+<body>
+<div class="phead" data-static=""><div class="crumb">फ़ोटो टूल</div><h1>फ़ोटो एडिटर</h1><p>फ़ोटो की चमक, रंग, फ़िल्टर, क्रॉप, घुमाना और टेक्स्ट, ऑटो फ़िक्स के साथ। कुछ भी अपलोड नहीं होता।</p></div>
+<div class="box">
+<div class="top">
+<label>📂 फ़ोटो खोलें<input accept="image/*" hidden="" id="file" type="file"/></label>
+<button disabled="" id="undo">↶ वापस लें</button>
+<button disabled="" id="redo">↷ फिर से करें</button>
+<button disabled="" id="reset">⟲ फिर से शुरू</button>
+<button disabled="" id="cmp">👁 पहले / बाद</button>
+</div>
+<div class="ped">
+<div class="stage" id="stage">
+<div class="empty" id="empty"><label><span>🖼</span>एडिट करने के लिए फ़ोटो चुनें<input accept="image/*" hidden="" id="file2" type="file"/></label><p>या फ़ोटो यहां खींचकर छोड़ें। कुछ भी अपलोड नहीं होता।</p></div>
+<div class="wrap" hidden="" id="wrap"><canvas id="cv"></canvas></div>
+<div class="cropbar" hidden="" id="cropbar"><button id="cropCancel">रद्द करें</button><button class="save" id="cropOk" style="margin:0;width:auto">✓ क्रॉप लागू करें</button></div>
+</div>
+<div>
+<div class="tabs" id="tabs">
+<button class="on" data-p="adj">☀ एडजस्ट</button>
+<button data-p="fil">🎨 फ़िल्टर</button>
+<button data-p="crop">✂ क्रॉप</button>
+<button data-p="txt">T टेक्स्ट</button>
+</div>
+<div class="pane on" id="p-adj">
+<div class="rng"><span>चमक</span><input id="a-b" max="100" min="-100" type="range" value="0"/><output></output></div>
+<div class="rng"><span>कंट्रास्ट</span><input id="a-c" max="100" min="-100" type="range" value="0"/><output></output></div>
+<div class="rng"><span>सैचुरेशन</span><input id="a-s" max="100" min="-100" type="range" value="0"/><output></output></div>
+<div class="rng"><span>गर्माहट</span><input id="a-w" max="100" min="-100" type="range" value="0"/><output></output></div>
+<div class="rng"><span>छायाएं</span><input id="a-sh" max="100" min="-100" type="range" value="0"/><output></output></div>
+<div class="rng"><span>हाइलाइट</span><input id="a-hl" max="100" min="-100" type="range" value="0"/><output></output></div>
+<div class="rng"><span>शार्पन</span><input id="a-sp" max="100" min="0" type="range" value="0"/><output></output></div>
+<div class="rng"><span>विनेट</span><input id="a-v" max="100" min="0" type="range" value="0"/><output></output></div>
+<div class="row"><button id="auto">✨ ऑटो फ़िक्स</button><button id="adjReset">स्लाइडर रीसेट</button></div>
+</div>
+<div class="pane" id="p-fil"><div class="fl" id="fl"></div></div>
+<div class="pane" id="p-crop">
+<label class="l">आकार</label>
+<div class="row" id="ratios">
+<button class="on" data-r="0">मुफ़्त</button><button data-r="1">1:1</button><button data-r="0.75">3:4</button>
+<button data-r="1.333">4:3</button><button data-r="0.5625">9:16</button><button data-r="1.778">16:9</button>
+<button data-r="0.7778">35×45</button><button data-r="0.7071">A4</button>
+</div>
+<button class="save" id="cropStart" style="background:#111827">✂ क्रॉप शुरू करें</button>
+<label class="l">घुमाएं और पलटें</label>
+<div class="row"><button id="rl">⟲ बाएं</button><button id="rr">⟳ दाएं</button><button id="fh">⇋ पलटें</button><button id="fv">⇵ पलटें</button></div>
+<label class="l">साइज़ बदलें (चौड़ाई पिक्सेल में)</label>
+<div class="row"><input id="rw" max="8000" min="16" placeholder="जैसे 1080" type="number"/><button id="rsz">साइज़ बदलें</button></div>
+<p class="note" id="dim"></p>
+</div>
+<div class="pane" id="p-txt">
+<label class="l">टेक्स्ट</label>
+<input id="t-text" placeholder="यहां लिखें (बांग्ला और अरबी भी चलती है)" type="text"/>
+<div class="row"><button id="t-add">+ टेक्स्ट जोड़ें</button></div>
+<label class="l">साइज़</label>
+<div class="rng" style="grid-template-columns:1fr 40px"><input id="t-size" max="30" min="2" step="0.5" type="range" value="8"/><output></output></div>
+<div class="row">
+<label style="display:flex;align-items:center;gap:6px;font-size:13px">रंग <input id="t-col" type="color" value="#ffffff"/></label>
+<label style="display:flex;align-items:center;gap:6px;font-size:13px">बॉर्डर <input id="t-out" type="color" value="#000000"/></label>
+<button class="on" id="t-bold">B</button>
+<button id="t-bg">▭ बॉक्स</button>
+</div>
+<p class="note">टेक्स्ट को हिलाने के लिए उसे फ़ोटो पर खींचें।</p>
+<div class="txl" id="txl"></div>
+</div>
+<label class="l" style="display:block;font-size:12.5px;font-weight:650;margin:16px 0 4px">इस रूप में सेव करें</label>
+<div class="row"><select id="fmt" style="flex:1"><option value="image/jpeg">JPG</option><option value="image/png">PNG</option><option value="image/webp">WebP</option></select>
+<input id="maxkb" placeholder="अधिकतम KB (वैकल्पिक)" style="flex:1" type="number"/></div>
+<button class="save" disabled="" id="save">⬇ फ़ोटो सेव करें</button>
+</div>
+</div>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const TT = s => (window.T ? T(s) : s);
+document.querySelectorAll("[data-empty]").forEach(e => e.dataset.empty = TT(e.dataset.empty));
+const MAXPX = 4096, PREV = 1400;
+let base = null;            /* the photo after crop, turn and resize (full size) */
+let orig = null;            /* the photo as opened */
+let A = {b: 0, c: 0, s: 0, w: 0, sh: 0, hl: 0, sp: 0, v: 0}, filt = "none", texts = [], sel = -1, bold = true, boxBg = false;
+let hist = [], fut = [], showOrig = false, prevCanvas = null;
+const clone = c => { const o = document.createElement("canvas"); o.width = c.width; o.height = c.height; o.getContext("2d").drawImage(c, 0, 0); return o; };
+const snap = () => ({base, A: {...A}, filt, texts: texts.map(t => ({...t}))});
+function push(){ hist.push(snap()); if(hist.length > 30) hist.shift(); fut = []; btns(); }
+function restore(s){ base = s.base; A = {...s.A}; filt = s.filt; texts = s.texts.map(t => ({...t})); sel = -1; syncUI(); makePrev(); }
+function btns(){ $("undo").disabled = !hist.length; $("redo").disabled = !fut.length; ["reset", "cmp", "save"].forEach(i => $(i).disabled = !base); }
+$("undo").onclick = () => { if(!hist.length) return; fut.push(snap()); restore(hist.pop()); btns(); };
+$("redo").onclick = () => { if(!fut.length) return; hist.push(snap()); restore(fut.pop()); btns(); };
+$("reset").onclick = () => { if(!orig) return; push(); base = clone(orig); A = {b: 0, c: 0, s: 0, w: 0, sh: 0, hl: 0, sp: 0, v: 0}; filt = "none"; texts = []; sel = -1; syncUI(); makePrev(); };
+$("cmp").onpointerdown = () => { showOrig = true; draw(); };
+["pointerup", "pointerleave", "pointercancel"].forEach(e => $("cmp").addEventListener(e, () => { if(showOrig){ showOrig = false; draw(); } }));
+
+/* ---------- open ---------- */
+function open(f){
+  if(!f) return;
+  const im = new Image();
+  im.onload = () => {
+    const k = Math.min(1, MAXPX / Math.max(im.naturalWidth, im.naturalHeight));
+    const c = document.createElement("canvas"); c.width = Math.round(im.naturalWidth * k); c.height = Math.round(im.naturalHeight * k);
+    c.getContext("2d").drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(im.src);
+    orig = c; base = clone(c); hist = []; fut = []; texts = []; sel = -1; filt = "none"; A = {b: 0, c: 0, s: 0, w: 0, sh: 0, hl: 0, sp: 0, v: 0};
+    $("empty").hidden = true; $("wrap").hidden = false; syncUI(); makePrev(); btns(); thumbs();
+  };
+  im.onerror = () => alert(TT("This image could not be opened. For iPhone HEIC photos, use HEIC to JPG first."));
+  im.src = URL.createObjectURL(f);
+}
+$("file").onchange = e => open(e.target.files[0]); $("file2").onchange = e => open(e.target.files[0]);
+$("stage").addEventListener("dragover", e => e.preventDefault());
+$("stage").addEventListener("drop", e => { e.preventDefault(); open(e.dataTransfer.files[0]); });
+
+/* ---------- pixel work ---------- */
+const FILTERS = {
+  none:   {n: "Original"},
+  vivid:  {n: "Vivid", a: {s: 35, c: 15}},
+  warm:   {n: "Warm", a: {w: 40, s: 10}},
+  cool:   {n: "Cool", a: {w: -40}},
+  bw:     {n: "Black & white", gray: 1, a: {c: 15}},
+  sepia:  {n: "Sepia", sepia: 1},
+  fade:   {n: "Faded", a: {c: -30, s: -25, sh: 35}},
+  drama:  {n: "Drama", a: {c: 45, s: -10, v: 45}},
+  bright: {n: "Bright", a: {b: 25, hl: -15, sh: 25}}
+};
+function lut(a){
+  const L = new Float32Array(256), b = a.b * 0.9, c = a.c / 100, sh = a.sh / 100, hl = a.hl / 100;
+  const cf = c >= 0 ? 1 + c * 1.6 : 1 + c * 0.8;
+  for(let i = 0; i < 256; i++){
+    let v = i / 255;
+    v += sh * 0.5 * Math.pow(1 - v, 2.2) * (1 - v);          /* lift or deepen dark parts */
+    v += hl * 0.5 * Math.pow(v, 2.2) * v;                   /* recover or push bright parts */
+    v = (v - 0.5) * cf + 0.5;
+    v = v * 255 + b;
+    L[i] = v;
+  }
+  return L;
+}
+function apply(src, a, f){
+  const w = src.width, h = src.height, c = document.createElement("canvas"); c.width = w; c.height = h;
+  const g = c.getContext("2d"); g.drawImage(src, 0, 0);
+  const fa = FILTERS[f] || FILTERS.none, m = {...a};
+  if(fa.a) for(const k in fa.a) m[k] = (m[k] || 0) + fa.a[k];
+  const plain = !m.b && !m.c && !m.s && !m.w && !m.sh && !m.hl && !fa.gray && !fa.sepia;
+  if(!plain){
+    const im = g.getImageData(0, 0, w, h), d = im.data, L = lut(m), sat = 1 + m.s / 100, wr = m.w * 0.35;
+    for(let i = 0; i < d.length; i += 4){
+      let r = L[d[i]], gg = L[d[i + 1]], bb = L[d[i + 2]];
+      if(wr){ r += wr; bb -= wr; }
+      const y = 0.299 * r + 0.587 * gg + 0.114 * bb;
+      if(fa.gray){ r = gg = bb = y; }
+      else if(fa.sepia){ r = y * 1.07 + 28; gg = y * 0.9 + 12; bb = y * 0.7; }
+      else if(sat !== 1){ r = y + (r - y) * sat; gg = y + (gg - y) * sat; bb = y + (bb - y) * sat; }
+      d[i] = r; d[i + 1] = gg; d[i + 2] = bb;
+    }
+    g.putImageData(im, 0, 0);
+  }
+  if(m.sp > 0) sharpen(g, w, h, m.sp / 100);
+  if(m.v > 0){
+    const gr = g.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.35, w / 2, h / 2, Math.hypot(w, h) / 2);
+    gr.addColorStop(0, "rgba(0,0,0,0)"); gr.addColorStop(1, "rgba(0,0,0," + (m.v / 100 * 0.75) + ")");
+    g.fillStyle = gr; g.fillRect(0, 0, w, h);
+  }
+  return c;
+}
+function sharpen(g, w, h, amt){
+  const im = g.getImageData(0, 0, w, h), s = im.data, o = new Uint8ClampedArray(s), k = amt * 1.2, row = w * 4;
+  for(let y = 1; y < h - 1; y++) for(let x = 1; x < w - 1; x++){
+    const i = y * row + x * 4;
+    for(let ch = 0; ch < 3; ch++){ const j = i + ch; o[j] = s[j] + k * (4 * s[j] - s[j - 4] - s[j + 4] - s[j - row] - s[j + row]); }
+  }
+  im.data.set(o); g.putImageData(im, 0, 0);
+}
+function drawTexts(g, w, h, withSel){
+  texts.forEach((t, i) => {
+    const fs = Math.max(6, t.size / 100 * h), x = t.x * w, y = t.y * h;
+    g.font = (t.bold ? "800 " : "500 ") + fs + "px 'Hind Siliguri','Noto Sans Bengali','Noto Naskh Arabic',Arial,sans-serif";
+    g.textAlign = "center"; g.textBaseline = "middle";
+    const tw = g.measureText(t.text).width;
+    t._box = {x: (x - tw / 2 - fs * 0.3) / w, y: (y - fs * 0.7) / h, w: (tw + fs * 0.6) / w, h: (fs * 1.4) / h};
+    if(t.bg){ g.fillStyle = "rgba(0,0,0,.55)"; g.fillRect(x - tw / 2 - fs * 0.3, y - fs * 0.7, tw + fs * 0.6, fs * 1.4); }
+    if(t.out){ g.lineJoin = "round"; g.lineWidth = Math.max(2, fs * 0.12); g.strokeStyle = t.out; g.strokeText(t.text, x, y); }
+    g.fillStyle = t.col; g.fillText(t.text, x, y);
+    if(withSel && i === sel){ g.setLineDash([8, 6]); g.lineWidth = 2; g.strokeStyle = "#e5322d"; g.strokeRect(t._box.x * w, t._box.y * h, t._box.w * w, t._box.h * h); g.setLineDash([]); }
+  });
+}
+function small(src){
+  const k = Math.min(1, PREV / Math.max(src.width, src.height));
+  if(k === 1) return src;
+  const c = document.createElement("canvas"); c.width = Math.round(src.width * k); c.height = Math.round(src.height * k);
+  const g = c.getContext("2d"); g.imageSmoothingQuality = "high"; g.drawImage(src, 0, 0, c.width, c.height); return c;
+}
+let prevSmall = null, raf = 0;
+function makePrev(){ if(!base) return; prevSmall = small(base); $("dim").textContent = base.width + " × " + base.height + " px"; draw(); }
+function draw(){
+  cancelAnimationFrame(raf);
+  raf = requestAnimationFrame(() => {
+    if(!prevSmall) return;
+    const cv = $("cv"); cv.width = prevSmall.width; cv.height = prevSmall.height;
+    /* exact display size, so the crop box lines up with the picture */
+    const sw = Math.max(200, $("stage").clientWidth - 28), k = Math.min(1, sw / cv.width, window.innerHeight * 0.68 / cv.height);
+    cv.style.width = Math.round(cv.width * k) + "px"; cv.style.height = Math.round(cv.height * k) + "px";
+    $("wrap").style.width = cv.style.width; $("wrap").style.height = cv.style.height;
+    const g = cv.getContext("2d");
+    if(showOrig){ g.drawImage(small(orig), 0, 0, cv.width, cv.height); return; }
+    g.drawImage(apply(prevSmall, A, filt), 0, 0); drawTexts(g, cv.width, cv.height, true);
+  });
+}
+function full(){ const c = apply(base, A, filt); drawTexts(c.getContext("2d"), c.width, c.height, false); return c; }
+
+/* ---------- adjust ---------- */
+const ADJ = {b: "a-b", c: "a-c", s: "a-s", w: "a-w", sh: "a-sh", hl: "a-hl", sp: "a-sp", v: "a-v"};
+let dragStart = false;
+for(const k in ADJ){
+  const el = $(ADJ[k]);
+  el.addEventListener("pointerdown", () => { if(base && !dragStart){ push(); dragStart = true; } });
+  el.addEventListener("change", () => dragStart = false);
+  el.oninput = () => { A[k] = +el.value; el.nextElementSibling.textContent = el.value; draw(); };
+}
+function syncUI(){
+  for(const k in ADJ){ $(ADJ[k]).value = A[k]; $(ADJ[k]).nextElementSibling.textContent = A[k]; }
+  document.querySelectorAll("#fl button").forEach(b => b.classList.toggle("on", b.dataset.f === filt));
+  renderTexts();
+}
+$("adjReset").onclick = () => { if(!base) return; push(); A = {b: 0, c: 0, s: 0, w: 0, sh: 0, hl: 0, sp: 0, v: 0}; syncUI(); draw(); };
+$("auto").onclick = () => {
+  if(!base) return; push();
+  const s = small(base), d = s.getContext("2d").getImageData(0, 0, s.width, s.height).data, hs = new Uint32Array(256); let n = 0, sum = 0, rs = 0, bs = 0;
+  for(let i = 0; i < d.length; i += 16){ const y = (d[i] * 0.299 + d[i + 1] * 0.587 + d[i + 2] * 0.114) | 0; hs[y]++; n++; sum += y; rs += d[i]; bs += d[i + 2]; }
+  const pc = p => { let c = 0; for(let i = 0; i < 256; i++){ c += hs[i]; if(c >= n * p) return i; } return 255; };
+  const lo = pc(0.02), hi = pc(0.98), mean = sum / n;
+  A.c = Math.max(-20, Math.min(45, Math.round((200 - (hi - lo)) / 3)));
+  A.b = Math.max(-40, Math.min(40, Math.round((128 - mean) * 0.45)));
+  A.w = Math.max(-30, Math.min(30, Math.round((bs - rs) / n * 0.6)));
+  A.s = 12; A.sh = mean < 100 ? 25 : 8; A.sp = 20;
+  syncUI(); draw();
+};
+
+/* ---------- filters ---------- */
+function thumbs(){
+  const host = $("fl"); host.innerHTML = "";
+  const t = document.createElement("canvas"), k = 120 / Math.min(base.width, base.height);
+  t.width = Math.round(base.width * k); t.height = Math.round(base.height * k); t.getContext("2d").drawImage(base, 0, 0, t.width, t.height);
+  for(const f in FILTERS){
+    const b = document.createElement("button"); b.dataset.f = f;
+    b.appendChild(apply(t, {b: 0, c: 0, s: 0, w: 0, sh: 0, hl: 0, sp: 0, v: 0}, f));
+    b.appendChild(document.createTextNode(TT(FILTERS[f].n)));
+    b.onclick = () => { if(!base) return; push(); filt = f; syncUI(); draw(); };
+    host.appendChild(b);
+  }
+  syncUI();
+}
+
+/* ---------- crop, turn, flip, resize ---------- */
+let cropper = null, ratio = 0;
+document.querySelectorAll("#ratios button").forEach(b => b.onclick = () => {
+  document.querySelectorAll("#ratios button").forEach(x => x.classList.remove("on")); b.classList.add("on");
+  ratio = +b.dataset.r; if(cropper) cropper.setRatio(ratio);
+});
+function endCrop(){ if(cropper){ document.querySelector("#wrap .dplcrop")?.remove(); cropper = null; } $("cropbar").hidden = true; }
+$("cropStart").onclick = () => {
+  if(!base) return alert(TT("Choose a photo first"));
+  endCrop(); cropper = new DPLCrop($("wrap"), {ratio: ratio}); if(ratio) cropper.setRatio(ratio); $("cropbar").hidden = false;
+};
+$("cropCancel").onclick = endCrop;
+$("cropOk").onclick = () => {
+  const r = cropper.get(); push();
+  const sx = Math.round(r.x * base.width), sy = Math.round(r.y * base.height), sw = Math.max(1, Math.round(r.w * base.width)), sh = Math.max(1, Math.round(r.h * base.height));
+  const c = document.createElement("canvas"); c.width = sw; c.height = sh; c.getContext("2d").drawImage(base, sx, sy, sw, sh, 0, 0, sw, sh);
+  /* keep text where it was on the photo */
+  texts.forEach(t => { t.x = (t.x * base.width - sx) / sw; t.y = (t.y * base.height - sy) / sh; t.size = t.size * base.height / sh; });
+  base = c; endCrop(); makePrev();
+};
+function transform(fn, swap){
+  if(!base) return; push();
+  const c = document.createElement("canvas"); c.width = swap ? base.height : base.width; c.height = swap ? base.width : base.height;
+  const g = c.getContext("2d"); fn(g, c); g.drawImage(base, 0, 0); base = c; makePrev();
+}
+$("rl").onclick = () => { transform((g, c) => { g.translate(0, c.height); g.rotate(-Math.PI / 2); }, true); texts.forEach(t => { const x = t.x; t.x = t.y; t.y = 1 - x; }); draw(); };
+$("rr").onclick = () => { transform((g, c) => { g.translate(c.width, 0); g.rotate(Math.PI / 2); }, true); texts.forEach(t => { const x = t.x; t.x = 1 - t.y; t.y = x; }); draw(); };
+$("fh").onclick = () => transform((g, c) => { g.translate(c.width, 0); g.scale(-1, 1); });
+$("fv").onclick = () => transform((g, c) => { g.translate(0, c.height); g.scale(1, -1); });
+$("rsz").onclick = () => {
+  const w = Math.round(+$("rw").value); if(!base || !w || w < 16) return;
+  push(); const h = Math.round(base.height * w / base.width);
+  const c = document.createElement("canvas"); c.width = w; c.height = h;
+  const g = c.getContext("2d"); g.imageSmoothingQuality = "high"; g.drawImage(base, 0, 0, w, h); base = c; makePrev();
+};
+
+/* ---------- text ---------- */
+function renderTexts(){
+  const host = $("txl"); host.innerHTML = "";
+  texts.forEach((t, i) => {
+    const d = document.createElement("div"); d.className = i === sel ? "on" : "";
+    const s = document.createElement("span"); s.textContent = t.text;
+    const x = document.createElement("button"); x.textContent = "✕"; x.onclick = e => { e.stopPropagation(); push(); texts.splice(i, 1); sel = -1; renderTexts(); draw(); };
+    d.append(s, x); d.onclick = () => selectText(i); host.appendChild(d);
+  });
+}
+function selectText(i){
+  sel = i; const t = texts[i];
+  if(t){ $("t-text").value = t.text; $("t-size").value = t.size; $("t-size").nextElementSibling.textContent = t.size; $("t-col").value = t.col; $("t-out").value = t.out || "#000000";
+    bold = t.bold; boxBg = t.bg; $("t-bold").classList.toggle("on", bold); $("t-bg").classList.toggle("on", boxBg); }
+  renderTexts(); draw();
+}
+$("t-add").onclick = () => {
+  if(!base) return alert(TT("Choose a photo first"));
+  const text = $("t-text").value.trim() || TT("Your text"); push();
+  texts.push({text, x: 0.5, y: 0.85, size: +$("t-size").value, col: $("t-col").value, out: $("t-out").value, bold, bg: boxBg});
+  selectText(texts.length - 1);
+};
+const live = (fn) => () => { const t = texts[sel]; if(t){ fn(t); renderTexts(); draw(); } };
+$("t-text").oninput = live(t => t.text = $("t-text").value || " ");
+$("t-size").oninput = () => { $("t-size").nextElementSibling.textContent = $("t-size").value; live(t => t.size = +$("t-size").value)(); };
+$("t-col").oninput = live(t => t.col = $("t-col").value);
+$("t-out").oninput = live(t => t.out = $("t-out").value);
+$("t-bold").onclick = () => { bold = !bold; $("t-bold").classList.toggle("on", bold); live(t => t.bold = bold)(); };
+$("t-bg").onclick = () => { boxBg = !boxBg; $("t-bg").classList.toggle("on", boxBg); live(t => t.bg = boxBg)(); };
+$("t-size").nextElementSibling.textContent = $("t-size").value;
+/* drag text on the photo */
+let drag = null;
+const rel = e => { const r = $("cv").getBoundingClientRect(); return {x: (e.clientX - r.left) / r.width, y: (e.clientY - r.top) / r.height}; };
+$("cv").addEventListener("pointerdown", e => {
+  if(cropper) return; const p = rel(e);
+  for(let i = texts.length - 1; i >= 0; i--){ const b = texts[i]._box; if(b && p.x >= b.x && p.x <= b.x + b.w && p.y >= b.y && p.y <= b.y + b.h){
+    push(); drag = {i, dx: p.x - texts[i].x, dy: p.y - texts[i].y}; $("cv").setPointerCapture(e.pointerId); selectText(i);
+    document.querySelector('#tabs [data-p="txt"]').click(); return; } }
+});
+$("cv").addEventListener("pointermove", e => { if(!drag) return; const p = rel(e), t = texts[drag.i]; t.x = Math.min(1, Math.max(0, p.x - drag.dx)); t.y = Math.min(1, Math.max(0, p.y - drag.dy)); draw(); });
+["pointerup", "pointercancel"].forEach(ev => $("cv").addEventListener(ev, () => drag = null));
+
+/* ---------- tabs ---------- */
+document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => {
+  document.querySelectorAll("#tabs button").forEach(x => x.classList.toggle("on", x === b));
+  document.querySelectorAll(".pane").forEach(p => p.classList.toggle("on", p.id === "p-" + b.dataset.p));
+  if(b.dataset.p !== "crop") endCrop();
+});
+
+/* ---------- save ---------- */
+$("save").onclick = async () => {
+  if(!base) return;
+  const btn = $("save"), old = btn.textContent; btn.disabled = true; btn.textContent = TT("Working...");
+  await new Promise(r => setTimeout(r, 30));
+  try{
+    const c = full(), type = $("fmt").value, ext = {"image/jpeg": "jpg", "image/png": "png", "image/webp": "webp"}[type];
+    if(type === "image/jpeg"){ const g = c.getContext("2d"); g.globalCompositeOperation = "destination-over"; g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); }
+    const blobOf = (cv, q) => new Promise(r => cv.toBlob(r, type, q));
+    let b = await blobOf(c, 0.92); const lim = (+$("maxkb").value || 0) * 1024;
+    if(lim && b.size > lim){
+      let cv = c;
+      for(let i = 0; i < 14 && b.size > lim; i++){
+        const q = type === "image/png" ? undefined : Math.max(0.35, 0.88 - i * 0.06);
+        if(type === "image/png" || q <= 0.4){ const s = document.createElement("canvas"); s.width = Math.round(cv.width * 0.85); s.height = Math.round(cv.height * 0.85);
+          const g = s.getContext("2d"); g.imageSmoothingQuality = "high"; if(type === "image/jpeg"){ g.fillStyle = "#fff"; g.fillRect(0, 0, s.width, s.height); } g.drawImage(cv, 0, 0, s.width, s.height); cv = s; }
+        b = await blobOf(cv, q);
+      }
+    }
+    DPLResult.file(b, "edited-photo." + ext);
+  }catch(e){ console.error(e); alert(TT("Something went wrong, please try again.")); }
+  btn.disabled = false; btn.textContent = old;
+};
+window.addEventListener("resize", () => { if(!cropper) draw(); });
+btns();
+/* a picture handed over from the AI picture maker */
+try{ const d = sessionStorage.getItem("dpl_edit"); if(d){ sessionStorage.removeItem("dpl_edit"); fetch(d).then(r => r.blob()).then(open); } }catch(e){}
+</script>
+<section class="box seo guide" data-notr="" lang="en">
+<h2>About the photo editor</h2>
+<p>This is a simple all-in-one photo editor for the everyday jobs: making a dark phone photo brighter, fixing colours that look too yellow or too blue, cropping a picture for Facebook, WhatsApp or a form, turning it the right way up and writing a few words on it. Every change is made on your own device, so private photos stay private. You can undo any step, and hold <b>Before / after</b> to compare with the original.</p>
+<h2>How to edit a photo</h2>
+<ol><li>Tap <b>Open photo</b> and choose a picture from your phone or computer.</li><li>On <b>Adjust</b>, tap <b>Auto fix</b> or move the sliders: brightness, contrast, saturation, warmth, shadows, highlights, sharpen and vignette.</li><li>On <b>Filters</b>, pick a look such as Vivid, Warm, Black &amp; white or Sepia.</li><li>On <b>Crop</b>, choose a shape, tap <b>Start cropping</b>, drag the box and tap <b>Apply crop</b>. Turn, flip or resize here too.</li><li>On <b>Text</b>, type your words, tap <b>Add text</b> and drag the text where you want it. Change the size, colour, outline and box.</li><li>Choose JPG, PNG or WebP, add a size limit in KB if a website asks for one, and tap <b>Save photo</b>.</li></ol>
+<h2>Tips</h2>
+<p>Shadows brings back faces in dark photos without making the sky white; Highlights does the opposite for bright skies. A little Sharpen (20 to 40) makes text and edges crisp, but too much adds grain. For passport and visa photos use the <a href="hi-passport-photo">Passport photo</a> tool, which checks the head size for you, and for an exact file size use <a href="hi-image-to-kb">Resize image to KB</a>.</p>
+<h2>Frequently asked questions</h2>
+<details><summary>Is my photo uploaded?</summary><p>No. The photo is edited inside your browser and never leaves your device.</p></details><details><summary>Can I write in Bangla or Arabic?</summary><p>Yes. Type in any language; Bangla and Arabic letters are joined correctly.</p></details><details><summary>Can I undo a change?</summary><p>Yes, use Undo and Redo, or Start again to go back to the photo as it was.</p></details><details><summary>Does it lower the quality?</summary><p>Photos up to 4096 pixels on the long side are kept at full size. Choose PNG for no quality loss.</p></details>
+<p class="links">Related tools: <a href="hi-passport-photo">Passport photo</a> <a href="hi-photo-enhancer">Photo enhancer</a> <a href="hi-text-on-photo">Text on photo</a></p>
+</section>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is my photo uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. The photo is edited inside your browser and never leaves your device."}}, {"@type": "Question", "name": "Can I write in Bangla or Arabic?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Type in any language; Bangla and Arabic letters are joined correctly."}}, {"@type": "Question", "name": "Can I undo a change?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, use Undo and Redo, or Start again to go back to the photo as it was."}}, {"@type": "Question", "name": "Does it lower the quality?", "acceptedAnswer": {"@type": "Answer", "text": "Photos up to 4096 pixels on the long side are kept at full size. Choose PNG for no quality loss."}}]}</script>
+<script src="nav.js"></script>
+<script src="install.js"></script>
+</body>
+</html>

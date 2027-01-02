@@ -37,6 +37,10 @@
     ".dplr-btn.ghost{background:#f2f4f9;color:#2b2f3a}",
     ".dplr-foot{display:flex;gap:10px;justify-content:flex-end;padding:14px 20px;border-top:1px solid #eceff5;",
     "background:#fbfcfe;flex-wrap:wrap}",
+    ".dplr-btn.print{background:#1c2333;color:#fff}",
+    ".dplr-btn.wa{background:#25d366;color:#fff}",
+    ".dplr-toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:12001;background:#1b2030;color:#fff;",
+    "padding:12px 16px;border-radius:12px;font-size:14px;max-width:92vw;box-shadow:0 10px 30px rgba(0,0,0,.3)}",
     "@media(max-width:600px){.dplr-prev iframe{height:46vh}.dplr-foot{justify-content:stretch}.dplr-foot .dplr-btn{flex:1}}"
   ].join("");
   document.head.appendChild(css);
@@ -138,6 +142,151 @@
     });
   }
 
+  /* ---------- print ---------- */
+  function toast(msg) {
+    var d = document.createElement("div"); d.className = "dplr-toast"; d.textContent = msg;
+    document.body.appendChild(d); setTimeout(function () { d.remove(); }, 7000);
+  }
+  function loadImg(src) {
+    return new Promise(function (ok, bad) { var i = new Image(); i.onload = function () { ok(i); }; i.onerror = bad; i.src = src; });
+  }
+  /* pages: [{src, w, h}] with w/h in millimetres; printed at that size */
+  function printPages(pages) {
+    var f = document.createElement("iframe");
+    f.setAttribute("aria-hidden", "true");
+    f.style.cssText = "position:fixed;right:0;bottom:0;width:1px;height:1px;border:0;opacity:0";
+    document.body.appendChild(f);
+    var p0 = pages[0], land = p0.w > p0.h;
+    var doc = f.contentDocument;
+    doc.open();
+    doc.write("<!DOCTYPE html><html><head><title>DailyPdfLife</title><style>@page{size:" + (p0.fullPage ? p0.w + "mm " + p0.h + "mm" : (land ? "A4 landscape" : "A4")) +
+      ";margin:" + (p0.fullPage ? "0" : "8mm") + "}html,body{margin:0;padding:0}div{page-break-after:always;break-after:page;display:flex;justify-content:center}" +
+      "div:last-child{page-break-after:auto;break-after:auto}img{display:block}</style></head><body></body></html>");
+    doc.close();
+    pages.forEach(function (p) {
+      var d = doc.createElement("div"), im = doc.createElement("img");
+      im.src = p.src; im.style.width = p.w + "mm"; im.style.height = p.h + "mm";
+      d.appendChild(im); doc.body.appendChild(d);
+    });
+    var imgs = Array.prototype.slice.call(doc.images);
+    Promise.all(imgs.map(function (i) { return i.complete ? 0 : new Promise(function (r) { i.onload = i.onerror = r; }); })).then(function () {
+      setTimeout(function () {
+        try { f.contentWindow.focus(); f.contentWindow.print(); } catch (e) { toast(T("Printing is not available here. Download the file and print it.")); }
+        setTimeout(function () { f.remove(); }, 60000);
+      }, 150);
+    });
+  }
+  var A4 = [210, 297];
+  /* size on paper of an image: A4-shaped images fill the page; others are printed at 300 dpi
+     (passport photos and sheets come out at their real size) or shrunk to fit */
+  function imageSize(w, h) {
+    var r = w / h, a4r = A4[0] / A4[1];
+    if (Math.abs(r - a4r) < 0.01 || Math.abs(r - 1 / a4r) < 0.01) return { w: r < 1 ? 210 : 297, h: r < 1 ? 297 : 210, fullPage: true };
+    var mw = w / 300 * 25.4, mh = h / 300 * 25.4, land = w > h;
+    var maxW = land ? 281 : 194, maxH = land ? 194 : 281;
+    var k = Math.min(1, maxW / mw, maxH / mh);
+    return { w: +(mw * k).toFixed(2), h: +(mh * k).toFixed(2) };
+  }
+  function printBlob(blob, name, url) {
+    var type = blob.type || guess(name);
+    if (/^image\//.test(type)) {
+      return loadImg(url).then(function (im) {
+        var s = imageSize(im.naturalWidth, im.naturalHeight);
+        printPages([{ src: url, w: s.w, h: s.h, fullPage: s.fullPage }]);
+      });
+    }
+    if (/pdf/.test(type) || /\.pdf$/i.test(name)) {
+      toast(T("Preparing the pages for printing…"));
+      return ensurePdfJs().then(function (lib) {
+        return blob.arrayBuffer().then(function (buf) { return lib.getDocument({ isEvalSupported: false, data: buf }).promise; });
+      }).then(function (pdf) {
+        var n = Math.min(pdf.numPages, 60), out = [], chain = Promise.resolve();
+        for (var i = 1; i <= n; i++) (function (k) {
+          chain = chain.then(function () {
+            return pdf.getPage(k).then(function (page) {
+              var v0 = page.getViewport({ scale: 1 }), vp = page.getViewport({ scale: 2.2 });
+              var c = document.createElement("canvas"); c.width = vp.width; c.height = vp.height;
+              return page.render({ canvasContext: c.getContext("2d"), viewport: vp }).promise.then(function () {
+                out.push({ src: c.toDataURL("image/jpeg", 0.92), w: +(v0.width / 72 * 25.4).toFixed(2), h: +(v0.height / 72 * 25.4).toFixed(2), fullPage: true });
+              });
+            });
+          });
+        })(i);
+        return chain.then(function () { printPages(out); });
+      }).catch(function () { toast(T("This file could not be printed. Download it and print it from your PDF app.")); });
+    }
+    toast(T("This kind of file can't be printed here. Download it first."));
+    return Promise.resolve();
+  }
+  function canPrint(blob, name) {
+    if (window.DPLNative) return false;
+    var type = blob.type || guess(name);
+    return /^image\//.test(type) || /pdf/.test(type) || /\.pdf$/i.test(name);
+  }
+  /* ---------- save to Google Drive ----------
+     Works once a Google OAuth client ID (Web application, with https://dailypdflife.com as an
+     authorised JavaScript origin) is filled in below. Scope drive.file: the site can only see
+     the files it saves, nothing else in the person's Drive. */
+  var GDRIVE_CLIENT = "";
+  var gsiPromise = null, gToken = null, gTokenUntil = 0;
+  function loadGsi() {
+    if (window.google && google.accounts && google.accounts.oauth2) return Promise.resolve();
+    if (gsiPromise) return gsiPromise;
+    gsiPromise = new Promise(function (ok, bad) {
+      var s = document.createElement("script"); s.src = "https://accounts.google.com/gsi/client"; s.async = true;
+      s.onload = function () { ok(); }; s.onerror = function () { gsiPromise = null; bad(); };
+      document.head.appendChild(s);
+    });
+    return gsiPromise;
+  }
+  function driveToken() {
+    if (gToken && Date.now() < gTokenUntil) return Promise.resolve(gToken);
+    return loadGsi().then(function () {
+      return new Promise(function (ok, bad) {
+        var c = google.accounts.oauth2.initTokenClient({
+          client_id: GDRIVE_CLIENT, scope: "https://www.googleapis.com/auth/drive.file",
+          callback: function (r) { if (r && r.access_token) { gToken = r.access_token; gTokenUntil = Date.now() + (r.expires_in - 60) * 1000; ok(gToken); } else bad(r); },
+          error_callback: function (e) { bad(e); }
+        });
+        c.requestAccessToken();
+      });
+    });
+  }
+  function saveToDrive(blob, name) {
+    toast(T("Saving to Google Drive…"));
+    return driveToken().then(function (tok) {
+      var meta = new Blob([JSON.stringify({ name: name })], { type: "application/json" });
+      var form = new FormData(); form.append("metadata", meta); form.append("file", blob, name);
+      return fetch("https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id,webViewLink", {
+        method: "POST", headers: { Authorization: "Bearer " + tok }, body: form
+      }).then(function (r) { if (!r.ok) throw new Error("drive " + r.status); return r.json(); });
+    }).then(function (j) {
+      toast(T("Saved to your Google Drive") + " ✓");
+      if (j.webViewLink) window.open(j.webViewLink, "_blank", "noopener");
+    }).catch(function (e) {
+      if (e && (e.type === "popup_closed" || e.error === "access_denied")) return;
+      gToken = null; toast(T("Could not save to Google Drive. Please try again."));
+    });
+  }
+
+  /* ---------- share (WhatsApp and other apps) ---------- */
+  function canShareFile(f) {
+    if (window.DPLNative || !navigator.share || !navigator.canShare || !f) return false;
+    try { return navigator.canShare({ files: [f] }); } catch (e) { return false; }
+  }
+  var MOBILE = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || IOS;
+  function shareBlob(blob, name) {
+    var f = asFile(blob, name);
+    if (canShareFile(f)) {
+      navigator.share({ files: [f], title: name }).catch(function (e) { if (e && e.name !== "AbortError") toast(T("Sharing did not work. Download the file and send it from WhatsApp.")); });
+      return;
+    }
+    /* computers without a share menu: save the file, open WhatsApp Web, say how to attach it */
+    saveBlob(blob, name);
+    window.open(MOBILE ? "https://wa.me/" : "https://web.whatsapp.com/", "_blank", "noopener");
+    toast(T("The file is saved in Downloads. In WhatsApp, open the chat, press 📎 and choose it."));
+  }
+
   /* items: [{blob, name}] */
   function show(items, title) {
     if (!items || !items.length) return;
@@ -163,9 +312,10 @@
     prev.className = "dplr-prev";
     body.appendChild(prev);
 
-    var rows = [];
+    var rows = [], cur = 0;
     function render(i) {
       var it = items[i];
+      cur = i;
       rows.forEach(function (r, k) { r.classList.toggle("on", k === i); });
       prev.innerHTML = "";
       if (!urls[i]) urls[i] = URL.createObjectURL(it.blob);
@@ -224,6 +374,29 @@
         });
       };
       foot.appendChild(all);
+    }
+    if (items.some(function (it) { return canPrint(it.blob, it.name); })) {
+      var pb = document.createElement("button");
+      pb.className = "dplr-btn print"; pb.textContent = "🖨 " + T("Print");
+      pb.onclick = function () {
+        var it = items[cur];
+        if (!canPrint(it.blob, it.name)) { toast(T("This kind of file can't be printed here. Download it first.")); return; }
+        if (!urls[cur]) urls[cur] = URL.createObjectURL(it.blob);
+        printBlob(it.blob, it.name, urls[cur]);
+      };
+      foot.appendChild(pb);
+    }
+    if (GDRIVE_CLIENT && !window.DPLNative) {
+      var gb = document.createElement("button");
+      gb.className = "dplr-btn ghost"; gb.textContent = "☁ " + T("Google Drive");
+      gb.onclick = function () { saveToDrive(items[cur].blob, items[cur].name); };
+      foot.appendChild(gb);
+    }
+    if (!window.DPLNative) {
+      var wb = document.createElement("button");
+      wb.className = "dplr-btn wa"; wb.textContent = canShareFile(asFile(items[0].blob, items[0].name)) ? "📤 " + T("WhatsApp / Share") : "💬 " + T("Send on WhatsApp");
+      wb.onclick = function () { shareBlob(items[cur].blob, items[cur].name); };
+      foot.appendChild(wb);
     }
     var close = document.createElement("button");
     close.className = "dplr-btn ghost";

@@ -11,8 +11,8 @@ byname = {t[0]: t for t in tool.values()}
 # tools added after the first sort: [name, file, icon, colour, description] + home search words
 NEWTOOLS = {
  "Iqama & document copy": (["Iqama & document copy", "document-copy.html", "🪪", "#0b7285",
-   "Iqama, ID, passport or certificate copy cropped, cleaned and sized for Absher, Qiwa and Muqeem."],
-   "iqama id card copy passport copy document certificate portal absher qiwa muqeem upload size kb front back"),
+   "Iqama, Bangladesh NID, passport or certificate copy cropped, cleaned and sized for Absher, Qiwa and Muqeem."],
+   "iqama id card copy nid card copy bangladesh national id passport copy document certificate portal absher qiwa muqeem upload size kb front back"),
  "ZATCA QR code": (["ZATCA QR code", "zatca-qr.html", "🧾", "#2b8a3e",
    "Make the e-invoice QR code for Saudi simplified tax invoices: seller, VAT number, date, total and VAT."],
    "zatca qr code e-invoice fatoora vat invoice saudi tlv base64 simplified tax invoice"),
@@ -40,6 +40,15 @@ NEWTOOLS = {
  "PDF to PowerPoint": (["PDF to PowerPoint", "pdf-to-powerpoint.html", "📊", "#d9480f",
    "Turn each PDF page into a slide in a .pptx file, with the page text in the notes."],
    "pdf to powerpoint pptx ppt slides convert"),
+ "Photo editor": (["Photo editor", "photo-editor.html", "🎨", "#d6336c",
+   "Brightness, colour, filters, crop, rotate and text on a photo, with Auto fix. Nothing is uploaded."],
+   "photo editor edit photo online brightness contrast filter crop rotate text on image adjust"),
+ "AI picture maker": (["AI picture maker", "ai-image.html", "✨", "#7048e8",
+   "Describe a picture in English or Bangla and get an AI-made image in seconds."],
+   "ai image generator text to image ai picture ai photo make image bangla"),
+ "Phone to computer": (["Phone to computer", "receive-files.html", "📲", "#1971c2",
+   "Scan a QR code and send photos and PDFs from a phone to this computer. No app or cable."],
+   "send files phone to pc computer qr code transfer receive files shop print no cable wifi"),
 }
 for n, (tup, _) in NEWTOOLS.items():
     byname.setdefault(n, tup)
@@ -49,12 +58,12 @@ ORDER = [
    "Rotate PDF","Crop PDF","Page numbers","Watermark","Stamp PDF","Fill PDF forms","Protect PDF","Unlock PDF","Redact PDF",
    "Compare PDF","Flatten PDF","Grayscale PDF"]),
  ("Convert", ["PDF to Word","Word to PDF","PDF to JPG","JPG to PDF","Scan to PDF","PDF to Excel","Excel to PDF","PDF to PNG",
-   "PowerPoint to PDF","PDF to PowerPoint","PDF to text","HTML to PDF"]),
- ("Photo tools", ["Passport photo","Remove background","Resize image to KB","Compress image","Resize image","Crop image","Convert image",
+   "PowerPoint to PDF","PDF to PowerPoint","PDF to text","Translate Arabic PDF","HTML to PDF"]),
+ ("Photo tools", ["Passport photo","Photo editor","AI picture maker","Remove background","Resize image to KB","Compress image","Resize image","Crop image","Convert image",
    "Photo & signature for BD forms","HEIC to JPG","Photo enhancer","Photo collage","Text on photo","Image watermark","Blur & hide","Meme maker","Signature maker",
    "Video to MP3","Compress video"]),
  ("Document makers", ["CV maker","Invoice & quotation","Cover letter","ID card maker","Calendar maker","ZATCA QR code"]),
- ("Daily tools", ["Emergency numbers","Iqama & document copy","Prayer times","Hijri date converter","QR code","Barcode generator","OCR","Bangla typing","Unicode to Bijoy","Word counter","ZIP files"]),
+ ("Daily tools", ["Phone to computer","Emergency numbers","Iqama & document copy","Prayer times","Hijri date converter","QR code","Barcode generator","OCR","Bangla typing","Unicode to Bijoy","Word counter","ZIP files"]),
  ("Calculators", ["VAT calculator","Currency converter","End of service (gratuity)","Zakat calculator","Loan & EMI","Percentage",
    "Age calculator","Date calculator","Unit converter","Construction","BMI calculator"]),
 ]

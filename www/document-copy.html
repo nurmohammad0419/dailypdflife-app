@@ -12,10 +12,10 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <title>Iqama Copy &amp; Document PDF for Absher, Qiwa, Muqeem | DailyPdfLife</title>
-<meta name="description" content="Make a clean copy of your Iqama or ID (front and back on one page), passport or certificate, sized to the portal&#x27;s limit: 100 KB, 200 KB, 500 KB, 1 MB or any size. Works on your phone, nothing is uploaded.">
+<meta name="description" content="Make a clean copy of your Iqama, Bangladesh NID or ID (front and back on one page), passport or certificate, sized to the portal&#x27;s limit: 100 KB, 200 KB, 500 KB, 1 MB or any size. Works on your phone, nothing is uploaded.">
 <link rel="canonical" href="https://dailypdflife.com/document-copy">
 <meta property="og:title" content="Iqama Copy &amp; Document PDF for Absher, Qiwa, Muqeem | DailyPdfLife">
-<meta property="og:description" content="Make a clean copy of your Iqama or ID (front and back on one page), passport or certificate, sized to the portal&#x27;s limit: 100 KB, 200 KB, 500 KB, 1 MB or any size. Works on your phone, nothing is uploaded.">
+<meta property="og:description" content="Make a clean copy of your Iqama, Bangladesh NID or ID (front and back on one page), passport or certificate, sized to the portal&#x27;s limit: 100 KB, 200 KB, 500 KB, 1 MB or any size. Works on your phone, nothing is uploaded.">
 <meta property="og:url" content="https://dailypdflife.com/document-copy">
 <meta property="og:image" content="https://dailypdflife.com/banner.png">
 <link rel="stylesheet" href="app.css">
@@ -25,7 +25,7 @@
 <script src="vendor/pdf-lib.min.js"></script>
 <script src="cropbox.js"></script>
 <style>
-  .kinds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+  .kinds{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
   .kinds>*{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;padding:14px !important;border-radius:16px !important;
     border:1.5px solid var(--line) !important;background:#fff;text-decoration:none;color:var(--ink);cursor:pointer;min-height:118px}
   .kinds>* span{font-size:26px;line-height:1}
@@ -81,6 +81,7 @@
   <h3>1. What are you preparing?</h3>
   <div class="kinds" id="kinds">
     <button data-k="id" class="on"><span>🪪</span><b>Iqama or ID card</b><i>Front and back together on one page</i></button>
+    <button data-k="nid"><span>🇧🇩</span><b>NID card</b><i>Bangladesh NID front and back on one page</i></button>
     <button data-k="passport"><span>🛂</span><b>Passport copy</b><i>The photo page on A4</i></button>
     <button data-k="doc"><span>📄</span><b>Document</b><i>Certificate, contract, letter, one or more pages</i></button>
     <a href="passport-photo.html"><span>🧑</span><b>Photo for visa or Absher</b><i>Opens the passport photo tool</i></a>
@@ -136,6 +137,8 @@ const MAX = 2400;
 const KINDS = {
   id: {slots: ["Front", "Back"], name: "iqama-copy", look: "enh",
        tip: "Put the card on a dark table, hold the phone straight above it and fill the screen. Take the front, then the back. Both go on one A4 page, like a photocopy."},
+  nid: {slots: ["Front", "Back"], name: "nid-copy", look: "enh",
+       tip: "Put the NID on a dark table, hold the phone straight above it and fill the screen. Take the front, then the back. Both go on one A4 page, like a photocopy. Choose Actual size to print it at the real card size."},
   passport: {slots: ["Photo page"], name: "passport-copy", look: "enh",
        tip: "Open the passport at the page with your photo, lay it flat in good light and take the photo from straight above. Avoid shine on the plastic."},
   doc: {slots: ["Page 1"], name: "document", look: "doc", more: true,
@@ -319,7 +322,7 @@ function place(g, img, cx, top, maxW, maxH, frame){
 }
 function compose(){
   const look = $("look").value, filled = slots.filter(s => s.page);
-  if(kind === "id"){
+  if(kind === "id" || kind === "nid"){
     const c = a4(), g = c.getContext("2d"), large = $("cardSize").value === "large";
     const W = (large ? 150 : 85.6) * MM, H = (large ? 95 : 54) * MM;
     let y = 28 * MM;
@@ -364,7 +367,7 @@ const kbText = n => n < 1024 * 1024 ? Math.round(n / 1024) + " KB" : (n / 104857
 $("make").onclick = async () => {
   const need = kind === "doc" ? 1 : slots.length;
   const filled = slots.filter(s => s.page).length;
-  if(filled < need || !filled){ alert(TT(kind === "id" ? "Add the front and the back first." : "Add a photo first.")); return; }
+  if(filled < need || !filled){ alert(TT(kind === "id" || kind === "nid" ? "Add the front and the back first." : "Add a photo first.")); return; }
   const btn = $("make"), old = btn.textContent; btn.disabled = true; btn.textContent = TT("Working...");
   try{
     const pages = compose();
@@ -392,13 +395,13 @@ $("make").onclick = async () => {
   }catch(err){ console.error(err); alert(TT("Something went wrong, please try again.")); }
   btn.disabled = false; btn.textContent = old;
 };
-setKind("id");
+{ const q = (new URLSearchParams(location.search).get("k") || location.hash.slice(1)).toLowerCase(); setKind(KINDS[q] ? q : "id"); }
 </script>
 <section class="box seo guide" data-notr>
   <h2>About Iqama & document copy</h2>
   <p>Government and company portals in Saudi Arabia, such as Absher, Qiwa, Muqeem, GOSI and visa platforms, often ask for a scanned copy of your Iqama, passport or certificates, and many reject files that are too big or hard to read. This tool turns phone photos into a neat, photocopy-style file: the card is cut out from the table, straightened, cleaned, and placed on an A4 page, with the front and back of an ID together. Then the file is made just small enough to fit the limit the portal shows.</p>
   <h2>How to make a portal-ready copy</h2>
-  <ol><li>Choose what you are preparing: <b>Iqama or ID card</b>, <b>Passport copy</b> or <b>Document</b>.</li><li>Take a photo with the camera or choose one from your gallery. For an ID, add the front and then the back.</li><li>Check each picture. Use <b>Crop</b> if the edges are not right and <b>Rotate</b> if it is sideways.</li><li>Pick the size limit the portal shows, such as 500 KB or 2 MB, and PDF or JPG.</li><li>Tap <b>Make my file</b>, check that the text is easy to read, then save or share it.</li></ol>
+  <ol><li>Choose what you are preparing: <b>Iqama or ID card</b>, <b>NID card</b> (Bangladesh national ID), <b>Passport copy</b> or <b>Document</b>.</li><li>Take a photo with the camera or choose one from your gallery. For an ID, add the front and then the back.</li><li>Check each picture. Use <b>Crop</b> if the edges are not right and <b>Rotate</b> if it is sideways.</li><li>Pick the size limit the portal shows, such as 500 KB or 2 MB, and PDF or JPG.</li><li>Tap <b>Make my file</b>, check that the text is easy to read, then save or share it.</li></ol>
   <h2>Tips for an accepted upload</h2>
   <p>Photograph the card on a dark, plain surface in daylight, with the phone held straight above it, so the edges are clear and there is no glare on the hologram. <b>Clean colour</b> is best for ID cards and passports because it keeps photos and stamps; <b>Black &amp; white</b> makes the smallest files for printed letters and certificates. If a portal asks for a personal photo instead of a document, use the <a href="passport-photo.html">Passport photo</a> tool, which has ready sizes such as the 200 × 200 pixel Saudi e-visa photo. Upload limits can change, so always follow the limit written on the portal page.</p>
   <h2>Frequently asked questions</h2>

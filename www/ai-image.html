@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#ffffff">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="DailyPdfLife">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<title>AI Picture Maker – Make Images from Text (Bangla or English) Free</title>
+<meta name="description" content="Describe a picture in English or Bangla and get an AI-made image in about ten seconds: photos, illustrations, cartoons, posters and more. Free, with no sign-up.">
+<link rel="canonical" href="https://dailypdflife.com/ai-image">
+<meta property="og:title" content="AI Picture Maker – Make Images from Text (Bangla or English) Free">
+<meta property="og:description" content="Describe a picture in English or Bangla and get an AI-made image in about ten seconds: photos, illustrations, cartoons, posters and more. Free, with no sign-up.">
+<meta property="og:url" content="https://dailypdflife.com/ai-image">
+<meta property="og:image" content="https://dailypdflife.com/banner.png">
+<link rel="stylesheet" href="app.css">
+<script src="lang.js"></script>
+<script src="app-shell.js"></script>
+<script src="result.js"></script>
+
+<style>
+  .aig textarea{width:100%;min-height:96px;font-size:15px;line-height:1.5}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+  .chips button{padding:7px 13px !important;border-radius:999px !important;font-size:13px !important}
+  .chips button.on{background:#111827;color:#fff;border-color:#111827}
+  .ex{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+  .ex button{padding:6px 11px !important;font-size:12.5px !important;border-radius:10px !important;background:#f5f3ff;border-color:#e0d8ff !important;color:#4c2fb3}
+  .go{background:linear-gradient(90deg,#7b3fe4,#e5322d);color:#fff;border:0;padding:14px 28px !important;font-size:16px;border-radius:12px !important;margin-top:12px}
+  .go:disabled{opacity:.6}
+  .out{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin-top:6px}
+  .out:empty::before{content:attr(data-empty);grid-column:1/-1;padding:30px 14px;text-align:center;border:1.5px dashed #cfd5df;border-radius:14px;color:var(--ink-3);font-size:14px}
+  .card{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+  .card img{width:100%;aspect-ratio:1;object-fit:cover;display:block;cursor:zoom-in;background:#eef1f6}
+  .card .b{display:flex;gap:6px;padding:8px}
+  .card .b button{flex:1;padding:8px !important;font-size:13px !important}
+  .card p{margin:0;padding:0 10px 10px;font-size:12px;color:var(--ink-3);line-height:1.4;max-height:3.9em;overflow:hidden}
+  .wait{display:flex;align-items:center;justify-content:center;aspect-ratio:1;background:linear-gradient(110deg,#eef1f6 30%,#f8f9fc 50%,#eef1f6 70%);background-size:200% 100%;animation:sh 1.2s infinite;font-size:14px;color:var(--ink-3)}
+  @keyframes sh{to{background-position:-200% 0}}
+  .msg{margin-top:10px;font-size:14px}
+  .msg.bad{color:#c92a2a;font-weight:650}
+  html[data-theme=dark] .card{background:var(--card,#1b2130)}
+  html[data-theme=dark] .ex button{background:#231b3d;border-color:#3b2d6b !important;color:#cbbcff}
+</style>
+<link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="alternate" hreflang="en" href="https://dailypdflife.com/ai-image">
+<link rel="alternate" hreflang="bn" href="https://dailypdflife.com/bn-ai-image">
+<link rel="alternate" hreflang="ar" href="https://dailypdflife.com/ar-ai-image">
+<link rel="alternate" hreflang="hi" href="https://dailypdflife.com/hi-ai-image">
+<link rel="alternate" hreflang="ur" href="https://dailypdflife.com/ur-ai-image">
+<link rel="alternate" hreflang="x-default" href="https://dailypdflife.com/ai-image">
+<script type="application/ld+json" data-dpl="seo">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "AI picture maker", "url": "https://dailypdflife.com/ai-image", "description": "Describe a picture in English or Bangla and get an AI-made image in seconds.", "applicationCategory": "MultimediaApplication", "operatingSystem": "Any (web browser), Android", "browserRequirements": "Requires JavaScript", "inLanguage": ["en", "bn", "ar", "hi", "ur"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "DailyPdfLife", "url": "https://dailypdflife.com/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "DailyPdfLife", "item": "https://dailypdflife.com/"}, {"@type": "ListItem", "position": 2, "name": "Photo tools", "item": "https://dailypdflife.com/"}, {"@type": "ListItem", "position": 3, "name": "AI picture maker", "item": "https://dailypdflife.com/ai-image"}]}]</script>
+</head>
+<body>
+<div class="phead" data-static><div class="crumb">Photo tools</div><h1>AI picture maker</h1><p>Describe a picture in English or Bangla and get an AI-made image in seconds.</p></div>
+<div class="box aig">
+  <h3 style="margin-top:0">Describe the picture you want</h3>
+  <textarea id="prompt" maxlength="600" placeholder="For example: a cup of tea on a wooden table by a window, morning light"></textarea>
+  <div class="ex" id="ex">
+    <button>A happy family having dinner at home, warm light</button>
+    <button>সবুজ ধানক্ষেতের মাঝে একটি ছোট গ্রামের বাড়ি, সূর্যাস্ত</button>
+    <button>Modern shop front with the words GRAND OPENING</button>
+    <button>Fresh fruits and vegetables on a market stall</button>
+    <button>A camel in the desert at sunset, Saudi Arabia</button>
+  </div>
+  <label style="display:block;font-size:12.5px;font-weight:650;margin:14px 0 0">Style</label>
+  <div class="chips" id="style">
+    <button data-s="" class="on">Any</button>
+    <button data-s="realistic photo, natural light, high detail">Photo</button>
+    <button data-s="flat vector illustration, clean shapes">Illustration</button>
+    <button data-s="colourful cartoon style">Cartoon</button>
+    <button data-s="3D render, soft light">3D</button>
+    <button data-s="watercolour painting">Watercolour</button>
+    <button data-s="simple poster design, bold colours">Poster</button>
+  </div>
+  <button class="go" id="go">✨ Make picture</button>
+  <p class="msg" id="msg"></p>
+  <p class="note">Your description is sent to our server and made into a picture with Cloudflare Workers AI. It is not stored. Pictures of real people, or anything sexual, violent or hateful, are refused. You can make a few pictures a minute, and the site has a shared daily limit.</p>
+</div>
+<div class="box">
+  <h3 style="margin-top:0">Your pictures</h3>
+  <div class="out" id="out" data-empty="Pictures you make appear here."></div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const TT = s => (window.T ? T(s) : s);
+document.querySelectorAll("[data-empty]").forEach(e => e.dataset.empty = TT(e.dataset.empty));
+let style = "";
+document.querySelectorAll("#style button").forEach(b => b.onclick = () => {
+  document.querySelectorAll("#style button").forEach(x => x.classList.toggle("on", x === b)); style = b.dataset.s;
+});
+document.querySelectorAll("#ex button").forEach(b => b.onclick = () => { $("prompt").value = b.textContent; $("prompt").focus(); });
+const API = (location.protocol === "capacitor:" || /^localhost/.test(location.host) ? "https://dailypdflife.com" : "") + "/api/image";
+function msg(t, bad){ $("msg").textContent = t ? TT(t) : ""; $("msg").className = "msg" + (bad ? " bad" : ""); }
+$("go").onclick = async () => {
+  const p = $("prompt").value.trim();
+  if(p.length < 3){ msg("Write a few words about the picture first.", true); return; }
+  const full = style ? p + ", " + style : p;
+  const btn = $("go"); btn.disabled = true; msg("");
+  const card = document.createElement("div"); card.className = "card";
+  card.innerHTML = '<div class="wait">' + TT("Making your picture… about 10 seconds") + "</div>";
+  $("out").prepend(card);
+  try{
+    const r = await fetch(API, {method: "POST", headers: {"content-type": "application/json"}, body: JSON.stringify({prompt: full})});
+    const j = await r.json().catch(() => ({}));
+    if(!r.ok){
+      card.remove();
+      if(j.error === "unsafe") msg("This description can't be made into a picture here. Please describe something else.", true);
+      else if(j.error === "quota") msg("Today's free picture limit for the site is used up. Please try again tomorrow.", true);
+      else if(j.error === "busy") msg("Too many pictures in a short time. Wait a minute and try again.", true);
+      else msg("Something went wrong, please try again.", true);
+    }else{
+      const bin = Uint8Array.from(atob(j.image), c => c.charCodeAt(0));
+      const blob = new Blob([bin], {type: "image/jpeg"}), url = URL.createObjectURL(blob);
+      const name = "ai-picture-" + Date.now().toString(36) + ".jpg";
+      card.innerHTML = '<img alt=""><p></p><div class="b"><button class="dl">⬇ ' + TT("Save") + '</button><button class="ed">🎨 ' + TT("Edit") + "</button></div>";
+      card.querySelector("img").src = url; card.querySelector("img").alt = p;
+      card.querySelector("p").textContent = p;
+      card.querySelector("img").onclick = card.querySelector(".dl").onclick = () => DPLResult.file(blob, name);
+      card.querySelector(".ed").onclick = () => { try{ sessionStorage.setItem("dpl_edit", "data:image/jpeg;base64," + j.image); }catch(e){} location.href = "photo-editor"; };
+    }
+  }catch(e){ card.remove(); msg("No connection. Check the internet and try again.", true); }
+  btn.disabled = false;
+};
+$("prompt").addEventListener("keydown", e => { if(e.key === "Enter" && (e.ctrlKey || e.metaKey)) $("go").click(); });
+</script>
+<section class="box seo guide" data-notr>
+  <h2>About the AI picture maker</h2>
+  <p>Write what you want to see, such as <i>a cup of tea on a wooden table by a window</i> or <i>সবুজ ধানক্ষেতের মাঝে একটি গ্রামের বাড়ি</i>, and the AI draws a new picture for you. It is useful for social media posts, shop banners, school projects, greeting cards and ideas for a design. Descriptions in Bangla and Arabic are turned into English first, so you can write in the language you are most comfortable with.</p>
+  <h2>How to make a picture</h2>
+  <ol><li>Type a description of the picture. Say what is in it, where it is and what the light is like.</li><li>Pick a style if you like: Photo, Illustration, Cartoon, 3D, Watercolour or Poster.</li><li>Tap <b>Make picture</b> and wait about ten seconds.</li><li>Tap the picture to save it, or tap <b>Edit</b> to add text or crop it in the photo editor.</li></ol>
+  <h2>Tips for better pictures</h2>
+  <p>Short, clear descriptions work best: the main thing first, then the place, the colours and the light. Add details like <i>close-up</i>, <i>from above</i> or <i>evening</i>. AI is weak at writing long words inside a picture, so add text afterwards in the <a href="photo-editor.html">Photo editor</a>. Pictures of real, named people and anything sexual, violent or hateful are refused.</p>
+  <h2>Frequently asked questions</h2>
+  <details><summary>Is it free?</summary><p>Yes. You can make a few pictures a minute. The site shares a daily limit, so if it is used up, try again the next day.</p></details><details><summary>Is my description stored?</summary><p>No. It is sent to our server to make the picture with Cloudflare Workers AI and is not saved.</p></details><details><summary>Can I use the pictures for my shop or page?</summary><p>You can use them for everyday things like posts and banners. Check that a picture doesn't look like someone else's logo or artwork before you use it commercially.</p></details><details><summary>Why was my description refused?</summary><p>Descriptions that ask for sexual, violent or hateful content, or pictures of real people, are not made.</p></details>
+  <p class="links">Related tools: <a href="photo-editor.html">Photo editor</a> <a href="meme-maker.html">Meme maker</a> <a href="remove-bg.html">Remove background</a></p>
+</section>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is it free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. You can make a few pictures a minute. The site shares a daily limit, so if it is used up, try again the next day."}}, {"@type": "Question", "name": "Is my description stored?", "acceptedAnswer": {"@type": "Answer", "text": "No. It is sent to our server to make the picture with Cloudflare Workers AI and is not saved."}}, {"@type": "Question", "name": "Can I use the pictures for my shop or page?", "acceptedAnswer": {"@type": "Answer", "text": "You can use them for everyday things like posts and banners. Check that a picture doesn't look like someone else's logo or artwork before you use it commercially."}}, {"@type": "Question", "name": "Why was my description refused?", "acceptedAnswer": {"@type": "Answer", "text": "Descriptions that ask for sexual, violent or hateful content, or pictures of real people, are not made."}}]}</script>
+<script src="nav.js"></script>
+<script src="install.js"></script>
+</body>
+</html>
