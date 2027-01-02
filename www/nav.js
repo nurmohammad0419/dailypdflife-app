@@ -43,7 +43,6 @@
     ["Photo tools", [
       ["Passport photo", "passport-photo.html", "🪪", "#1971c2", "Make passport and visa photos ready to print."],
       ["Photo editor", "photo-editor.html", "🎨", "#d6336c", "Brightness, colour, filters, crop, rotate and text on a photo, with Auto fix. Nothing is uploaded."],
-      ["AI picture maker", "ai-image.html", "✨", "#7048e8", "Describe a picture in English or Bangla and get an AI-made image in seconds."],
       ["Remove background", "remove-bg.html", "🪄", "#7b3fe4", "Cut the background out of a photo with AI."],
       ["Resize image to KB", "image-to-kb.html", "KB", "#1c7ed6", "Make a photo exactly 20 KB, 50 KB, 100 KB or any size."],
       ["Compress image", "compress-image.html", "🗜", "#1c7ed6", "Shrink an image while keeping it sharp."],

@@ -28,6 +28,9 @@ LOCAL = {
     "https://cdn.jsdelivr.net/npm/adhan@4.4.3/lib/bundles/adhan.umd.min.js": "vendor/adhan.umd.min.js",
 }
 ADS = re.compile(r'\s*<script async src="https://pagead2\.googlesyndication\.com[^>]*>\s*</script>', re.S)
+# tools that stay on the website only: the AI picture maker needs an in-app way to report
+# pictures (Google Play's AI-generated content policy), which the app does not have yet
+WEB_ONLY = {"ai-image"}
 SKIP = {"404.html", "ads.txt", "ads.js", "robots.txt", "sitemap.xml", "_headers", "_redirects"}
 
 if os.path.exists(WWW):
@@ -35,6 +38,8 @@ if os.path.exists(WWW):
 os.makedirs(WWW)
 for f in os.listdir(SITE):
     src = os.path.join(SITE, f)
+    if f[:-5] in WEB_ONLY and f.endswith(".html"):
+        continue
     if os.path.isdir(src) or f in SKIP or f.lower().startswith("readme") or re.match(r"^(bn|ar|hi|ur)(\.html$|-)", f):
         continue
     shutil.copy2(src, os.path.join(WWW, f))
@@ -54,6 +59,28 @@ for f in os.listdir(WWW):
     o = s
     for k, v in LOCAL.items():
         s = s.replace(k, v)
+    # web-only tools: drop them from the menu (nav.js) and the home page cards
+    for w in WEB_ONLY:
+        if f == "nav.js":
+            s = re.sub(r'\n\s*\["[^"\n]*", "' + w + r'\.html"[^\n]*\],?', "", s)
+        if f == "sw.js":
+            s = re.sub(r'"' + w + r'(\.html)?",\s*', "", s)
+        if f.endswith(".html"):
+            s = re.sub(r'\s*<a class="tcard" href="' + w + r'(\.html)?"[^>]*>.*?</a>', "", s, flags=re.S)
+            s = re.sub(r'<a href="' + w + r'(\.html)?">([^<]*)</a>', r"\2", s)
+    if f == "index.html" and WEB_ONLY:
+        # fix the tool counts on the home page after removing web-only tools
+        def recount(m):
+            return re.sub(r"<span>\d+</span>", "<span>%d</span>" % m.group(2).count('class="tcard"'), m.group(1), count=1) + m.group(2)
+        s = re.sub(r'(<section class="tsec"[^>]*>\s*<h2>.*?<span>\d+</span></h2>)(.*?</section>)', recount, s, flags=re.S)
+        tabs = {}
+        for m in re.finditer(r'<section class="tsec"[^>]*data-tab="([a-z]+)"[^>]*>(.*?)</section>', s, re.S):
+            tabs[m.group(1)] = tabs.get(m.group(1), 0) + m.group(2).count('class="tcard"')
+        for tab, n in tabs.items():
+            s = re.sub(r'(<a class="hub" href="#' + tab + r'".*?<em><span>)\d+(</span>)', lambda m: m.group(1) + str(n) + m.group(2), s, count=1, flags=re.S)
+        total = s.count('class="tcard"')
+        s = re.sub(r"\b\d\d free (online )?tools", lambda m: "%d free %stools" % (total, m.group(1) or ""), s)
+        s = re.sub(r"<b>\d\d</b>tools", "<b>%d</b>tools" % total, s)
     if f.endswith(".html"):
         s = ADS.sub("", s)
         # the website links to clean addresses (/merge-pdf); inside the app the files keep .html

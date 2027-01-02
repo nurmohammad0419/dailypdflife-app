@@ -22,16 +22,18 @@
 <article class="legal">
 <div class="crumb">DailyPdfLife</div>
 <h1>Privacy Policy</h1>
-<p class="meta">Last updated: 28 December 2026</p>
+<p class="meta">Last updated: 2 January 2027</p>
 
 <p class="lead">DailyPdfLife (dailypdflife.com) is built so that your files stay with you. This page explains what
 information is and is not collected when you use the site.</p>
 
-<h2>Your files never leave your device</h2>
+<h2>Most tools never send your files anywhere</h2>
 <p>The files you choose are opened and processed on your own device, inside your web browser: merging, splitting,
 compressing, editing, converting, OCR, background removal, the CV, invoice and cover-letter makers and the rest.
 Your files are <b>not uploaded</b> to our servers, we do not store them, and we cannot see them. When you close or reload the page, they are gone.</p>
-<p>One tool sends text over the internet: <a href="translate-arabic-pdf.html">Translate Arabic PDF</a>. See the next section.</p>
+<p>Three tools use the internet, and each works differently: <a href="translate-arabic-pdf.html">Translate Arabic PDF</a> sends text,
+AI picture maker sends the description you type, and <a href="receive-files.html">Phone to computer</a> passes encrypted files
+from your phone to your computer. See the sections below.</p>
 <p>Scan to PDF can use your device's camera if you allow it. The camera picture is only shown and processed on your device and is never sent anywhere.</p>
 
 <h2>Translate Arabic PDF</h2>
@@ -39,6 +41,18 @@ Your files are <b>not uploaded</b> to our servers, we do not store them, and we 
 is sent to our translation service, which runs on Cloudflare (Workers AI), and the translation is sent back to you.
 That text can include names, ID numbers or amounts if they are in your document. We do not save the text or the translation.
 If you do not want the text to be sent, do not use this tool; all the other tools work without sending your document's contents.</p>
+
+<h2>AI picture maker</h2>
+<p>When you press <b>Make picture</b>, the description you typed is sent to our server and made into a picture by Cloudflare Workers AI.
+A description written in Bangla or Arabic is first translated into English by the same service, and it is checked so that sexual,
+violent or hateful pictures are not made. The picture is sent back to you. We do not save your description or the picture.
+Do not type personal information, such as names or ID numbers, into the description.</p>
+
+<h2>Phone to computer</h2>
+<p>This tool sends files from a phone to a computer. The computer shows a QR code that contains a random room number and a secret key.
+On the phone, each file is locked (encrypted with AES-256-GCM) with that key before it leaves the phone. The locked data passes through our server
+(a Cloudflare Durable Object) to the computer that showed the code, which unlocks it. The key is never sent to our server, so we cannot open
+your files, and nothing is stored: the data is only passed on while both pages are open. The name, type and size of each file are also locked.</p>
 
 <h2>Information stored in your browser</h2>
 <p>A few small preferences are saved in your browser's local storage so the site works the way you left it:</p>
@@ -74,7 +88,7 @@ networks receive standard technical information such as your IP address. Your ow
 Where the law requires it, you will be asked for consent before personalised ads are shown.</p>
 
 <h2>The DailyPdfLife Android app</h2>
-<p>The Android app works the same way as the website: your files are opened and processed on your phone and are never uploaded to us. The Translate Arabic PDF tool sends the text of the document, not the file, to be translated, as described above.
+<p>The Android app works the same way as the website: your files are opened and processed on your phone and are never uploaded to us. The Translate Arabic PDF tool sends the text of the document, not the file, to be translated, as described above. Phone to computer works in the app as described above, with files encrypted on the phone. The AI picture maker is only on the website, not in the app.
 The app asks for the camera only when you scan or take a photo. The smart scanner is provided by Google Play services and runs on your device.
 Finished files are saved in the Download/DailyPdfLife folder on your phone. The app does not collect personal data and does not show ads.</p>
 
