@@ -1,7 +1,7 @@
 {
   "name": "DailyPdfLife – PDF tools, scanner & viewer",
   "short_name": "DailyPdfLife",
-  "description": "Free PDF and document tools that work right on your phone: scan, view, merge, compress, convert and more.",
+  "description": "Free PDF, photo and document tools for phone and computer: scan, view, merge, compress, convert, passport photos, Iqama and NID copies, send files from phone to PC and more.",
   "id": "/",
   "start_url": "/index.html?source=homescreen",
   "scope": "/",
@@ -10,16 +10,103 @@
   "background_color": "#ffffff",
   "theme_color": "#ffffff",
   "lang": "en",
-  "categories": ["productivity", "utilities", "business"],
+  "categories": [
+    "productivity",
+    "utilities",
+    "business"
+  ],
   "icons": [
-    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
-    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ],
   "shortcuts": [
-    { "name": "Scan to PDF", "short_name": "Scan", "url": "/scan-to-pdf.html", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] },
-    { "name": "PDF viewer", "short_name": "Viewer", "url": "/pdf-viewer.html", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] },
-    { "name": "Merge PDF", "short_name": "Merge", "url": "/merge-and-jpg.html#merge", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] },
-    { "name": "Compress PDF", "short_name": "Compress", "url": "/split-and-compress.html#compress", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] }
+    {
+      "name": "Scan to PDF",
+      "short_name": "Scan",
+      "url": "/scan-to-pdf",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Phone to computer",
+      "short_name": "Phone to PC",
+      "url": "/receive-files",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Merge PDF",
+      "short_name": "Merge",
+      "url": "/merge-pdf",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Passport photo",
+      "short_name": "Passport",
+      "url": "/passport-photo",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "screenshots/wide-home.jpg",
+      "sizes": "1366x768",
+      "type": "image/jpeg",
+      "form_factor": "wide",
+      "label": "All tools on one page"
+    },
+    {
+      "src": "screenshots/wide-phone-to-pc.jpg",
+      "sizes": "1366x768",
+      "type": "image/jpeg",
+      "form_factor": "wide",
+      "label": "Send files from phone to computer with a QR code"
+    },
+    {
+      "src": "screenshots/narrow-home.jpg",
+      "sizes": "618x1290",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "Home"
+    },
+    {
+      "src": "screenshots/narrow-passport.jpg",
+      "sizes": "618x1290",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "Passport photo"
+    }
   ]
 }
